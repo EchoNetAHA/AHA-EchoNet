@@ -1,0 +1,4272 @@
+{
+  "schema": "aha_atlas_integration_candidate_v1",
+  "batch": "125D",
+  "status": "editorial_draft",
+  "activation": "not_activated",
+  "base_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+  "base_path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+  "source_provenance": {
+    "archive_commit": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+    "source_blobs": [
+      {
+        "pulse": 117,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-117.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "articles": 12,
+        "questions": 12
+      },
+      {
+        "pulse": 118,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-118.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "articles": 12,
+        "questions": 12
+      },
+      {
+        "pulse": 119,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-119.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "articles": 12,
+        "questions": 12
+      },
+      {
+        "pulse": 120,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-120.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "articles": 12,
+        "questions": 12
+      },
+      {
+        "pulse": 121,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-121.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "articles": 12,
+        "questions": 12
+      },
+      {
+        "pulse": 122,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-122.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "articles": 12,
+        "questions": 12
+      },
+      {
+        "pulse": 123,
+        "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-123.json",
+        "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+        "sha": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "articles": 6,
+        "questions": 6
+      }
+    ],
+    "article_original_paths": [
+      {
+        "id": "general:mannheim_immanent_ekspressiv_mening",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:mannheim_immanent_dokumentarisk_mening",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:mannheim_ekspressiv_dokumentarisk_mening",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:schuetz_hverdag_drom",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:schuetz_hverdag_fantasi",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:schuetz_drom_fantasi",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:berger_luckmann_vanedannelse_typifisering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:berger_luckmann_vanedannelse_institusjonalisering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:berger_luckmann_typifisering_legitimering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:merton_vitenskapelig_felleseie_hemmelighold",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:merton_enkeltoppdagelse_flere_oppdagelser",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:merton_bidrag_omdomme_anerkjennelse",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json"
+      },
+      {
+        "id": "general:rosa_teknologisk_sosial_endringsakselerasjon",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:rosa_teknologisk_akselerasjon_livstempo",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:rosa_sosial_endring_livstempo",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:rosa_synkronisering_desynkronisering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:thompson_oppgaveorientert_klokkeregulert_arbeid",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:thompson_sammenvevd_adskilt_arbeid_sosialt_liv",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:elias_naturprosesser_sosiale_tidsreferanser",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:elias_sosial_individuell_tidsorientering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:adam_tidspunkt_varighet",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:adam_tempo_varighet",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:adam_rekkefolge_tidspunkt",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:adam_tidsramme_tempo",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json"
+      },
+      {
+        "id": "general:lefebvre_romlig_praksis_romrepresentasjoner",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:lefebvre_romrepresentasjoner_representasjonsrom",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:lefebvre_romlig_praksis_representasjonsrom",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:simmel_romlig_naerhet_sosial_avstand",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:simmel_romlig_adskillelse_forbindelse",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:simmel_romlig_lukking_aapning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:massey_avgrenset_relasjonell_stedsforstaaelse",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:massey_mobilitet_kontroll_strommer",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:massey_igangsetting_mottak_strommer",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:soja_romlig_dualisme_tredjerom",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:soja_romlig_urettferdighet_utfall_prosess",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:soja_tjenestefordeling_faktisk_tilgang",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json"
+      },
+      {
+        "id": "general:abbott_diagnose_slutning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:abbott_diagnose_behandling",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:abbott_slutning_behandling",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:abbott_jurisdiksjonskrav_oppgavedeling",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:abbott_eksklusiv_delt_jurisdiksjon",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:freidson_kunnskapsgrunnlag_kvalifikasjonsbevis",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:freidson_profesjonsutdanning_arbeidsdeling",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:freidson_arbeidsmarked_karrierelop",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:larson_markedsskjerming_statusheving",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:larson_utdanningsstandardisering_markedskontroll",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:larson_ekspertise_markedsskjerming",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:larson_markedsprofesjon_byrakratisk_profesjon",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json"
+      },
+      {
+        "id": "general:beck_velstandsfordeling_risikofordeling",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:beck_moderniseringsgevinst_bivirkning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:beck_ulik_eksponering_bumerangeffekt",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:douglas_faremangfold_risikoseleksjon",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:douglas_risikoseleksjon_skyldplassering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:douglas_teknisk_estimat_kulturell_fortolkning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:giddens_ekstern_produsert_risiko",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:giddens_risikoreduksjon_ny_usikkerhet",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:giddens_tillit_abstrakt_system_direkte_kjennskap",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:luhmann_beslutningstaker_berort",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:luhmann_risikobeslutning_realisert_skade",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:luhmann_risikoobservasjon_observasjon_av_observator",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json"
+      },
+      {
+        "id": "general:mannheim_gruppebundet_tenkning_frittsvevende_intelligentsia",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:mannheim_delperspektiv_relasjonell_syntese",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:mannheim_eksistensiell_bundethet_gruppetilknytning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:berger_luckmann_sedimentering_tradisjon",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:berger_luckmann_objektiv_subjektiv_virkelighet",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:berger_luckmann_vedlikehold_transformasjon_subjektiv",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:berger_luckmann_identitet_kroppslig_organisme",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:schuetz_ekspert_velinformert_borger",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:schuetz_ekspert_hverdagsaktor",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:schuetz_velinformert_borger_hverdagsaktor",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:schuetz_fremmed_hjemvendt",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:schuetz_vant_tenkning_fortolkningskrise",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json"
+      },
+      {
+        "id": "general:kramer_gruppeinformasjon_motsetningsslutning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json"
+      },
+      {
+        "id": "general:kramer_oppfattet_gruppeseparasjon_intergruppekonflikt",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json"
+      },
+      {
+        "id": "general:turner_komparativ_normativ_tilpasning",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json"
+      },
+      {
+        "id": "general:haslam_naturgitthet_entitativitet",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json"
+      },
+      {
+        "id": "general:levendusky_faktisk_opplevd_polarisering",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json"
+      },
+      {
+        "id": "general:gaertner_fellesgruppe_dobbelidentitet",
+        "editorial_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json"
+      }
+    ],
+    "question_id_migration": [
+      {
+        "original_id": "soc117-q01",
+        "target_id": "hg-archive-soc117-q01",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q02",
+        "target_id": "hg-archive-soc117-q02",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q03",
+        "target_id": "hg-archive-soc117-q03",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q04",
+        "target_id": "hg-archive-soc117-q04",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q05",
+        "target_id": "hg-archive-soc117-q05",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q06",
+        "target_id": "hg-archive-soc117-q06",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q07",
+        "target_id": "hg-archive-soc117-q07",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q08",
+        "target_id": "hg-archive-soc117-q08",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q09",
+        "target_id": "hg-archive-soc117-q09",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q10",
+        "target_id": "hg-archive-soc117-q10",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q11",
+        "target_id": "hg-archive-soc117-q11",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc117-q12",
+        "target_id": "hg-archive-soc117-q12",
+        "source_pulse": 117,
+        "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+        "collision": true
+      },
+      {
+        "original_id": "soc118-q01",
+        "target_id": "soc118-q01",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q02",
+        "target_id": "soc118-q02",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q03",
+        "target_id": "soc118-q03",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q04",
+        "target_id": "soc118-q04",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q05",
+        "target_id": "soc118-q05",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q06",
+        "target_id": "soc118-q06",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q07",
+        "target_id": "soc118-q07",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q08",
+        "target_id": "soc118-q08",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q09",
+        "target_id": "soc118-q09",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q10",
+        "target_id": "soc118-q10",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q11",
+        "target_id": "soc118-q11",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc118-q12",
+        "target_id": "soc118-q12",
+        "source_pulse": 118,
+        "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q01",
+        "target_id": "soc119-q01",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q02",
+        "target_id": "soc119-q02",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q03",
+        "target_id": "soc119-q03",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q04",
+        "target_id": "soc119-q04",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q05",
+        "target_id": "soc119-q05",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q06",
+        "target_id": "soc119-q06",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q07",
+        "target_id": "soc119-q07",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q08",
+        "target_id": "soc119-q08",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q09",
+        "target_id": "soc119-q09",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q10",
+        "target_id": "soc119-q10",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q11",
+        "target_id": "soc119-q11",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc119-q12",
+        "target_id": "soc119-q12",
+        "source_pulse": 119,
+        "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q01",
+        "target_id": "soc120-q01",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q02",
+        "target_id": "soc120-q02",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q03",
+        "target_id": "soc120-q03",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q04",
+        "target_id": "soc120-q04",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q05",
+        "target_id": "soc120-q05",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q06",
+        "target_id": "soc120-q06",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q07",
+        "target_id": "soc120-q07",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q08",
+        "target_id": "soc120-q08",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q09",
+        "target_id": "soc120-q09",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q10",
+        "target_id": "soc120-q10",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q11",
+        "target_id": "soc120-q11",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc120-q12",
+        "target_id": "soc120-q12",
+        "source_pulse": 120,
+        "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q01",
+        "target_id": "soc121-q01",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q02",
+        "target_id": "soc121-q02",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q03",
+        "target_id": "soc121-q03",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q04",
+        "target_id": "soc121-q04",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q05",
+        "target_id": "soc121-q05",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q06",
+        "target_id": "soc121-q06",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q07",
+        "target_id": "soc121-q07",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q08",
+        "target_id": "soc121-q08",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q09",
+        "target_id": "soc121-q09",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q10",
+        "target_id": "soc121-q10",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q11",
+        "target_id": "soc121-q11",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc121-q12",
+        "target_id": "soc121-q12",
+        "source_pulse": 121,
+        "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q01",
+        "target_id": "soc122-q01",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q02",
+        "target_id": "soc122-q02",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q03",
+        "target_id": "soc122-q03",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q04",
+        "target_id": "soc122-q04",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q05",
+        "target_id": "soc122-q05",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q06",
+        "target_id": "soc122-q06",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q07",
+        "target_id": "soc122-q07",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q08",
+        "target_id": "soc122-q08",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q09",
+        "target_id": "soc122-q09",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q10",
+        "target_id": "soc122-q10",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q11",
+        "target_id": "soc122-q11",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc122-q12",
+        "target_id": "soc122-q12",
+        "source_pulse": 122,
+        "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+        "collision": false
+      },
+      {
+        "original_id": "soc123-q01",
+        "target_id": "soc123-q01",
+        "source_pulse": 123,
+        "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "collision": false
+      },
+      {
+        "original_id": "soc123-q02",
+        "target_id": "soc123-q02",
+        "source_pulse": 123,
+        "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "collision": false
+      },
+      {
+        "original_id": "soc123-q03",
+        "target_id": "soc123-q03",
+        "source_pulse": 123,
+        "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "collision": false
+      },
+      {
+        "original_id": "soc123-q04",
+        "target_id": "soc123-q04",
+        "source_pulse": 123,
+        "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "collision": false
+      },
+      {
+        "original_id": "soc123-q05",
+        "target_id": "soc123-q05",
+        "source_pulse": 123,
+        "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "collision": false
+      },
+      {
+        "original_id": "soc123-q06",
+        "target_id": "soc123-q06",
+        "source_pulse": 123,
+        "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+        "collision": false
+      }
+    ],
+    "phase_125b_blob": "6bad02c137c00156227120ae3c474429375a83e4",
+    "phase_125c_blob": "e819b25503e1ab050ab3eb933da595f66b2aa1e2"
+  },
+  "articles": [
+    {
+      "id": "general:mannheim_immanent_ekspressiv_mening",
+      "kind": "general",
+      "poles": [
+        "Immanent mening (Mannheim)",
+        "Ekspressiv mening (Mannheim)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Immanent mening gjelder handlingens konvensjonelt forståelige innhold; ekspressiv mening gjelder det aktøren uttrykker gjennom handlingen.",
+      "example": "En gave kan forstås som en overføring av en gjenstand, men også som uttrykk for takknemlighet.",
+      "example_origin": "constructed",
+      "nuance": "Aktørens uttrykte mening må undersøkes, ikke antas fra handlingen alene.",
+      "analysis_question": "Hvilket nivå undersøker hva aktøren uttrykker?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Oxford Research Encyclopedia – Group Discussions and the Documentary Method",
+          "url": "https://academic.oup.com/edited-volume/61768/chapter/553523647",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:mannheim_immanent_dokumentarisk_mening",
+      "kind": "general",
+      "poles": [
+        "Immanent mening (Mannheim)",
+        "Dokumentarisk mening (Mannheim)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Immanent mening gjelder handlingens umiddelbart forståelige innhold; dokumentarisk mening gjelder hvordan handlingen kan vitne om en underliggende orientering eller verdensanskuelse.",
+      "example": "En møtedeltaker stemmer over et forslag; gjentatte handlingsmønstre kan undersøkes som uttrykk for en kollektiv orientering.",
+      "example_origin": "constructed",
+      "nuance": "En enkelthandling beviser ikke en bestemt verdensanskuelse.",
+      "analysis_question": "Hvilket nivå undersøker handlingen som dokument på en bredere orientering?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Oxford Research Encyclopedia – Group Discussions and the Documentary Method",
+          "url": "https://academic.oup.com/edited-volume/61768/chapter/553523647",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:mannheim_ekspressiv_dokumentarisk_mening",
+      "kind": "general",
+      "poles": [
+        "Ekspressiv mening (Mannheim)",
+        "Dokumentarisk mening (Mannheim)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Ekspressiv mening retter seg mot hva aktøren uttrykker; dokumentarisk mening retter seg mot orienteringsmønstre som handlingen kan belyse utover den tilsiktede uttrykksmeningen.",
+      "example": "En person uttrykker støtte til et tiltak; forskeren undersøker også hvilke tilbakevendende orienteringer som preger flere slike utsagn.",
+      "example_origin": "constructed",
+      "nuance": "Dokumentarisk fortolkning krever sammenligningsgrunnlag og kan ikke erstatte aktørens egen forklaring.",
+      "analysis_question": "Hvilket nivå retter seg mot aktørens uttrykte mening?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Oxford Research Encyclopedia – Group Discussions and the Documentary Method",
+          "url": "https://academic.oup.com/edited-volume/61768/chapter/553523647",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_hverdag_drom",
+      "kind": "general",
+      "poles": [
+        "Hverdagsvirkelighet (Schütz)",
+        "Drømmeverden (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Hverdagsvirkeligheten har en privilegert praktisk posisjon; drømmeverdenen har en annen erfaringsstil og et annet forhold til praktisk handling.",
+      "example": "En person planlegger en reise i våken tilstand og opplever en helt annen reise i en drøm.",
+      "example_origin": "constructed",
+      "nuance": "Meningsprovinsene betegner erfaringsmåter, ikke fysisk adskilte verdener.",
+      "analysis_question": "Hvilken provins har den privilegerte praktiske posisjonen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Life-World, Sub-Worlds, After-Worlds",
+          "url": "https://link.springer.com/article/10.1007/s10746-016-9380-x",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_hverdag_fantasi",
+      "kind": "general",
+      "poles": [
+        "Hverdagsvirkelighet (Schütz)",
+        "Fantasiens verden (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "I hverdagsvirkeligheten orienteres handling mot praktiske krav; i fantasien kan mulige situasjoner utforskes uten samme krav til gjennomføring.",
+      "example": "En person betaler regninger og forestiller seg deretter et liv på en annen planet.",
+      "example_origin": "constructed",
+      "nuance": "Fantasier kan påvirke praktiske valg; skillet er ikke et skille mellom verdifull og verdiløs erfaring.",
+      "analysis_question": "Hvilken provins åpner for forestilte situasjoner uten praktisk gjennomføring?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy – Alfred Schutz",
+          "url": "https://plato.stanford.edu/archives/sum2022/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_drom_fantasi",
+      "kind": "general",
+      "poles": [
+        "Drømmeverden (Schütz)",
+        "Fantasiens verden (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Drømming og våken fantasi er ulike meningsprovinser med andre erfaringsbetingelser enn praktisk hverdagsliv.",
+      "example": "En person drømmer om å fly om natten og forestiller seg en flytur mens hun er våken.",
+      "example_origin": "constructed",
+      "nuance": "Grensene i konkrete erfaringer kan være flytende; dette er ikke en medisinsk klassifikasjon.",
+      "analysis_question": "Hvilken provins illustreres av våken forestilling i eksemplet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Life-World, Sub-Worlds, After-Worlds",
+          "url": "https://link.springer.com/article/10.1007/s10746-016-9380-x",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_typifisering",
+      "kind": "general",
+      "poles": [
+        "Vanedannelse (Berger og Luckmann)",
+        "Gjensidig typifisering (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Vanedannelse stabiliserer gjentatt handling; gjensidig typifisering innebærer at aktører gjenkjenner hverandres handlinger som bestemte typer.",
+      "example": "To kolleger gjentar oppgaver og utvikler forventninger om hvem som pleier å gjøre hva.",
+      "example_origin": "constructed",
+      "nuance": "En individuell vane er ikke i seg selv en gjensidig sosial forventning.",
+      "analysis_question": "Hvilket begrep gjelder aktørenes gjensidige kategorisering av handling?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Berger og Luckmann – utdrag, University of Minnesota Duluth",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_institusjonalisering",
+      "kind": "general",
+      "poles": [
+        "Vanedannelse (Berger og Luckmann)",
+        "Institusjonalisering (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Vanedannelse gjelder etablerte handlingsmønstre; institusjonalisering knytter slike mønstre til sosialt etablerte aktør- og handlingstyper.",
+      "example": "En arbeidsrutine blir en forventning til alle som tiltrer en bestemt rolle.",
+      "example_origin": "constructed",
+      "nuance": "Nyere institusjonsforskning påpeker at makt og formelle beslutninger også kan etablere institusjoner før vanene oppstår.",
+      "analysis_question": "Hvilket begrep gjelder sosialt etablerte forventninger knyttet til roller?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_typifisering_legitimering",
+      "kind": "general",
+      "poles": [
+        "Gjensidig typifisering (Berger og Luckmann)",
+        "Legitimering (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Gjensidig typifisering etablerer delte forventninger; legitimering gir etablerte ordninger forklaringer og begrunnelser.",
+      "example": "Ansatte utvikler en felles oppfatning av en rolle; ledelsen forklarer hvorfor ordningen anses nødvendig.",
+      "example_origin": "constructed",
+      "nuance": "At en ordning legitimeres betyr ikke at den er moralsk riktig.",
+      "analysis_question": "Hvilket begrep gjelder forklaring og begrunnelse av en ordning?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:merton_vitenskapelig_felleseie_hemmelighold",
+      "kind": "general",
+      "poles": [
+        "Vitenskapelig felleseienorm (Merton)",
+        "Vitenskapelig hemmelighold"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Felleseienormen fremhever deling av vitenskapelig kunnskap; hemmelighold begrenser tilgang til den.",
+      "example": "Et laboratorium publiserer sine resultater, mens et annet holder en oppdagelse tilbake.",
+      "example_origin": "constructed",
+      "nuance": "Normen beskriver et vitenskapelig ideal; personvern og sikkerhet kan gi legitime begrensninger på deling.",
+      "analysis_question": "Hvilket begrep fremhever åpen deling av forskningsresultater?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Merton – The Normative Structure of Science",
+          "url": "https://www.panarchy.org/merton/science.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:merton_enkeltoppdagelse_flere_oppdagelser",
+      "kind": "general",
+      "poles": [
+        "Enkeltstående vitenskapelig oppdagelse",
+        "Uavhengige multiple oppdagelser"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "En enkeltstående oppdagelse registreres hos én forsker eller forskergruppe; multiple oppdagelser viser til at flere når et tilsvarende resultat uavhengig av hverandre.",
+      "example": "To forskergrupper finner samme sammenheng uten å kjenne til hverandres arbeid.",
+      "example_origin": "constructed",
+      "nuance": "Uavhengighet og likhet må undersøkes historisk; samtidighet alene er ikke nok.",
+      "analysis_question": "Hvilket begrep beskriver at flere grupper uavhengig når tilsvarende resultat?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Merton – Resistance to the Systematic Study of Multiple Discoveries in Science",
+          "url": "https://www.cambridge.org/core/journals/european-journal-of-sociology-archives-europeennes-de-sociologie/article/abs/resistance-to-the-systematic-study-of-multiple-discoveries-in-science/8FEC108B3D8B0DAD60416B36BE342959",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:merton_bidrag_omdomme_anerkjennelse",
+      "kind": "general",
+      "poles": [
+        "Vitenskapelig bidrag",
+        "Omdømmebasert vitenskapelig anerkjennelse"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Bidrag gjelder hva forskningen tilfører; omdømmebasert anerkjennelse gjelder hvordan tidligere status kan påvirke tildeling av faglig kreditt, slik Matteuseffekten belyser.",
+      "example": "To sammenlignbare bidrag får ulik oppmerksomhet fordi én forsker allerede er kjent.",
+      "example_origin": "constructed",
+      "nuance": "Forskjellig oppmerksomhet beviser ikke alene statusdiskriminering; faglig kvalitet og andre forhold må vurderes.",
+      "analysis_question": "Hvilket begrep viser til at tidligere status påvirker faglig kreditt?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Professional Standing and the Reception of Scientific Discoveries",
+          "url": "https://www.journals.uchicago.edu/doi/10.1086/224934",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:rosa_teknologisk_sosial_endringsakselerasjon",
+      "kind": "general",
+      "poles": [
+        "Teknologisk akselerasjon (Rosa)",
+        "Akselerasjon av sosial endring (Rosa)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Teknologisk akselerasjon gjelder raskere tekniske prosesser; akselerasjon av sosial endring gjelder kortere varighet for etablerte praksiser og forventninger.",
+      "example": "En raskere togforbindelse reduserer reisetiden, mens hyppige endringer i yrkeskrav forkorter gyldigheten av tidligere kompetanse.",
+      "example_origin": "constructed",
+      "nuance": "Prosessene kan påvirke hverandre, men må ikke ha samme hastighet.",
+      "analysis_question": "Hva beskriver at tidligere yrkeskrav raskere blir utdaterte?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Hartmut Rosa – Social Acceleration, Columbia University Press",
+          "url": "https://cup.columbia.edu/book/social-acceleration/9780231148344/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:rosa_teknologisk_akselerasjon_livstempo",
+      "kind": "general",
+      "poles": [
+        "Teknologisk akselerasjon (Rosa)",
+        "Akselerasjon av livstempo (Rosa)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Tekniske prosesser kan gjennomføres raskere; økt livstempo innebærer flere handlinger og erfaringer innenfor en gitt tidsenhet.",
+      "example": "En melding sendes på sekunder, men brukeren svarer på langt flere meldinger hver dag.",
+      "example_origin": "constructed",
+      "nuance": "Teknisk tidsbesparelse gir ikke nødvendigvis mer fritid, men kan også gjøre det.",
+      "analysis_question": "Hva beskriver flere daglige handlinger innenfor samme tidsrom?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Hartmut Rosa – Social Acceleration, Columbia University Press",
+          "url": "https://cup.columbia.edu/book/social-acceleration/9780231148344/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:rosa_sosial_endring_livstempo",
+      "kind": "general",
+      "poles": [
+        "Akselerasjon av sosial endring (Rosa)",
+        "Akselerasjon av livstempo (Rosa)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Den første gjelder endring i sosiale strukturer og praksiser; den andre gjelder fortetning av individets handlinger og erfaringer.",
+      "example": "Arbeidsnormer endres stadig, mens en ansatt også utfører flere gjøremål per time.",
+      "example_origin": "constructed",
+      "nuance": "En person kan redusere sitt tempo selv om institusjoner rundt vedkommende endres raskt.",
+      "analysis_question": "Hvilket begrep beskriver hyppigere endring i etablerte arbeidsnormer?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Hartmut Rosa – Social Acceleration, Columbia University Press",
+          "url": "https://cup.columbia.edu/book/social-acceleration/9780231148344/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:rosa_synkronisering_desynkronisering",
+      "kind": "general",
+      "poles": [
+        "Sosial synkronisering",
+        "Sosial desynkronisering (Rosa)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Synkronisering innebærer koordinering av ulike prosesser i tid; desynkronisering oppstår når prosessenes tidskrav eller endringstempo kommer i utakt.",
+      "example": "En rask digital saksflyt møter en demokratisk prosess som krever tid til høring.",
+      "example_origin": "constructed",
+      "nuance": "Ulikt tempo er ikke nødvendigvis et problem dersom prosessene kan koordineres.",
+      "analysis_question": "Hva kalles det når ulike prosessers tidskrav kommer i utakt?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Hartmut Rosa – De-Synchronization, Dynamic Stabilization, Dispositional Squeeze",
+          "url": "https://academic.oup.com/book/9939/chapter-abstract/157278041",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:thompson_oppgaveorientert_klokkeregulert_arbeid",
+      "kind": "general",
+      "poles": [
+        "Oppgaveorientert arbeid (Thompson)",
+        "Klokkeregulert arbeid (Thompson)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Oppgaveorientering organiserer arbeid rundt gjøremålets fullføring; klokkeregulering organiserer arbeid etter målte tidsintervaller.",
+      "example": "En innhøsting styres av arbeidsoppgaven og forholdene, mens en fabrikkvakt følger et fast skift.",
+      "example_origin": "constructed",
+      "nuance": "Begge organiseringsformene kan eksistere samtidig; oppgavearbeid er ikke nødvendigvis friere.",
+      "analysis_question": "Hvilken organiseringsform legger størst vekt på faste målte tidsintervaller?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Past & Present – Time, Work Discipline and Industrial Capitalism, fiftieth anniversary collection",
+          "url": "https://academic.oup.com/past/pages/special_issue_3",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:thompson_sammenvevd_adskilt_arbeid_sosialt_liv",
+      "kind": "general",
+      "poles": [
+        "Sammenvevd arbeid og sosialt liv (Thompson)",
+        "Tidsmessig adskilt arbeid og sosialt liv (Thompson)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Thompsons historiske analyse beskriver hvordan oppgaveorientert arbeid kunne være tett integrert i sosial omgang, mens klokkeregulering kunne tydeliggjøre skillet mellom arbeidstid og annen tid.",
+      "example": "En familie samtaler mens den utfører gårdsarbeid, mens et skift har en bestemt slutt før andre gjøremål.",
+      "example_origin": "constructed",
+      "nuance": "Historiske arbeidsformer varierer og kan ikke plasseres i to uttømmende grupper.",
+      "analysis_question": "Hva illustrerer samtaler som inngår i selve arbeidsdagen uten et klart tidsskille?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Past & Present – Time, Work Discipline and Industrial Capitalism, fiftieth anniversary collection",
+          "url": "https://academic.oup.com/past/pages/special_issue_3",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:elias_naturprosesser_sosiale_tidsreferanser",
+      "kind": "general",
+      "poles": [
+        "Naturlige tidsreferanser (Elias)",
+        "Sosialt standardiserte tidsreferanser (Elias)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Gjentakende naturprosesser kan brukes til tidsorientering; standardiserte tidsreferanser gjør koordinering mulig ved hjelp av sosialt etablerte mål og konvensjoner.",
+      "example": "Solens gang brukes til å orientere seg, mens en avtale angis etter en felles klokke.",
+      "example_origin": "constructed",
+      "nuance": "Elias problematiserer forestillingen om naturtid og sosial tid som uavhengige størrelser.",
+      "analysis_question": "Hvilken referanse gjør en avtale klokken ni forståelig for flere personer?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "A multitude of natural, social and individual time",
+          "url": "https://journals.sagepub.com/doi/10.1177/0961463X17752554",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:elias_sosial_individuell_tidsorientering",
+      "kind": "general",
+      "poles": [
+        "Sosial tidsorientering (Elias)",
+        "Individuell tidsorientering (Elias)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Felles tidsordninger koordinerer mennesker; individuell tidsorientering gjelder hvordan den enkelte navigerer tidskrav og egne gjøremål.",
+      "example": "En skole har felles timeplan, mens eleven tilpasser søvn og reisetid til planen.",
+      "example_origin": "constructed",
+      "nuance": "Individuell og sosial tidsorientering formes i relasjon til hverandre og er ikke uavhengige motpoler.",
+      "analysis_question": "Hva beskriver elevens egen planlegging innenfor skolens timeplan?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "A multitude of natural, social and individual time",
+          "url": "https://journals.sagepub.com/doi/10.1177/0961463X17752554",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:adam_tidspunkt_varighet",
+      "kind": "general",
+      "poles": [
+        "Tidspunkt (Adam)",
+        "Varighet (Adam)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Tidspunkt angir når en hendelse finner sted; varighet angir hvor lenge den pågår.",
+      "example": "Et møte begynner klokken ti og varer en halv time.",
+      "example_origin": "constructed",
+      "nuance": "Begge dimensjoner trengs ofte for å forstå en hendelses tidslandskap.",
+      "analysis_question": "Hvilken dimensjon beskriver den halve timen møtet pågår?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Making Time – timescapes framework (Barbara Adam)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:adam_tempo_varighet",
+      "kind": "general",
+      "poles": [
+        "Tempo (Adam)",
+        "Varighet (Adam)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Tempo beskriver hvor raskt en prosess utfolder seg; varighet beskriver dens tidsutstrekning.",
+      "example": "To musikkøvelser varer like lenge, men har ulik spillehastighet.",
+      "example_origin": "constructed",
+      "nuance": "Samme varighet kan romme ulike tempo og aktivitetsmengder.",
+      "analysis_question": "Hvilken dimensjon endres når musikken spilles raskere?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Making Time – timescapes framework (Barbara Adam)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:adam_rekkefolge_tidspunkt",
+      "kind": "general",
+      "poles": [
+        "Tidsrekkefølge (Adam)",
+        "Tidspunkt (Adam)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "Rekkefølge beskriver hva som kommer før eller etter noe annet; tidspunkt plasserer en hendelse i en tidsreferanse.",
+      "example": "En søknad vurderes etter innsending, og møtet holdes på mandag klokken to.",
+      "example_origin": "constructed",
+      "nuance": "Rekkefølge kan være kjent selv om eksakte tidspunkter er ukjente.",
+      "analysis_question": "Hva kan fastslås når vi bare vet at vurderingen skjedde etter innsendingen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Making Time – timescapes framework (Barbara Adam)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:adam_tidsramme_tempo",
+      "kind": "general",
+      "poles": [
+        "Tidsramme (Adam)",
+        "Tempo (Adam)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "En tidsramme avgrenser perioden en aktivitet skjer innenfor; tempo beskriver hastigheten i aktivitetens utfoldelse.",
+      "example": "Et prosjekt har en uke til rådighet, men arbeidsintensiteten varierer fra dag til dag.",
+      "example_origin": "constructed",
+      "nuance": "En kortere tidsramme kan påvirke tempoet, men begrepene er ikke identiske.",
+      "analysis_question": "Hvilken dimensjon beskriver uken som prosjektet disponerer?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Making Time – timescapes framework (Barbara Adam)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:lefebvre_romlig_praksis_romrepresentasjoner",
+      "kind": "general",
+      "poles": [
+        "Romlig praksis (Lefebvre)",
+        "Romrepresentasjoner (Lefebvre)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Romlig praksis gjelder den materielle og praktiske organiseringen av sosialt liv; romrepresentasjoner gjelder hvordan rom planlegges, kartlegges og begrepsfestes.",
+      "example": "Pendlere etablerer daglige bevegelsesmønstre, mens planleggere tegner et transportkart.",
+      "example_origin": "constructed",
+      "nuance": "De to momentene påvirker hverandre og inngår i en tredelt teori.",
+      "analysis_question": "Hvilket moment gjelder planleggernes kart og modeller?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Making space – Cambridge University Press",
+          "url": "https://www.cambridge.org/core/books/mapping-irish-theatre/making-space/B556E49C4D1F74F2EF3C193BACC5F53D",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:lefebvre_romrepresentasjoner_representasjonsrom",
+      "kind": "general",
+      "poles": [
+        "Romrepresentasjoner (Lefebvre)",
+        "Representasjonsrom (Lefebvre)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Romrepresentasjoner er begrepsfestede romordninger; representasjonsrom er levde rom gjennom erfaring, bilder og symboler.",
+      "example": "Et torg er en formell planleggingsenhet, men også et sted for kollektive minner.",
+      "example_origin": "constructed",
+      "nuance": "Et levd rom er ikke bare en subjektiv oppfatning løsrevet fra materielle forhold.",
+      "analysis_question": "Hvilket moment fremhever stedets levde og symbolske betydning?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Making space – Cambridge University Press",
+          "url": "https://www.cambridge.org/core/books/mapping-irish-theatre/making-space/B556E49C4D1F74F2EF3C193BACC5F53D",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:lefebvre_romlig_praksis_representasjonsrom",
+      "kind": "general",
+      "poles": [
+        "Romlig praksis (Lefebvre)",
+        "Representasjonsrom (Lefebvre)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Romlig praksis fremhever gjentatte handlinger og materielle forbindelser; representasjonsrom fremhever hvordan rom erfares og gis symbolsk mening.",
+      "example": "En gangvei brukes daglig og kan samtidig forbindes med minner om oppveksten.",
+      "example_origin": "constructed",
+      "nuance": "Praktisk bruk og levd mening er sammenvevd, ikke gjensidig utelukkende.",
+      "analysis_question": "Hvilket moment vektlegger gangveiens symbolske og erfaringsmessige betydning?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Lefebvre’s Production of Space in the Context of Turkey",
+          "url": "https://journals.sagepub.com/doi/full/10.1177/2158244019870537",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:simmel_romlig_naerhet_sosial_avstand",
+      "kind": "general",
+      "poles": [
+        "Romlig nærhet (Simmel)",
+        "Sosial avstand (Simmel)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Fysisk nærhet angir geografisk posisjon; sosial avstand angir en relasjonell form for fremmedhet eller begrenset tilhørighet.",
+      "example": "En nabo bor i samme oppgang, men deltar lite i den etablerte nabokretsen.",
+      "example_origin": "constructed",
+      "nuance": "Fremmedhet hos Simmel kombinerer nærhet og avstand; fysisk nærhet gir ikke automatisk sosial nærhet.",
+      "analysis_question": "Hva kan best beskrive begrenset sosial tilhørighet til tross for fysisk nærhet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Simmel – The Sociological Significance of ‘The Stranger’",
+          "url": "https://www.posenlibrary.com/entry/sociological-significance-stranger",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:simmel_romlig_adskillelse_forbindelse",
+      "kind": "general",
+      "poles": [
+        "Romlig adskillelse (Simmel)",
+        "Romlig forbindelse (Simmel)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Adskillelse og forbindelse er relasjonelle måter å ordne og fortolke rom på; en bro synliggjør muligheten til å forbinde det som oppfattes som adskilt.",
+      "example": "En bro knytter sammen to elvebredder som tidligere krevde en omvei.",
+      "example_origin": "constructed",
+      "nuance": "Forbindelse forutsetter at noe oppfattes som adskilt; det er ikke absolutte motpoler.",
+      "analysis_question": "Hvilket moment fremheves av broens funksjon?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "From Spatial Forms to Perception: Reassessing Georg Simmel’s Theory of Space",
+          "url": "https://link.springer.com/article/10.1007/s12108-022-09556-x",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:simmel_romlig_lukking_aapning",
+      "kind": "general",
+      "poles": [
+        "Romlig lukking (Simmel)",
+        "Romlig åpning (Simmel)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "En dør illustrerer hvordan samme avgrensning kan stenge av eller muliggjøre forbindelse mellom rom.",
+      "example": "En dør til et møterom lukkes for en samtale og åpnes for nye deltakere.",
+      "example_origin": "constructed",
+      "nuance": "Lukking og åpning kan uttrykke ulike sosiale hensyn; de sier ikke alene om en ordning er rettferdig.",
+      "analysis_question": "Hvilket moment aktualiseres når døren gir tilgang til rommet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "From Spatial Forms to Perception: Reassessing Georg Simmel’s Theory of Space",
+          "url": "https://link.springer.com/article/10.1007/s12108-022-09556-x",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:massey_avgrenset_relasjonell_stedsforstaaelse",
+      "kind": "general",
+      "poles": [
+        "Avgrenset stedsforståelse",
+        "Relasjonell stedsforståelse (Massey)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "En avgrenset stedsforståelse legger hovedvekten på interne egenskaper; Masseys relasjonelle perspektiv undersøker hvordan stedet formes av forbindelser som også går utover dets grenser.",
+      "example": "En bydel forstås gjennom lokale aktiviteter så vel som migrasjon, handel og andre forbindelser.",
+      "example_origin": "constructed",
+      "nuance": "En relasjonell forståelse utelukker ikke lokal egenart eller geografiske grenser.",
+      "analysis_question": "Hvilket perspektiv undersøker hvordan et sted formes gjennom forbindelser utover egne grenser?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Reconceptualizing Place: Doreen Massey on Relational Geographical Processes",
+          "url": "https://www.cambridge.org/core/books/abs/doreen-massey-reader/introduction-reconceptualizing-place-doreen-massey-oon-relational-geographical-processes/EAB7294CF6F2AB126C9B646682D6741D",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:massey_mobilitet_kontroll_strommer",
+      "kind": "general",
+      "poles": [
+        "Egen mobilitet (Massey)",
+        "Kontroll over mobilitetsstrømmer (Massey)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Egen mobilitet gjelder muligheten til selv å bevege seg; kontroll over strømmer gjelder innflytelsen over hvordan andre personer, varer eller kapital beveger seg.",
+      "example": "En pendler kan reise daglig uten å ha innflytelse over rutenettet.",
+      "example_origin": "constructed",
+      "nuance": "Stor mobilitet innebærer ikke nødvendigvis stor kontroll; maktgeometrien er flerdimensjonal.",
+      "analysis_question": "Hva beskriver innflytelse over hvor og når transporttilbudet organiseres?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Doreen Massey (1944–2016): making geography matter",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/09502386.2016.1172751",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:massey_igangsetting_mottak_strommer",
+      "kind": "general",
+      "poles": [
+        "Igangsetting av romlige strømmer (Massey)",
+        "Å være mottaker av romlige strømmer (Massey)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Masseys maktgeometri skiller blant annet mellom aktører som initierer strømmer og aktører som primært påvirkes av dem.",
+      "example": "Et selskap flytter virksomheten sin; lokalsamfunnet må forholde seg til endringen.",
+      "example_origin": "constructed",
+      "nuance": "Aktører kan innta begge posisjoner i ulike sammenhenger; mottak innebærer ikke nødvendigvis passivitet.",
+      "analysis_question": "Hvilken posisjon har selskapet når det beslutter flyttingen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Doreen Massey (1944–2016): making geography matter",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/09502386.2016.1172751",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:soja_romlig_dualisme_tredjerom",
+      "kind": "general",
+      "poles": [
+        "Material–mental romdualisme",
+        "Tredjerom (Soja)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Sojas tredjeromsperspektiv utfordrer en uttømmende todeling mellom materiell og forestilt romlighet ved å åpne for levde og sammensatte romlige erfaringer.",
+      "example": "En park analyseres både som fysisk anlegg, som forestilt ideal og som levd arena for uventede møter.",
+      "example_origin": "constructed",
+      "nuance": "Tredjerom er ikke bare en tredje, separat fysisk sone eller summen av to faste romtyper.",
+      "analysis_question": "Hvilket perspektiv utfordrer en uttømmende todeling mellom materiell og mental romlighet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Soja – Thirdspace",
+          "url": "https://www.wiley.com/en-nl/thirdspace-journeys-to-los-angeles-and-other-real-and-imagined-places-p-9781557866745",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:soja_romlig_urettferdighet_utfall_prosess",
+      "kind": "general",
+      "poles": [
+        "Romlig urettferdighet som utfall",
+        "Produksjon av romlig urettferdighet"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Et utfall beskriver geografisk fordelte ulikheter; et prosessperspektiv undersøker hvordan romlige ordninger og beslutninger skaper eller opprettholder slike ulikheter.",
+      "example": "Et område har få transporttilbud; forskeren undersøker hvilke investeringsbeslutninger som bidro til dette.",
+      "example_origin": "constructed",
+      "nuance": "Et skjevt mønster alene avgjør ikke om det er urettferdig; behov og beslutningsprosesser må undersøkes.",
+      "analysis_question": "Hvilket perspektiv undersøker beslutningene som kan ha skapt ulikheten?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Where is justice in geography? A review of justice theorizing in the discipline",
+          "url": "https://compass.onlinelibrary.wiley.com/doi/full/10.1111/gec3.12615",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:soja_tjenestefordeling_faktisk_tilgang",
+      "kind": "general",
+      "poles": [
+        "Geografisk tjenestefordeling",
+        "Faktisk romlig tilgang"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "by"
+      ],
+      "meaning": "Tjenestefordeling gjelder hvor tilbud er lokalisert; faktisk tilgang gjelder om mennesker i praksis kan benytte dem, blant annet gitt transport og kostnader. Skillet er en redaksjonell anvendelse av Sojas romlige rettferdighetsperspektiv.",
+      "example": "En helsetjeneste ligger i nærheten, men manglende tilgjengelig transport kan hindre enkelte i å bruke den.",
+      "example_origin": "constructed",
+      "nuance": "Lik geografisk avstand sikrer ikke lik tilgang; vurderingen av rettferdighet krever flere opplysninger.",
+      "analysis_question": "Hvilket begrep tar hensyn til om tjenesten faktisk kan benyttes?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Soja – Seeking Spatial Justice",
+          "url": "https://www.upress.umn.edu/9780816666683/seeking-spatial-justice/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:abbott_diagnose_slutning",
+      "kind": "general",
+      "poles": [
+        "Profesjonell diagnose (Abbott)",
+        "Profesjonell slutning (Abbott)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Diagnose klassifiserer et problem ved hjelp av fagets begreper; slutning forbinder problemforståelsen med en mulig løsning.",
+      "example": "En rådgiver klassifiserer en konflikt og vurderer deretter hvilke tiltak som kan passe.",
+      "example_origin": "constructed",
+      "nuance": "Diagnose brukes her i generell profesjonsteoretisk betydning, ikke bare medisinsk.",
+      "analysis_question": "Hvilket begrep gjelder faglig resonnering mellom problemforståelse og tiltak?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "The system of professions – review",
+          "url": "https://journals.sagepub.com/doi/full/10.3233/EFI-190271",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:abbott_diagnose_behandling",
+      "kind": "general",
+      "poles": [
+        "Profesjonell diagnose (Abbott)",
+        "Profesjonell behandling (Abbott)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Diagnose organiserer informasjon om problemet; behandling betegner anvendelsen av faglige tiltak for å håndtere det.",
+      "example": "En ingeniør identifiserer en strukturell feil og velger et tiltak for å rette den.",
+      "example_origin": "constructed",
+      "nuance": "Tiltaket kan gi ny informasjon som fører til revidert diagnose.",
+      "analysis_question": "Hvilket begrep gjelder selve tiltaket?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Navigating Jurisdictional Boundaries",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/zfrs-2025-2004/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:abbott_slutning_behandling",
+      "kind": "general",
+      "poles": [
+        "Profesjonell slutning (Abbott)",
+        "Profesjonell behandling (Abbott)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Slutning innebærer faglig resonnering om hvordan problemet kan løses; behandling gjelder den praktiske responsen.",
+      "example": "En jurist vurderer flere juridiske strategier før den valgte strategien gjennomføres.",
+      "example_origin": "constructed",
+      "nuance": "De to fasene kan overlappe i praksis.",
+      "analysis_question": "Hvilket begrep gjelder vurderingen av mulige løsninger?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "The system of professions – review",
+          "url": "https://journals.sagepub.com/doi/full/10.3233/EFI-190271",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:abbott_jurisdiksjonskrav_oppgavedeling",
+      "kind": "general",
+      "poles": [
+        "Profesjonelt jurisdiksjonskrav",
+        "Etablert profesjonell oppgavedeling"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Et jurisdiksjonskrav fremmer en yrkesgruppes rett til å kontrollere et arbeidsområde; etablert oppgavedeling gjelder hvordan arbeidsområdet faktisk er fordelt.",
+      "example": "En ny faggruppe argumenterer for å overta en oppgave som i dag ligger hos en annen gruppe.",
+      "example_origin": "constructed",
+      "nuance": "Et krav gir ikke automatisk rett til oppgaven; oppgavedeling kan være omstridt.",
+      "analysis_question": "Hvilket begrep gjelder en påstand om rett til å kontrollere en arbeidsoppgave?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Abbott – The System of Professions",
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo5965590.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:abbott_eksklusiv_delt_jurisdiksjon",
+      "kind": "general",
+      "poles": [
+        "Eksklusiv profesjonsjurisdiksjon",
+        "Delt profesjonsjurisdiksjon"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Eksklusiv jurisdiksjon innebærer at en yrkesgruppe kontrollerer et bestemt arbeidsområde alene; delt jurisdiksjon innebærer at flere grupper har roller innen området.",
+      "example": "En oppgave kan være forbeholdt én profesjon, mens et annet tjenesteområde håndteres av flere faggrupper.",
+      "example_origin": "constructed",
+      "nuance": "Dette er en analytisk sammenligning av kontrollformer; konkrete rettigheter varierer mellom land og oppgaver.",
+      "analysis_question": "Hvilket begrep beskriver et område der flere profesjoner har etablerte roller?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Abbott – The System of Professions",
+          "url": "https://press.uchicago.edu/ucp/books/book/chicago/S/bo5965590.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:freidson_kunnskapsgrunnlag_kvalifikasjonsbevis",
+      "kind": "general",
+      "poles": [
+        "Profesjonelt kunnskapsgrunnlag",
+        "Formelt kvalifikasjonsbevis"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Kunnskapsgrunnlaget omfatter fagets kompetanse og ferdigheter; kvalifikasjonsbeviset dokumenterer at bestemte formelle krav er oppfylt.",
+      "example": "En fagperson kan vise både praktiske ferdigheter og dokumentasjon på utdanning.",
+      "example_origin": "constructed",
+      "nuance": "Dokumentasjon er ikke et uttømmende mål på faktisk kompetanse; skillet er en redaksjonell sammenligning basert på Freidson.",
+      "analysis_question": "Hvilket begrep betegner dokumentasjon av oppfylte kvalifikasjonskrav?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Freidson – Professionalism: The Third Logic, BnF",
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb436467829",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:freidson_profesjonsutdanning_arbeidsdeling",
+      "kind": "general",
+      "poles": [
+        "Profesjonsutdanning",
+        "Profesjonell arbeidsdeling"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Profesjonsutdanning organiserer utvikling og formidling av fagkompetanse; arbeidsdeling fordeler oppgaver mellom aktører og yrkesgrupper.",
+      "example": "En utdanning gir kompetanse i et fag, mens en arbeidsplass bestemmer hvilke grupper som utfører ulike oppgaver.",
+      "example_origin": "constructed",
+      "nuance": "Utdanning og oppgavefordeling påvirker hverandre uten å være identiske.",
+      "analysis_question": "Hvilket begrep gjelder fordelingen av oppgaver?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Freidson – Professionalism: The Third Logic",
+          "url": "https://www.wiley.com/en-us/Professionalism%3A%2BThe%2BThird%2BLogic-p-9780745666297",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:freidson_arbeidsmarked_karrierelop",
+      "kind": "general",
+      "poles": [
+        "Profesjonelt arbeidsmarked",
+        "Profesjonelt karriereløp"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Arbeidsmarkedet gjelder strukturen av tilgjengelige yrkesmuligheter; karriereløpet gjelder hvordan en person beveger seg gjennom slike muligheter over tid.",
+      "example": "Et fag har bestemte stillingstyper; en utøver går fra nyutdannet til erfaren spesialist.",
+      "example_origin": "constructed",
+      "nuance": "Dette er komplementære analysenivåer, ikke motsatte tilstander.",
+      "analysis_question": "Hvilket begrep gjelder en utøvers utvikling gjennom yrkeslivet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Freidson – Professionalism: The Third Logic, BnF",
+          "url": "https://catalogue.bnf.fr/ark%3A/12148/cb436467829",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:larson_markedsskjerming_statusheving",
+      "kind": "general",
+      "poles": [
+        "Kollektiv markedsskjerming (Larson)",
+        "Kollektiv statusheving (Larson)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Markedsskjerming begrenser konkurransen om tjenester eller stillinger; statusheving gjelder en yrkesgruppes posisjon i det sosiale hierarkiet.",
+      "example": "En yrkesorganisasjon arbeider for adgangskrav og for økt offentlig anerkjennelse.",
+      "example_origin": "constructed",
+      "nuance": "Prosessene kan understøtte hverandre uten at økonomisk skjerming automatisk gir høyere sosial status.",
+      "analysis_question": "Hvilket begrep gjelder beskyttelse av tilgang til arbeidsmuligheter?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Larson – Professionalism: Rise and Fall",
+          "url": "https://journals.sagepub.com/doi/10.2190/68JG-4BT4-JDW9-0LHR",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:larson_utdanningsstandardisering_markedskontroll",
+      "kind": "general",
+      "poles": [
+        "Standardisering av profesjonsutdanning",
+        "Kontroll over profesjonelle markedsmuligheter"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Standardisering etablerer felles utdanningskrav; markedskontroll gjelder regulering av hvem som kan tilby tjenester eller få tilgang til stillinger.",
+      "example": "En yrkesgruppe etablerer en felles studieordning og arbeider for at visse stillinger krever slik utdanning.",
+      "example_origin": "constructed",
+      "nuance": "Felles utdanning kan også tjene kvalitetsformål; markedskontroll er ikke en nødvendig konsekvens.",
+      "analysis_question": "Hvilket begrep gjelder harmonisering av opplæringskrav?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Larson – Professionalism: Rise and Fall",
+          "url": "https://journals.sagepub.com/doi/10.2190/68JG-4BT4-JDW9-0LHR",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:larson_ekspertise_markedsskjerming",
+      "kind": "general",
+      "poles": [
+        "Spesialisert ekspertise",
+        "Institusjonalisert markedsskjerming"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Spesialisert ekspertise gjelder faglig kompetanse; institusjonalisert markedsskjerming gjelder ordninger som begrenser konkurranse om bestemte yrkesmuligheter.",
+      "example": "En gruppe utvikler spesialkunnskap og får senere innført adgangskrav til bestemte stillinger.",
+      "example_origin": "constructed",
+      "nuance": "Ekspertise alene skaper ikke nødvendigvis et skjermet marked; reguleringer kan også ha andre formål.",
+      "analysis_question": "Hvilket begrep gjelder ordninger som begrenser konkurransen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Larson – The Rise of Professionalism",
+          "url": "https://www.ucpress.edu/books/the-rise-of-professionalism/paper",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:larson_markedsprofesjon_byrakratisk_profesjon",
+      "kind": "general",
+      "poles": [
+        "Historisk markedsprofesjon (Larson)",
+        "Byråkratisk profesjon (Larson)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "naeringsliv"
+      ],
+      "meaning": "Larson skiller mellom tidlige profesjonaliseringsprosjekter rettet mot kontroll av tjenestemarkeder og senere prosjekter knyttet til posisjoner i byråkratiske organisasjoner.",
+      "example": "En selvstendig yrkesgruppe søker kontroll over et tjenestemarked, mens en faggruppe i en stor organisasjon søker større yrkesstatus.",
+      "example_origin": "constructed",
+      "nuance": "Dette er historiske typologier; profesjoner kan i praksis operere i begge sammenhenger.",
+      "analysis_question": "Hvilken type er særlig knyttet til posisjoner i store organisasjoner?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Larson – Professionalism: Rise and Fall",
+          "url": "https://journals.sagepub.com/doi/10.2190/68JG-4BT4-JDW9-0LHR",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:beck_velstandsfordeling_risikofordeling",
+      "kind": "general",
+      "poles": [
+        "Velstandsfordeling (Beck)",
+        "Risikofordeling (Beck)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Velstandsfordeling handler om hvem som får samfunnets økonomiske goder; risikofordeling handler om hvem som utsettes for skadelige følger av samfunnets produksjon og organisering.",
+      "example": "En industri skaper arbeidsinntekter samtidig som forurensning rammer boliger i nærheten.",
+      "example_origin": "constructed",
+      "nuance": "Fordelingene kan være tett sammenvevd; risikosamfunnet opphever ikke klasseulikhet.",
+      "analysis_question": "Hvilket begrep gjelder fordelingen av skadelig eksponering?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Beck – Risk Society",
+          "url": "https://uk.sagepub.com/en-gb/eur/risk-society/book203184",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Beck’s creative challenge to class analysis",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/13669877.2017.1351464",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:beck_moderniseringsgevinst_bivirkning",
+      "kind": "general",
+      "poles": [
+        "Moderniseringsgevinst (Beck)",
+        "Moderniseringens utilsiktede bivirkning (Beck)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Moderniseringsgevinster er fordelene ved økonomisk og teknisk utvikling; bivirkninger er konsekvenser som ikke var tilsiktet i utviklingsprosessen.",
+      "example": "En ny transportteknologi gir raskere reiser, men skaper nye miljøbelastninger.",
+      "example_origin": "constructed",
+      "nuance": "Ikke alle bivirkninger er skadelige; paret er en redaksjonell konkretisering av Becks teori.",
+      "analysis_question": "Hvilket begrep gjelder en miljøbelastning som ikke var et mål med teknologien?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Beck – Risk Society",
+          "url": "https://uk.sagepub.com/en-gb/eur/risk-society/book203184",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Beck’s creative challenge to class analysis",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/13669877.2017.1351464",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:beck_ulik_eksponering_bumerangeffekt",
+      "kind": "general",
+      "poles": [
+        "Sosialt ulik risikoeksponering (Beck)",
+        "Risikoens bumerangeffekt (Beck)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Risikoeksponering kan variere med ressurser og posisjon; bumerangeffekten betegner at moderniseringens skadevirkninger også kan nå aktører som har tjent på utviklingen.",
+      "example": "Nabolag nær en fabrikk rammes først, men forurensningen spres senere til eiernes bosteder.",
+      "example_origin": "constructed",
+      "nuance": "Bumerangeffekten betyr ikke at alle rammes like hardt eller samtidig.",
+      "analysis_question": "Hvilket begrep beskriver at skadevirkninger kan vende tilbake til dem som har hatt fordel av utviklingen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Beck’s creative challenge to class analysis",
+          "url": "https://www.tandfonline.com/doi/full/10.1080/13669877.2017.1351464",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:douglas_faremangfold_risikoseleksjon",
+      "kind": "general",
+      "poles": [
+        "Mangfold av mulige farer",
+        "Kulturell risikoseleksjon (Douglas og Wildavsky)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Et samfunn står overfor mange mulige farer; risikoseleksjon handler om hvilke farer som gis særlig oppmerksomhet innen en sosial og kulturell orden.",
+      "example": "To grupper møter de samme mulige miljøfarene, men prioriterer ulike problemer.",
+      "example_origin": "constructed",
+      "nuance": "Utvelgelse betyr ikke at farene er innbilte; dette er en analytisk sammenstilling.",
+      "analysis_question": "Hvilket begrep gjelder prioriteringen av bestemte farer?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Douglas og Wildavsky – Risk and Culture",
+          "url": "https://www.jstor.org/stable/10.1525/j.ctt7zw3mr",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:douglas_risikoseleksjon_skyldplassering",
+      "kind": "general",
+      "poles": [
+        "Kulturell risikoseleksjon (Douglas og Wildavsky)",
+        "Sosial skyldplassering (Douglas)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Risikoseleksjon gjelder hvilke trusler som fremheves; skyldplassering gjelder hvilke aktører eller handlinger som holdes ansvarlige.",
+      "example": "Et lokalsamfunn prioriterer vannkvalitet, men innbyggerne er uenige om hvem som har ansvaret.",
+      "example_origin": "constructed",
+      "nuance": "Skyldtilskrivning må skilles fra dokumentert årsak eller juridisk ansvar.",
+      "analysis_question": "Hvilket begrep gjelder utpekingen av en ansvarlig aktør?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Douglas og Wildavsky – Risk and Culture",
+          "url": "https://www.jstor.org/stable/10.1525/j.ctt7zw3mr",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Douglas – Risk and Blame",
+          "url": "https://www.routledge.com/Risk-and-Blame-Essays-in-Cultural-Theory/Douglas/p/book/9780203430866",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:douglas_teknisk_estimat_kulturell_fortolkning",
+      "kind": "general",
+      "poles": [
+        "Teknisk risikoestimat",
+        "Kulturell risikofortolkning (Douglas)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Et teknisk estimat forsøker å beskrive risiko med systematiske data og modeller; kulturell fortolkning undersøker hvordan risiko får mening gjennom normer og sosial organisering.",
+      "example": "En rapport anslår sannsynligheten for en ulykke, mens grupper vurderer hvor uakseptabel den er.",
+      "example_origin": "constructed",
+      "nuance": "Dette er en redaksjonell sammenstilling av perspektiver, ikke et skille mellom objektiv sannhet og ren innbilning.",
+      "analysis_question": "Hvilket begrep gjelder hvordan normer former betydningen av en risiko?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Douglas og Wildavsky – Risk and Culture",
+          "url": "https://www.jstor.org/stable/10.1525/j.ctt7zw3mr",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Douglas – Risk and Blame",
+          "url": "https://www.routledge.com/Risk-and-Blame-Essays-in-Cultural-Theory/Douglas/p/book/9780203430866",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:giddens_ekstern_produsert_risiko",
+      "kind": "general",
+      "poles": [
+        "Ekstern risiko (Giddens)",
+        "Produsert risiko (Giddens)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Ekstern risiko viser til farer oppfattet som knyttet til naturens eller tradisjonens ytre vilkår; produsert risiko oppstår gjennom menneskelig utvikling, særlig vitenskap og teknologi.",
+      "example": "En samfunnsdebatt skiller mellom naturlige svingninger i været og risiko knyttet til menneskeskapte utslipp.",
+      "example_origin": "constructed",
+      "nuance": "I konkrete hendelser kan naturlige og menneskeskapte prosesser virke sammen.",
+      "analysis_question": "Hvilket begrep gjelder risiko skapt gjennom menneskelig teknologisk utvikling?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Giddens – Risk and Responsibility",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/1468-2230.00188",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:giddens_risikoreduksjon_ny_usikkerhet",
+      "kind": "general",
+      "poles": [
+        "Vitenskapelig risikoreduksjon",
+        "Vitenskapelig og teknologisk skapt usikkerhet (Giddens)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Vitenskap og teknologi kan gi bedre kunnskap og redusere risiko, men kan også skape nye usikkerheter gjennom nye handlingsmuligheter og følgevirkninger.",
+      "example": "En ny teknologi forebygger én type ulykke, men introduserer nye former for driftsfeil.",
+      "example_origin": "constructed",
+      "nuance": "Dette er en redaksjonell sammenstilling; forskning er verken entydig risikoreduserende eller risikoproduserende.",
+      "analysis_question": "Hvilket begrep gjelder nye usikkerheter som følger av teknologiske muligheter?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Giddens – Risk and Responsibility",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1111/1468-2230.00188",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:giddens_tillit_abstrakt_system_direkte_kjennskap",
+      "kind": "general",
+      "poles": [
+        "Tillit til abstrakte systemer (Giddens)",
+        "Direkte kjennskap til systemets virkemåte"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Tillit til abstrakte systemer innebærer at mennesker handler på grunnlag av forventninger til institusjoner eller ekspertise uten å beherske alle tekniske detaljer; direkte kjennskap gjelder egen innsikt i virkemåten.",
+      "example": "En passasjer stoler på flysikkerhetssystemet uten selv å kunne kontrollere alle tekniske prosedyrer.",
+      "example_origin": "constructed",
+      "nuance": "Direkte kjennskap kan styrke tillit, men er ikke nødvendig for den; paret er en redaksjonell sammenstilling.",
+      "analysis_question": "Hvilket begrep beskriver at man støtter seg til et system uten å kjenne alle detaljene?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Giddens – The Consequences of Modernity",
+          "url": "https://www.wiley.com/en-gb/the-consequences-of-modernity-p-9780745609232",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:luhmann_beslutningstaker_berort",
+      "kind": "general",
+      "poles": [
+        "Risikobeslutningstaker (Luhmann)",
+        "Berørt av risikobeslutning (Luhmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Beslutningstakeren velger en handling som kan få skadelige følger; berørte kan bli utsatt for disse følgene uten selv å ha truffet beslutningen.",
+      "example": "En virksomhet velger en produksjonsmetode mens naboer må leve med mulig støy.",
+      "example_origin": "constructed",
+      "nuance": "Rollene kan overlappe, og samme aktør kan være beslutningstaker i én sammenheng og berørt i en annen.",
+      "analysis_question": "Hvilken rolle har den som utsettes for mulige følger uten å ha valgt handlingen?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Luhmann – Risk: A Sociological Theory",
+          "url": "https://www.routledge.com/x/x/p/book/9781315128665",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:luhmann_risikobeslutning_realisert_skade",
+      "kind": "general",
+      "poles": [
+        "Beslutning under risiko (Luhmann)",
+        "Realisert skade etter beslutning"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Beslutning under risiko gjelder mulige ugunstige fremtidige konsekvenser knyttet til en beslutning; realisert skade gjelder et faktisk inntruffet tap.",
+      "example": "En organisasjon velger en ny løsning som kan svikte; senere oppstår en konkret driftsstans.",
+      "example_origin": "constructed",
+      "nuance": "Risiko er ikke det samme som et sikkert tap, og faktisk skade dokumenterer ikke alene at beslutningen var uforsvarlig. Redaksjonell sammenstilling.",
+      "analysis_question": "Hvilket begrep gjelder en ugunstig konsekvens som faktisk har inntruffet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Luhmann – Risk: A Sociological Theory",
+          "url": "https://www.routledge.com/x/x/p/book/9781315128665",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:luhmann_risikoobservasjon_observasjon_av_observator",
+      "kind": "general",
+      "poles": [
+        "Risikoobservasjon av første orden (Luhmann)",
+        "Risikoobservasjon av andre orden (Luhmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "En førsteordensobservasjon retter seg mot en mulig skade; en andreordensobservasjon undersøker hvordan andre observatører trekker skiller og beskriver risiko.",
+      "example": "En etat vurderer en mulig skade, mens en sosiolog undersøker hvordan etaten avgrenser og begrunner risikovurderingen.",
+      "example_origin": "constructed",
+      "nuance": "Andreordensobservasjon er ikke automatisk mer sann; den har et annet observasjonsobjekt. Redaksjonell anvendelse av Luhmanns systemteori.",
+      "analysis_question": "Hvilket begrep gjelder undersøkelsen av hvordan en annen observatør beskriver risiko?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Luhmann – Risk: A Sociological Theory",
+          "url": "https://www.routledge.com/x/x/p/book/9781315128665",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:mannheim_gruppebundet_tenkning_frittsvevende_intelligentsia",
+      "kind": "general",
+      "poles": [
+        "Gruppebundet tenkning (Mannheim)",
+        "Relativt frittsvevende intelligentsia (Mannheim)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Gruppebundet tenkning formes av en sosial gruppes erfaringer og posisjon; den relativt frittsvevende intelligentsiaen er Mannheims omstridte hypotese om intellektuelles mulighet til å bevege seg mellom slike perspektiver.",
+      "example": "En forsker sammenholder politiske fortolkninger fra flere miljøer i stedet for bare sitt eget.",
+      "example_origin": "constructed",
+      "nuance": "Relativ autonomi innebærer ikke sosial uavhengighet eller garantert objektivitet.",
+      "analysis_question": "Hvilket begrep gjelder hypotesen om intellektuelles relative avstand til én bestemt gruppes perspektiv?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Mannheim – Ideology and Utopia and the public role of sociology",
+          "url": "https://journals.sagepub.com/doi/10.1177/1468795X20986382",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Sociology in Germany: From the Beginnings to 1945",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-030-71866-4_2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:mannheim_delperspektiv_relasjonell_syntese",
+      "kind": "general",
+      "poles": [
+        "Sosialt forankret delperspektiv (Mannheim)",
+        "Relasjonell perspektivsyntese (Mannheim)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Et delperspektiv belyser samfunnet fra en bestemt historisk og sosial posisjon; en perspektivsyntese forsøker å sammenholde innsikter og begrensninger ved flere slike perspektiver.",
+      "example": "En analyse av boligpolitikk sammenholder leietakeres, eieres og planleggeres forståelser.",
+      "example_origin": "constructed",
+      "nuance": "Syntese garanterer ikke en endelig eller verdifri sannhet. Dette er redaksjonelle arbeidsbetegnelser.",
+      "analysis_question": "Hvilket begrep gjelder forsøket på å integrere innsikter fra flere sosialt forankrede synsvinkler?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Mannheim – Ideology and Utopia and the public role of sociology",
+          "url": "https://journals.sagepub.com/doi/10.1177/1468795X20986382",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Sociology in Germany: From the Beginnings to 1945",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-030-71866-4_2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:mannheim_eksistensiell_bundethet_gruppetilknytning",
+      "kind": "general",
+      "poles": [
+        "Tenkningens eksistensielle bundethet (Mannheim)",
+        "Tenkningens eksistensielle gruppetilknytning (Mannheim)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Bundethet betegner her forholdet til de bredere historiske og sosiale betingelsene for tenkning; gruppetilknytning fremhever forbindelsen til bestemte sosialt differensierte grupper.",
+      "example": "En analyse skiller mellom epokens allmenne institusjoner og en bestemt yrkesgruppes erfaringer.",
+      "example_origin": "constructed",
+      "nuance": "Skillet følger en faglig fortolkning av Seinsgebundenheit og Seinsverbundenheit; begrepene er nært forbundet.",
+      "analysis_question": "Hvilket begrep fremhever forbindelsen mellom et tankesystem og en bestemt sosial gruppe?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "The Sociology of Knowledge as Postphilosophical Epistemology",
+          "url": "https://academic.oup.com/isr/article/20/1/3/4086540",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_sedimentering_tradisjon",
+      "kind": "general",
+      "poles": [
+        "Sedimentering av erfaring (Berger og Luckmann)",
+        "Tradisjonsoverføring (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Sedimentering betegner hvordan erfaringer avleires i et tilgjengelig kunnskapsforråd; tradisjonsoverføring gjelder formidling av slike sosialt bevarte betydninger til andre eller senere generasjoner.",
+      "example": "En arbeidsmåte huskes og gis et navn; nye deltakere lærer deretter den etablerte fremgangsmåten.",
+      "example_origin": "constructed",
+      "nuance": "Ikke alle individuelle erfaringer blir kollektiv tradisjon. Paret skiller mellom nært sammenhengende prosesser.",
+      "analysis_question": "Hvilket begrep gjelder videreformidling av etablerte betydninger til nye deltakere?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Berger og Luckmann – The Social Construction of Reality",
+          "url": "https://books.google.com/books/about/The_Social_Construction_of_Reality.html?id=Jcma84waN3AC",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Social Construction of Reality – bibliotekets innholdsoversikt",
+          "url": "https://catalog.nwacc.edu/bib/47477",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_objektiv_subjektiv_virkelighet",
+      "kind": "general",
+      "poles": [
+        "Samfunnet som objektiv virkelighet (Berger og Luckmann)",
+        "Samfunnet som subjektiv virkelighet (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Objektiv virkelighet viser til sosialt etablerte institusjoner som møter individet som en gitt orden; subjektiv virkelighet viser til hvordan denne ordenen tilegnes og erfares.",
+      "example": "En skole har etablerte roller og regler; eleven lærer å forstå dem og sin egen plass i skolen.",
+      "example_origin": "constructed",
+      "nuance": "Objektiv betyr ikke naturgitt eller uforanderlig, og subjektiv betyr ikke vilkårlig.",
+      "analysis_question": "Hvilket begrep gjelder samfunnsordenen slik den tilegnes og erfares av individet?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Berger og Luckmann – The Social Construction of Reality",
+          "url": "https://books.google.com/books/about/The_Social_Construction_of_Reality.html?id=Jcma84waN3AC",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Social Construction of Reality – bibliotekets innholdsoversikt",
+          "url": "https://catalog.nwacc.edu/bib/47477",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_vedlikehold_transformasjon_subjektiv",
+      "kind": "general",
+      "poles": [
+        "Vedlikehold av subjektiv virkelighet (Berger og Luckmann)",
+        "Transformasjon av subjektiv virkelighet (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Vedlikehold gjelder prosesser som bekrefter en etablert virkelighetsforståelse; transformasjon gjelder prosesser som endrer den.",
+      "example": "Samtaler i et kjent miljø bekrefter vante oppfatninger, mens deltakelse i et nytt miljø kan endre dem vesentlig.",
+      "example_origin": "constructed",
+      "nuance": "Endring kan være gradvis eller omfattende; de to prosessene kan foregå parallelt.",
+      "analysis_question": "Hvilket begrep gjelder prosesser som endrer individets etablerte virkelighetsforståelse?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Berger og Luckmann – The Social Construction of Reality",
+          "url": "https://books.google.com/books/about/The_Social_Construction_of_Reality.html?id=Jcma84waN3AC",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Social Construction of Reality – bibliotekets innholdsoversikt",
+          "url": "https://catalog.nwacc.edu/bib/47477",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:berger_luckmann_identitet_kroppslig_organisme",
+      "kind": "general",
+      "poles": [
+        "Sosialt formet identitet (Berger og Luckmann)",
+        "Kroppslig organisme (Berger og Luckmann)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Identitet gjelder individets sosialt formede forståelse av hvem det er; organismen gjelder kroppslige forutsetninger og begrensninger som virker sammen med sosial erfaring.",
+      "example": "En danser utvikler en yrkesidentitet gjennom opplæring og fellesskap, samtidig som kroppslige vilkår har betydning.",
+      "example_origin": "constructed",
+      "nuance": "Dette er en redaksjonell sammenstilling av verkets drøfting av organisme og identitet, ikke en motsetning mellom kropp og samfunn.",
+      "analysis_question": "Hvilket begrep gjelder den sosialt formede forståelsen av hvem man er?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Berger og Luckmann – The Social Construction of Reality",
+          "url": "https://books.google.com/books/about/The_Social_Construction_of_Reality.html?id=Jcma84waN3AC",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Social Construction of Reality – bibliotekets innholdsoversikt",
+          "url": "https://catalog.nwacc.edu/bib/47477",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_ekspert_velinformert_borger",
+      "kind": "general",
+      "poles": [
+        "Ekspert (Schütz)",
+        "Velinformert borger (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Eksperten har spesialisert kunnskap på et avgrenset område; den velinformerte borgeren søker godt begrunnede oppfatninger uten selv å bli spesialist.",
+      "example": "En energiforsker vurderer tekniske data, mens en velger sammenligner faglige vurderinger før et valg.",
+      "example_origin": "constructed",
+      "nuance": "Dette er idealtyper, ikke faste personkategorier.",
+      "analysis_question": "Hvilken idealtype søker begrunnede oppfatninger uten å måtte være fagspesialist?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Schütz – The Well-Informed Citizen, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_ekspert_hverdagsaktor",
+      "kind": "general",
+      "poles": [
+        "Ekspert (Schütz)",
+        "Hverdagsaktør (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Eksperten har inngående kunnskap på et bestemt felt; hverdagsaktøren benytter praktiske fremgangsmåter som fungerer uten nødvendigvis å kjenne deres faglige begrunnelse.",
+      "example": "En mekaniker forstår motorens konstruksjon, mens en bilist vet hvordan bilen brukes.",
+      "example_origin": "constructed",
+      "nuance": "Hverdagsaktør er en arbeidsoversettelse av idealtypen man on the street; samme person kan fylle begge roller i ulike felt.",
+      "analysis_question": "Hvilken idealtype benytter først og fremst praktiske fremgangsmåter uten inngående spesialkunnskap?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Schütz – The Well-Informed Citizen, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_velinformert_borger_hverdagsaktor",
+      "kind": "general",
+      "poles": [
+        "Velinformert borger (Schütz)",
+        "Hverdagsaktør (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Den velinformerte borgeren søker begrunnede vurderinger også utenfor egne umiddelbare gjøremål; hverdagsaktøren støtter seg i større grad på innarbeidede praktiske antakelser.",
+      "example": "En innbygger undersøker ulike faglige syn på vannforsyningen fremfor bare å anta at den fungerer.",
+      "example_origin": "constructed",
+      "nuance": "Skillet er analytisk og betegner ikke menneskers verdi eller generelle intelligens.",
+      "analysis_question": "Hvilken idealtype forsøker aktivt å skaffe begrunnede oppfatninger om forhold utenfor sine daglige rutiner?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Schütz – The Well-Informed Citizen, Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_fremmed_hjemvendt",
+      "kind": "general",
+      "poles": [
+        "Kulturell fremmed (Schütz)",
+        "Hjemvendt (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Den kulturelle fremmede forsøker å orientere seg i en gruppe som er ny for vedkommende; den hjemvendte møter et tidligere kjent miljø etter fravær og kan oppleve at det ikke lenger er som forventet.",
+      "example": "En nyinnflyttet lærer lokale vaner, mens en person som vender tilbake etter mange år må bli kjent med endringene.",
+      "example_origin": "constructed",
+      "nuance": "Begge kan oppleve fremmedhet, men utgangspunktet for forventningene er forskjellig.",
+      "analysis_question": "Hvilken idealtype møter et tidligere kjent miljø etter et lengre fravær?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Alfred Schutz’s ‘Stranger’, the theory of sociocultural models, and mechanisms of acculturation",
+          "url": "https://journals.sagepub.com/doi/full/10.1177/1354067X221103991",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schuetz_vant_tenkning_fortolkningskrise",
+      "kind": "general",
+      "poles": [
+        "Vant tenkning (Schütz)",
+        "Fortolkningskrise i nytt miljø (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi"
+      ],
+      "meaning": "Vant tenkning benytter en gruppes innarbeidede tolkningsmønstre uten stadig å revurdere dem; en fortolkningskrise oppstår når slike mønstre ikke lenger gir tilstrekkelig orientering.",
+      "example": "En ny kollega oppdager at rutiner fra en tidligere arbeidsplass ikke fungerer i den nye organisasjonen.",
+      "example_origin": "constructed",
+      "nuance": "Fortolkningskrise er en redaksjonell betegnelse på et problem i Schütz' fremmedanalyse; etablerte mønstre kan også justeres gradvis.",
+      "analysis_question": "Hvilket begrep gjelder situasjonen der vante tolkningsmønstre ikke gir tilstrekkelig orientering?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Schütz – The Stranger",
+          "url": "https://www.journals.uchicago.edu/doi/abs/10.1086/219472",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Alfred Schutz’s ‘Stranger’, the theory of sociocultural models, and mechanisms of acculturation",
+          "url": "https://journals.sagepub.com/doi/full/10.1177/1354067X221103991",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:kramer_gruppeinformasjon_motsetningsslutning",
+      "kind": "general",
+      "poles": [
+        "Direkte gruppeinformasjon",
+        "Dikotomisk motsetningsslutning (Kramer mfl.)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Direkte gruppeinformasjon gir opplysninger om en gruppe; en dikotomisk motsetningsslutning tilskriver en annen gruppe den motsatte egenskapen uten tilsvarende informasjon om den andre gruppen.",
+      "example": "En elev hører at en oppdiktet gruppe liker epler og antar uten ytterligere opplysninger at en annen gruppe misliker epler.",
+      "example_origin": "constructed",
+      "nuance": "Slutningen er ikke logisk gyldig ut fra den første opplysningen alene. Studien med 607 deltakere over tre delstudier undersøkte nye grupper under eksperimentelle vilkår; den etablerer ikke en universell lov om alle grupper.",
+      "analysis_question": "Hvilket begrep beskriver at en annen gruppe tilskrives den motsatte egenskapen uten direkte informasjon om den?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Kramer mfl. (2021) – Dichotomous thinking about social groups",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34330016/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:kramer_oppfattet_gruppeseparasjon_intergruppekonflikt",
+      "kind": "general",
+      "poles": [
+        "Oppfattet gruppeseparasjon (Kramer mfl.)",
+        "Konflikt mellom grupper"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Gruppeseparasjon innebærer at grupper fremstilles eller forstås som atskilte; konflikt innebærer motstridende interesser eller fiendtlig samhandling. I de undersøkte situasjonene var oppfattet atskillelse en forutsetning for den dikotomiske heuristikken, mens konflikt ikke var nødvendig.",
+      "example": "To oppdiktede klubber kan betraktes som forskjellige selv om de aldri konkurrerer; en observatør kan likevel anta at de har motsatte interesser.",
+      "example_origin": "constructed",
+      "nuance": "Skillet er en redaksjonell sammenstilling av studiens eksperimentelle betingelser, ikke en påstand om at alle atskilte grupper blir stereotypisert.",
+      "analysis_question": "Hvilket begrep gjelder at to grupper oppfattes som atskilte uten at de nødvendigvis er i konflikt?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Kramer mfl. (2021) – Dichotomous thinking about social groups",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34330016/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:turner_komparativ_normativ_tilpasning",
+      "kind": "general",
+      "poles": [
+        "Komparativ tilpasning (selvkategorisering)",
+        "Normativ tilpasning (selvkategorisering)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Komparativ tilpasning handler om hvorvidt et kategorisk skille gjør forskjellene mellom grupper større relativt til forskjellene innen gruppene; normativ tilpasning gjelder hvorvidt forskjellene stemmer med forventet sosial betydning av kategoriene.",
+      "example": "I et møte kan en inndeling i faggrupper passe med observerte meningsforskjeller, mens normativ tilpasning gjelder om retningen og innholdet i forskjellene samsvarer med forventninger til gruppene.",
+      "example_origin": "constructed",
+      "nuance": "Dette er to aspekter av kategoritilpasning, ikke gjensidig utelukkende prosesser. Begge avhenger av sammenligningskonteksten.",
+      "analysis_question": "Hvilket begrep gjelder samsvar mellom observerte forskjeller og en kategoris forventede sosiale betydning?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Social Categorization – Oxford Handbook chapter",
+          "url": "https://academic.oup.com/edited-volume/62246/chapter/550943429",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:haslam_naturgitthet_entitativitet",
+      "kind": "general",
+      "poles": [
+        "Oppfattet naturgitthet (Haslam mfl.)",
+        "Essensialistisk entitativitet (Haslam mfl.)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Oppfattet naturgitthet gjelder i hvilken grad en sosial kategori antas å ligne en naturgitt og stabil kategori; essensialistisk entitativitet gjelder i hvilken grad den antas å være en sammenhengende enhet med en underliggende felles kjerne.",
+      "example": "En observatør kan oppfatte en kategori som uforanderlig, eller anta at medlemmene deler en dyp felles karakter selv om medlemskapet kan endres.",
+      "example_origin": "constructed",
+      "nuance": "Dette er to empirisk atskilte dimensjoner i studien fra 2000, ikke egenskaper forskerne hevder at gruppene faktisk har.",
+      "analysis_question": "Hvilket begrep betegner antakelsen om at medlemmene danner en sammenhengende enhet med en felles underliggende kjerne?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Haslam, Rothschild og Ernst (2000) – Essentialist beliefs about social categories",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/10774531/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:levendusky_faktisk_opplevd_polarisering",
+      "kind": "general",
+      "poles": [
+        "Målt avstand mellom gruppers standpunkter",
+        "Opplevd avstand mellom gruppers standpunkter"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "Målt avstand gjelder forskjellen mellom gruppenes rapporterte eller på annen måte målte standpunkter; opplevd avstand gjelder hvor store forskjeller observatører mener finnes mellom dem.",
+      "example": "En spørreundersøkelse finner liten forskjell i synet på en sak, mens deltakerne tror gruppene står langt fra hverandre.",
+      "example_origin": "constructed",
+      "nuance": "Oppfatninger kan overdrive, undervurdere eller treffe den målte forskjellen. Målingen må angi hvilke standpunkter og grupper som sammenlignes; dette er ikke det samme som affektiv polarisering.",
+      "analysis_question": "Hvilket begrep gjelder forskjellen slik observatørene forestiller seg den?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Levendusky og Malhotra (2016) – (Mis)perceptions of Partisan Polarization in the American Public",
+          "url": "https://academic.oup.com/poq/article/80/S1/378/2223197",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        },
+        {
+          "title": "Lees og Cikara (2021) – Understanding and combating misperceived polarization",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935088/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:gaertner_fellesgruppe_dobbelidentitet",
+      "kind": "general",
+      "poles": [
+        "Felles overordnet gruppeidentitet (Gaertner mfl.)",
+        "Dobbel gruppeidentitet (Gaertner mfl.)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "psykologi"
+      ],
+      "meaning": "En felles overordnet identitet fremhever medlemskap i en mer inkluderende gruppe; dobbel identitet innebærer at den overordnede identiteten og de opprinnelige undergruppeidentitetene er fremtredende samtidig.",
+      "example": "To avdelinger kan opptre som én organisasjon, enten med hovedvekt på fellesskapet eller med både avdelingstilhørigheten og det felles organisasjonsmedlemskapet synlig.",
+      "example_origin": "constructed",
+      "nuance": "Dobbel identitet inkluderer også en felles identitet. Dette er alternative vektlegginger, ikke et uttømmende enten–eller; effektene på relasjoner avhenger av kontekst.",
+      "analysis_question": "Hvilket begrep gjelder at både den opprinnelige undergruppen og det overordnede fellesskapet er fremtredende?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Gaertner mfl. (1996) – Revisiting the contact hypothesis: The induction of a common ingroup identity",
+          "url": "https://www.sciencedirect.com/science/article/pii/0147176796000193",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "candidate_links": [],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json"
+    },
+    {
+      "id": "general:schutz_logisk_konsistens_adekvans",
+      "poles": [
+        "Logisk konsistens (Schütz)",
+        "Adekvansepostulatet (Schütz)"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "filosofi"
+      ],
+      "meaning": "Logisk konsistens gjelder den vitenskapelige modellens indre sammenheng. Adekvansepostulatet gjelder om modellen av handling kan forstås i sammenheng med aktørenes hverdagslige meningsverden.",
+      "example": "En forsker kan formulere en sammenhengende modell av pendleres valg som likevel overser deres egne grunner.",
+      "example_origin": "constructed",
+      "nuance": "Kravene utfyller hverandre. Schütz skiller dessuten mellom adekvans og postulatet om subjektiv fortolkning; sammenstillingen er ikke en uttømmende todeling.",
+      "analysis_question": "Hvilket krav gjelder modellens forståelighet i lys av aktørenes meningsverden?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy, § 3.2",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage"
+        },
+        {
+          "title": "Alfred Schutz – Internet Encyclopedia of Philosophy, § 2",
+          "url": "https://iep.utm.edu/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage"
+        }
+      ],
+      "kind": "general",
+      "second_example": "En konsistent modell av kunders valg kan overse hva et kjøp betyr for kunden. Konstruert undervisningseksempel.",
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json",
+      "candidate_links": []
+    },
+    {
+      "id": "general:indikator_som_maling_indikator_som_styringsmal",
+      "kind": "general",
+      "poles": [
+        "Indikator som måling",
+        "Indikator som styringsmål"
+      ],
+      "relation_type": "analytisk_skille",
+      "subjects": [
+        "sosiologi",
+        "vitenskap"
+      ],
+      "meaning": "En indikator kan brukes til å beskrive en prosess eller som kriterium for belønning og styring. Når en indikator blir et mål, kan tilpasninger til målet svekke dens verdi som beskrivelse av den underliggende prosessen.",
+      "example": "Et sykehus bruker ventetid til å oppdage flaskehalser; dersom belønning knyttes ensidig til registrert ventetid, kan måten registreringen gjøres på bli endret uten at pasientforløpet bedres.",
+      "example_origin": "constructed",
+      "second_example": "Et universitet belønner publikasjonsantall; forskere kan prioritere flere korte artikler fremfor en grundig undersøkelse. Konstruert undervisningseksempel.",
+      "nuance": "Goodharts og Campbells prinsipper peker på risiko for målforskyvning og indikatorforvrengning, ikke at alle kvantitative mål er ugyldige. Det er nødvendig å undersøke faktiske insentiver, atferdsendringer og sammenhengen med det underliggende fenomenet.",
+      "analysis_question": "Når kan en indikator miste sin verdi som beskrivelse?",
+      "status": "editorial_draft",
+      "external_sources": [
+        {
+          "title": "When a Measure Becomes a Target, It Ceases to be a Good Measure",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7901608/",
+          "evidence": "retrieved_page_passage",
+          "role": "conceptual_framework",
+          "claim": "Indikatorbruk som mål kan endre atferd og svekke indikatorens gyldighet; eksempler fra medisinsk utdanning."
+        }
+      ],
+      "editorial_source": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json",
+      "candidate_links": []
+    }
+  ],
+  "questions": [
+    {
+      "id": "hg-archive-soc117-q01",
+      "prompt": "Immanent mening (Mannheim) – Ekspressiv mening (Mannheim): Hvilket nivå undersøker hva aktøren uttrykker?",
+      "options": [
+        "Ekspressiv mening (Mannheim)",
+        "Immanent mening (Mannheim)",
+        "Dokumentarisk mening (Mannheim)"
+      ],
+      "correct_index": 0,
+      "explanation": "Ekspressiv mening (Mannheim). Aktørens uttrykte mening må undersøkes, ikke antas fra handlingen alene."
+    },
+    {
+      "id": "hg-archive-soc117-q02",
+      "prompt": "Immanent mening (Mannheim) – Dokumentarisk mening (Mannheim): Hvilket nivå undersøker handlingen som dokument på en bredere orientering?",
+      "options": [
+        "Immanent mening (Mannheim)",
+        "Dokumentarisk mening (Mannheim)",
+        "Ekspressiv mening (Mannheim)"
+      ],
+      "correct_index": 1,
+      "explanation": "Dokumentarisk mening (Mannheim). En enkelthandling beviser ikke en bestemt verdensanskuelse."
+    },
+    {
+      "id": "hg-archive-soc117-q03",
+      "prompt": "Ekspressiv mening (Mannheim) – Dokumentarisk mening (Mannheim): Hvilket nivå retter seg mot aktørens uttrykte mening?",
+      "options": [
+        "Dokumentarisk mening (Mannheim)",
+        "Immanent mening (Mannheim)",
+        "Ekspressiv mening (Mannheim)"
+      ],
+      "correct_index": 2,
+      "explanation": "Ekspressiv mening (Mannheim). Dokumentarisk fortolkning krever sammenligningsgrunnlag og kan ikke erstatte aktørens egen forklaring."
+    },
+    {
+      "id": "hg-archive-soc117-q04",
+      "prompt": "Hverdagsvirkelighet (Schütz) – Drømmeverden (Schütz): Hvilken provins har den privilegerte praktiske posisjonen?",
+      "options": [
+        "Hverdagsvirkelighet (Schütz)",
+        "Drømmeverden (Schütz)",
+        "Fantasiens verden (Schütz)"
+      ],
+      "correct_index": 0,
+      "explanation": "Hverdagsvirkelighet (Schütz). Meningsprovinsene betegner erfaringsmåter, ikke fysisk adskilte verdener."
+    },
+    {
+      "id": "hg-archive-soc117-q05",
+      "prompt": "Hverdagsvirkelighet (Schütz) – Fantasiens verden (Schütz): Hvilken provins åpner for forestilte situasjoner uten praktisk gjennomføring?",
+      "options": [
+        "Hverdagsvirkelighet (Schütz)",
+        "Fantasiens verden (Schütz)",
+        "Drømmeverden (Schütz)"
+      ],
+      "correct_index": 1,
+      "explanation": "Fantasiens verden (Schütz). Fantasier kan påvirke praktiske valg; skillet er ikke et skille mellom verdifull og verdiløs erfaring."
+    },
+    {
+      "id": "hg-archive-soc117-q06",
+      "prompt": "Drømmeverden (Schütz) – Fantasiens verden (Schütz): Hvilken provins illustreres av våken forestilling i eksemplet?",
+      "options": [
+        "Drømmeverden (Schütz)",
+        "Hverdagsvirkelighet (Schütz)",
+        "Fantasiens verden (Schütz)"
+      ],
+      "correct_index": 2,
+      "explanation": "Fantasiens verden (Schütz). Grensene i konkrete erfaringer kan være flytende; dette er ikke en medisinsk klassifikasjon."
+    },
+    {
+      "id": "hg-archive-soc117-q07",
+      "prompt": "Vanedannelse (Berger og Luckmann) – Gjensidig typifisering (Berger og Luckmann): Hvilket begrep gjelder aktørenes gjensidige kategorisering av handling?",
+      "options": [
+        "Gjensidig typifisering (Berger og Luckmann)",
+        "Vanedannelse (Berger og Luckmann)",
+        "Legitimering"
+      ],
+      "correct_index": 0,
+      "explanation": "Gjensidig typifisering (Berger og Luckmann). En individuell vane er ikke i seg selv en gjensidig sosial forventning."
+    },
+    {
+      "id": "hg-archive-soc117-q08",
+      "prompt": "Vanedannelse (Berger og Luckmann) – Institusjonalisering (Berger og Luckmann): Hvilket begrep gjelder sosialt etablerte forventninger knyttet til roller?",
+      "options": [
+        "Vanedannelse (Berger og Luckmann)",
+        "Institusjonalisering (Berger og Luckmann)",
+        "Individuell preferanse"
+      ],
+      "correct_index": 1,
+      "explanation": "Institusjonalisering (Berger og Luckmann). Nyere institusjonsforskning påpeker at makt og formelle beslutninger også kan etablere institusjoner før vanene oppstår."
+    },
+    {
+      "id": "hg-archive-soc117-q09",
+      "prompt": "Gjensidig typifisering (Berger og Luckmann) – Legitimering (Berger og Luckmann): Hvilket begrep gjelder forklaring og begrunnelse av en ordning?",
+      "options": [
+        "Gjensidig typifisering (Berger og Luckmann)",
+        "Vanedannelse (Berger og Luckmann)",
+        "Legitimering (Berger og Luckmann)"
+      ],
+      "correct_index": 2,
+      "explanation": "Legitimering (Berger og Luckmann). At en ordning legitimeres betyr ikke at den er moralsk riktig."
+    },
+    {
+      "id": "hg-archive-soc117-q10",
+      "prompt": "Vitenskapelig felleseienorm (Merton) – Vitenskapelig hemmelighold: Hvilket begrep fremhever åpen deling av forskningsresultater?",
+      "options": [
+        "Vitenskapelig felleseienorm (Merton)",
+        "Vitenskapelig hemmelighold",
+        "Vitenskapelig partikularisme"
+      ],
+      "correct_index": 0,
+      "explanation": "Vitenskapelig felleseienorm (Merton). Normen beskriver et vitenskapelig ideal; personvern og sikkerhet kan gi legitime begrensninger på deling."
+    },
+    {
+      "id": "hg-archive-soc117-q11",
+      "prompt": "Enkeltstående vitenskapelig oppdagelse – Uavhengige multiple oppdagelser: Hvilket begrep beskriver at flere grupper uavhengig når tilsvarende resultat?",
+      "options": [
+        "Enkeltstående vitenskapelig oppdagelse",
+        "Uavhengige multiple oppdagelser",
+        "Felles forskningsprosjekt"
+      ],
+      "correct_index": 1,
+      "explanation": "Uavhengige multiple oppdagelser. Uavhengighet og likhet må undersøkes historisk; samtidighet alene er ikke nok."
+    },
+    {
+      "id": "hg-archive-soc117-q12",
+      "prompt": "Vitenskapelig bidrag – Omdømmebasert vitenskapelig anerkjennelse: Hvilket begrep viser til at tidligere status påvirker faglig kreditt?",
+      "options": [
+        "Vitenskapelig bidrag",
+        "Uavhengige multiple oppdagelser",
+        "Omdømmebasert vitenskapelig anerkjennelse"
+      ],
+      "correct_index": 2,
+      "explanation": "Omdømmebasert vitenskapelig anerkjennelse. Forskjellig oppmerksomhet beviser ikke alene statusdiskriminering; faglig kvalitet og andre forhold må vurderes."
+    },
+    {
+      "id": "soc118-q01",
+      "prompt": "Teknologisk akselerasjon (Rosa) – Akselerasjon av sosial endring (Rosa): Hva beskriver at tidligere yrkeskrav raskere blir utdaterte?",
+      "options": [
+        "Akselerasjon av sosial endring",
+        "Teknologisk akselerasjon",
+        "Økt individuelt livstempo"
+      ],
+      "correct_index": 0,
+      "explanation": "Akselerasjon av sosial endring. Prosessene kan påvirke hverandre, men må ikke ha samme hastighet."
+    },
+    {
+      "id": "soc118-q02",
+      "prompt": "Teknologisk akselerasjon (Rosa) – Akselerasjon av livstempo (Rosa): Hva beskriver flere daglige handlinger innenfor samme tidsrom?",
+      "options": [
+        "Teknologisk akselerasjon",
+        "Akselerasjon av livstempo",
+        "Sosial synkronisering"
+      ],
+      "correct_index": 1,
+      "explanation": "Akselerasjon av livstempo. Teknisk tidsbesparelse gir ikke nødvendigvis mer fritid, men kan også gjøre det."
+    },
+    {
+      "id": "soc118-q03",
+      "prompt": "Akselerasjon av sosial endring (Rosa) – Akselerasjon av livstempo (Rosa): Hvilket begrep beskriver hyppigere endring i etablerte arbeidsnormer?",
+      "options": [
+        "Akselerasjon av livstempo",
+        "Teknologisk akselerasjon",
+        "Akselerasjon av sosial endring"
+      ],
+      "correct_index": 2,
+      "explanation": "Akselerasjon av sosial endring. En person kan redusere sitt tempo selv om institusjoner rundt vedkommende endres raskt."
+    },
+    {
+      "id": "soc118-q04",
+      "prompt": "Sosial synkronisering – Sosial desynkronisering (Rosa): Hva kalles det når ulike prosessers tidskrav kommer i utakt?",
+      "options": [
+        "Sosial desynkronisering",
+        "Sosial synkronisering",
+        "Teknologisk akselerasjon alene"
+      ],
+      "correct_index": 0,
+      "explanation": "Sosial desynkronisering. Ulikt tempo er ikke nødvendigvis et problem dersom prosessene kan koordineres."
+    },
+    {
+      "id": "soc118-q05",
+      "prompt": "Oppgaveorientert arbeid (Thompson) – Klokkeregulert arbeid (Thompson): Hvilken organiseringsform legger størst vekt på faste målte tidsintervaller?",
+      "options": [
+        "Oppgaveorientert arbeid",
+        "Klokkeregulert arbeid",
+        "Uformell læring"
+      ],
+      "correct_index": 1,
+      "explanation": "Klokkeregulert arbeid. Begge organiseringsformene kan eksistere samtidig; oppgavearbeid er ikke nødvendigvis friere."
+    },
+    {
+      "id": "soc118-q06",
+      "prompt": "Sammenvevd arbeid og sosialt liv (Thompson) – Tidsmessig adskilt arbeid og sosialt liv (Thompson): Hva illustrerer samtaler som inngår i selve arbeidsdagen uten et klart tidsskille?",
+      "options": [
+        "Tidsmessig adskilt arbeid og sosialt liv",
+        "Akselerasjon av sosial endring",
+        "Sammenvevd arbeid og sosialt liv"
+      ],
+      "correct_index": 2,
+      "explanation": "Sammenvevd arbeid og sosialt liv. Historiske arbeidsformer varierer og kan ikke plasseres i to uttømmende grupper."
+    },
+    {
+      "id": "soc118-q07",
+      "prompt": "Naturlige tidsreferanser (Elias) – Sosialt standardiserte tidsreferanser (Elias): Hvilken referanse gjør en avtale klokken ni forståelig for flere personer?",
+      "options": [
+        "Sosialt standardisert tidsreferanse",
+        "Naturlig tidsreferanse alene",
+        "Individuelt livstempo"
+      ],
+      "correct_index": 0,
+      "explanation": "Sosialt standardisert tidsreferanse. Elias problematiserer forestillingen om naturtid og sosial tid som uavhengige størrelser."
+    },
+    {
+      "id": "soc118-q08",
+      "prompt": "Sosial tidsorientering (Elias) – Individuell tidsorientering (Elias): Hva beskriver elevens egen planlegging innenfor skolens timeplan?",
+      "options": [
+        "Sosial tidsorientering alene",
+        "Individuell tidsorientering",
+        "Naturlig døgnlengde"
+      ],
+      "correct_index": 1,
+      "explanation": "Individuell tidsorientering. Individuell og sosial tidsorientering formes i relasjon til hverandre og er ikke uavhengige motpoler."
+    },
+    {
+      "id": "soc118-q09",
+      "prompt": "Tidspunkt (Adam) – Varighet (Adam): Hvilken dimensjon beskriver den halve timen møtet pågår?",
+      "options": [
+        "Tidspunkt",
+        "Rekkefølge",
+        "Varighet"
+      ],
+      "correct_index": 2,
+      "explanation": "Varighet. Begge dimensjoner trengs ofte for å forstå en hendelses tidslandskap."
+    },
+    {
+      "id": "soc118-q10",
+      "prompt": "Tempo (Adam) – Varighet (Adam): Hvilken dimensjon endres når musikken spilles raskere?",
+      "options": [
+        "Tempo",
+        "Varighet",
+        "Tidspunkt"
+      ],
+      "correct_index": 0,
+      "explanation": "Tempo. Samme varighet kan romme ulike tempo og aktivitetsmengder."
+    },
+    {
+      "id": "soc118-q11",
+      "prompt": "Tidsrekkefølge (Adam) – Tidspunkt (Adam): Hva kan fastslås når vi bare vet at vurderingen skjedde etter innsendingen?",
+      "options": [
+        "Tidspunkt",
+        "Tidsrekkefølge",
+        "Varighet"
+      ],
+      "correct_index": 1,
+      "explanation": "Tidsrekkefølge. Rekkefølge kan være kjent selv om eksakte tidspunkter er ukjente."
+    },
+    {
+      "id": "soc118-q12",
+      "prompt": "Tidsramme (Adam) – Tempo (Adam): Hvilken dimensjon beskriver uken som prosjektet disponerer?",
+      "options": [
+        "Tempo",
+        "Tidsrekkefølge",
+        "Tidsramme"
+      ],
+      "correct_index": 2,
+      "explanation": "Tidsramme. En kortere tidsramme kan påvirke tempoet, men begrepene er ikke identiske."
+    },
+    {
+      "id": "soc119-q01",
+      "prompt": "Romlig praksis (Lefebvre) – Romrepresentasjoner (Lefebvre): Hvilket moment gjelder planleggernes kart og modeller?",
+      "options": [
+        "Romrepresentasjoner",
+        "Romlig praksis",
+        "Representasjonsrom"
+      ],
+      "correct_index": 0,
+      "explanation": "Romrepresentasjoner. De to momentene påvirker hverandre og inngår i en tredelt teori."
+    },
+    {
+      "id": "soc119-q02",
+      "prompt": "Romrepresentasjoner (Lefebvre) – Representasjonsrom (Lefebvre): Hvilket moment fremhever stedets levde og symbolske betydning?",
+      "options": [
+        "Romrepresentasjoner",
+        "Representasjonsrom",
+        "Romlig praksis alene"
+      ],
+      "correct_index": 1,
+      "explanation": "Representasjonsrom. Et levd rom er ikke bare en subjektiv oppfatning løsrevet fra materielle forhold."
+    },
+    {
+      "id": "soc119-q03",
+      "prompt": "Romlig praksis (Lefebvre) – Representasjonsrom (Lefebvre): Hvilket moment vektlegger gangveiens symbolske og erfaringsmessige betydning?",
+      "options": [
+        "Romlig praksis alene",
+        "Romrepresentasjoner",
+        "Representasjonsrom"
+      ],
+      "correct_index": 2,
+      "explanation": "Representasjonsrom. Praktisk bruk og levd mening er sammenvevd, ikke gjensidig utelukkende."
+    },
+    {
+      "id": "soc119-q04",
+      "prompt": "Romlig nærhet (Simmel) – Sosial avstand (Simmel): Hva kan best beskrive begrenset sosial tilhørighet til tross for fysisk nærhet?",
+      "options": [
+        "Sosial avstand",
+        "Romlig nærhet",
+        "Geografisk isolasjon alene"
+      ],
+      "correct_index": 0,
+      "explanation": "Sosial avstand. Fremmedhet hos Simmel kombinerer nærhet og avstand; fysisk nærhet gir ikke automatisk sosial nærhet."
+    },
+    {
+      "id": "soc119-q05",
+      "prompt": "Romlig adskillelse (Simmel) – Romlig forbindelse (Simmel): Hvilket moment fremheves av broens funksjon?",
+      "options": [
+        "Romlig adskillelse alene",
+        "Romlig forbindelse",
+        "Sosial avstand alene"
+      ],
+      "correct_index": 1,
+      "explanation": "Romlig forbindelse. Forbindelse forutsetter at noe oppfattes som adskilt; det er ikke absolutte motpoler."
+    },
+    {
+      "id": "soc119-q06",
+      "prompt": "Romlig lukking (Simmel) – Romlig åpning (Simmel): Hvilket moment aktualiseres når døren gir tilgang til rommet?",
+      "options": [
+        "Romlig lukking",
+        "Fysisk avstand alene",
+        "Romlig åpning"
+      ],
+      "correct_index": 2,
+      "explanation": "Romlig åpning. Lukking og åpning kan uttrykke ulike sosiale hensyn; de sier ikke alene om en ordning er rettferdig."
+    },
+    {
+      "id": "soc119-q07",
+      "prompt": "Avgrenset stedsforståelse – Relasjonell stedsforståelse (Massey): Hvilket perspektiv undersøker hvordan et sted formes gjennom forbindelser utover egne grenser?",
+      "options": [
+        "Relasjonell stedsforståelse",
+        "Avgrenset stedsforståelse alene",
+        "Geografisk determinisme"
+      ],
+      "correct_index": 0,
+      "explanation": "Relasjonell stedsforståelse. En relasjonell forståelse utelukker ikke lokal egenart eller geografiske grenser."
+    },
+    {
+      "id": "soc119-q08",
+      "prompt": "Egen mobilitet (Massey) – Kontroll over mobilitetsstrømmer (Massey): Hva beskriver innflytelse over hvor og når transporttilbudet organiseres?",
+      "options": [
+        "Egen mobilitet alene",
+        "Kontroll over mobilitetsstrømmer",
+        "Romlig nærhet"
+      ],
+      "correct_index": 1,
+      "explanation": "Kontroll over mobilitetsstrømmer. Stor mobilitet innebærer ikke nødvendigvis stor kontroll; maktgeometrien er flerdimensjonal."
+    },
+    {
+      "id": "soc119-q09",
+      "prompt": "Igangsetting av romlige strømmer (Massey) – Å være mottaker av romlige strømmer (Massey): Hvilken posisjon har selskapet når det beslutter flyttingen?",
+      "options": [
+        "Å være mottaker av romlige strømmer alene",
+        "Fysisk immobilitet",
+        "Igangsetting av romlige strømmer"
+      ],
+      "correct_index": 2,
+      "explanation": "Igangsetting av romlige strømmer. Aktører kan innta begge posisjoner i ulike sammenhenger; mottak innebærer ikke nødvendigvis passivitet."
+    },
+    {
+      "id": "soc119-q10",
+      "prompt": "Material–mental romdualisme – Tredjerom (Soja): Hvilket perspektiv utfordrer en uttømmende todeling mellom materiell og mental romlighet?",
+      "options": [
+        "Tredjerom",
+        "Material–mental romdualisme",
+        "Geografisk avstand"
+      ],
+      "correct_index": 0,
+      "explanation": "Tredjerom. Tredjerom er ikke bare en tredje, separat fysisk sone eller summen av to faste romtyper."
+    },
+    {
+      "id": "soc119-q11",
+      "prompt": "Romlig urettferdighet som utfall – Produksjon av romlig urettferdighet: Hvilket perspektiv undersøker beslutningene som kan ha skapt ulikheten?",
+      "options": [
+        "Romlig urettferdighet som utfall alene",
+        "Produksjon av romlig urettferdighet",
+        "Tredjerom alene"
+      ],
+      "correct_index": 1,
+      "explanation": "Produksjon av romlig urettferdighet. Et skjevt mønster alene avgjør ikke om det er urettferdig; behov og beslutningsprosesser må undersøkes."
+    },
+    {
+      "id": "soc119-q12",
+      "prompt": "Geografisk tjenestefordeling – Faktisk romlig tilgang: Hvilket begrep tar hensyn til om tjenesten faktisk kan benyttes?",
+      "options": [
+        "Geografisk tjenestefordeling alene",
+        "Romlig lukking alene",
+        "Faktisk romlig tilgang"
+      ],
+      "correct_index": 2,
+      "explanation": "Faktisk romlig tilgang. Lik geografisk avstand sikrer ikke lik tilgang; vurderingen av rettferdighet krever flere opplysninger."
+    },
+    {
+      "id": "soc120-q01",
+      "prompt": "Profesjonell diagnose (Abbott) – Profesjonell slutning (Abbott): Hvilket begrep gjelder faglig resonnering mellom problemforståelse og tiltak?",
+      "options": [
+        "Profesjonell slutning (Abbott)",
+        "Profesjonell diagnose (Abbott)",
+        "Profesjonell behandling (Abbott)"
+      ],
+      "correct_index": 0,
+      "explanation": "Profesjonell slutning (Abbott). Diagnose brukes her i generell profesjonsteoretisk betydning, ikke bare medisinsk."
+    },
+    {
+      "id": "soc120-q02",
+      "prompt": "Profesjonell diagnose (Abbott) – Profesjonell behandling (Abbott): Hvilket begrep gjelder selve tiltaket?",
+      "options": [
+        "Profesjonell diagnose (Abbott)",
+        "Profesjonell behandling (Abbott)",
+        "Profesjonell slutning (Abbott)"
+      ],
+      "correct_index": 1,
+      "explanation": "Profesjonell behandling (Abbott). Tiltaket kan gi ny informasjon som fører til revidert diagnose."
+    },
+    {
+      "id": "soc120-q03",
+      "prompt": "Profesjonell slutning (Abbott) – Profesjonell behandling (Abbott): Hvilket begrep gjelder vurderingen av mulige løsninger?",
+      "options": [
+        "Profesjonell behandling (Abbott)",
+        "Profesjonell diagnose (Abbott)",
+        "Profesjonell slutning (Abbott)"
+      ],
+      "correct_index": 2,
+      "explanation": "Profesjonell slutning (Abbott). De to fasene kan overlappe i praksis."
+    },
+    {
+      "id": "soc120-q04",
+      "prompt": "Profesjonelt jurisdiksjonskrav – Etablert profesjonell oppgavedeling: Hvilket begrep gjelder en påstand om rett til å kontrollere en arbeidsoppgave?",
+      "options": [
+        "Profesjonelt jurisdiksjonskrav",
+        "Etablert profesjonell oppgavedeling",
+        "Individuell arbeidstid"
+      ],
+      "correct_index": 0,
+      "explanation": "Profesjonelt jurisdiksjonskrav. Et krav gir ikke automatisk rett til oppgaven; oppgavedeling kan være omstridt."
+    },
+    {
+      "id": "soc120-q05",
+      "prompt": "Eksklusiv profesjonsjurisdiksjon – Delt profesjonsjurisdiksjon: Hvilket begrep beskriver et område der flere profesjoner har etablerte roller?",
+      "options": [
+        "Eksklusiv profesjonsjurisdiksjon",
+        "Delt profesjonsjurisdiksjon",
+        "Individuell karriere"
+      ],
+      "correct_index": 1,
+      "explanation": "Delt profesjonsjurisdiksjon. Dette er en analytisk sammenligning av kontrollformer; konkrete rettigheter varierer mellom land og oppgaver."
+    },
+    {
+      "id": "soc120-q06",
+      "prompt": "Profesjonelt kunnskapsgrunnlag – Formelt kvalifikasjonsbevis: Hvilket begrep betegner dokumentasjon av oppfylte kvalifikasjonskrav?",
+      "options": [
+        "Profesjonelt kunnskapsgrunnlag",
+        "Profesjonell jurisdiksjon",
+        "Formelt kvalifikasjonsbevis"
+      ],
+      "correct_index": 2,
+      "explanation": "Formelt kvalifikasjonsbevis. Dokumentasjon er ikke et uttømmende mål på faktisk kompetanse; skillet er en redaksjonell sammenligning basert på Freidson."
+    },
+    {
+      "id": "soc120-q07",
+      "prompt": "Profesjonsutdanning – Profesjonell arbeidsdeling: Hvilket begrep gjelder fordelingen av oppgaver?",
+      "options": [
+        "Profesjonell arbeidsdeling",
+        "Profesjonsutdanning",
+        "Faglig publisering"
+      ],
+      "correct_index": 0,
+      "explanation": "Profesjonell arbeidsdeling. Utdanning og oppgavefordeling påvirker hverandre uten å være identiske."
+    },
+    {
+      "id": "soc120-q08",
+      "prompt": "Profesjonelt arbeidsmarked – Profesjonelt karriereløp: Hvilket begrep gjelder en utøvers utvikling gjennom yrkeslivet?",
+      "options": [
+        "Profesjonelt arbeidsmarked",
+        "Profesjonelt karriereløp",
+        "Profesjonsutdanning"
+      ],
+      "correct_index": 1,
+      "explanation": "Profesjonelt karriereløp. Dette er komplementære analysenivåer, ikke motsatte tilstander."
+    },
+    {
+      "id": "soc120-q09",
+      "prompt": "Kollektiv markedsskjerming (Larson) – Kollektiv statusheving (Larson): Hvilket begrep gjelder beskyttelse av tilgang til arbeidsmuligheter?",
+      "options": [
+        "Kollektiv statusheving (Larson)",
+        "Individuell læring",
+        "Kollektiv markedsskjerming (Larson)"
+      ],
+      "correct_index": 2,
+      "explanation": "Kollektiv markedsskjerming (Larson). Prosessene kan understøtte hverandre uten at økonomisk skjerming automatisk gir høyere sosial status."
+    },
+    {
+      "id": "soc120-q10",
+      "prompt": "Standardisering av profesjonsutdanning – Kontroll over profesjonelle markedsmuligheter: Hvilket begrep gjelder harmonisering av opplæringskrav?",
+      "options": [
+        "Standardisering av profesjonsutdanning",
+        "Kontroll over profesjonelle markedsmuligheter",
+        "Individuell statusheving"
+      ],
+      "correct_index": 0,
+      "explanation": "Standardisering av profesjonsutdanning. Felles utdanning kan også tjene kvalitetsformål; markedskontroll er ikke en nødvendig konsekvens."
+    },
+    {
+      "id": "soc120-q11",
+      "prompt": "Spesialisert ekspertise – Institusjonalisert markedsskjerming: Hvilket begrep gjelder ordninger som begrenser konkurransen?",
+      "options": [
+        "Spesialisert ekspertise",
+        "Institusjonalisert markedsskjerming",
+        "Individuell erfaring"
+      ],
+      "correct_index": 1,
+      "explanation": "Institusjonalisert markedsskjerming. Ekspertise alene skaper ikke nødvendigvis et skjermet marked; reguleringer kan også ha andre formål."
+    },
+    {
+      "id": "soc120-q12",
+      "prompt": "Historisk markedsprofesjon (Larson) – Byråkratisk profesjon (Larson): Hvilken type er særlig knyttet til posisjoner i store organisasjoner?",
+      "options": [
+        "Historisk markedsprofesjon (Larson)",
+        "Enkeltstående oppdagelse",
+        "Byråkratisk profesjon (Larson)"
+      ],
+      "correct_index": 2,
+      "explanation": "Byråkratisk profesjon (Larson). Dette er historiske typologier; profesjoner kan i praksis operere i begge sammenhenger."
+    },
+    {
+      "id": "soc121-q01",
+      "prompt": "Velstandsfordeling (Beck) – Risikofordeling (Beck): Hvilket begrep gjelder fordelingen av skadelig eksponering?",
+      "options": [
+        "Risikofordeling (Beck)",
+        "Velstandsfordeling (Beck)",
+        "Produksjonsvolum"
+      ],
+      "correct_index": 0,
+      "explanation": "Risikofordeling (Beck). Fordelingene kan være tett sammenvevd; risikosamfunnet opphever ikke klasseulikhet."
+    },
+    {
+      "id": "soc121-q02",
+      "prompt": "Moderniseringsgevinst (Beck) – Moderniseringens utilsiktede bivirkning (Beck): Hvilket begrep gjelder en miljøbelastning som ikke var et mål med teknologien?",
+      "options": [
+        "Moderniseringsgevinst (Beck)",
+        "Moderniseringens utilsiktede bivirkning (Beck)",
+        "Risikoberegning"
+      ],
+      "correct_index": 1,
+      "explanation": "Moderniseringens utilsiktede bivirkning (Beck). Ikke alle bivirkninger er skadelige; paret er en redaksjonell konkretisering av Becks teori."
+    },
+    {
+      "id": "soc121-q03",
+      "prompt": "Sosialt ulik risikoeksponering (Beck) – Risikoens bumerangeffekt (Beck): Hvilket begrep beskriver at skadevirkninger kan vende tilbake til dem som har hatt fordel av utviklingen?",
+      "options": [
+        "Sosialt ulik risikoeksponering (Beck)",
+        "Kulturell risikoseleksjon",
+        "Risikoens bumerangeffekt (Beck)"
+      ],
+      "correct_index": 2,
+      "explanation": "Risikoens bumerangeffekt (Beck). Bumerangeffekten betyr ikke at alle rammes like hardt eller samtidig."
+    },
+    {
+      "id": "soc121-q04",
+      "prompt": "Mangfold av mulige farer – Kulturell risikoseleksjon (Douglas og Wildavsky): Hvilket begrep gjelder prioriteringen av bestemte farer?",
+      "options": [
+        "Kulturell risikoseleksjon (Douglas og Wildavsky)",
+        "Mangfold av mulige farer",
+        "Faktisk skadetap"
+      ],
+      "correct_index": 0,
+      "explanation": "Kulturell risikoseleksjon (Douglas og Wildavsky). Utvelgelse betyr ikke at farene er innbilte; dette er en analytisk sammenstilling."
+    },
+    {
+      "id": "soc121-q05",
+      "prompt": "Kulturell risikoseleksjon (Douglas og Wildavsky) – Sosial skyldplassering (Douglas): Hvilket begrep gjelder utpekingen av en ansvarlig aktør?",
+      "options": [
+        "Kulturell risikoseleksjon (Douglas og Wildavsky)",
+        "Sosial skyldplassering (Douglas)",
+        "Risikoeksponering"
+      ],
+      "correct_index": 1,
+      "explanation": "Sosial skyldplassering (Douglas). Skyldtilskrivning må skilles fra dokumentert årsak eller juridisk ansvar."
+    },
+    {
+      "id": "soc121-q06",
+      "prompt": "Teknisk risikoestimat – Kulturell risikofortolkning (Douglas): Hvilket begrep gjelder hvordan normer former betydningen av en risiko?",
+      "options": [
+        "Teknisk risikoestimat",
+        "Risikopremie",
+        "Kulturell risikofortolkning (Douglas)"
+      ],
+      "correct_index": 2,
+      "explanation": "Kulturell risikofortolkning (Douglas). Dette er en redaksjonell sammenstilling av perspektiver, ikke et skille mellom objektiv sannhet og ren innbilning."
+    },
+    {
+      "id": "soc121-q07",
+      "prompt": "Ekstern risiko (Giddens) – Produsert risiko (Giddens): Hvilket begrep gjelder risiko skapt gjennom menneskelig teknologisk utvikling?",
+      "options": [
+        "Produsert risiko (Giddens)",
+        "Ekstern risiko (Giddens)",
+        "Kulturell skyldplassering"
+      ],
+      "correct_index": 0,
+      "explanation": "Produsert risiko (Giddens). I konkrete hendelser kan naturlige og menneskeskapte prosesser virke sammen."
+    },
+    {
+      "id": "soc121-q08",
+      "prompt": "Vitenskapelig risikoreduksjon – Vitenskapelig og teknologisk skapt usikkerhet (Giddens): Hvilket begrep gjelder nye usikkerheter som følger av teknologiske muligheter?",
+      "options": [
+        "Vitenskapelig risikoreduksjon",
+        "Vitenskapelig og teknologisk skapt usikkerhet (Giddens)",
+        "Ekstern naturfare"
+      ],
+      "correct_index": 1,
+      "explanation": "Vitenskapelig og teknologisk skapt usikkerhet (Giddens). Dette er en redaksjonell sammenstilling; forskning er verken entydig risikoreduserende eller risikoproduserende."
+    },
+    {
+      "id": "soc121-q09",
+      "prompt": "Tillit til abstrakte systemer (Giddens) – Direkte kjennskap til systemets virkemåte: Hvilket begrep beskriver at man støtter seg til et system uten å kjenne alle detaljene?",
+      "options": [
+        "Direkte kjennskap til systemets virkemåte",
+        "Ekstern risiko",
+        "Tillit til abstrakte systemer (Giddens)"
+      ],
+      "correct_index": 2,
+      "explanation": "Tillit til abstrakte systemer (Giddens). Direkte kjennskap kan styrke tillit, men er ikke nødvendig for den; paret er en redaksjonell sammenstilling."
+    },
+    {
+      "id": "soc121-q10",
+      "prompt": "Risikobeslutningstaker (Luhmann) – Berørt av risikobeslutning (Luhmann): Hvilken rolle har den som utsettes for mulige følger uten å ha valgt handlingen?",
+      "options": [
+        "Berørt av risikobeslutning (Luhmann)",
+        "Risikobeslutningstaker (Luhmann)",
+        "Risikoestimat"
+      ],
+      "correct_index": 0,
+      "explanation": "Berørt av risikobeslutning (Luhmann). Rollene kan overlappe, og samme aktør kan være beslutningstaker i én sammenheng og berørt i en annen."
+    },
+    {
+      "id": "soc121-q11",
+      "prompt": "Beslutning under risiko (Luhmann) – Realisert skade etter beslutning: Hvilket begrep gjelder en ugunstig konsekvens som faktisk har inntruffet?",
+      "options": [
+        "Beslutning under risiko (Luhmann)",
+        "Realisert skade etter beslutning",
+        "Kulturell risikoseleksjon"
+      ],
+      "correct_index": 1,
+      "explanation": "Realisert skade etter beslutning. Risiko er ikke det samme som et sikkert tap, og faktisk skade dokumenterer ikke alene at beslutningen var uforsvarlig. Redaksjonell sammenstilling."
+    },
+    {
+      "id": "soc121-q12",
+      "prompt": "Risikoobservasjon av første orden (Luhmann) – Risikoobservasjon av andre orden (Luhmann): Hvilket begrep gjelder undersøkelsen av hvordan en annen observatør beskriver risiko?",
+      "options": [
+        "Risikoobservasjon av første orden (Luhmann)",
+        "Realisert skade",
+        "Risikoobservasjon av andre orden (Luhmann)"
+      ],
+      "correct_index": 2,
+      "explanation": "Risikoobservasjon av andre orden (Luhmann). Andreordensobservasjon er ikke automatisk mer sann; den har et annet observasjonsobjekt. Redaksjonell anvendelse av Luhmanns systemteori."
+    },
+    {
+      "id": "soc122-q01",
+      "prompt": "Gruppebundet tenkning (Mannheim) – Relativt frittsvevende intelligentsia (Mannheim): Hvilket begrep gjelder hypotesen om intellektuelles relative avstand til én bestemt gruppes perspektiv?",
+      "options": [
+        "Relativt frittsvevende intelligentsia (Mannheim)",
+        "Gruppebundet tenkning (Mannheim)",
+        "Generasjonsenhet"
+      ],
+      "correct_index": 0,
+      "explanation": "Relativt frittsvevende intelligentsia (Mannheim). Relativ autonomi innebærer ikke sosial uavhengighet eller garantert objektivitet."
+    },
+    {
+      "id": "soc122-q02",
+      "prompt": "Sosialt forankret delperspektiv (Mannheim) – Relasjonell perspektivsyntese (Mannheim): Hvilket begrep gjelder forsøket på å integrere innsikter fra flere sosialt forankrede synsvinkler?",
+      "options": [
+        "Sosialt forankret delperspektiv (Mannheim)",
+        "Relasjonell perspektivsyntese (Mannheim)",
+        "Partikulært ideologibegrep"
+      ],
+      "correct_index": 1,
+      "explanation": "Relasjonell perspektivsyntese (Mannheim). Syntese garanterer ikke en endelig eller verdifri sannhet. Dette er redaksjonelle arbeidsbetegnelser."
+    },
+    {
+      "id": "soc122-q03",
+      "prompt": "Tenkningens eksistensielle bundethet (Mannheim) – Tenkningens eksistensielle gruppetilknytning (Mannheim): Hvilket begrep fremhever forbindelsen mellom et tankesystem og en bestemt sosial gruppe?",
+      "options": [
+        "Tenkningens eksistensielle bundethet (Mannheim)",
+        "Relasjonell perspektivsyntese",
+        "Tenkningens eksistensielle gruppetilknytning (Mannheim)"
+      ],
+      "correct_index": 2,
+      "explanation": "Tenkningens eksistensielle gruppetilknytning (Mannheim). Skillet følger en faglig fortolkning av Seinsgebundenheit og Seinsverbundenheit; begrepene er nært forbundet."
+    },
+    {
+      "id": "soc122-q04",
+      "prompt": "Sedimentering av erfaring (Berger og Luckmann) – Tradisjonsoverføring (Berger og Luckmann): Hvilket begrep gjelder videreformidling av etablerte betydninger til nye deltakere?",
+      "options": [
+        "Tradisjonsoverføring (Berger og Luckmann)",
+        "Sedimentering av erfaring (Berger og Luckmann)",
+        "Resosialisering"
+      ],
+      "correct_index": 0,
+      "explanation": "Tradisjonsoverføring (Berger og Luckmann). Ikke alle individuelle erfaringer blir kollektiv tradisjon. Paret skiller mellom nært sammenhengende prosesser."
+    },
+    {
+      "id": "soc122-q05",
+      "prompt": "Samfunnet som objektiv virkelighet (Berger og Luckmann) – Samfunnet som subjektiv virkelighet (Berger og Luckmann): Hvilket begrep gjelder samfunnsordenen slik den tilegnes og erfares av individet?",
+      "options": [
+        "Samfunnet som objektiv virkelighet (Berger og Luckmann)",
+        "Samfunnet som subjektiv virkelighet (Berger og Luckmann)",
+        "Tradisjonsoverføring"
+      ],
+      "correct_index": 1,
+      "explanation": "Samfunnet som subjektiv virkelighet (Berger og Luckmann). Objektiv betyr ikke naturgitt eller uforanderlig, og subjektiv betyr ikke vilkårlig."
+    },
+    {
+      "id": "soc122-q06",
+      "prompt": "Vedlikehold av subjektiv virkelighet (Berger og Luckmann) – Transformasjon av subjektiv virkelighet (Berger og Luckmann): Hvilket begrep gjelder prosesser som endrer individets etablerte virkelighetsforståelse?",
+      "options": [
+        "Vedlikehold av subjektiv virkelighet (Berger og Luckmann)",
+        "Objektivering",
+        "Transformasjon av subjektiv virkelighet (Berger og Luckmann)"
+      ],
+      "correct_index": 2,
+      "explanation": "Transformasjon av subjektiv virkelighet (Berger og Luckmann). Endring kan være gradvis eller omfattende; de to prosessene kan foregå parallelt."
+    },
+    {
+      "id": "soc122-q07",
+      "prompt": "Sosialt formet identitet (Berger og Luckmann) – Kroppslig organisme (Berger og Luckmann): Hvilket begrep gjelder den sosialt formede forståelsen av hvem man er?",
+      "options": [
+        "Sosialt formet identitet (Berger og Luckmann)",
+        "Kroppslig organisme (Berger og Luckmann)",
+        "Symbolsk univers"
+      ],
+      "correct_index": 0,
+      "explanation": "Sosialt formet identitet (Berger og Luckmann). Dette er en redaksjonell sammenstilling av verkets drøfting av organisme og identitet, ikke en motsetning mellom kropp og samfunn."
+    },
+    {
+      "id": "soc122-q08",
+      "prompt": "Ekspert (Schütz) – Velinformert borger (Schütz): Hvilken idealtype søker begrunnede oppfatninger uten å måtte være fagspesialist?",
+      "options": [
+        "Ekspert (Schütz)",
+        "Velinformert borger (Schütz)",
+        "Kulturell fremmed"
+      ],
+      "correct_index": 1,
+      "explanation": "Velinformert borger (Schütz). Dette er idealtyper, ikke faste personkategorier."
+    },
+    {
+      "id": "soc122-q09",
+      "prompt": "Ekspert (Schütz) – Hverdagsaktør (Schütz): Hvilken idealtype benytter først og fremst praktiske fremgangsmåter uten inngående spesialkunnskap?",
+      "options": [
+        "Ekspert (Schütz)",
+        "Velinformert borger",
+        "Hverdagsaktør (Schütz)"
+      ],
+      "correct_index": 2,
+      "explanation": "Hverdagsaktør (Schütz). Hverdagsaktør er en arbeidsoversettelse av idealtypen man on the street; samme person kan fylle begge roller i ulike felt."
+    },
+    {
+      "id": "soc122-q10",
+      "prompt": "Velinformert borger (Schütz) – Hverdagsaktør (Schütz): Hvilken idealtype forsøker aktivt å skaffe begrunnede oppfatninger om forhold utenfor sine daglige rutiner?",
+      "options": [
+        "Velinformert borger (Schütz)",
+        "Hverdagsaktør (Schütz)",
+        "Ekspert"
+      ],
+      "correct_index": 0,
+      "explanation": "Velinformert borger (Schütz). Skillet er analytisk og betegner ikke menneskers verdi eller generelle intelligens."
+    },
+    {
+      "id": "soc122-q11",
+      "prompt": "Kulturell fremmed (Schütz) – Hjemvendt (Schütz): Hvilken idealtype møter et tidligere kjent miljø etter et lengre fravær?",
+      "options": [
+        "Kulturell fremmed (Schütz)",
+        "Hjemvendt (Schütz)",
+        "Velinformert borger"
+      ],
+      "correct_index": 1,
+      "explanation": "Hjemvendt (Schütz). Begge kan oppleve fremmedhet, men utgangspunktet for forventningene er forskjellig."
+    },
+    {
+      "id": "soc122-q12",
+      "prompt": "Vant tenkning (Schütz) – Fortolkningskrise i nytt miljø (Schütz): Hvilket begrep gjelder situasjonen der vante tolkningsmønstre ikke gir tilstrekkelig orientering?",
+      "options": [
+        "Vant tenkning (Schütz)",
+        "Sedimentering av erfaring",
+        "Fortolkningskrise i nytt miljø (Schütz)"
+      ],
+      "correct_index": 2,
+      "explanation": "Fortolkningskrise i nytt miljø (Schütz). Fortolkningskrise er en redaksjonell betegnelse på et problem i Schütz' fremmedanalyse; etablerte mønstre kan også justeres gradvis."
+    },
+    {
+      "id": "soc123-q01",
+      "prompt": "Direkte gruppeinformasjon – Dikotomisk motsetningsslutning (Kramer mfl.): Hvilket begrep beskriver at en annen gruppe tilskrives den motsatte egenskapen uten direkte informasjon om den?",
+      "options": [
+        "Dikotomisk motsetningsslutning (Kramer mfl.)",
+        "Direkte gruppeinformasjon",
+        "Gjensidig typifisering"
+      ],
+      "correct_index": 0,
+      "explanation": "Dikotomisk motsetningsslutning (Kramer mfl.). Slutningen er ikke logisk gyldig ut fra den første opplysningen alene. Studien med 607 deltakere over tre delstudier undersøkte nye grupper under eksperimentelle vilkår; den etablerer ikke en universell lov om alle grupper."
+    },
+    {
+      "id": "soc123-q02",
+      "prompt": "Oppfattet gruppeseparasjon (Kramer mfl.) – Konflikt mellom grupper: Hvilket begrep gjelder at to grupper oppfattes som atskilte uten at de nødvendigvis er i konflikt?",
+      "options": [
+        "Konflikt mellom grupper",
+        "Oppfattet gruppeseparasjon (Kramer mfl.)",
+        "Affektiv polarisering"
+      ],
+      "correct_index": 1,
+      "explanation": "Oppfattet gruppeseparasjon (Kramer mfl.). Skillet er en redaksjonell sammenstilling av studiens eksperimentelle betingelser, ikke en påstand om at alle atskilte grupper blir stereotypisert."
+    },
+    {
+      "id": "soc123-q03",
+      "prompt": "Komparativ tilpasning (selvkategorisering) – Normativ tilpasning (selvkategorisering): Hvilket begrep gjelder samsvar mellom observerte forskjeller og en kategoris forventede sosiale betydning?",
+      "options": [
+        "Komparativ tilpasning (selvkategorisering)",
+        "Symbolsk grense",
+        "Normativ tilpasning (selvkategorisering)"
+      ],
+      "correct_index": 2,
+      "explanation": "Normativ tilpasning (selvkategorisering). Dette er to aspekter av kategoritilpasning, ikke gjensidig utelukkende prosesser. Begge avhenger av sammenligningskonteksten."
+    },
+    {
+      "id": "soc123-q04",
+      "prompt": "Oppfattet naturgitthet (Haslam mfl.) – Essensialistisk entitativitet (Haslam mfl.): Hvilket begrep betegner antakelsen om at medlemmene danner en sammenhengende enhet med en felles underliggende kjerne?",
+      "options": [
+        "Essensialistisk entitativitet (Haslam mfl.)",
+        "Oppfattet naturgitthet (Haslam mfl.)",
+        "Komparativ tilpasning"
+      ],
+      "correct_index": 0,
+      "explanation": "Essensialistisk entitativitet (Haslam mfl.). Dette er to empirisk atskilte dimensjoner i studien fra 2000, ikke egenskaper forskerne hevder at gruppene faktisk har."
+    },
+    {
+      "id": "soc123-q05",
+      "prompt": "Målt avstand mellom gruppers standpunkter – Opplevd avstand mellom gruppers standpunkter: Hvilket begrep gjelder forskjellen slik observatørene forestiller seg den?",
+      "options": [
+        "Målt avstand mellom gruppers standpunkter",
+        "Opplevd avstand mellom gruppers standpunkter",
+        "Gruppepolarisering"
+      ],
+      "correct_index": 1,
+      "explanation": "Opplevd avstand mellom gruppers standpunkter. Oppfatninger kan overdrive, undervurdere eller treffe den målte forskjellen. Målingen må angi hvilke standpunkter og grupper som sammenlignes; dette er ikke det samme som affektiv polarisering."
+    },
+    {
+      "id": "soc123-q06",
+      "prompt": "Felles overordnet gruppeidentitet (Gaertner mfl.) – Dobbel gruppeidentitet (Gaertner mfl.): Hvilket begrep gjelder at både den opprinnelige undergruppen og det overordnede fellesskapet er fremtredende?",
+      "options": [
+        "Felles overordnet gruppeidentitet (Gaertner mfl.)",
+        "Utgruppehomogenitet",
+        "Dobbel gruppeidentitet (Gaertner mfl.)"
+      ],
+      "correct_index": 2,
+      "explanation": "Dobbel gruppeidentitet (Gaertner mfl.). Dobbel identitet inkluderer også en felles identitet. Dette er alternative vektlegginger, ikke et uttømmende enten–eller; effektene på relasjoner avhenger av kontekst."
+    },
+    {
+      "id": "phase125-q01",
+      "prompt": "En logisk sammenhengende modell overser hvordan aktørene selv forstår handlingen. Hvilket metodologisk krav er særlig relevant?",
+      "options": [
+        "Adekvansepostulatet",
+        "Kravet om rent numeriske data",
+        "Kravet om logisk konsistens alene"
+      ],
+      "correct_index": 0,
+      "explanation": "Adekvansepostulatet knytter forskerens modell til aktørenes meningsverden."
+    },
+    {
+      "id": "phase125-q02",
+      "prompt": "En virksomhet når måltallet ved å endre registreringen, uten å forbedre tjenesten. Hvilket problem illustrerer dette?",
+      "options": [
+        "At målingen automatisk er mer presis",
+        "At styringsmålet kan forvrenge måleindikatoren",
+        "At alle indikatorer er verdiløse"
+      ],
+      "correct_index": 1,
+      "explanation": "Når et mål påvirker rapporteringsatferden, kan indikatoren bli mindre egnet til å beskrive tjenesten."
+    }
+  ],
+  "semantic_overlay": {
+    "groups": [
+      {
+        "canonical_id": "conflict:tempo_vs_kvalitet",
+        "member_ids": [
+          "conflict:tempo_vs_kvalitet",
+          "meta:kvalitet_vs_tempo"
+        ],
+        "kind": "shared_axis_distinct_provenance"
+      },
+      {
+        "canonical_id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+        "member_ids": [
+          "general:foersteordens_andreordens_konstruksjoner_schutz",
+          "general:forsteordens_andreordens_konstruksjon"
+        ],
+        "kind": "canonical_alias"
+      }
+    ],
+    "related": [
+      {
+        "from": "general:vanedannelse_typifisering",
+        "to": "general:berger_luckmann_vanedannelse_typifisering",
+        "relation": "related_distinct_scope"
+      }
+    ],
+    "policy": "Original records and IDs remain addressable; canonical groups count once only in provisional axis count. Runtime/UI not yet changed."
+  },
+  "counts": {
+    "article_records": 1514,
+    "questions": 1379,
+    "provisional_axes": 1512,
+    "exact_normalized_pair_duplicates": 1,
+    "answer_distribution": [
+      460,
+      460,
+      459
+    ]
+  },
+  "checks": {
+    "unique_article_ids": true,
+    "unique_quiz_ids": true,
+    "unique_prompts": true,
+    "source_articles_preserved": true,
+    "source_questions_preserved": true,
+    "valid_new_quiz": true,
+    "all_group_targets_exist": true,
+    "valid_related_targets": true,
+    "source_counts": true
+  },
+  "limitations": [
+    "Candidate only. Historical V17 pointer stays active. Individual source and semantic review remains, including Mannheim, Massey and triadic frameworks.",
+    "Two new articles are editorial drafts, source passages checked; archive citations retained at original evidence levels."
+  ]
+}
