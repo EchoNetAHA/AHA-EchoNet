@@ -1,0 +1,3 @@
+# V62 – revisjonsjournal til forskningskø
+
+Journalførte, uavhengig vurderte motbevis kan nå danne eksplisitt utvalgte oppgaver i eksisterende forskningskø. Historisk journalpost gjenvalideres mot full aktuell originalbasert vurdering og kunnskapsversjoner; oppgaver bindes til nøyaktig hypotetisk revisjonsversjon. Spørsmål og produkter velges eksplisitt; oppgavene forblir uassessert inntil ressursvurdering. Dette er en planleggingsprojeksjon, ikke faktisk kanonisk revisjon, automatisk køinnskriving eller vitenskapelig godkjenning. Syntetisk test dekker omstridt påstand, utdatert avledning, deterministisk digest, avvisning av utdatert versjon og endret journalgrunnlag. Null kilde- og modellkall. Privat driftsmiljø gjenstår.

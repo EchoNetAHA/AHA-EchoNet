@@ -820,6 +820,44 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await previewNavigatedKnowledgeImpact({...impact,decision:{...decisionImpact,reviewerRef:scientific.reviewerRef}})).status,"blocked");
  assert.equal((await previewNavigatedKnowledgeImpact({...impact,expectedScientificReviewDigest:"0".repeat(64)})).status,"blocked");
  assert.equal((await previewNavigatedKnowledgeImpact({...impact,binding:{...impact.binding,version:"missing"}})).status,"blocked");
+ const journalImpact={...impact,decision:decisionImpact};
+ const journalPlan=await previewImpactJournal({impact:journalImpact,editorialApproval:true});assert.equal(journalPlan.status,"awaiting_local_journal_commit");
+ const journalFile=join(dir,"impact-journal.sqlite");
+ const jc={filename:journalFile,readCurrent:async()=>journalImpact,approvalDigest:journalPlan.approvalDigest,localCommitApproved:true};
+ assert.equal((await commitImpactJournal({...jc,localCommitApproved:false})).status,"blocked");
+ let reads=0;assert.equal((await commitImpactJournal({...jc,readCurrent:async()=>++reads===1?journalImpact:{...journalImpact,subscriptions:[]}})).status,"blocked");
+ const stored=await commitImpactJournal(jc);assert.equal(stored.status,"journaled");assert.equal(stored.affectedClaims,2);assert.equal(stored.pendingNotices,2);assert.equal(stored.canonicalWrite,false);
+ assert.equal((await commitImpactJournal(jc)).status,"already_journaled");
+ const jr={filename:journalFile,recordDigest:stored.recordDigest,localReadApproved:true};
+ const reopened=readImpactJournal(jr);assert.equal(reopened.status,"historical_impact_record");assert.equal(reopened.noticeDelivery,"not-delivered");assert.equal(reopened.record.reopened.length,2);
+ assert.equal(readImpactJournal({...jr,recordDigest:"0".repeat(64)}).status,"blocked");
+ const selection=[{claim:"nav-claim",version:"nav-v2",question:"Revurder den omstridte påstanden.",products:["AHA"]},{claim:"nav-derived",version:"nav-derived-v1",question:"Revurder den avhengige konklusjonen.",products:["AHA"]}];
+ const queueArgs={filename:journalFile,recordDigest:stored.recordDigest,impact:journalImpact,selections:selection,asOf:"2026-12-17",editorialApproval:true};
+ const qp=await previewImpactResearchQueue(queueArgs);assert.equal(qp.status,"awaiting_resource_assessment");assert.equal(qp.queue.unassessed.length,2);assert.equal(qp.queue.assessed.length,0);assert.equal(qp.canonicalWrite,false);assert.equal(qp.verifiedObservations,0);
+ assert.equal(qp.bindings.find(x=>x.knowledgeClaim==="nav-derived").reason,"stale");
+ assert.equal((await previewImpactResearchQueue(queueArgs)).approvalDigest,qp.approvalDigest);
+ assert.equal((await previewImpactResearchQueue({...queueArgs,selections:[{...selection[0],version:"nav-v1"}]})).status,"blocked");
+ assert.equal((await previewImpactResearchQueue({...queueArgs,impact:{...journalImpact,subscriptions:[]}})).status,"blocked");
+ assert.equal((await previewImpactResearchQueue({...queueArgs,editorialApproval:false})).status,"blocked");
+ const high=qp.bindings.find(x=>x.knowledgeClaim==="nav-claim").gapId,low=qp.bindings.find(x=>x.knowledgeClaim==="nav-derived").gapId;
+ const res={cost:0,time:2,effort:1};
+ const estimates=[high,low].map((gapId,i)=>({gapId,queueDigest:qp.approvalDigest,consequence:i===0?4:2,knowledgeValue:3,sourceReadiness:2,resources:res,evidenceRef:"synthetic-resource-estimate",reviewerRef:"synthetic-resource-review"}));
+ const options=[high,low].map((gapId,i)=>({id:"option-"+i,covers:[{gapId,queueDigest:qp.approvalDigest}],resources:res,evidenceRef:"synthetic-investigation",reviewerRef:"synthetic-planner"}));
+ const planArgs={context:queueArgs,queueDigest:qp.approvalDigest,assessments:estimates,investigations:options,budgets:{cost:0,time:2,effort:1},units:{cost:"NOK",time:"minutes",effort:"units"},editorialApproval:true};
+ const portfolio=await planImpactResearchPortfolio(planArgs);assert.equal(portfolio.status,"awaiting_execution_review");assert.deepEqual(portfolio.portfolio.plan.coveredGapIds,[high]);assert.equal(portfolio.verifiedObservations,0);
+ assert.equal((await planImpactResearchPortfolio(planArgs)).approvalDigest,portfolio.approvalDigest);
+ const selected=portfolio.portfolio.plan.selected[0];
+ const active=await planImpactResearchPortfolio({...planArgs,events:[{id:"start-impact",runId:"impact-run",action:"start",reviewRef:"synthetic-execution-review",option:selected}],previousSelectedIds:[selected.id]});
+ assert.equal(active.status,"awaiting_execution_review");assert.deepEqual(active.portfolio.deferredGapIds,[high]);assert.equal(active.portfolio.plan.selected.length,0);assert.equal(active.portfolio.ledger.reserved.time,2);
+ assert.equal((await planImpactResearchPortfolio({...planArgs,assessments:[{...estimates[0],queueDigest:"0".repeat(64)}]})).status,"blocked");
+ assert.equal((await planImpactResearchPortfolio({...planArgs,context:{...queueArgs,asOf:"2026-12-18"}})).status,"blocked");
+ assert.equal((await planImpactResearchPortfolio({...planArgs,budgets:{cost:-1,time:2,effort:1}})).status,"blocked");
+
+
+ const journalDb=new DatabaseSync(journalFile);try{journalDb.exec("UPDATE aha_impact_journal_v1 SET body='{}'");}finally{journalDb.close();}
+ assert.equal(readImpactJournal(jr).status,"blocked");
+ assert.equal(events.length,2);
+
 
 
  assert.equal(searchNorwegianResearch({...search,archiveBindings:[{...binding,recordDigest:"0".repeat(64)}]}).status,"blocked");
@@ -834,3 +872,7 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
 import {registerNorwegianReview,searchNorwegianResearch} from "../server/ahaResearchNorwegianLibrary.js";
 
 import {previewNorwegianEvidence,reviewNavigatedEvidence,previewNavigatedKnowledgeImpact} from "../server/ahaResearchNorwegianEvidence.js";
+
+import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../server/ahaResearchImpactJournal.js";
+
+import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
