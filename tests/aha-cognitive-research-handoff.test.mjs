@@ -839,6 +839,20 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await previewImpactResearchQueue({...queueArgs,selections:[{...selection[0],version:"nav-v1"}]})).status,"blocked");
  assert.equal((await previewImpactResearchQueue({...queueArgs,impact:{...journalImpact,subscriptions:[]}})).status,"blocked");
  assert.equal((await previewImpactResearchQueue({...queueArgs,editorialApproval:false})).status,"blocked");
+ const high=qp.bindings.find(x=>x.knowledgeClaim==="nav-claim").gapId,low=qp.bindings.find(x=>x.knowledgeClaim==="nav-derived").gapId;
+ const res={cost:0,time:2,effort:1};
+ const estimates=[high,low].map((gapId,i)=>({gapId,queueDigest:qp.approvalDigest,consequence:i===0?4:2,knowledgeValue:3,sourceReadiness:2,resources:res,evidenceRef:"synthetic-resource-estimate",reviewerRef:"synthetic-resource-review"}));
+ const options=[high,low].map((gapId,i)=>({id:"option-"+i,covers:[{gapId,queueDigest:qp.approvalDigest}],resources:res,evidenceRef:"synthetic-investigation",reviewerRef:"synthetic-planner"}));
+ const planArgs={context:queueArgs,queueDigest:qp.approvalDigest,assessments:estimates,investigations:options,budgets:{cost:0,time:2,effort:1},units:{cost:"NOK",time:"minutes",effort:"units"},editorialApproval:true};
+ const portfolio=await planImpactResearchPortfolio(planArgs);assert.equal(portfolio.status,"awaiting_execution_review");assert.deepEqual(portfolio.portfolio.plan.coveredGapIds,[high]);assert.equal(portfolio.verifiedObservations,0);
+ assert.equal((await planImpactResearchPortfolio(planArgs)).approvalDigest,portfolio.approvalDigest);
+ const selected=portfolio.portfolio.plan.selected[0];
+ const active=await planImpactResearchPortfolio({...planArgs,events:[{id:"start-impact",runId:"impact-run",action:"start",reviewRef:"synthetic-execution-review",option:selected}],previousSelectedIds:[selected.id]});
+ assert.equal(active.status,"awaiting_execution_review");assert.deepEqual(active.portfolio.deferredGapIds,[high]);assert.equal(active.portfolio.plan.selected.length,0);assert.equal(active.portfolio.ledger.reserved.time,2);
+ assert.equal((await planImpactResearchPortfolio({...planArgs,assessments:[{...estimates[0],queueDigest:"0".repeat(64)}]})).status,"blocked");
+ assert.equal((await planImpactResearchPortfolio({...planArgs,context:{...queueArgs,asOf:"2026-12-18"}})).status,"blocked");
+ assert.equal((await planImpactResearchPortfolio({...planArgs,budgets:{cost:-1,time:2,effort:1}})).status,"blocked");
+
 
  const journalDb=new DatabaseSync(journalFile);try{journalDb.exec("UPDATE aha_impact_journal_v1 SET body='{}'");}finally{journalDb.close();}
  assert.equal(readImpactJournal(jr).status,"blocked");
@@ -861,4 +875,4 @@ import {previewNorwegianEvidence,reviewNavigatedEvidence,previewNavigatedKnowled
 
 import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../server/ahaResearchImpactJournal.js";
 
-import {previewImpactResearchQueue} from "../server/ahaResearchImpactQueue.js";
+import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
