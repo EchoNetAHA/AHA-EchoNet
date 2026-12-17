@@ -831,6 +831,15 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  const jr={filename:journalFile,recordDigest:stored.recordDigest,localReadApproved:true};
  const reopened=readImpactJournal(jr);assert.equal(reopened.status,"historical_impact_record");assert.equal(reopened.noticeDelivery,"not-delivered");assert.equal(reopened.record.reopened.length,2);
  assert.equal(readImpactJournal({...jr,recordDigest:"0".repeat(64)}).status,"blocked");
+ const selection=[{claim:"nav-claim",version:"nav-v2",question:"Revurder den omstridte påstanden.",products:["AHA"]},{claim:"nav-derived",version:"nav-derived-v1",question:"Revurder den avhengige konklusjonen.",products:["AHA"]}];
+ const queueArgs={filename:journalFile,recordDigest:stored.recordDigest,impact:journalImpact,selections:selection,asOf:"2026-12-17",editorialApproval:true};
+ const qp=await previewImpactResearchQueue(queueArgs);assert.equal(qp.status,"awaiting_resource_assessment");assert.equal(qp.queue.unassessed.length,2);assert.equal(qp.queue.assessed.length,0);assert.equal(qp.canonicalWrite,false);assert.equal(qp.verifiedObservations,0);
+ assert.equal(qp.bindings.find(x=>x.knowledgeClaim==="nav-derived").reason,"stale");
+ assert.equal((await previewImpactResearchQueue(queueArgs)).approvalDigest,qp.approvalDigest);
+ assert.equal((await previewImpactResearchQueue({...queueArgs,selections:[{...selection[0],version:"nav-v1"}]})).status,"blocked");
+ assert.equal((await previewImpactResearchQueue({...queueArgs,impact:{...journalImpact,subscriptions:[]}})).status,"blocked");
+ assert.equal((await previewImpactResearchQueue({...queueArgs,editorialApproval:false})).status,"blocked");
+
  const journalDb=new DatabaseSync(journalFile);try{journalDb.exec("UPDATE aha_impact_journal_v1 SET body='{}'");}finally{journalDb.close();}
  assert.equal(readImpactJournal(jr).status,"blocked");
  assert.equal(events.length,2);
@@ -851,3 +860,5 @@ import {registerNorwegianReview,searchNorwegianResearch} from "../server/ahaRese
 import {previewNorwegianEvidence,reviewNavigatedEvidence,previewNavigatedKnowledgeImpact} from "../server/ahaResearchNorwegianEvidence.js";
 
 import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../server/ahaResearchImpactJournal.js";
+
+import {previewImpactResearchQueue} from "../server/ahaResearchImpactQueue.js";
