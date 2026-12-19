@@ -5,8 +5,8 @@
   "lifecycle_stage": "imported_review_candidate",
   "status": "generated_package_review_candidate",
   "source_repo": "Paradispartiet/History-Go",
-  "source_ref": "0e693a0c489580288446c00deb6a076b12c14eb5",
-  "release_sha256": "27f59728ea7099dfaacadb9cdafad4c62103dd563d6bb2e0d0ac6ebf81aed7fb",
+  "source_ref": "e2fc382aeaf7eb0cdea26854db74acfc4f0ececa",
+  "release_sha256": "26a8b07d437937201219b112ab70485369ab07190755d19d71d402d5eb262ec8",
   "subject_id": "teknologi",
   "title": "Teknologi",
   "kind": "specialization",
@@ -19,9 +19,9 @@
   "required_package_file_count": 4,
   "optional_package_file_count": 7,
   "referenced_file_count": 11,
-  "package_content_sha256": "54aa74b714f744facf386e853fb55c3b6e7fbd12ffaac3d9ea17b0984e4affd5",
+  "package_content_sha256": "12f2eef28621e9667df4a1f2198a1d24bf80d158fb0e165bb0405c23a862fa17",
   "structure_sha256": "22dfbbe4ea926079ff5506593f43e3c5b7e8746f4603df845123da0e6e6272c5",
-  "content_sha256": "54aa74b714f744facf386e853fb55c3b6e7fbd12ffaac3d9ea17b0984e4affd5",
+  "content_sha256": "12f2eef28621e9667df4a1f2198a1d24bf80d158fb0e165bb0405c23a862fa17",
   "package_files": [
     {
       "path": "data/fag/teknologi/emner_teknologi_canonical_v3.json",
@@ -93,7 +93,7 @@
         "quizStandard"
       ],
       "exists": true,
-      "content_sha256": "742977a12b8d1dd619474d2aad3a5a3dc9aae857de1fa598529b6f1e58334264"
+      "content_sha256": "f0d2d73dd0e6a5055be9aa6bef3dfc9df53316034e3c4f742ab63d8945d159a7"
     },
     {
       "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",

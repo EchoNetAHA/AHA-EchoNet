@@ -5,8 +5,8 @@
   "lifecycle_stage": "imported_review_candidate",
   "status": "generated_package_review_candidate",
   "source_repo": "Paradispartiet/History-Go",
-  "source_ref": "0e693a0c489580288446c00deb6a076b12c14eb5",
-  "release_sha256": "27f59728ea7099dfaacadb9cdafad4c62103dd563d6bb2e0d0ac6ebf81aed7fb",
+  "source_ref": "e2fc382aeaf7eb0cdea26854db74acfc4f0ececa",
+  "release_sha256": "26a8b07d437937201219b112ab70485369ab07190755d19d71d402d5eb262ec8",
   "subject_id": "religion",
   "title": "Religion",
   "kind": "subject",
@@ -19,9 +19,9 @@
   "required_package_file_count": 4,
   "optional_package_file_count": 3,
   "referenced_file_count": 7,
-  "package_content_sha256": "7911db77427f9b9431477fe6dba11420fcc390748e032ed5e16126efa5f97dd1",
+  "package_content_sha256": "f3abbd7efc9ee2dc830e63a27212cda474924ec2b78769f81e9ca8d3cabedec3",
   "structure_sha256": "b0d15d6d852934f96b8703a62499287f09e96eb83b20fc32cad3e0f52e5b899b",
-  "content_sha256": "7911db77427f9b9431477fe6dba11420fcc390748e032ed5e16126efa5f97dd1",
+  "content_sha256": "f3abbd7efc9ee2dc830e63a27212cda474924ec2b78769f81e9ca8d3cabedec3",
   "package_files": [
     {
       "path": "data/fag/religion/emner_religion_canonical_v1.json",
@@ -75,7 +75,7 @@
         "quizStandard"
       ],
       "exists": true,
-      "content_sha256": "742977a12b8d1dd619474d2aad3a5a3dc9aae857de1fa598529b6f1e58334264"
+      "content_sha256": "f0d2d73dd0e6a5055be9aa6bef3dfc9df53316034e3c4f742ab63d8945d159a7"
     },
     {
       "path": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json",
