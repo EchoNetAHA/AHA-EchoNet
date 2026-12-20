@@ -37,3 +37,9 @@ De 65 nye etterkontrollene dekker alle 64 tidligere søkeutdragsposter og den ti
 Den avgrensede tekst- og fasitkontrollen av alle 80 tillegg er registrert. Neste steg er samlet redaksjonell vurdering av den eksakte nye kandidatblobben, inkludert de åtte sammendragskontrollene og de øvrige kildebegrensningene; ingen blanket godkjenning av fullverk eller fullstendig faglig dekning. Den foreløpige semantiske grupperingen fra 125D er bevart som redaksjonelt grunnlag, ikke aktivert eller presentert som endelig antall akser.
 
 Aktivering krever ny eksplisitt redaksjonell godkjenning av eksakt kandidat med dokumenterte begrensninger, alle fem CI-kontroller, sikker integrering og separat offentlig SHA256-verifisering. #1439 beholdes åpen og uendret inntil dens arbeid er fullstendig avstemt.
+
+## Aktiveringsbeslutning 20.12.2026
+
+Ovenstående er den historiske gjennomgangen av den inaktive kandidaten. Brukeren svarte «Fortsett» direkte på spørsmålet om aktivering og publisering av den eksakte V19-kandidaten med dokumenterte kildebegrensninger. Beslutningen og eksakte låser er registrert i `knowledge/dikotomiatlas/updates/2026-12-20-v19/UPDATE_MANIFEST.json`.
+
+Den testede kandidatens bytes er uendret og gjenbrukes i den versjonerte aktive filen. [Supplerende kilde- og CI-kontroll](https://github.com/EchoNetAHA/AHA-EchoNet/pull/1655#issuecomment-7893698467) er bevart separat. Ingen ny faglig endring, semantisk overlay-aktivering eller sletting. Full ny CI, sikker integrering og produksjonsverifisering kreves før publisering er bekreftet.

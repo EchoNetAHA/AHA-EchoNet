@@ -88,9 +88,26 @@ for(const mutate of [
  const bad=JSON.parse(JSON.stringify(m));mutate(bad);assert.throws(()=>applyReviews(base,pulse,bad));
 }
 const runtime=fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8");
-assert.ok(runtime.includes('new URL("../'+m.base.path+'",import.meta.url)'));
-assert.ok(!runtime.includes(m.candidate.path),"candidate must remain inactive");
-// Existing V18 activation gate independently verifies the pinned V17 original and editorial patch.
+const release=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-20-v19/UPDATE_MANIFEST.json","utf8"));
+assert.equal(release.revision,"V19");
+assert.equal(release.status,"editorial_approved_for_activation");
+assert.equal(release.editorial_approval.approved,true);
+assert.equal(release.editorial_approval.candidate_blob,m.candidate.blob);
+assert.equal(release.editorial_approval.candidate_sha256,m.candidate.sha256);
+assert.equal(release.editorial_approval.review_blob,release.review.blob);
+assert.deepEqual(release.candidate,m.candidate);
+assert.deepEqual(release.baseline,m.base);
+assert.deepEqual(release.protected,m.protected);
+readPinned(release.review);
+assert.equal(release.active.blob,m.candidate.blob);
+assert.equal(release.active.sha256,m.candidate.sha256);
+assert.deepEqual(readPinned(release.active),candidateBytes);
+assert.deepEqual([release.counts.articles,release.counts.questions],[c.combined_articles,c.combined_questions]);
+assert.deepEqual(release.counts.answer_positions,c.answer_positions);
+assert.ok(runtime.includes('new URL("../'+release.active.path+'",import.meta.url)'));
+assert.ok(!runtime.includes(m.base.path),"V18 must remain preserved but inactive");
+assert.ok(!runtime.includes(m.candidate.path),"Historical candidate path is not the runtime target");
+// Historical V18 verification independently preserves the pinned V17 original and editorial patch.
 const v18=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-16-v18/UPDATE_MANIFEST.json","utf8"));
 assert.deepEqual(m.protected,[v18.baseline,v18.patch,v18.candidate]);
-console.log("V19 draft: 1514 records, 1379 quiz questions, 80 passage reviews (15 + 65), 0 excerpt-only, 8 include published abstracts; V18 stays active.");
+console.log("V19 activation: exact candidate and review pinned, 1514 records, 1379 quiz questions, 80 passage reviews, V18 preserved; deployment remains a separate gate.");

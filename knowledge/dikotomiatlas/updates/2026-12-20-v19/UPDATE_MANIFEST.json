@@ -1,0 +1,75 @@
+{
+  "schema": "aha_atlas_editorial_activation_v1",
+  "revision": "V19",
+  "status": "editorial_approved_for_activation",
+  "baseline": {
+    "commit": "d241d151bbf23a9e41ed5c7296da0f8c6ea854a8",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+  },
+  "protected": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+    },
+    {
+      "path": "docs/atlas-v17-editorial-candidate-patch.json",
+      "blob": "e4f3d495e5076840ea832aca6758a7cd205360f0"
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+    }
+  ],
+  "review": {
+    "path": "knowledge/dikotomiatlas/aha-production/v19-reconciliation-review.json",
+    "blob": "5dca6c314fef3cbf6ed7238857576d7bfdc2f88a",
+    "pr": 1655,
+    "review_head": "10925becbb2ac07aecee4dff89a256777b3a29f9"
+  },
+  "candidate": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v19-candidate/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d",
+    "sha256": "a323c1af4a885b68f4267cbed9aa3d0985c550dd77788952acaed4fe57fd0299"
+  },
+  "active": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d",
+    "sha256": "a323c1af4a885b68f4267cbed9aa3d0985c550dd77788952acaed4fe57fd0299"
+  },
+  "counts": {
+    "articles": 1514,
+    "questions": 1379,
+    "added_articles": 80,
+    "added_questions": 80,
+    "provisional_axes": 1512,
+    "answer_positions": [
+      460,
+      460,
+      459
+    ]
+  },
+  "editorial_approval": {
+    "approved": true,
+    "date": "2026-12-20",
+    "user_statement": "Fortsett",
+    "context": "Direct reply to: Godkjenner du aktivering og publisering av V19-kandidat 68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d med de dokumenterte kildebegrensningene?",
+    "scope": "Proceed with activation and publication of the exact reviewed V19 candidate, with documented limitations; no new editorial changes.",
+    "candidate_blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d",
+    "candidate_sha256": "a323c1af4a885b68f4267cbed9aa3d0985c550dd77788952acaed4fe57fd0299",
+    "review_blob": "5dca6c314fef3cbf6ed7238857576d7bfdc2f88a"
+  },
+  "supplemental_review": {
+    "date": "2026-12-20",
+    "url": "https://github.com/EchoNetAHA/AHA-EchoNet/pull/1655#issuecomment-7893698467",
+    "scope": "Supplementary body-text support for the seven previously abstract-only entries; separately recorded, candidate bytes unchanged. Two original Kramer body-text checks and five later scholarly treatments; not blanket full-text verification."
+  },
+  "limitations": [
+    "All 80 V19 additions now have specific passage and corresponding concept/quiz-answer review, not full verification of original works or all claims.",
+    "The 17 December round adds 65 reviews (64 former search-excerpt-only entries and one previously reviewed indicator entry). Eight entries use a directly retrieved published abstract, including one with supplementary secondary body text; others include directly read body passages, chapter previews or secondary scholarly interpretations. These are not equivalent to full-text primary-source verification.",
+    "The historical phase 125D semantic overlay is provisional, not activated; do not claim 1512 definitive axes.",
+    "Original source archives and historical evidence records remain byte-identical; no new History Go production or synchronization.",
+    "The review manifest records the historical inactive candidate and its original evidence status. Activation is requested here; public deployment is not yet verified.",
+    "Public release is conditional on all five required current-head CI workflows, conflict-free integration, expected-head squash merge, successful Pages deployment and independent SHA256 verification."
+  ]
+}
