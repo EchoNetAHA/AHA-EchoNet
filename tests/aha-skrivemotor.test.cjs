@@ -1,4 +1,4 @@
-const test=require("node:test"),assert=require("node:assert/strict"),api=require("../js/ahaSkrivemotor.js");
+const test=require("node:test"),assert=require("node:assert/strict"),api=(()=>{const fs=require("node:fs"),vm=require("node:vm"),mod={exports:{}};vm.runInThisContext("(function(module){\n"+fs.readFileSync(require.resolve("../js/ahaSkrivemotor.js"),"utf8")+"\n})",{filename:require.resolve("../js/ahaSkrivemotor.js")})(mod);return mod.exports;})();
 const methods=["M01","M02","M14","M15"];
 const base={phase:"draft",genre:"Feature",methods,brief:"En dokumentert observasjon",current:"Privat førtekst",editor:"Privat kommentar"};
 const c={genre:"Feature",methods,before:"Før",after:"Etter",feedback:"Presiserte observasjonen",rights:true,privacy:true,approved:true,origin:"ai_assisted"};
