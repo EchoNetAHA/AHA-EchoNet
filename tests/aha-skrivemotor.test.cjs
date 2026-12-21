@@ -63,3 +63,16 @@ test("library summary groups by genre origin and category",()=>{const s=api.lear
 test("maximum library size enforced",()=>assert.throws(()=>api.learningLibrary(Array(51).fill(learning()))));
 test("unknown imported fields do not survive normalization",()=>{const r=learning();r.hidden="private";r.candidate.hidden="private";const clean=api.learningLibrary([r]).records[0];assert.equal(clean.hidden,undefined);assert.equal(clean.candidate.hidden,undefined);});
 test("library does not become external prompt material",()=>{api.learningLibrary([learning()]);assert.doesNotMatch(api.prompt(api.request(base)),/Skill dokumentert observasjon fra tolkning/);});
+
+const labResponses=[api.labResponse("Modell 1","v1","En gave."),api.labResponse("Modell 2","v2","Betaling forventes.")];
+const allScores=Object.fromEntries(api.rubric("Feature").map(c=>[c.id,3]));
+test("lab freezes one exact prompt and rubric",()=>{const r=api.request(base),task=api.labTask(r);assert.equal(task.prompt,api.prompt(r));assert.equal(task.criteria.length,8);assert.equal(task.execution,"manual_only");});
+test("lab requires a real response and version",()=>{assert.throws(()=>api.labResponse("Modell","","Tekst"));assert.throws(()=>api.labResponse("Modell","v1"," "));});
+test("lab rejects duplicate models and invalid permutations",()=>{assert.throws(()=>api.labBlind([labResponses[0],labResponses[0]],[0,1]));assert.throws(()=>api.labBlind(labResponses,[1,1]));assert.throws(()=>api.labBlind(labResponses,[0,2]));});
+test("blind labels follow supplied order",()=>{const rows=api.labBlind(labResponses,[1,0]);assert.equal(rows[0].id,"A");assert.equal(rows[0].response.model,"Modell 2");});
+test("review requires all eight criteria and concrete note",()=>{assert.throws(()=>api.labReview({genre:4},"note"));assert.throws(()=>api.labReview({...allScores,genre:0},"note"));assert.throws(()=>api.labReview(allScores," "));});
+test("review score is a human assessment",()=>{const r=api.labReview({...allScores,genre:5},"Begrunnelse");assert.equal(r.mean,3.25);assert.equal(r.assessment,"human_subjective");});
+test("no reveal before all responses reviewed",()=>{assert.throws(()=>api.labResult(api.labTask(api.request(base)),api.labBlind(labResponses,[1,0]),{A:{scores:allScores,note:"Begrunnelse"}}));});
+test("result reveals identities without benchmark or training claim",()=>{const reviews=Object.fromEntries(["A","B"].map(id=>[id,{scores:allScores,note:"Begrunnelse"}]));const r=api.labResult(api.labTask(api.request(base)),api.labBlind(labResponses,[1,0]),reviews);assert.equal(r.rows[0].model,"Modell 2");assert.equal(r.rows[1].model,"Modell 1");assert.equal(r.independentBenchmark,false);assert.equal(r.factsVerified,false);assert.equal(r.trainingAuthorized,false);});
+test("lab excludes private material without explicit opt-in",()=>assert.doesNotMatch(api.labTask(api.request(base)).prompt,/Privat/));
+test("lab rejects fewer than two or more than six responses",()=>{assert.throws(()=>api.labBlind([labResponses[0]],[0]));assert.throws(()=>api.labBlind(Array(7).fill(labResponses[0]),[0,1,2,3,4,5,6]));});
