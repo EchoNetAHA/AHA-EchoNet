@@ -1,0 +1,262 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "urban-01",
+  "date": "2026-12-21",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "be36fad09ca7d0f69359e1fb83d8be69db57c526"
+  },
+  "counts": {
+    "reviewed": 8,
+    "priority1_total": 67,
+    "priority1_remaining": 59,
+    "primary_policy_documents": 2,
+    "quiz_items_modified": 0
+  },
+  "limitations": [
+    "Primary policy texts support planning concepts and policy goals, not empirical causal claims or general theory.",
+    "Eight separate bounded article reviews; not full academic approval.",
+    "No change to active V19, IDs, quiz or historical overlay."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:bevaring_vs_utvikling",
+      "poles": [
+        "Bevaring",
+        "Utvikling"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "contextual_planning_tradeoff",
+      "existing_meaning": "Vern av eksisterende kvaliteter kan stå i spenning til ønskede endringer.",
+      "existing_nuance": "Ombruk og tilpasset nybygg kan kombinere bevaring med utvikling.",
+      "assessment": "Vern og utvikling kan kombineres; konkrete verneverdier og inngrep må undersøkes.",
+      "constructed_counterexample": "En eldre industribygning ombrukes til bibliotek; tiltaket kan oppfylle begge hensyn.",
+      "source": {
+        "title": "UNESCO Recommendation on the Historic Urban Landscape (2011)",
+        "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
+        "kind": "primary_policy_recommendation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§§5, 11–12, 22",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Anbefalingen integrerer kulturmiljøvern og utviklingsmål i en samlet planlegging.",
+        "limitation": "Ikke empirisk bevis for at ethvert ombruk ivaretar verneverdier."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:historie_vs_fremtid",
+      "poles": [
+        "Historie",
+        "Framtid"
+      ],
+      "original_relation": "temporal_spenning",
+      "proposed_classification": "temporal_perspective_not_exclusive",
+      "existing_meaning": "Fortidens erfaringer og materielle spor kan settes opp mot framtidige behov og planer.",
+      "existing_nuance": "Historiske erfaringer kan forme nye løsninger uten at alt gammelt bevares.",
+      "assessment": "Historie er kunnskapsgrunnlag, framtid en tidshorisont; ikke gjensidig utelukkende kategorier.",
+      "constructed_counterexample": "En historisk gateplan brukes som grunnlag for nye gangforbindelser.",
+      "source": {
+        "title": "UNESCO Recommendation on the Historic Urban Landscape (2011)",
+        "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
+        "kind": "primary_policy_recommendation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§§11, 15",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Anbefalingen kobler fortidens arv til nåværende og framtidige generasjoners behov.",
+        "limitation": "Avgrenset til historiske bymiljøer, ikke en allmenn historieteori."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:tett_by_vs_gronnstruktur",
+      "poles": [
+        "Tett by",
+        "Grønnstruktur"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_land_use_tradeoff",
+      "existing_meaning": "Konsentrert bebyggelse kan konkurrere med areal til grønne forbindelser og natur.",
+      "existing_nuance": "Tetthet og sammenhengende grønnstruktur kan kombineres gjennom arealplanlegging.",
+      "assessment": "Arealbehov kan kollidere lokalt, men tetthet og grønnstruktur kan sameksistere.",
+      "constructed_counterexample": "Boliger bygges på en parkeringsflate samtidig som en sammenhengende park sikres.",
+      "source": {
+        "title": "Nasjonale forventninger til regional og kommunal planlegging 2023–2027",
+        "url": "https://www.regjeringen.no/no/dokumenter/nasjonale-forventninger-til-regional-og-kommunal-planlegging-20232027/id2985764/?ch=3",
+        "kind": "primary_policy_document",
+        "evidence": "retrieved_page_passage",
+        "locator": "Kap. 3, regjeringens forventninger, punkt 7",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Planforventningen kombinerer fortetting og sikring av grønnstruktur og uterom.",
+        "limitation": "Normativ planføring, ikke kvantitativ dokumentasjon av et optimalt tetthetsnivå."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:fortetting_vs_livskvalitet",
+      "poles": [
+        "Fortetting",
+        "Livskvalitet"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_relationship_not_binary",
+      "existing_meaning": "Økt bebyggelsestetthet kan påvirke blant annet lys, støy, tilgang og nærmiljø.",
+      "existing_nuance": "Tetthet kan også gi kortere avstander og bedre tjenestetilbud; virkningen avhenger av utforming.",
+      "assessment": "Skill tetthet fra indikatorer for livskvalitet; årsaksvirkning og retning må undersøkes empirisk.",
+      "constructed_counterexample": "En fortetting kan gi kortere avstand til tjenester, men mindre sollys i enkelte boliger.",
+      "source": {
+        "title": "Nasjonale forventninger til regional og kommunal planlegging 2023–2027",
+        "url": "https://www.regjeringen.no/no/dokumenter/nasjonale-forventninger-til-regional-og-kommunal-planlegging-20232027/id2985764/?ch=3",
+        "kind": "primary_policy_document",
+        "evidence": "retrieved_page_passage",
+        "locator": "Kap. 3, §3.6 og forventning 7–9",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Planføringen vektlegger gode uteområder og tilgjengelig infrastruktur i fortettingsprosjekter.",
+        "limitation": "Ingen effektstørrelse eller kausal påstand om tetthet dokumentert."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:bilprioritering_vs_myke_trafikanter",
+      "poles": [
+        "Bilprioritering",
+        "Myke trafikanter"
+      ],
+      "original_relation": "fordelingskonflikt",
+      "proposed_classification": "conditional_resource_allocation_conflict",
+      "existing_meaning": "Prioritering av plass, kapasitet og framkommelighet for biler kan konkurrere med behovene til gående og syklende.",
+      "existing_nuance": "Løsninger kan fordele arealet annerledes og ta hensyn til tilgjengelighet for flere grupper.",
+      "assessment": "Skill transportform, framkommelighet og trygghet; lokale arealavveininger er betingede.",
+      "constructed_counterexample": "En gate omfordeles fra parkering til fortau, med adgang for varelevering på bestemte tider.",
+      "source": {
+        "title": "Nasjonale forventninger til regional og kommunal planlegging 2023–2027",
+        "url": "https://www.regjeringen.no/no/dokumenter/nasjonale-forventninger-til-regional-og-kommunal-planlegging-20232027/id2985764/?ch=3",
+        "kind": "primary_policy_document",
+        "evidence": "retrieved_page_passage",
+        "locator": "Kap. 3, regjeringens forventninger, punkt 8–9",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Planføringen prioriterer sammenhengende, tilgjengelig infrastruktur for gange, sykkel og kollektivtrafikk.",
+        "limitation": "Kilden dokumenterer politisk prioritering, ikke virkningen av et bestemt veiprosjekt."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:boligbygging_vs_naeringsareal",
+      "poles": [
+        "Boligbygging",
+        "Næringsareal"
+      ],
+      "original_relation": "arealkonflikt",
+      "proposed_classification": "conditional_land_use_tradeoff",
+      "existing_meaning": "Et avgrenset areal kan etterspørres til boliger og virksomheter.",
+      "existing_nuance": "Blandet bruk kan være mulig når virksomhetens krav og bomiljøet tillater det.",
+      "assessment": "Blandet bruk er et mulig alternativ; bolig og næring er ikke en uttømmende arealinndeling.",
+      "constructed_counterexample": "Et bygg får butikker i første etasje og boliger over dersom støy og sikkerhetskrav tillater det.",
+      "source": {
+        "title": "Nasjonale forventninger til regional og kommunal planlegging 2023–2027",
+        "url": "https://www.regjeringen.no/no/dokumenter/nasjonale-forventninger-til-regional-og-kommunal-planlegging-20232027/id2985764/?ch=3",
+        "kind": "primary_policy_document",
+        "evidence": "retrieved_page_passage",
+        "locator": "Kap. 3, regjeringens forventninger, punkt 2–3",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Planføringen ser plassering av boliger og virksomheter i sammenheng med sentrumsfunksjoner.",
+        "limitation": "Kilden gir ikke grunnlag for å fastslå hvilke virksomheter som er forenlige med bolig."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:byliv_vs_gjennomfart",
+      "poles": [
+        "Byliv",
+        "Gjennomfart"
+      ],
+      "original_relation": "funksjonell_spenning",
+      "proposed_classification": "functional_dimensions_not_exclusive",
+      "existing_meaning": "Byrom kan brukes til opphold, samhandling og aktivitet eller til bevegelse videre.",
+      "existing_nuance": "Et gaterom kan gi plass til både ferdsel og opphold, avhengig av utformingen.",
+      "assessment": "Opphold og ferdsel kan kombineres; konflikt avhenger av utforming, kapasitet og bruk.",
+      "constructed_counterexample": "En gate har gjennomgående ganglinje og separate sitteområder.",
+      "source": {
+        "title": "Nasjonale forventninger til regional og kommunal planlegging 2023–2027",
+        "url": "https://www.regjeringen.no/no/dokumenter/nasjonale-forventninger-til-regional-og-kommunal-planlegging-20232027/id2985764/?ch=3",
+        "kind": "primary_policy_document",
+        "evidence": "retrieved_page_passage",
+        "locator": "Kap. 3, §3.6 og forventning 7–8",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Planføringen framhever både møteplasser og forbindelser for gange og sykkel.",
+        "limitation": "Avgrenset til planhensyn, ikke en empirisk analyse av bestemte bygater."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:standardisering_vs_lokal_tilpasning",
+      "poles": [
+        "Standardisering",
+        "Lokal tilpasning"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "contextual_governance_tradeoff",
+      "existing_meaning": "Felles regler eller løsninger kan stå i spenning til lokale behov.",
+      "existing_nuance": "En felles kjerne kan kombineres med lokale variasjoner.",
+      "assessment": "Felles rammer og lokal tilpasning er ulike styringsnivåer, ikke nødvendigvis motsetninger.",
+      "constructed_counterexample": "En kommune følger nasjonale arealprinsipper, men tilpasser utbyggingsmønster til lokale forhold.",
+      "source": {
+        "title": "Nasjonale forventninger til regional og kommunal planlegging 2023–2027",
+        "url": "https://www.regjeringen.no/no/dokumenter/nasjonale-forventninger-til-regional-og-kommunal-planlegging-20232027/id2985764/?ch=5&q=g%C3%A5ende",
+        "kind": "primary_policy_document",
+        "evidence": "retrieved_page_passage",
+        "locator": "Kap. 5, §5.2 og forventning 6",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Planføringen beskriver behov for lokale og regionale tilpasninger innenfor overordnede rammer.",
+        "limitation": "Støtten gjelder arealplanlegging; andre former for standardisering trenger egne kilder."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Existing analysis question examined; no separate quiz item assigned or changed."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
