@@ -76,3 +76,7 @@ test("no reveal before all responses reviewed",()=>{assert.throws(()=>api.labRes
 test("result reveals identities without benchmark or training claim",()=>{const reviews=Object.fromEntries(["A","B"].map(id=>[id,{scores:allScores,note:"Begrunnelse"}]));const r=api.labResult(api.labTask(api.request(base)),api.labBlind(labResponses,[1,0]),reviews);assert.equal(r.rows[0].model,"Modell 2");assert.equal(r.rows[1].model,"Modell 1");assert.equal(r.independentBenchmark,false);assert.equal(r.factsVerified,false);assert.equal(r.trainingAuthorized,false);});
 test("lab excludes private material without explicit opt-in",()=>assert.doesNotMatch(api.labTask(api.request(base)).prompt,/Privat/));
 test("lab rejects fewer than two or more than six responses",()=>{assert.throws(()=>api.labBlind([labResponses[0]],[0]));assert.throws(()=>api.labBlind(Array(7).fill(labResponses[0]),[0,1,2,3,4,5,6]));});
+
+test("operator API payload requires explicit consent",()=>{assert.throws(()=>api.executionPayload(api.request(base),false));assert.throws(()=>api.executionPayload(api.request(base)));});
+test("operator API payload sends only reviewed prompt, not private library data",()=>{const r=api.request(base),p=api.executionPayload(r,true);assert.deepEqual(Object.keys(p).sort(),["consent","phase","prompt","schema"]);assert.equal(p.prompt,api.prompt(r));assert.doesNotMatch(p.prompt,/Privat/);});
+test("operator API payload refuses oversized requests without truncation",()=>assert.throws(()=>api.executionPayload(api.request({...base,brief:"x".repeat(32000)}),true)));
