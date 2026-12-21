@@ -49,3 +49,17 @@ test("evaluation rejects empty or nonverbal input",()=>{assert.throws(()=>api.ev
 test("genre criterion uses existing recipe",()=>{const f=api.rubric("Feature").find(x=>x.id==="genre"),n=api.rubric("Nyhet").find(x=>x.id==="genre");assert.notEqual(f.criterion,n.criterion);assert.match(f.criterion,/Dokumentert observasjon/);});
 test("review request includes all criteria and preserves author integrity",()=>{const r=api.request({...base,phase:"review",useCurrent:true});assert.equal(r.reviewCriteria.length,8);assert.match(api.prompt(r),/Forfatterintegritet/);assert.match(api.prompt(r),/forrang/);assert.equal(api.request(base).reviewCriteria,null);});
 test("rubric calls return independent objects",()=>{api.rubric("Feature")[0].criterion="wrong";assert.notEqual(api.rubric("Feature")[0].criterion,"wrong");});
+
+const learning=()=>api.learningRecord(api.candidate(c),"precision","Skill dokumentert observasjon fra tolkning.");
+test("learning record preserves correction and lesson separately",()=>{const r=learning();assert.equal(r.candidate.before,c.before);assert.equal(r.candidate.after,c.after);assert.equal(r.candidate.feedback,c.feedback);assert.equal(r.category,"precision");assert.match(r.lesson,/observasjon/);assert.equal(r.trainingAuthorized,false);});
+test("learning category must be one of the eight dimensions",()=>assert.throws(()=>api.learningRecord(api.candidate(c),"made_up","Læring")));
+test("learning point is mandatory",()=>assert.throws(()=>api.learningRecord(api.candidate(c),"genre"," ")));
+test("tampered training authorization is rejected",()=>{assert.throws(()=>api.learningRecord({...api.candidate(c),trainingAuthorized:true},"genre","Læring"));assert.throws(()=>api.learningLibrary([{...learning(),trainingAuthorized:true}]));});
+test("missing attestations cannot be imported",()=>{const r=learning();r.candidate.attestations.privacy="unknown";assert.throws(()=>api.learningLibrary([r]));});
+test("duplicate revision pairs rejected even with another category",()=>assert.throws(()=>api.learningLibrary([learning(),{...learning(),category:"genre"}])));
+test("library JSON round trip preserves record and local scope",()=>{const a=api.learningLibrary([learning()]),b=api.mergeLearningLibrary([],JSON.parse(JSON.stringify(a)));assert.deepEqual(a,b);assert.equal(b.storage,"session_only");assert.equal(b.trainingAuthorized,false);});
+test("import conflict leaves existing records unchanged",()=>{const existing=[learning()];assert.throws(()=>api.mergeLearningLibrary(existing,api.learningLibrary([learning()])));assert.equal(existing.length,1);});
+test("library summary groups by genre origin and category",()=>{const s=api.learningSummary([learning()]);assert.equal(s.total,1);assert.equal(s.byCategory.precision,1);assert.equal(s.byGenre.Feature,1);assert.equal(s.byOrigin.ai_assisted,1);assert.equal(s.trainingAuthorized,0);});
+test("maximum library size enforced",()=>assert.throws(()=>api.learningLibrary(Array(51).fill(learning()))));
+test("unknown imported fields do not survive normalization",()=>{const r=learning();r.hidden="private";r.candidate.hidden="private";const clean=api.learningLibrary([r]).records[0];assert.equal(clean.hidden,undefined);assert.equal(clean.candidate.hidden,undefined);});
+test("library does not become external prompt material",()=>{api.learningLibrary([learning()]);assert.doesNotMatch(api.prompt(api.request(base)),/Skill dokumentert observasjon fra tolkning/);});
