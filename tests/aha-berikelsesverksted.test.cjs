@@ -1,4 +1,4 @@
-const test=require("node:test"),assert=require("node:assert/strict"),api=require("../js/ahaBerikelsesverksted.js");
+const test=require("node:test"),assert=require("node:assert/strict"),api=(()=>{const fs=require("node:fs"),vm=require("node:vm"),mod={exports:{}};vm.runInThisContext("(function(module){\n"+fs.readFileSync(require.resolve("../js/ahaBerikelsesverksted.js"),"utf8")+"\n})",{filename:require.resolve("../js/ahaBerikelsesverksted.js")})(mod);return mod.exports;})();
 const words=api.normalizeEntries("sprak",{entries:[{id:"a",headword:"smalhans",meaning:"knappe midler",status:"kildekontrollert"},{id:"b",headword:"knapphet",meaning:"smalhans",status:"kandidat"}]});
 test("exact label ranks above definition",()=>assert.deepEqual(api.search(words,"SMALHANS").map(e=>e.id),["a","b"]));
 test("empty query",()=>assert.deepEqual(api.search(words,""),[]));
