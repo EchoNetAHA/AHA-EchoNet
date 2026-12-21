@@ -420,6 +420,13 @@ function learningSummary(records){
 
 // One frozen task, manually submitted responses, and concealed model labels.
 // This is a local single-session comparison, not an independent model benchmark.
+// Only the explicitly reviewed prompt is eligible for the protected API pilot.
+function executionPayload(r,consent){
+ if(consent!==true||r?.schema!=="aha.skrivemotor.request.v1"||r.execution!=="external_model_manual"||!phases.includes(r.phase))throw Error("Bekreft en gyldig og gjennomgått skrivebestilling.");
+ const value=prompt(r);
+ if(!value.trim()||value.length>32000)throw Error("Skrivebestillingen overstiger pilotens grense på 32 000 tegn.");
+ return {schema:"aha.skrivemotor.execute.v1",consent:true,phase:r.phase,prompt:value};
+}
 function labTask(r){
  object(r);
  if(r.schema!=="aha.skrivemotor.request.v1"||r.execution!=="external_model_manual"||!phases.includes(r.phase))throw Error("Lag en gyldig skrivebestilling først.");
@@ -455,7 +462,7 @@ function labResult(task,blind,reviews){
  return {schema:"aha.skrivemotor.lab.result.v1",genre:task.genre,phase:task.phase,rows,method:"single_task_manual_label_concealment",independentBenchmark:false,factsVerified:false,trainingAuthorized:false,limitations:"Én oppgave og én redaktørs skjønn. Identitet kan røpes av teksten eller den som registrerte svarene. Ingen påstand om generell modellrangering."};
 }
 
-const api={phases,request,prompt,candidate,recipeFor,selectMethods,rubric,evaluate,learningRecord,learningLibrary,mergeLearningLibrary,learningSummary,labTask,labResponse,labBlind,labReview,labResult};if(typeof module!=="undefined"&&module.exports)module.exports=api;if(!root.document)return;
+const api={phases,request,prompt,candidate,recipeFor,selectMethods,rubric,evaluate,learningRecord,learningLibrary,mergeLearningLibrary,learningSummary,labTask,labResponse,labBlind,labReview,labResult,executionPayload};if(typeof module!=="undefined"&&module.exports)module.exports=api;if(!root.document)return;
 const d=root.document,$=id=>d.getElementById(id);let work=null,req=null,rec=null,lookupSources=null,lookupEpoch=0,learningRecords=[];const lookupSelection=new Map();const status=s=>{$("engine-status").textContent=s;};const invalidate=()=>{req=null;rec=null;$("engine-prompt").value="";$("engine-export-request").disabled=true;$("engine-export-candidate").disabled=true;};
 function lookupReset(){lookupEpoch++;lookupSelection.clear();$("engine-lookup-results").replaceChildren();$("engine-lookup-include").checked=false;invalidate();}
 const lookupNode=(tag,value)=>{const el=d.createElement(tag);if(value!==undefined)el.textContent=value;return el;};
