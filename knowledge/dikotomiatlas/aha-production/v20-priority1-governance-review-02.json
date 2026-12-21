@@ -1,0 +1,183 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "governance-02",
+  "date": "2026-12-21",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "6b084e9fea795d48d52c766475be8c511d4cd9c5"
+  },
+  "counts": {
+    "reviewed": 5,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 8,
+    "combined_proposed_reviews": 13,
+    "remaining_after_both_proposed_batches": 54,
+    "distinct_source_documents": 4,
+    "quiz_items_modified": 0
+  },
+  "related_proposal": {
+    "from": "conflict:demokrati_vs_effektiv_styring",
+    "to": "conflict:effektivitet_vs_demokratisk_prosess",
+    "relation": "related_distinct_focus",
+    "status": "proposed_not_activated"
+  },
+  "limitations": [
+    "All classifications are editorial proposals; no global validation of theories or causal claims.",
+    "Previous eight reviews are not independently re-approved by this batch.",
+    "No change to active V19 or quiz IDs."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:regelverk_vs_fleksibilitet",
+      "poles": [
+        "Regelverk",
+        "Fleksibilitet"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "bounded_discretion_within_rules",
+      "existing_meaning": "Generelle regler og tilpasning til enkelttilfeller kan trekke i forskjellige retninger.",
+      "existing_nuance": "Et regelverk kan gi eksplisitt skjønnsrom og dispensasjonsvilkår.",
+      "assessment": "Fleksibilitet er her et handlingsrom regulert av felles kriterier; skill mellom skjønn, dispensasjon og regelbrudd.",
+      "constructed_counterexample": "En tilsynsmyndighet gir en lovlig advarsel ved lav risiko og en strengere reaksjon ved alvorlig fare.",
+      "source": {
+        "title": "OECD (2018), Regulatory Enforcement and Inspections Toolkit",
+        "url": "https://www.oecd.org/en/publications/oecd-regulatory-enforcement-and-inspections-toolkit_9789264303959-en/full-report/component-8.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Criterion 4, sub-criterion 4.1",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Regelverket kan hjemle differensiert håndheving med risikoproporsjonalitet og ansvarliggjøring.",
+        "limitation": "Gjelder regulatorisk håndheving, ikke en generell rett til å fravike regler."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Analysis question read; exact prompt and pole-pair matching found no item. This is not an exhaustive semantic quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:likhet_vs_saerbehandling",
+      "poles": [
+        "Likhet",
+        "Særbehandling"
+      ],
+      "original_relation": "normativ_spenning",
+      "proposed_classification": "normative_distinction_not_necessarily_conflict",
+      "existing_meaning": "Lik behandling og begrunnede tilpasninger kan representere forskjellige oppfatninger av rettferdighet.",
+      "existing_nuance": "Ulik behandling kan gi likere faktisk tilgang når forutsetningene er forskjellige.",
+      "assessment": "Like rettigheter og differensierte tiltak er forenlige; vurder hva som skal være likt og hvorfor forskjellsbehandling er begrunnet.",
+      "constructed_counterexample": "En person med synsnedsettelse får tilgjengelig eksamensmateriale uten at fagkravet endres.",
+      "source": {
+        "title": "UN Convention on the Rights of Persons with Disabilities (2006)",
+        "url": "https://mandates.un.org/mandate/A/RES/61/106",
+        "kind": "primary_treaty_text",
+        "evidence": "retrieved_page_passage",
+        "locator": "Article 5, paragraphs 3–4",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Konvensjonen krever rimelig tilrettelegging og skiller nødvendige tiltak for faktisk likestilling fra diskriminering.",
+        "limitation": "Konvensjonens avgrensning er funksjonsnedsettelse; den legitimerer ikke enhver forskjellsbehandling."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Analysis question read; exact prompt and pole-pair matching found no item. This is not an exhaustive semantic quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:demokrati_vs_effektiv_styring",
+      "poles": [
+        "Demokrati",
+        "Effektiv styring"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "conditional_governance_tradeoff",
+      "existing_meaning": "Deltakelse og deliberasjon kan kreve tid, mens styring også vurderes etter evnen til å gjennomføre beslutninger.",
+      "existing_nuance": "Deltakelse kan avdekke feil tidlig og forbedre gjennomføring; effektivitet avhenger også av hvilke mål som måles.",
+      "assessment": "Skill demokratisk legitimitet, gjennomføringsevne og ressursbruk. En langsommere beslutningsprosess kan være forenlig med god gjennomføring.",
+      "constructed_counterexample": "Et innbyggerpanel bruker flere dager på å vurdere en plan; kommunen setter en frist for offentlig svar.",
+      "source": {
+        "title": "OECD (2020), Innovative Citizen Participation and New Democratic Institutions",
+        "url": "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en/full-report/component-9.html",
+        "kind": "institutional_research_and_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Good practice principles 2, 6, 8, 11",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Representativ deliberasjon krever tid til læring, respons fra oppdragsgiver og evaluering av utfall.",
+        "limitation": "Prinsippene gir ikke grunnlag for å hevde at deltakelse alltid øker effektivitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Analysis question read; exact prompt and pole-pair matching found no item. This is not an exhaustive semantic quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:autoritet_vs_tillit",
+      "poles": [
+        "Autoritet",
+        "Tillit"
+      ],
+      "original_relation": "relasjonell_spenning",
+      "proposed_classification": "distinct_institutional_dimensions",
+      "existing_meaning": "Autoritet er en posisjon eller anerkjent rett til å lede; tillit er en forventning om pålitelighet.",
+      "existing_nuance": "En leder kan ha legitim autoritet og samtidig bygge tillit gjennom handlinger.",
+      "assessment": "Autoritet og tillit er separate dimensjoner; operasjonaliser autoritet som mandat eller anerkjent legitimitet, tillit som forventninger til institusjon eller aktør.",
+      "constructed_counterexample": "En etatsleder har formell beslutningsmyndighet, men tilliten til vedkommende kan variere.",
+      "source": {
+        "title": "OECD (2024), Survey on Drivers of Trust in Public Institutions",
+        "url": "https://www.oecd.org/en/publications/oecd-survey-on-drivers-of-trust-in-public-institutions-2024-results_9a20554b-en/full-report/overview-new-trends-persistent-patterns-and-necessary-changes_f3abe0c7.html",
+        "kind": "primary_survey_report",
+        "evidence": "retrieved_page_passage",
+        "locator": "Annex Table 1.A.1 and preceding paragraph",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Undersøkelsen måler tillit til ulike institusjoner og vurderinger av styring som separate størrelser.",
+        "limitation": "OECD-kilden gjelder offentlig institusjonstillit; den er ikke en primærkilde til en allmenn teori om autoritet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Analysis question read; exact prompt and pole-pair matching found no item. This is not an exhaustive semantic quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:effektivitet_vs_demokratisk_prosess",
+      "poles": [
+        "Effektivitet",
+        "Demokratisk prosess"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "process_and_outcome_dimensions",
+      "existing_meaning": "Ressursbruk og gjennomføring vurderes mot deltakelse, representasjon og saksbehandling.",
+      "existing_nuance": "En god prosess kan avdekke feil og gi mer holdbare beslutninger.",
+      "assessment": "Effektivitet må spesifiseres som forhold mellom ressursbruk og resultat; demokratisk prosess har egne kvalitetskriterier. Behold som beslektet med demokrati–effektiv styring, ikke automatisk alias.",
+      "constructed_counterexample": "Et råd bruker mer tid på å vurdere alternativer, og måler deretter kostnad, gjennomføring og deltakelse separat.",
+      "source": {
+        "title": "OECD (2020), Innovative Citizen Participation and New Democratic Institutions",
+        "url": "https://www.oecd.org/en/publications/innovative-citizen-participation-and-new-democratic-institutions_339306da-en/full-report/component-9.html",
+        "kind": "institutional_research_and_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Good practice principles 7–8, 11",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Retningslinjene skiller kvaliteten på deliberasjonen fra evaluering av resultater og virkninger.",
+        "limitation": "Kilden dokumenterer vurderingskriterier, ikke en universell empirisk sammenheng."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_direct_prompt_match_found",
+        "review": "Analysis question read; exact prompt and pole-pair matching found no item. This is not an exhaustive semantic quiz mapping."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
