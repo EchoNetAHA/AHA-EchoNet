@@ -32,4 +32,5 @@ $("engine-export-request").addEventListener("click",()=>{if(req)download(req,"ah
 $("engine-build-candidate").addEventListener("click",()=>{try{rec=candidate({genre:$("engine-genre").value,methods:methods(),before:$("engine-before").value,after:$("engine-after").value,feedback:$("engine-feedback").value,rights:$("engine-rights").checked,privacy:$("engine-privacy").checked,approved:$("engine-approved").checked,origin:$("engine-origin").value});$("engine-export-candidate").disabled=false;status("Treningskandidat klar til lokal eksport. Ingen trening er godkjent eller igangsatt.");}catch(e){status(e.message);}});
 $("engine-export-candidate").addEventListener("click",()=>{if(rec)download(rec,"aha-skrivetrening-kandidat.json");});
 for(const el of d.querySelectorAll("input:not([type=file]),textarea:not([readonly]),select"))el.addEventListener("input",invalidate);
+for(const id of ["engine-before","engine-after","engine-feedback","engine-genre","engine-methods","engine-origin"])$(id).addEventListener("input",()=>{for(const k of ["rights","privacy","approved"])$("engine-"+k).checked=false;});
 })(typeof globalThis!=="undefined"?globalThis:this);
