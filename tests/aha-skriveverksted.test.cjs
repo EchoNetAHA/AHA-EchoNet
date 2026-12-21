@@ -1,4 +1,4 @@
-const test=require("node:test"),assert=require("node:assert/strict"),api=require("../js/ahaSkriveverksted.js");
+const test=require("node:test"),assert=require("node:assert/strict"),api=(()=>{const fs=require("node:fs"),vm=require("node:vm"),mod={exports:{}};vm.runInThisContext("(function(module){\n"+fs.readFileSync(require.resolve("../js/ahaSkriveverksted.js"),"utf8")+"\n})",{filename:require.resolve("../js/ahaSkriveverksted.js")})(mod);return mod.exports;})();
 const core=["M01","M02","M14","M15"];
 const style={schema:"aha.stilprofil.v1",name:"Eksempel",genre:"essay",fields:{ordvalg:"presist",feature:"observerende",essay:"resonnerende"}};
 const enrich={schema:"aha.berikelsesjournal.v1",sources:[{library:"sprak",path:"knowledge/example.json",count:1,sha256:"a".repeat(64)}],selected:[{library:"sprak",id:"sp-x",label:"ord",status:"kandidat",reason:"presisjon"}],ownSuggestions:["egen idé"],context:"sammenstilling"};
