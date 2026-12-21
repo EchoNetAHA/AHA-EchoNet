@@ -1,0 +1,1390 @@
+{
+  "schema": "aha_atlas_archive_reconciliation_v1",
+  "phase": "125C",
+  "status": "staged_manifest_not_activated",
+  "baseline": {
+    "active_blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82",
+    "history_blob": "91702a5cf4962f0b758c565186d9f593d8ceb0f2",
+    "archive_commit": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+    "active_articles": 1434,
+    "active_questions": 1299
+  },
+  "source_blobs": [
+    {
+      "pulse": 117,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-117.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 118,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-118.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 119,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-119.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 120,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-120.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 121,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-121.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 122,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-122.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 123,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-123.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "articles": 6,
+      "questions": 6
+    }
+  ],
+  "provenance_only_differences": [
+    {
+      "id": "general:moralsk_disiplin_moralsk_autonomi_durkheim",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:moralsk_disiplin_gruppetilknytning_durkheim",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:moralsk_gruppetilknytning_autonomi_durkheim",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:moralsk_regelfolging_personlig_ansvar_bauman",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:moralsk_vurdering_adiaphorisering",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:intern_ekstern_kritikk_verdsettingsorden",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:verdsettingsprove_kompromiss",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:marked_industriell_verdsettingsorden",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:sivil_domestisk_verdsettingsorden",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:inspirasjon_berommelse_verdsettingsorden",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:moralske_kulturelle_grenser_lamont",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    },
+    {
+      "id": "general:moralske_sosiookonomiske_grenser_lamont",
+      "active_source": "knowledge/dikotomiatlas/aha-production/pulje-117.json",
+      "archive_source": "docs/sprakleksikon/dikotomier-sosiologi-pulje-116.json",
+      "fields": [
+        "editorial_source"
+      ],
+      "decision": "retain_active_and_archival_provenance"
+    }
+  ],
+  "existing_moralsociology_quiz_migration": [
+    {
+      "history_id": "soc116-q01",
+      "active_id": "soc117-q01",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q02",
+      "active_id": "soc117-q02",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q03",
+      "active_id": "soc117-q03",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q04",
+      "active_id": "soc117-q04",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q05",
+      "active_id": "soc117-q05",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q06",
+      "active_id": "soc117-q06",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q07",
+      "active_id": "soc117-q07",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q08",
+      "active_id": "soc117-q08",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q09",
+      "active_id": "soc117-q09",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q10",
+      "active_id": "soc117-q10",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q11",
+      "active_id": "soc117-q11",
+      "identical_after_id_remap": true
+    },
+    {
+      "history_id": "soc116-q12",
+      "active_id": "soc117-q12",
+      "identical_after_id_remap": true
+    }
+  ],
+  "archive_article_manifest": [
+    {
+      "id": "general:mannheim_immanent_ekspressiv_mening",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:mannheim_immanent_dokumentarisk_mening",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:mannheim_ekspressiv_dokumentarisk_mening",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_hverdag_drom",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_hverdag_fantasi",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_drom_fantasi",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_typifisering",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_institusjonalisering",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_typifisering_legitimering",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:merton_vitenskapelig_felleseie_hemmelighold",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:merton_enkeltoppdagelse_flere_oppdagelser",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:merton_bidrag_omdomme_anerkjennelse",
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-117.json",
+      "source_pulse": 117,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:rosa_teknologisk_sosial_endringsakselerasjon",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:rosa_teknologisk_akselerasjon_livstempo",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:rosa_sosial_endring_livstempo",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:rosa_synkronisering_desynkronisering",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:thompson_oppgaveorientert_klokkeregulert_arbeid",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:thompson_sammenvevd_adskilt_arbeid_sosialt_liv",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:elias_naturprosesser_sosiale_tidsreferanser",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:elias_sosial_individuell_tidsorientering",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:adam_tidspunkt_varighet",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:adam_tempo_varighet",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:adam_rekkefolge_tidspunkt",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:adam_tidsramme_tempo",
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-118.json",
+      "source_pulse": 118,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:lefebvre_romlig_praksis_romrepresentasjoner",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:lefebvre_romrepresentasjoner_representasjonsrom",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:lefebvre_romlig_praksis_representasjonsrom",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:simmel_romlig_naerhet_sosial_avstand",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:simmel_romlig_adskillelse_forbindelse",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:simmel_romlig_lukking_aapning",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:massey_avgrenset_relasjonell_stedsforstaaelse",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:massey_mobilitet_kontroll_strommer",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:massey_igangsetting_mottak_strommer",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:soja_romlig_dualisme_tredjerom",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:soja_romlig_urettferdighet_utfall_prosess",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:soja_tjenestefordeling_faktisk_tilgang",
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-119.json",
+      "source_pulse": 119,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:abbott_diagnose_slutning",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:abbott_diagnose_behandling",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:abbott_slutning_behandling",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:abbott_jurisdiksjonskrav_oppgavedeling",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:abbott_eksklusiv_delt_jurisdiksjon",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:freidson_kunnskapsgrunnlag_kvalifikasjonsbevis",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:freidson_profesjonsutdanning_arbeidsdeling",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:freidson_arbeidsmarked_karrierelop",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:larson_markedsskjerming_statusheving",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:larson_utdanningsstandardisering_markedskontroll",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:larson_ekspertise_markedsskjerming",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:larson_markedsprofesjon_byrakratisk_profesjon",
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-120.json",
+      "source_pulse": 120,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:beck_velstandsfordeling_risikofordeling",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:beck_moderniseringsgevinst_bivirkning",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:beck_ulik_eksponering_bumerangeffekt",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:douglas_faremangfold_risikoseleksjon",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:douglas_risikoseleksjon_skyldplassering",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:douglas_teknisk_estimat_kulturell_fortolkning",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:giddens_ekstern_produsert_risiko",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:giddens_risikoreduksjon_ny_usikkerhet",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:giddens_tillit_abstrakt_system_direkte_kjennskap",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:luhmann_beslutningstaker_berort",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:luhmann_risikobeslutning_realisert_skade",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:luhmann_risikoobservasjon_observasjon_av_observator",
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-121.json",
+      "source_pulse": 121,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:mannheim_gruppebundet_tenkning_frittsvevende_intelligentsia",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:mannheim_delperspektiv_relasjonell_syntese",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:mannheim_eksistensiell_bundethet_gruppetilknytning",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_sedimentering_tradisjon",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_objektiv_subjektiv_virkelighet",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_vedlikehold_transformasjon_subjektiv",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:berger_luckmann_identitet_kroppslig_organisme",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_ekspert_velinformert_borger",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_ekspert_hverdagsaktor",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_velinformert_borger_hverdagsaktor",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_fremmed_hjemvendt",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:schuetz_vant_tenkning_fortolkningskrise",
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-122.json",
+      "source_pulse": 122,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:kramer_gruppeinformasjon_motsetningsslutning",
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+      "source_pulse": 123,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:kramer_oppfattet_gruppeseparasjon_intergruppekonflikt",
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+      "source_pulse": 123,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:turner_komparativ_normativ_tilpasning",
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+      "source_pulse": 123,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:haslam_naturgitthet_entitativitet",
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+      "source_pulse": 123,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:levendusky_faktisk_opplevd_polarisering",
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+      "source_pulse": 123,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    },
+    {
+      "id": "general:gaertner_fellesgruppe_dobbelidentitet",
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "original_path": "docs/sprakleksikon/dikotomier-sosiologi-pulje-123.json",
+      "source_pulse": 123,
+      "disposition": "candidate_pending_semantic_and_source_review"
+    }
+  ],
+  "archive_quiz_id_mapping": [
+    {
+      "original_id": "soc117-q01",
+      "target_id": "hg-archive-soc117-q01",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q02",
+      "target_id": "hg-archive-soc117-q02",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q03",
+      "target_id": "hg-archive-soc117-q03",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q04",
+      "target_id": "hg-archive-soc117-q04",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q05",
+      "target_id": "hg-archive-soc117-q05",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q06",
+      "target_id": "hg-archive-soc117-q06",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q07",
+      "target_id": "hg-archive-soc117-q07",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q08",
+      "target_id": "hg-archive-soc117-q08",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q09",
+      "target_id": "hg-archive-soc117-q09",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q10",
+      "target_id": "hg-archive-soc117-q10",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q11",
+      "target_id": "hg-archive-soc117-q11",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc117-q12",
+      "target_id": "hg-archive-soc117-q12",
+      "source_pulse": 117,
+      "source_blob": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "collision": true
+    },
+    {
+      "original_id": "soc118-q01",
+      "target_id": "soc118-q01",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q02",
+      "target_id": "soc118-q02",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q03",
+      "target_id": "soc118-q03",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q04",
+      "target_id": "soc118-q04",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q05",
+      "target_id": "soc118-q05",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q06",
+      "target_id": "soc118-q06",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q07",
+      "target_id": "soc118-q07",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q08",
+      "target_id": "soc118-q08",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q09",
+      "target_id": "soc118-q09",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q10",
+      "target_id": "soc118-q10",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q11",
+      "target_id": "soc118-q11",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc118-q12",
+      "target_id": "soc118-q12",
+      "source_pulse": 118,
+      "source_blob": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q01",
+      "target_id": "soc119-q01",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q02",
+      "target_id": "soc119-q02",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q03",
+      "target_id": "soc119-q03",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q04",
+      "target_id": "soc119-q04",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q05",
+      "target_id": "soc119-q05",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q06",
+      "target_id": "soc119-q06",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q07",
+      "target_id": "soc119-q07",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q08",
+      "target_id": "soc119-q08",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q09",
+      "target_id": "soc119-q09",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q10",
+      "target_id": "soc119-q10",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q11",
+      "target_id": "soc119-q11",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc119-q12",
+      "target_id": "soc119-q12",
+      "source_pulse": 119,
+      "source_blob": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q01",
+      "target_id": "soc120-q01",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q02",
+      "target_id": "soc120-q02",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q03",
+      "target_id": "soc120-q03",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q04",
+      "target_id": "soc120-q04",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q05",
+      "target_id": "soc120-q05",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q06",
+      "target_id": "soc120-q06",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q07",
+      "target_id": "soc120-q07",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q08",
+      "target_id": "soc120-q08",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q09",
+      "target_id": "soc120-q09",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q10",
+      "target_id": "soc120-q10",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q11",
+      "target_id": "soc120-q11",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc120-q12",
+      "target_id": "soc120-q12",
+      "source_pulse": 120,
+      "source_blob": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q01",
+      "target_id": "soc121-q01",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q02",
+      "target_id": "soc121-q02",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q03",
+      "target_id": "soc121-q03",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q04",
+      "target_id": "soc121-q04",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q05",
+      "target_id": "soc121-q05",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q06",
+      "target_id": "soc121-q06",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q07",
+      "target_id": "soc121-q07",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q08",
+      "target_id": "soc121-q08",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q09",
+      "target_id": "soc121-q09",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q10",
+      "target_id": "soc121-q10",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q11",
+      "target_id": "soc121-q11",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc121-q12",
+      "target_id": "soc121-q12",
+      "source_pulse": 121,
+      "source_blob": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q01",
+      "target_id": "soc122-q01",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q02",
+      "target_id": "soc122-q02",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q03",
+      "target_id": "soc122-q03",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q04",
+      "target_id": "soc122-q04",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q05",
+      "target_id": "soc122-q05",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q06",
+      "target_id": "soc122-q06",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q07",
+      "target_id": "soc122-q07",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q08",
+      "target_id": "soc122-q08",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q09",
+      "target_id": "soc122-q09",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q10",
+      "target_id": "soc122-q10",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q11",
+      "target_id": "soc122-q11",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc122-q12",
+      "target_id": "soc122-q12",
+      "source_pulse": 122,
+      "source_blob": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "collision": false
+    },
+    {
+      "original_id": "soc123-q01",
+      "target_id": "soc123-q01",
+      "source_pulse": 123,
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "collision": false
+    },
+    {
+      "original_id": "soc123-q02",
+      "target_id": "soc123-q02",
+      "source_pulse": 123,
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "collision": false
+    },
+    {
+      "original_id": "soc123-q03",
+      "target_id": "soc123-q03",
+      "source_pulse": 123,
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "collision": false
+    },
+    {
+      "original_id": "soc123-q04",
+      "target_id": "soc123-q04",
+      "source_pulse": 123,
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "collision": false
+    },
+    {
+      "original_id": "soc123-q05",
+      "target_id": "soc123-q05",
+      "source_pulse": 123,
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "collision": false
+    },
+    {
+      "original_id": "soc123-q06",
+      "target_id": "soc123-q06",
+      "source_pulse": 123,
+      "source_blob": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "collision": false
+    }
+  ],
+  "semantic_review": {
+    "method": "Read all 78 pole pairs and definitions; screen normalized poles against 1434 active articles using token overlap; not exhaustive meaning-equivalence review.",
+    "related_not_duplicates": [
+      {
+        "archive": "general:berger_luckmann_vanedannelse_typifisering",
+        "active": "general:vanedannelse_typifisering",
+        "reason": "Gjensidig sosial typifisering er mer avgrenset enn kategorisering generelt."
+      },
+      {
+        "archive": "general:simmel_romlig_naerhet_sosial_avstand",
+        "active": "general:naerhet_avstand",
+        "reason": "Fysisk nærhet og sosial avstand kan sameksistere; ikke samme akse som generell nærhet og avstand."
+      },
+      {
+        "archive": "general:adam_tempo_varighet",
+        "active": "conflict:tempo_vs_kvalitet",
+        "reason": "Tidsutstrekning versus hastighet er ikke vurdering av resultatkvalitet."
+      }
+    ],
+    "targeted_followup": [
+      "Mannheims eksistensielle bundethet og gruppetilknytning: kontroller om ordlyden gir selvstendig distinksjon, og ikke bare underkategori.",
+      "Masseys mobilitetsstrømmer: avgrens kontroll over strømmer fra igangsetting/mottak.",
+      "Treleddede teorier hos Mannheim, Rosa, Lefebvre og Abbott: parene er sammenstillinger av tre begreper, ikke uttømmende binære oppdelinger."
+    ]
+  },
+  "checks": {
+    "archive_blobs_identical": 7,
+    "archive_articles": 78,
+    "archive_questions": 78,
+    "archive_quiz_ids_remapped": 12,
+    "archive_quiz_ids_unchanged": 66,
+    "article_pair_collisions_with_active": [],
+    "duplicate_prompts_with_active": [],
+    "duplicate_archive_pairs": 0,
+    "duplicate_archive_prompts": 0,
+    "invalid_quiz": [],
+    "dangling_related": [],
+    "dangling_candidates": [],
+    "articles_with_external_source": 78,
+    "answer_distribution": [
+      26,
+      26,
+      26
+    ],
+    "projected_combined_articles": 1512,
+    "projected_combined_questions": 1377
+  },
+  "limitations": [
+    "Alle originale arkivblobber forblir uendret; manifestet endrer ikke V17 eller runtime.",
+    "Kildehenvisninger er registrert, ikke individuelt fulltekstverifisert.",
+    "Eventuelle faglige dubletter kan redusere antall selvstendige artikler. Ingen aktivering eller fullgodkjenning."
+  ]
+}

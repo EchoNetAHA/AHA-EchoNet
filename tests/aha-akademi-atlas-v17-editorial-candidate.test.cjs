@@ -43,6 +43,11 @@ try{
  assert.deepEqual(fs.readFileSync(patch.baseline.path),bytes);
 }finally{fs.rmSync(dir,{recursive:true,force:true});}
 const runtime=fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8");
-assert.ok(runtime.includes(`new URL("../knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",import.meta.url)`),"V18 proposed activation pointer");
+const activation=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-20-v19/UPDATE_MANIFEST.json","utf8"));
+assert.equal(activation.protected[0].blob,blob);
+const patchBytes=fs.readFileSync(patchPath);
+assert.equal(activation.protected[1].blob,crypto.createHash("sha1").update(Buffer.from("blob "+patchBytes.length+"\0")).update(patchBytes).digest("hex"));
+assert.ok(runtime.includes('new URL("../'+activation.active.path+'",import.meta.url)'),"V19 activation pointer");
+assert.ok(!runtime.includes("knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json"),"V18 archived");
 assert.ok(!runtime.includes("editorial-candidate-patch"),"draft must not enter runtime");
 console.log("V17 editorial candidate: 37 article edits, 3 quiz edits, all IDs preserved, 7 malformed patches and 3 unsafe CLI operations rejected; V17 preserved.");

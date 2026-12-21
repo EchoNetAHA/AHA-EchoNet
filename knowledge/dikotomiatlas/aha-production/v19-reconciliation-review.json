@@ -1,0 +1,1571 @@
+{
+  "schema": "aha_atlas_v19_reconciliation_review_v1",
+  "revision": "V19",
+  "date": "2026-12-17",
+  "status": "editorial_draft",
+  "activation": "not_activated",
+  "base": {
+    "commit": "d241d151bbf23a9e41ed5c7296da0f8c6ea854a8",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+  },
+  "historical": {
+    "pr": 1439,
+    "head": "6f6ea968b7a5dd7fa1782a194aa09ada4e34cce1",
+    "path": "knowledge/dikotomiatlas/aha-production/phase-125d-integration-candidate.json",
+    "blob": "cc43b5a998949df65d4d18d4f67ab85ba70cd8ba",
+    "phase_125b": {
+      "path": "knowledge/dikotomiatlas/aha-production/semantic-review-phase-125b.json",
+      "blob": "6bad02c137c00156227120ae3c474429375a83e4"
+    },
+    "phase_125c": {
+      "path": "knowledge/dikotomiatlas/aha-production/archive-reconciliation-phase-125c.json",
+      "blob": "e819b25503e1ab050ab3eb933da595f66b2aa1e2"
+    }
+  },
+  "protected": [
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-13-v17/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "blob": "043579aa48a1e59629d6b8b42fdcc9a8fad33e82"
+    },
+    {
+      "path": "docs/atlas-v17-editorial-candidate-patch.json",
+      "blob": "e4f3d495e5076840ea832aca6758a7cd205360f0"
+    },
+    {
+      "path": "knowledge/dikotomiatlas/updates/2026-12-16-v18/data/leksikon/sprak/dikotomiatlas/preview.json",
+      "blob": "1a540aba473646de67fa0ad0935e6c8e1dfa091e"
+    }
+  ],
+  "source_archives": [
+    {
+      "pulse": 117,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-117.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "f3a18dc16e54ac939c4387e5ee16a804b6014225",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 118,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-118.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "4d65ba85e7f208c79c6cefe4c93672855274f630",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 119,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-119.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "a332ac32e1817fc11f8958b1c4e36860b3ab259b",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 120,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-120.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "ad54579c3bc37bceb664399ffa03d920aa61ba72",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 121,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-121.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "63524567cdd9511ae8a222fd4a26697127bff15c",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 122,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-122.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "48821d703f10c905c91bab5035e0372abb6d53c5",
+      "articles": 12,
+      "questions": 12
+    },
+    {
+      "pulse": 123,
+      "path": "knowledge/dikotomiatlas/aha-production/sources/history-go-pulje-123.json",
+      "ref": "5aa98a83d03cf15fde631543ccc6dd6a4d82231e",
+      "sha": "245d555266fcb315658dd70a6167ff1d20a35054",
+      "articles": 6,
+      "questions": 6
+    }
+  ],
+  "article_reviews": [
+    {
+      "id": "general:mannheim_immanent_ekspressiv_mening",
+      "source_additions": [
+        {
+          "title": "What Has Become of Verstehen in Sociology?",
+          "url": "https://link.springer.com/article/10.1007/s11577-026-01090-9",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.1, Mannheim, three layers of meaning",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller mellom handlingens objektive betydning, aktørens tilsiktede mening og dokumentarisk fortolkning av kollektive meningsstrukturer; komparativ kontekst er nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tre meningsnivåer, ikke tre uttømmende dikotomier. Tidligere Oxford-kilde forblir registrert som søkeutdrag."
+    },
+    {
+      "id": "general:mannheim_immanent_dokumentarisk_mening",
+      "source_additions": [
+        {
+          "title": "What Has Become of Verstehen in Sociology?",
+          "url": "https://link.springer.com/article/10.1007/s11577-026-01090-9",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.1, Mannheim, three layers of meaning",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller mellom handlingens objektive betydning, aktørens tilsiktede mening og dokumentarisk fortolkning av kollektive meningsstrukturer; komparativ kontekst er nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tre meningsnivåer, ikke tre uttømmende dikotomier. Tidligere Oxford-kilde forblir registrert som søkeutdrag."
+    },
+    {
+      "id": "general:mannheim_ekspressiv_dokumentarisk_mening",
+      "source_additions": [
+        {
+          "title": "What Has Become of Verstehen in Sociology?",
+          "url": "https://link.springer.com/article/10.1007/s11577-026-01090-9",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.1, Mannheim, three layers of meaning",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller mellom handlingens objektive betydning, aktørens tilsiktede mening og dokumentarisk fortolkning av kollektive meningsstrukturer; komparativ kontekst er nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tre meningsnivåer, ikke tre uttømmende dikotomier. Tidligere Oxford-kilde forblir registrert som søkeutdrag."
+    },
+    {
+      "id": "general:schuetz_hverdag_drom",
+      "source_additions": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.4, On Multiple Realities",
+          "checked_on": "2026-12-16",
+          "claim": "Hverdagslig handling har en særstilling; våken fantasi og drøm er ulike, gjennomtrengelige meningsprovinser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skiller meningsprovinser uten å gjøre dem til fysiske verdener. Konstruerte illustrasjoner er ikke kildefakta."
+    },
+    {
+      "id": "general:schuetz_hverdag_fantasi",
+      "source_additions": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.4, On Multiple Realities",
+          "checked_on": "2026-12-16",
+          "claim": "Hverdagslig handling har en særstilling; våken fantasi og drøm er ulike, gjennomtrengelige meningsprovinser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skiller meningsprovinser uten å gjøre dem til fysiske verdener. Konstruerte illustrasjoner er ikke kildefakta."
+    },
+    {
+      "id": "general:schuetz_drom_fantasi",
+      "source_additions": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§3.4, On Multiple Realities",
+          "checked_on": "2026-12-16",
+          "claim": "Hverdagslig handling har en særstilling; våken fantasi og drøm er ulike, gjennomtrengelige meningsprovinser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skiller meningsprovinser uten å gjøre dem til fysiske verdener. Konstruerte illustrasjoner er ikke kildefakta.",
+      "changes": {
+        "analysis_question": {
+          "before": "Hvilken provins illustreres av våken forestilling i eksemplet?",
+          "after": "Hvilken meningsprovins gjelder våken forestilling, til forskjell fra drøm under søvn?"
+        }
+      }
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_typifisering",
+      "source_additions": [
+        {
+          "title": "Berger & Luckmann, The Social Construction of Reality – utdrag, University of Minnesota Duluth",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "1966-utdrag, s. 51–55, 59–61; Society as a Human Product",
+          "checked_on": "2026-12-16",
+          "claim": "Gjentakelse kan bli vane også individuelt; gjensidige typifiseringer av vanepregede handlinger og aktørtyper kjennetegner institusjoner."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte tekstutdrag knytter gjensidig typifisering til vanedannelse; den individuelle vanen er ikke alene en institusjon."
+    },
+    {
+      "id": "general:berger_luckmann_vanedannelse_institusjonalisering",
+      "source_additions": [
+        {
+          "title": "Berger & Luckmann, The Social Construction of Reality – utdrag, University of Minnesota Duluth",
+          "url": "https://www.d.umn.edu/cla/faculty/jhamlin/4111/BergerReading1.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "1966-utdrag, s. 51–55, 59–61; Society as a Human Product",
+          "checked_on": "2026-12-16",
+          "claim": "Gjentakelse kan bli vane også individuelt; gjensidige typifiseringer av vanepregede handlinger og aktørtyper kjennetegner institusjoner."
+        },
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2.1–2.2",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller institusjonalisering og legitimering; forfatterne argumenterer for at legitimering i noen tilfeller kan gå forut for institusjonalisering."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Nyere teori avgrenses til artikkelens egen tese om legitimering og institusjonalisering; ikke en generell påstand om makt.",
+      "changes": {
+        "nuance": {
+          "before": "Nyere institusjonsforskning påpeker at makt og formelle beslutninger også kan etablere institusjoner før vanene oppstår.",
+          "after": "En nyere teoretisk videreutvikling skiller legitimering fra institusjonalisering og argumenterer for at legitimering i noen tilfeller kan gå forut for institusjonalisering. Dette er en videreutvikling av Berger og Luckmann, ikke deres opprinnelige definisjon."
+        }
+      }
+    },
+    {
+      "id": "general:berger_luckmann_typifisering_legitimering",
+      "source_additions": [
+        {
+          "title": "Reconstructing the Social Construction of Reality",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163552/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2.1–2.2",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller institusjonalisering og legitimering; forfatterne argumenterer for at legitimering i noen tilfeller kan gå forut for institusjonalisering."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Definisjon og korrekt svar støttes av drøftingen av Berger og Luckmann; ikke en normativ garanti."
+    },
+    {
+      "id": "general:merton_vitenskapelig_felleseie_hemmelighold",
+      "source_additions": [
+        {
+          "title": "Robert K. Merton, The Normative Structure of Science (1942)",
+          "url": "https://www.panarchy.org/merton/science.html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Communism, avsnitt om vitenskap som offentlig domene",
+          "checked_on": "2026-12-17",
+          "claim": "Vitenskapens institusjonelle delingsnorm understreker formidling av funn; hemmelighold er i motsetning til denne normen."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Normativ teori; ingen påstand om at deling uten unntak er riktig eller faktisk utbredt."
+    },
+    {
+      "id": "general:merton_enkeltoppdagelse_flere_oppdagelser",
+      "source_additions": [
+        {
+          "title": "Robert K. Merton, The Matthew Effect in Science (1968)",
+          "url": "https://garfield.library.upenn.edu/merton/matthew1.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "The Matthew Effect and the Functions of Redundancy, s. 61–62",
+          "checked_on": "2026-12-17",
+          "claim": "Merton sammenligner enkeltfunn med tilsvarende funn gjort av flere forskere og drøfter redundans i uavhengige forsøk."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Fasit beskriver uavhengige oppdagelser, ikke bare gjentakelse av et kjent funn."
+    },
+    {
+      "id": "general:merton_bidrag_omdomme_anerkjennelse",
+      "source_additions": [
+        {
+          "title": "Robert K. Merton, The Matthew Effect in Science (1968)",
+          "url": "https://garfield.library.upenn.edu/merton/matthew1.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "The Matthew Effect and the Functions of Redundancy, s. 61–62",
+          "checked_on": "2026-12-17",
+          "claim": "Tidligere faglig anseelse kan påvirke synlighet og kreditering av bidrag; oppmerksomhet kan være skjev også når flere når samme resultat."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Hypotese om kreditt og synlighet; ikke automatisk bevis for urett i en bestemt sak."
+    },
+    {
+      "id": "general:rosa_teknologisk_sosial_endringsakselerasjon",
+      "source_additions": [
+        {
+          "title": "Hartmut Rosa, Social Acceleration: Ethical and Political Consequences of a Desynchronized High-Speed Society (2009)",
+          "url": "https://ifilosofia.up.pt/storage/files/Activities/PPS/PPS%20Talks/Hartmut%20Rosa%20Social%20Acceleration%2C%20Power%2C%20and%20Modernity%20%282009.pdf#page=29",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "II.2–3, s. 83–86",
+          "checked_on": "2026-12-17",
+          "claim": "Teknologisk akselerasjon innebærer kortere tidsbruk i prosesser; sosial endringsakselerasjon innebærer raskere foreldelse av erfaringer og forventninger."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Yrkeskrav er en illustrasjon; tre separate, gjensidig relaterte dimensjoner."
+    },
+    {
+      "id": "general:rosa_teknologisk_akselerasjon_livstempo",
+      "source_additions": [
+        {
+          "title": "Hartmut Rosa, Social Acceleration: Ethical and Political Consequences of a Desynchronized High-Speed Society (2009)",
+          "url": "https://ifilosofia.up.pt/storage/files/Activities/PPS/PPS%20Talks/Hartmut%20Rosa%20Social%20Acceleration%2C%20Power%2C%20and%20Modernity%20%282009.pdf#page=29",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "II.3, s. 85–87",
+          "checked_on": "2026-12-17",
+          "claim": "Livstempo gjelder hastighet og fortetning av hverdagslige handlinger, mens teknisk akselerasjon reduserer tidsbruken ved prosesser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Fasit om flere handlinger per tidsenhet støttes; ingen nødvendig teknologisk effekt på fritid."
+    },
+    {
+      "id": "general:rosa_sosial_endring_livstempo",
+      "source_additions": [
+        {
+          "title": "Hartmut Rosa, Social Acceleration: Ethical and Political Consequences of a Desynchronized High-Speed Society (2009)",
+          "url": "https://ifilosofia.up.pt/storage/files/Activities/PPS/PPS%20Talks/Hartmut%20Rosa%20Social%20Acceleration%2C%20Power%2C%20and%20Modernity%20%282009.pdf#page=29",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "II.2–3, s. 83–87",
+          "checked_on": "2026-12-17",
+          "claim": "Endringstempoet i sosiale normer og forventninger skiller seg fra tempo og tetthet i den enkeltes gjøremål."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Arbeidsnormer er en pedagogisk anvendelse av definisjonen."
+    },
+    {
+      "id": "general:rosa_synkronisering_desynkronisering",
+      "source_additions": [
+        {
+          "title": "Hartmut Rosa, Social Acceleration: Ethical and Political Consequences of a Desynchronized High-Speed Society (2009)",
+          "url": "https://ifilosofia.up.pt/storage/files/Activities/PPS/PPS%20Talks/Hartmut%20Rosa%20Social%20Acceleration%2C%20Power%2C%20and%20Modernity%20%282009.pdf#page=29",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Politisk akselerasjon og desynkronisering, s. 103–106",
+          "checked_on": "2026-12-17",
+          "claim": "Rosa skiller mellom tidsmessig utakt blant sosiale grupper og utakt mellom funksjonsområder med ulike rytmer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Koordinering og utakt er relasjonelle begreper; ulik hastighet er ikke nødvendigvis en konflikt."
+    },
+    {
+      "id": "general:thompson_oppgaveorientert_klokkeregulert_arbeid",
+      "source_additions": [
+        {
+          "title": "E. P. Thompson, Time, Work-Discipline, and Industrial Capitalism (1967)",
+          "url": "https://www.english-exlibris.com/wp-content/uploads/2016/09/thompson-time.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 60–61, Task-orientation",
+          "checked_on": "2026-12-17",
+          "claim": "Thompson skiller arbeid styrt av konkrete nødvendige gjøremål fra lønnsarbeid der forløpet måles med klokketid."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Historisk typologi, ikke uttømmende kategorier for alle arbeidsformer."
+    },
+    {
+      "id": "general:thompson_sammenvevd_adskilt_arbeid_sosialt_liv",
+      "source_additions": [
+        {
+          "title": "E. P. Thompson, Time, Work-Discipline, and Industrial Capitalism (1967)",
+          "url": "https://www.english-exlibris.com/wp-content/uploads/2016/09/thompson-time.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 60, Task-orientation, tre kjennetegn",
+          "checked_on": "2026-12-17",
+          "claim": "Oppgaveorientert arbeidsdag varierer med oppgaven og har ofte sosialt samvær integrert i arbeid; klokkedrevet arbeid har et annet tidsskille."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Eksemplet gjelder organisering av tid, ikke en påstand om friere eller bedre arbeidsvilkår."
+    },
+    {
+      "id": "general:elias_naturprosesser_sosiale_tidsreferanser",
+      "source_additions": [
+        {
+          "title": "T. P. van Tienoven, A multitude of natural, social and individual time (2019)",
+          "url": "https://torvub.be/torwebdat/publications/t2018_2.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Abstract og drøfting av tidsstandardisering, s. 981–982",
+          "checked_on": "2026-12-17",
+          "claim": "Naturens rytmer og sosialt etablerte standarder samvirker; felles enheter og referanser gjør tidspunkter forståelige mellom personer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fagfellevurdert fortolkning av Elias; ikke en natur/samfunn-dualisme."
+    },
+    {
+      "id": "general:elias_sosial_individuell_tidsorientering",
+      "source_additions": [
+        {
+          "title": "T. P. van Tienoven, A multitude of natural, social and individual time (2019)",
+          "url": "https://torvub.be/torwebdat/publications/t2018_2.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Abstract og framstilling av den triadiske tidsforståelsen",
+          "checked_on": "2026-12-17",
+          "claim": "Individers hverdagspraksiser formes gjennom bruk av naturlige og kollektive tidsstrukturer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Elevens planlegging er en redaksjonell illustrasjon, ikke direkte sitat fra Elias."
+    },
+    {
+      "id": "general:adam_tidspunkt_varighet",
+      "source_additions": [
+        {
+          "title": "Pip Laurenson, Making Time (2023)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2, The Timescape",
+          "checked_on": "2026-12-17",
+          "claim": "Laurenson presenterer sju gjensidig relaterte tidsdimensjoner i Adams timescape-perspektiv."
+        },
+        {
+          "title": "Maria Hvid Stenalt, A Constraint-Based Understanding (doktoravhandling)",
+          "url": "https://pure.au.dk/portal/files/218207232/MariaHvidStenalt_thesis.pdf#page=186",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 186, definisjonene av timescape-elementene hos Adam via de Lange",
+          "checked_on": "2026-12-17",
+          "claim": "Tidspunkt/timing gjelder når noe skjer; varighet gjelder tidsutstrekning."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "To sekundære tekstpassasjer; norsk tidspunkt er en arbeidsoversettelse av timing."
+    },
+    {
+      "id": "general:adam_tempo_varighet",
+      "source_additions": [
+        {
+          "title": "Pip Laurenson, Making Time (2023)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2, The Timescape",
+          "checked_on": "2026-12-17",
+          "claim": "Laurenson presenterer sju gjensidig relaterte tidsdimensjoner i Adams timescape-perspektiv."
+        },
+        {
+          "title": "Maria Hvid Stenalt, A Constraint-Based Understanding (doktoravhandling)",
+          "url": "https://pure.au.dk/portal/files/218207232/MariaHvidStenalt_thesis.pdf#page=186",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 186, definisjonene av timescape-elementene hos Adam via de Lange",
+          "checked_on": "2026-12-17",
+          "claim": "Tempo er prosessens hastighet, mens varighet er tidsutstrekningen."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "To sekundære passasjer, ikke direkte kontroll av Adams originalverk."
+    },
+    {
+      "id": "general:adam_rekkefolge_tidspunkt",
+      "source_additions": [
+        {
+          "title": "Pip Laurenson, Making Time (2023)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2, The Timescape",
+          "checked_on": "2026-12-17",
+          "claim": "Laurenson presenterer sju gjensidig relaterte tidsdimensjoner i Adams timescape-perspektiv."
+        },
+        {
+          "title": "Maria Hvid Stenalt, A Constraint-Based Understanding (doktoravhandling)",
+          "url": "https://pure.au.dk/portal/files/218207232/MariaHvidStenalt_thesis.pdf#page=186",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 186, definisjonene av timescape-elementene hos Adam via de Lange",
+          "checked_on": "2026-12-17",
+          "claim": "Rekkefølge gjelder ordenen mellom handlinger, mens timing angir når noe skjer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "To sekundære passasjer; rekkefølge krever ikke eksakte tidspunkt."
+    },
+    {
+      "id": "general:adam_tidsramme_tempo",
+      "source_additions": [
+        {
+          "title": "Pip Laurenson, Making Time (2023)",
+          "url": "https://link.springer.com/chapter/10.1007/978-3-031-42357-4_19",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2, The Timescape",
+          "checked_on": "2026-12-17",
+          "claim": "Laurenson presenterer sju gjensidig relaterte tidsdimensjoner i Adams timescape-perspektiv."
+        },
+        {
+          "title": "Maria Hvid Stenalt, A Constraint-Based Understanding (doktoravhandling)",
+          "url": "https://pure.au.dk/portal/files/218207232/MariaHvidStenalt_thesis.pdf#page=186",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 186, definisjonene av timescape-elementene hos Adam via de Lange",
+          "checked_on": "2026-12-17",
+          "claim": "Tidsramme betegner et avgrenset intervall; tempo betegner hastighet."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "To sekundære passasjer; dimensjoner, ikke uttømmende motpoler."
+    },
+    {
+      "id": "general:lefebvre_romlig_praksis_romrepresentasjoner",
+      "source_additions": [
+        {
+          "title": "L. Grip (2019), fagfellevurdert studie av den romlige triaden",
+          "url": "https://link.springer.com/content/pdf/10.1007/s12134-019-00691-y.pdf#page=8",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 867–868, The complexity of spatialization og fig. 1",
+          "checked_on": "2026-12-17",
+          "claim": "Romrepresentasjoner gjelder begrepslig organisering av rom; romlig praksis gjelder handlinger og materielle ordninger."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fortolkning; triadens momenter påvirker hverandre."
+    },
+    {
+      "id": "general:lefebvre_romrepresentasjoner_representasjonsrom",
+      "source_additions": [
+        {
+          "title": "L. Grip (2019), fagfellevurdert studie av den romlige triaden",
+          "url": "https://link.springer.com/content/pdf/10.1007/s12134-019-00691-y.pdf#page=8",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 867–868, The complexity of spatialization og fig. 1",
+          "checked_on": "2026-12-17",
+          "claim": "Begrepsfestede romrepresentasjoner skiller seg analytisk fra levde rom, som omfatter erfaring, bilder og symboler."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fortolkning; levd rom er knyttet til praksis og materielle forhold."
+    },
+    {
+      "id": "general:lefebvre_romlig_praksis_representasjonsrom",
+      "source_additions": [
+        {
+          "title": "L. Grip (2019), fagfellevurdert studie av den romlige triaden",
+          "url": "https://link.springer.com/content/pdf/10.1007/s12134-019-00691-y.pdf#page=8",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 867–868, The complexity of spatialization og fig. 1",
+          "checked_on": "2026-12-17",
+          "claim": "Romlig praksis gjelder handlinger, produksjon og bygd miljø; representasjonsrom gjelder erfaring og symbolsk mening."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fortolkning; gangvei er en redaksjonell illustrasjon."
+    },
+    {
+      "id": "general:simmel_romlig_naerhet_sosial_avstand",
+      "source_additions": [
+        {
+          "title": "Georg Simmel, The Sociological Significance of ‘The Stranger’",
+          "url": "https://www.posenlibrary.com/entry/sociological-significance-stranger",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Innledende avsnitt, fremmed som enhet av nærhet og avstand",
+          "checked_on": "2026-12-17",
+          "claim": "Den fremmede er fysisk til stede og samtidig relasjonelt fjern; nærhet og avstand kan opptre sammen."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Fasit gjelder sosial avstand uten å likestille fysisk nærhet med tilhørighet."
+    },
+    {
+      "id": "general:simmel_romlig_adskillelse_forbindelse",
+      "source_additions": [
+        {
+          "title": "Georg Simmel, The Bridge and the Door, oversatt av Michael Kaern",
+          "url": "https://economicsociology.org/wp-content/uploads/2014/09/georg-simmelsthe-bridge-and-the-door.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "oversettelsen s. 408–409",
+          "checked_on": "2026-12-17",
+          "claim": "Broen gjør forbindelsen mellom oppfattet adskilte steder både praktisk og synlig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Forbindelse og adskillelse er relasjonelle momenter."
+    },
+    {
+      "id": "general:simmel_romlig_lukking_aapning",
+      "source_additions": [
+        {
+          "title": "Georg Simmel, The Bridge and the Door, oversatt av Michael Kaern",
+          "url": "https://economicsociology.org/wp-content/uploads/2014/09/georg-simmelsthe-bridge-and-the-door.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "oversettelsen s. 409–410",
+          "checked_on": "2026-12-17",
+          "claim": "Døren illustrerer at samme grense skaper både adskillelse og en mulig forbindelse mellom inne og ute."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Ikke en normativ vurdering av åpne eller lukkede rom."
+    },
+    {
+      "id": "general:massey_avgrenset_relasjonell_stedsforstaaelse",
+      "source_additions": [
+        {
+          "title": "Doreen Massey, A Global Sense of Place",
+          "url": "https://260mc.wordpress.com/wp-content/uploads/2010/10/doreen-massey-global-sense-of-place.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt om steder som knutepunkter av sosiale relasjoner",
+          "checked_on": "2026-12-17",
+          "claim": "Stedets egenart kan forstås gjennom relasjoner som krysser stedets grenser, heller enn bare interne trekk."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Relasjoner utelukker ikke lokal særegenhet."
+    },
+    {
+      "id": "general:massey_mobilitet_kontroll_strommer",
+      "source_additions": [
+        {
+          "title": "Doreen Massey, A Global Sense of Place",
+          "url": "https://260mc.wordpress.com/wp-content/uploads/2010/10/doreen-massey-global-sense-of-place.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt om power geometry",
+          "checked_on": "2026-12-17",
+          "claim": "Massey skiller muligheten til å bevege seg fra aktørers ulike makt over mobilitet og strømmer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Begrepsmessig kontroll; transporttilbud er en redaksjonell illustrasjon."
+    },
+    {
+      "id": "general:massey_igangsetting_mottak_strommer",
+      "source_additions": [
+        {
+          "title": "Doreen Massey, A Global Sense of Place",
+          "url": "https://260mc.wordpress.com/wp-content/uploads/2010/10/doreen-massey-global-sense-of-place.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt om power geometry",
+          "checked_on": "2026-12-17",
+          "claim": "Noen aktører setter strømmer i gang, mens andre i større grad er mottakere eller påvirkes av dem."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Spørsmålet presiseres slik at eksemplet kan forstås uten en tidligere tekst.",
+      "changes": {
+        "analysis_question": {
+          "before": "Hvilken posisjon har selskapet når det beslutter flyttingen?",
+          "after": "Hvilken posisjon har et selskap som beslutter å flytte produksjon til et nytt sted?"
+        }
+      }
+    },
+    {
+      "id": "general:soja_romlig_dualisme_tredjerom",
+      "source_additions": [
+        {
+          "title": "Edward W. Soja, Thirdspace (1996)",
+          "url": "https://attachments.are.na/20498713/a270a59645f0430cf84b90d1ad632875.pdf#page=2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Introduction og kap. Thirding-as-Othering",
+          "checked_on": "2026-12-17",
+          "claim": "Tredjerom er et åpent perspektiv som utfordrer begrensningen til to alternativer og inkluderer mer enn summen av de to."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Ikke en tredje, fysisk adskilt sone."
+    },
+    {
+      "id": "general:soja_romlig_urettferdighet_utfall_prosess",
+      "source_additions": [
+        {
+          "title": "Edward W. Soja, The city and spatial justice (2009)",
+          "url": "https://www.jssj.org/wp-content/uploads/2012/12/JSSJ1-1en2.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 3, punkt 3",
+          "checked_on": "2026-12-17",
+          "claim": "Romlig rettferdighet og urettferdighet kan analyseres både som fordelingsutfall og som prosesser som skaper dem."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Skjev fordeling alene fastslår ikke urettferdighet."
+    },
+    {
+      "id": "general:soja_tjenestefordeling_faktisk_tilgang",
+      "source_additions": [
+        {
+          "title": "Edward W. Soja, The city and spatial justice (2009)",
+          "url": "https://www.jssj.org/wp-content/uploads/2012/12/JSSJ1-1en2.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 2, punkt 1",
+          "checked_on": "2026-12-17",
+          "claim": "Soja inkluderer både fordeling av ressurser og mulighetene til å bruke dem i analysen av romlig rettferdighet."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Transport og kostnad er redaksjonelle anvendelser av ressurs-/tilgangsskillet."
+    },
+    {
+      "id": "general:abbott_diagnose_slutning",
+      "source_additions": [
+        {
+          "title": "Colin Furness, The system of professions (2019), bokanmeldelse",
+          "url": "https://journals.sagepub.com/doi/full/10.3233/EFI-190271",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt om diagnosis, inference og treatment",
+          "checked_on": "2026-12-17",
+          "claim": "Diagnose rammer inn problemet med fagets begreper, mens slutning er resonnering mellom diagnose og tiltak."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær gjennomgang av Abbotts modell for profesjonelt problemløsningsarbeid."
+    },
+    {
+      "id": "general:abbott_diagnose_behandling",
+      "source_additions": [
+        {
+          "title": "Colin Furness, The system of professions (2019), bokanmeldelse",
+          "url": "https://journals.sagepub.com/doi/full/10.3233/EFI-190271",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt om diagnosis, inference og treatment",
+          "checked_on": "2026-12-17",
+          "claim": "Diagnose er probleminnramming; behandling trekker på fagets tilgjengelige virkemidler."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær gjennomgang; tre faser av samme problemløsningsprosess."
+    },
+    {
+      "id": "general:abbott_slutning_behandling",
+      "source_additions": [
+        {
+          "title": "Colin Furness, The system of professions (2019), bokanmeldelse",
+          "url": "https://journals.sagepub.com/doi/full/10.3233/EFI-190271",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt om diagnosis, inference og treatment",
+          "checked_on": "2026-12-17",
+          "claim": "Slutning er faglig vurdering mellom diagnose og behandling, mens behandling er anvendelse av fagets metoder."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær gjennomgang; fasene kan overlappe."
+    },
+    {
+      "id": "general:abbott_jurisdiksjonskrav_oppgavedeling",
+      "source_additions": [
+        {
+          "title": "Navigating Jurisdictional Boundaries: Traditional Lawyers… (2025)",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/zfrs-2025-2004/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "teoretisk drøfting av Abbotts jurisdiksjonskrav og settlements",
+          "checked_on": "2026-12-17",
+          "claim": "Profesjoner fremmer kontrollkrav overfor ulike instanser; forhandlede løsninger kan etablere arbeidsdeling."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fagartikkel; fremsatt krav og faktisk ordning må skilles."
+    },
+    {
+      "id": "general:abbott_eksklusiv_delt_jurisdiksjon",
+      "source_additions": [
+        {
+          "title": "Navigating Jurisdictional Boundaries: Traditional Lawyers… (2025)",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/zfrs-2025-2004/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "teoretisk drøfting av Abbotts jurisdiksjonskrav og settlements",
+          "checked_on": "2026-12-17",
+          "claim": "Full jurisdiksjon er én mulig løsning; andre løsninger omfatter arbeidsdeling og deling av praksisområder."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fagartikkel; flere kontrollformer enn de to illustrerte."
+    },
+    {
+      "id": "general:freidson_kunnskapsgrunnlag_kvalifikasjonsbevis",
+      "source_additions": [
+        {
+          "title": "OECD, Pedagogical Knowledge and the Changing Nature of the Teaching Profession (2017)",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/02/pedagogical-knowledge-and-the-changing-nature-of-the-teaching-profession_g1g759e4/9789264270695-en.pdf#page=26",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "kap. 1, Freidsons fem kjennetegn på profesjonalitet, s. 25",
+          "checked_on": "2026-12-17",
+          "claim": "Freidsons idealtypiske kjennetegn skiller fagkunnskap og ferdigheter fra formelle kvalifikasjoner for adgang til et yrkesmarked."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær faglig fremstilling; dokumentasjon er ikke et uttømmende kompetansemål."
+    },
+    {
+      "id": "general:freidson_profesjonsutdanning_arbeidsdeling",
+      "source_additions": [
+        {
+          "title": "OECD, Pedagogical Knowledge and the Changing Nature of the Teaching Profession (2017)",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/02/pedagogical-knowledge-and-the-changing-nature-of-the-teaching-profession_g1g759e4/9789264270695-en.pdf#page=26",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "kap. 1, Freidsons fem kjennetegn på profesjonalitet, s. 25",
+          "checked_on": "2026-12-17",
+          "claim": "Arbeidsdeling kontrollert av yrket og utdanningsprogrammer er forskjellige kjennetegn i Freidsons modell."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fremstilling; prosessene påvirker hverandre."
+    },
+    {
+      "id": "general:freidson_arbeidsmarked_karrierelop",
+      "source_additions": [
+        {
+          "title": "Lisbeth Claus (2004), Professionalism Ideal Type of Eliot Freidson",
+          "url": "https://businessperspectives.org/images/pdf/applications/publishing/templates/article/assets/1044/PPM_EN_2004_04_Claus.pdf#page=5",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "tabell over Freidsons idealtype og avsnitt om arbeidsmarked og karrieremobilitet",
+          "checked_on": "2026-12-17",
+          "claim": "Yrkesgruppens kontroll over arbeidsmarkedet er strukturell; adgang og mobilitet gjennom karrieren er knyttet til kvalifikasjoner."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær gjennomgang og analytisk formulering, ikke en original dikotomi."
+    },
+    {
+      "id": "general:larson_markedsskjerming_statusheving",
+      "source_additions": [
+        {
+          "title": "Magali Sarfatti Larson, Professionalism: rise and fall (1979)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/489184/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), ikke artikkelens brødtekst",
+          "checked_on": "2026-12-17",
+          "claim": "Historiske profesjonaliseringsprosjekter søkte både kontroll over inntekts- og arbeidsmuligheter og heving av status og privilegier."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte kontroll av publisert sammendrag; ingen fulltekstvurdering."
+    },
+    {
+      "id": "general:larson_utdanningsstandardisering_markedskontroll",
+      "source_additions": [
+        {
+          "title": "Magali Sarfatti Larson, Professionalism: rise and fall (1979)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/489184/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), ikke artikkelens brødtekst",
+          "checked_on": "2026-12-17",
+          "claim": "Standardisering av utdanning og kobling til arbeids- og tjenestemarkeder er ulike, relaterte oppgaver i profesjonaliseringsprosjektet."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte kontroll av publisert sammendrag; standardisering har ikke nødvendigvis monopol som konsekvens."
+    },
+    {
+      "id": "general:larson_ekspertise_markedsskjerming",
+      "source_additions": [
+        {
+          "title": "Magali Sarfatti Larson, Professionalism: rise and fall (1979)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/489184/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), ikke artikkelens brødtekst",
+          "checked_on": "2026-12-17",
+          "claim": "Larson skiller yrkesgruppers inntekts- og markedsmonopolisering fra profesjonell kunnskap og dens bruk."
+        },
+        {
+          "title": "OECD, Pedagogical Knowledge and the Changing Nature of the Teaching Profession (2017)",
+          "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2017/02/pedagogical-knowledge-and-the-changing-nature-of-the-teaching-profession_g1g759e4/9789264270695-en.pdf#page=26",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "kap. 1, Freidsons fem kjennetegn på profesjonalitet, s. 25",
+          "checked_on": "2026-12-17",
+          "claim": "Freidson skiller fagkunnskap fra institusjonell kontroll over adgang til arbeidsmarkedet."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Kombinert publisert sammendrag og sekundær fagtekst; redaksjonell sammenstilling."
+    },
+    {
+      "id": "general:larson_markedsprofesjon_byrakratisk_profesjon",
+      "source_additions": [
+        {
+          "title": "Magali Sarfatti Larson, Professionalism: rise and fall (1979)",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/489184/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), ikke artikkelens brødtekst",
+          "checked_on": "2026-12-17",
+          "claim": "Larson beskriver historiske markedsprofesjoner og senere byråkratiske profesjoner som ulike strukturelle situasjoner."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte kontroll av publisert sammendrag; ingen påstand om uttømmende typologi."
+    },
+    {
+      "id": "general:beck_velstandsfordeling_risikofordeling",
+      "source_additions": [
+        {
+          "title": "Ulrich Beck, Risk Society, On the Logic of Wealth Distribution and Risk Distribution",
+          "url": "https://is.muni.cz/el/fss/podzim2017/SOC755a/um/Beck_1986-chapter_1.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "kap. 1, innledning og tese 2",
+          "checked_on": "2026-12-17",
+          "claim": "Fordeling av sosialt produsert rikdom og fordeling av moderniseringsrisiko følger forskjellige logikker, men risikobelastninger kan følge eksisterende ulikheter."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Becks teori; sosial ulikhet forsvinner ikke."
+    },
+    {
+      "id": "general:beck_moderniseringsgevinst_bivirkning",
+      "source_additions": [
+        {
+          "title": "Ulrich Beck, Risk Society, On the Logic of Wealth Distribution and Risk Distribution",
+          "url": "https://is.muni.cz/el/fss/podzim2017/SOC755a/um/Beck_1986-chapter_1.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "kap. 1, innledning om rikdomsproduksjon og skadelige bivirkninger",
+          "checked_on": "2026-12-17",
+          "claim": "Moderniseringens produktive gevinster kan ledsages av uønskede og tidligere lite erkjente farer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell konkretisering; ikke alle bivirkninger er skadelige."
+    },
+    {
+      "id": "general:beck_ulik_eksponering_bumerangeffekt",
+      "source_additions": [
+        {
+          "title": "Ulrich Beck, Risk Society, On the Logic of Wealth Distribution and Risk Distribution",
+          "url": "https://is.muni.cz/el/fss/podzim2017/SOC755a/um/Beck_1986-chapter_1.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "kap. 1, The Boomerang Effect, s. 36–37",
+          "checked_on": "2026-12-17",
+          "claim": "Risiko kan også ramme aktører som har produsert eller tjent på den; ulikhet i eksponering består."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Ingen påstand om like stor eller samtidig skade for alle."
+    },
+    {
+      "id": "general:douglas_faremangfold_risikoseleksjon",
+      "source_additions": [
+        {
+          "title": "Mary Douglas og Aaron Wildavsky, Risk and Culture (1982)",
+          "url": "https://www.jstor.org/stable/10.1525/j.ctt7zw3mr",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "publisert innledningsutdrag og kap. II, Risks are Selected",
+          "checked_on": "2026-12-17",
+          "claim": "Forfatterne undersøker hvorfor enkelte av mange farer prioriteres, og hvordan sosial og kulturell organisering påvirker utvalget."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte kapittelutdrag på JSTOR, ikke full bok; seleksjon gjør ikke farer fiktive."
+    },
+    {
+      "id": "general:douglas_risikoseleksjon_skyldplassering",
+      "source_additions": [
+        {
+          "title": "Mary Douglas og Aaron Wildavsky, Risk and Culture (1982)",
+          "url": "https://www.jstor.org/stable/10.1525/j.ctt7zw3mr",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "publisert utdrag av kap. II, Risks are Selected",
+          "checked_on": "2026-12-17",
+          "claim": "Kulturell teori undersøker hvorfor noen farer trekkes fram fremfor andre."
+        },
+        {
+          "title": "Mary Douglas, Risk as a Forensic Resource (1990), gjengitt i Risk Management",
+          "url": "https://api.pageplace.de/preview/DT0400.9781000398090_A37686902/preview-9781000398090_A37686902.pdf#page=45",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 9 i gjengitt artikkel, kulturell debatt om risiko og rettferdighet",
+          "checked_on": "2026-12-17",
+          "claim": "Risikospråk kan brukes til å fordele skyld og frita egne støttespillere for ansvar."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Kildeutdrag fra to verk; tilskrevet skyld betyr ikke dokumentert ansvar."
+    },
+    {
+      "id": "general:douglas_teknisk_estimat_kulturell_fortolkning",
+      "source_additions": [
+        {
+          "title": "Mary Douglas og Aaron Wildavsky, Risk and Culture (1982)",
+          "url": "https://www.jstor.org/stable/10.1525/j.ctt7zw3mr",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "publisert utdrag av kap. II–IV, Risks are Selected og Assessment is Biased",
+          "checked_on": "2026-12-17",
+          "claim": "Statistisk risikoberegning og kulturens utvelgelse og vurdering av farer er analytisk forskjellige problemstillinger."
+        },
+        {
+          "title": "Mary Douglas, Risk as a Forensic Resource (1990), gjengitt i Risk Management",
+          "url": "https://api.pageplace.de/preview/DT0400.9781000398090_A37686902/preview-9781000398090_A37686902.pdf#page=45",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 9 i gjengitt artikkel",
+          "checked_on": "2026-12-17",
+          "claim": "Bruk av ekspertberegninger inngår i en kulturell og politisk debatt om risiko og ansvar."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte utdrag, ikke full bok; to komplementære analyseperspektiver."
+    },
+    {
+      "id": "general:giddens_ekstern_produsert_risiko",
+      "source_additions": [
+        {
+          "title": "Anthony Giddens, Making Sense of Modernity / The Politics of Risk Society",
+          "url": "https://www.mediastudies.asia/wp-content/uploads/2016/09/Anthony_Giddens_Making_Sense_of_Modernity.pdf#page=111",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "The Politics of Risk Society, s. 210",
+          "checked_on": "2026-12-17",
+          "claim": "Giddens skiller eksterne risikoer fra nye risikoer skapt ved menneskelig utvikling, særlig vitenskap og teknologi."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Natur og menneskelig påvirkning kan spille sammen."
+    },
+    {
+      "id": "general:giddens_risikoreduksjon_ny_usikkerhet",
+      "source_additions": [
+        {
+          "title": "Anthony Giddens, Making Sense of Modernity / The Politics of Risk Society",
+          "url": "https://www.mediastudies.asia/wp-content/uploads/2016/09/Anthony_Giddens_Making_Sense_of_Modernity.pdf#page=111",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 104–105, intervju om manufactured uncertainty",
+          "checked_on": "2026-12-17",
+          "claim": "Økt kunnskap kan skape nye usikre risikosituasjoner samtidig som kunnskap muliggjør kontroll av farer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell sammenstilling; avgrenset passasje, ingen generell risikodom over vitenskap."
+    },
+    {
+      "id": "general:giddens_tillit_abstrakt_system_direkte_kjennskap",
+      "source_additions": [
+        {
+          "title": "Anthony Giddens, The Consequences of Modernity (1990)",
+          "url": "https://uitac.com/sociological-theory/wp-content/uploads/sites/6/2023/12/The-Consequences-of-Modernity-by-Anthony-Giddens-8-35.pdf#page=28",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Introduksjonen, expert systems og tillit for lekfolk",
+          "checked_on": "2026-12-17",
+          "claim": "Tillit til ekspertsystemer forutsetter ikke egen beherskelse av teknisk kunnskap eller innsyn i alle prosesser."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell sammenstilling, ikke en kategorisk motsetning."
+    },
+    {
+      "id": "general:luhmann_beslutningstaker_berort",
+      "source_additions": [
+        {
+          "title": "Niklas Luhmann, Risk: A Sociological Theory, Chapter 1 – The Concept of Risk",
+          "url": "https://lchc.ucsd.edu/cogn_150/Readings/luhmann.pdf#page=14",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 22–23, skillet risk/danger",
+          "checked_on": "2026-12-17",
+          "claim": "Mulig skade kan tilskrives en beslutning eller en ytre kilde; frivillig og ufrivillig eksponering påvirker perspektivet."
+        },
+        {
+          "title": "Ulrich Beck, Risk Society and the Provident State",
+          "url": "https://uk.sagepub.com/sites/default/files/upm-binaries/68210_Lash%2C_Risk_Environment_and_Modernity.pdf#page=12",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 37, drøfting av Luhmann",
+          "checked_on": "2026-12-17",
+          "claim": "Beck beskriver hvordan Luhmann skiller situasjonen til beslutningstakere fra situasjonen til dem som berøres av beslutninger."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Primær og sekundær passasje; samme aktør kan fylle begge roller."
+    },
+    {
+      "id": "general:luhmann_risikobeslutning_realisert_skade",
+      "source_additions": [
+        {
+          "title": "Niklas Luhmann, Risk: A Sociological Theory, Chapter 1 – The Concept of Risk",
+          "url": "https://lchc.ucsd.edu/cogn_150/Readings/luhmann.pdf#page=14",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 21–23, definisjon av beslutningsrisiko",
+          "checked_on": "2026-12-17",
+          "claim": "Risiko gjelder mulig framtidig tap som tilskrives en beslutning; et inntruffet tap er analytisk et annet fenomen."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell sammenstilling; faktiske skader beviser ikke alene uforsvarlige beslutninger."
+    },
+    {
+      "id": "general:luhmann_risikoobservasjon_observasjon_av_observator",
+      "source_additions": [
+        {
+          "title": "Niklas Luhmann, Risk: A Sociological Theory, Chapter 1 – The Concept of Risk",
+          "url": "https://lchc.ucsd.edu/cogn_150/Readings/luhmann.pdf#page=14",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 17–18, §III, første- og andreordens observasjon",
+          "checked_on": "2026-12-17",
+          "claim": "Andreordens observasjon undersøker distinksjonene som en observatør selv bruker; førsteordens observasjon opererer med en distinksjon om det observerte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell anvendelse på risiko; ingen rangering av sannhetsverdi."
+    },
+    {
+      "id": "general:mannheim_gruppebundet_tenkning_frittsvevende_intelligentsia",
+      "source_additions": [
+        {
+          "title": "Martyn Hammersley, Karl Mannheim’s Ideology and Utopia and the public role of sociology (2022)",
+          "url": "https://journals.sagepub.com/doi/10.1177/1468795X20986382",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "The role of intellectuals",
+          "checked_on": "2026-12-17",
+          "claim": "Mannheims relativt frittsvevende intellektuelle beskrives som sosialt situerte personer med mulighet til å distansere seg fra og sammenligne egne og andre perspektiver."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fagfellevurdert fortolkning; ikke sosial uavhengighet."
+    },
+    {
+      "id": "general:mannheim_delperspektiv_relasjonell_syntese",
+      "source_additions": [
+        {
+          "title": "Martyn Hammersley, Karl Mannheim’s Ideology and Utopia and the public role of sociology (2022)",
+          "url": "https://journals.sagepub.com/doi/10.1177/1468795X20986382",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "drøfting av syntese og The role of intellectuals",
+          "checked_on": "2026-12-17",
+          "claim": "Mannheim undersøker muligheten for sammenhold av konfliktende perspektiver, men Hammersley problematiserer kriteriene for en gyldig syntese."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell arbeidsbetegnelse, ikke garanti for sannhet."
+    },
+    {
+      "id": "general:mannheim_eksistensiell_bundethet_gruppetilknytning",
+      "source_additions": [
+        {
+          "title": "The SAGE Handbook of Cultural Sociology, The Cultural Sociology of Alfred Weber and Karl Mannheim",
+          "url": "https://ndl.ethernet.edu.et/bitstream/123456789/36098/1/39.pdf.pdf#page=76",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 55, diskusjon av Seinsverbundenheit og Seinsgebundenheit",
+          "checked_on": "2026-12-17",
+          "claim": "Forfatteren skiller tankeretningens opphav i en sosial gruppe fra begrensningen av dens gyldighetskrav; begge kan gjelde samme perspektiv."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Tidligere betydning av bundethet presiseres til begrenset gyldighetskrav; sekundær fortolkning og oversettelsesforbehold.",
+      "changes": {
+        "meaning": {
+          "before": "Bundethet betegner her forholdet til de bredere historiske og sosiale betingelsene for tenkning; gruppetilknytning fremhever forbindelsen til bestemte sosialt differensierte grupper.",
+          "after": "I en faglig fortolkning av Mannheim betegner gruppetilknytning (Seinsverbundenheit) at et perspektiv oppstår i en bestemt sosial gruppe; bundethet (Seinsgebundenheit) betegner at perspektivets gyldighetskrav er begrenset av denne sosiale forbindelsen."
+        },
+        "nuance": {
+          "before": "Skillet følger en faglig fortolkning av Seinsgebundenheit og Seinsverbundenheit; begrepene er nært forbundet.",
+          "after": "Skillet følger en faglig fortolkning av Seinsgebundenheit og Seinsverbundenheit. De kan gjelde samme perspektiv; dette er ikke to gjensidig utelukkende tenkemåter."
+        }
+      }
+    },
+    {
+      "id": "general:berger_luckmann_sedimentering_tradisjon",
+      "source_additions": [
+        {
+          "title": "Peter L. Berger og Thomas Luckmann, The Social Construction of Reality (1966)",
+          "url": "https://lust-for-life.org/Lust-For-Life/_Textual/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityATreatiseInTheSociologyOfKnowledge_1966_250pp/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityAtreatiseInTheSociologyOfKnowledge_1966_250pp.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Sedimentation and Tradition, s. 85–87",
+          "checked_on": "2026-12-17",
+          "claim": "Erfaringer kan avleires som gjenkjennelig kunnskap; objektivering i tegnsystemer muliggjør overføring til nye personer og generasjoner."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "To sammenvevde prosesser; ikke all individuell erfaring deles."
+    },
+    {
+      "id": "general:berger_luckmann_objektiv_subjektiv_virkelighet",
+      "source_additions": [
+        {
+          "title": "Peter L. Berger og Thomas Luckmann, The Social Construction of Reality (1966)",
+          "url": "https://lust-for-life.org/Lust-For-Life/_Textual/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityATreatiseInTheSociologyOfKnowledge_1966_250pp/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityAtreatiseInTheSociologyOfKnowledge_1966_250pp.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Society as Subjective Reality, Primary Socialization",
+          "checked_on": "2026-12-17",
+          "claim": "Samfunnet er både objektiv og subjektiv virkelighet; institusjonell orden tilegnes som meningsfull gjennom internalisering."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Begge aspekter må analyseres sammen."
+    },
+    {
+      "id": "general:berger_luckmann_vedlikehold_transformasjon_subjektiv",
+      "source_additions": [
+        {
+          "title": "Peter L. Berger og Thomas Luckmann, The Social Construction of Reality (1966)",
+          "url": "https://lust-for-life.org/Lust-For-Life/_Textual/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityATreatiseInTheSociologyOfKnowledge_1966_250pp/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityAtreatiseInTheSociologyOfKnowledge_1966_250pp.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Maintenance and Transformation of Subjective Reality, s. 167–168 og 176–177",
+          "checked_on": "2026-12-17",
+          "claim": "Vedlikehold skjer gjennom daglig bekreftelse og rutiner; mer omfattende transformasjon kan innebære resosialisering og omlegging av etablerte meningsstrukturer."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte avgrensede passasjer om vedlikehold og transformasjon."
+    },
+    {
+      "id": "general:berger_luckmann_identitet_kroppslig_organisme",
+      "source_additions": [
+        {
+          "title": "Peter L. Berger og Thomas Luckmann, The Social Construction of Reality (1966)",
+          "url": "https://lust-for-life.org/Lust-For-Life/_Textual/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityATreatiseInTheSociologyOfKnowledge_1966_250pp/PeterLBerger-ThomasLuckmann_TheSocialConstructionOfRealityAtreatiseInTheSociologyOfKnowledge_1966_250pp.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "Organism and Identity, s. 201–202",
+          "checked_on": "2026-12-17",
+          "claim": "Sosialt utviklet identitet og det biologiske grunnlaget virker sammen gjennom individets utvikling."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Redaksjonell sammenstilling, ikke en natur/samfunn-dualisme."
+    },
+    {
+      "id": "general:schuetz_ekspert_velinformert_borger",
+      "source_additions": [
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§1.1, The Well-Informed Citizen",
+          "checked_on": "2026-12-16",
+          "claim": "Forklarer de tre idealtypene: spesialisert ekspertise, praktisk rutinekunnskap og begrunnede vurderinger om forhold som angår en indirekte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte faglig drøfting av idealtypene; de betegner kunnskapsorientering, ikke faste personkategorier."
+    },
+    {
+      "id": "general:schuetz_ekspert_hverdagsaktor",
+      "source_additions": [
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§1.1, The Well-Informed Citizen",
+          "checked_on": "2026-12-16",
+          "claim": "Forklarer de tre idealtypene: spesialisert ekspertise, praktisk rutinekunnskap og begrunnede vurderinger om forhold som angår en indirekte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte faglig drøfting av idealtypene; de betegner kunnskapsorientering, ikke faste personkategorier."
+    },
+    {
+      "id": "general:schuetz_velinformert_borger_hverdagsaktor",
+      "source_additions": [
+        {
+          "title": "The Twin Crises of Covid-19 and Racism",
+          "url": "https://www.degruyterbrill.com/document/doi/10.1515/opth-2020-0147/html",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§1.1, The Well-Informed Citizen",
+          "checked_on": "2026-12-16",
+          "claim": "Forklarer de tre idealtypene: spesialisert ekspertise, praktisk rutinekunnskap og begrunnede vurderinger om forhold som angår en indirekte."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte faglig drøfting av idealtypene; de betegner kunnskapsorientering, ikke faste personkategorier."
+    },
+    {
+      "id": "general:schuetz_fremmed_hjemvendt",
+      "source_additions": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt 14–21 og 30–33",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller fremmedens nye miljø fra den hjemvendtes forventning om kjennskap; vante fortolkninger kan brytes av krise. Gjengir også tre metodologiske postulater."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte sekundærtekst med henvisning til Schütz' essays; fortolkningskrise er et redaksjonelt uttrykk."
+    },
+    {
+      "id": "general:schuetz_vant_tenkning_fortolkningskrise",
+      "source_additions": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt 14–21 og 30–33",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller fremmedens nye miljø fra den hjemvendtes forventning om kjennskap; vante fortolkninger kan brytes av krise. Gjengir også tre metodologiske postulater."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte sekundærtekst med henvisning til Schütz' essays; fortolkningskrise er et redaksjonelt uttrykk."
+    },
+    {
+      "id": "general:kramer_gruppeinformasjon_motsetningsslutning",
+      "source_additions": [
+        {
+          "title": "Kramer, Goldfarb, Tashjian og Lagattuta, Dichotomous thinking about social groups (2021)",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0010028521000323",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), tre delstudier N=607",
+          "checked_on": "2026-12-17",
+          "claim": "I eksperimentene fikk deltakere informasjon om nye grupper og kunne tilskrive en annen gruppe den motsatte egenskapen uten slik informasjon."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte publisert sammendrag; utvalgte eksperimentelle betingelser, ikke universell lov."
+    },
+    {
+      "id": "general:kramer_oppfattet_gruppeseparasjon_intergruppekonflikt",
+      "source_additions": [
+        {
+          "title": "Kramer, Goldfarb, Tashjian og Lagattuta, Dichotomous thinking about social groups (2021)",
+          "url": "https://www.sciencedirect.com/science/article/pii/S0010028521000323",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), tre delstudier N=607",
+          "checked_on": "2026-12-17",
+          "claim": "At gruppene ble behandlet som atskilte var nødvendig i disse forsøkene; intergruppekonflikt var ikke nødvendig."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte publisert sammendrag; redaksjonell sammenligning av forsøksbetingelser."
+    },
+    {
+      "id": "general:turner_komparativ_normativ_tilpasning",
+      "source_additions": [
+        {
+          "title": "Tempany Morgan (2024), doktoravhandling, Accessibility and fit",
+          "url": "https://irep.ntu.ac.uk/id/eprint/51733/1/Tempany%20Morgan%202024.pdf#page=64",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "s. 64, Accessibility and fit",
+          "checked_on": "2026-12-17",
+          "claim": "Komparativ tilpasning gjelder forholdet mellom forskjeller innen og mellom grupper; normativ tilpasning gjelder samsvar med forventninger til gruppen."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Sekundær fortolkning av selvkategoriseringsteori."
+    },
+    {
+      "id": "general:haslam_naturgitthet_entitativitet",
+      "source_additions": [
+        {
+          "title": "Haslam, Rothschild og Ernst, Essentialist beliefs about social categories (2000)",
+          "url": "https://bpspsychub.onlinelibrary.wiley.com/doi/abs/10.1348/014466600164363",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract)",
+          "checked_on": "2026-12-17",
+          "claim": "Studien identifiserer to uavhengige dimensjoner av oppfattede essensielle trekk: naturgitthet og forestilling om en sammenhengende kategori med felles kjerne."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte publisert sammendrag; oppfatninger er ikke faktiske essensielle egenskaper."
+    },
+    {
+      "id": "general:levendusky_faktisk_opplevd_polarisering",
+      "source_additions": [
+        {
+          "title": "Jeffrey Lees og Mina Cikara, Understanding and combating misperceived polarization (2021)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7935088/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "§2(a), typologi over faktisk og opplevd polarisering, tabell 1",
+          "checked_on": "2026-12-17",
+          "claim": "Forfatterne skiller faktisk polariserte tilstander og subjektive oppfatninger av dem; oppfatningene kan være feilaktige."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Avgrenset til standpunktsavstand i artikkelen; ikke lik affektiv polarisering."
+    },
+    {
+      "id": "general:gaertner_fellesgruppe_dobbelidentitet",
+      "source_additions": [
+        {
+          "title": "Gaertner, Dovidio og Bachman, Revisiting the contact hypothesis (1996)",
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/0147176796000193",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "originalt publisert sammendrag (abstract), common ingroup identity og dual identity",
+          "checked_on": "2026-12-17",
+          "claim": "Dobbel identitet innebærer samtidig undergruppe- og overordnet identitet; kontekst kan påvirke sammenhengen med intergrupperelasjoner."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Direkte publisert sammendrag; dobbel identitet inkluderer felles identitet."
+    },
+    {
+      "id": "general:schutz_logisk_konsistens_adekvans",
+      "source_additions": [
+        {
+          "title": "Founding Some Practical Disciplines in Schutzian Social Psychology",
+          "url": "https://popups.uliege.be/1782-2041/index.php?format=print&id=370",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "avsnitt 14–21 og 30–33",
+          "checked_on": "2026-12-16",
+          "claim": "Skiller fremmedens nye miljø fra den hjemvendtes forventning om kjennskap; vante fortolkninger kan brytes av krise. Gjengir også tre metodologiske postulater."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Konsistens, subjektiv fortolkning og adekvans er tre krav, ikke en uttømmende todeling."
+    },
+    {
+      "id": "general:indikator_som_maling_indikator_som_styringsmal",
+      "source_additions": [
+        {
+          "title": "Stumborg, Blasius, Full og Hughes, Goodhart’s Law: Recognizing and Mitigating the Manipulation of Measures in Analysis (2022)",
+          "url": "https://www.cna.org/reports/2022/09/Goodharts-Law-Recognizing-Mitigating-Manipulation-Measures-in-Analysis.pdf",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_page_passage",
+          "locator": "innledende drøfting av Goodharts og Campbells prinsipper og målemanipulasjon",
+          "checked_on": "2026-12-17",
+          "claim": "Styringsinsentiver kan endre atferd og svekke indikatorens sammenheng med fenomenet den skal beskrive."
+        }
+      ],
+      "review_scope": "concept_and_quiz_answer_not_full_work",
+      "notes": "Ny etterkontroll av tidligere direkte belegg; ikke en påstand om at alle målinger blir ugyldige."
+    }
+  ],
+  "quiz_edits": [
+    {
+      "id": "hg-archive-soc117-q06",
+      "changes": {
+        "prompt": {
+          "before": "Drømmeverden (Schütz) – Fantasiens verden (Schütz): Hvilken provins illustreres av våken forestilling i eksemplet?",
+          "after": "Drømmeverden (Schütz) – Fantasiens verden (Schütz): Hvilken meningsprovins gjelder våken forestilling, til forskjell fra drøm under søvn?"
+        }
+      }
+    },
+    {
+      "id": "hg-archive-soc117-q08",
+      "changes": {
+        "explanation": {
+          "before": "Institusjonalisering (Berger og Luckmann). Nyere institusjonsforskning påpeker at makt og formelle beslutninger også kan etablere institusjoner før vanene oppstår.",
+          "after": "Institusjonalisering (Berger og Luckmann). Gjensidige typifiseringer av innarbeidet handling og aktørtyper danner grunnlaget; nyere teori skiller dette fra legitimering."
+        }
+      }
+    },
+    {
+      "id": "soc119-q09",
+      "changes": {
+        "prompt": {
+          "before": "Igangsetting av romlige strømmer (Massey) – Å være mottaker av romlige strømmer (Massey): Hvilken posisjon har selskapet når det beslutter flyttingen?",
+          "after": "Igangsetting av romlige strømmer (Massey) – Å være mottaker av romlige strømmer (Massey): Hvilken posisjon har et selskap som beslutter å flytte produksjon til et nytt sted?"
+        }
+      }
+    },
+    {
+      "id": "soc122-q03",
+      "changes": {
+        "explanation": {
+          "before": "Tenkningens eksistensielle gruppetilknytning (Mannheim). Skillet følger en faglig fortolkning av Seinsgebundenheit og Seinsverbundenheit; begrepene er nært forbundet.",
+          "after": "Tenkningens eksistensielle gruppetilknytning (Mannheim). Skillet følger en faglig fortolkning: gruppetilknytning gjelder sosialt opphav, mens bundethet gjelder begrensningen av perspektivets gyldighetskrav. Begge kan gjelde samme perspektiv."
+        }
+      }
+    }
+  ],
+  "counts": {
+    "base_articles": 1434,
+    "base_questions": 1299,
+    "new_articles": 80,
+    "new_questions": 80,
+    "archive_articles": 78,
+    "aha_candidates": 2,
+    "combined_articles": 1514,
+    "combined_questions": 1379,
+    "provisional_axes": 1512,
+    "answer_positions": [
+      460,
+      460,
+      459
+    ],
+    "fresh_passage_review": 80,
+    "prior_passage_only": 0,
+    "excerpt_only_remaining": 0,
+    "remapped_archive_questions": 12,
+    "published_abstract_included": 8,
+    "published_abstract_only": 7
+  },
+  "limitations": [
+    "All 80 V19 additions now have specific passage and corresponding concept/quiz-answer review, not full verification of original works or all claims.",
+    "The 17 December round adds 65 reviews (64 former search-excerpt-only entries and one previously reviewed indicator entry). Eight entries use a directly retrieved published abstract, including one with supplementary secondary body text; others include directly read body passages, chapter previews or secondary scholarly interpretations. These are not equivalent to full-text primary-source verification.",
+    "The historical phase 125D semantic overlay is provisional, not activated; do not claim 1512 definitive axes.",
+    "V18 remains active; separate editorial approval and all required checks are necessary for any V19 runtime activation.",
+    "Original source archives and historical evidence records remain byte-identical; no new History Go production or synchronization."
+  ],
+  "candidate": {
+    "path": "knowledge/dikotomiatlas/updates/2026-12-16-v19-candidate/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d",
+    "sha256": "a323c1af4a885b68f4267cbed9aa3d0985c550dd77788952acaed4fe57fd0299"
+  },
+  "review_rounds": [
+    {
+      "date": "2026-12-16",
+      "entries": 15
+    },
+    {
+      "date": "2026-12-17",
+      "entries": 65
+    }
+  ]
+}

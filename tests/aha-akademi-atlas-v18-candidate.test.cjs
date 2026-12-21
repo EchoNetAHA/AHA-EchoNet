@@ -23,5 +23,9 @@ assert.equal(candidate.articles.filter(a=>!a.external_sources?.length&&!a.source
 assert.equal(candidate.articles.filter(a=>!a.relation_type||!a.analysis_question).length,0);
 const js=fs.readFileSync("js/ahaDikotomiatlas.mjs","utf8");
 assert.ok(!js.includes('new URL("../'+m.baseline.path+'",import.meta.url)'));
-assert.ok(js.includes('new URL("../'+m.candidate.path+'",import.meta.url)'));
-console.log("V18 candidate matches exact patch and preserves V17; proposed activation pointer verified.");
+const activation=JSON.parse(fs.readFileSync("knowledge/dikotomiatlas/updates/2026-12-20-v19/UPDATE_MANIFEST.json","utf8"));
+assert.deepEqual(activation.protected,[m.baseline,m.patch,m.candidate]);
+assert.deepEqual(read(activation.baseline),candidateBytes);
+assert.ok(!js.includes('new URL("../'+m.candidate.path+'",import.meta.url)'));
+assert.ok(js.includes('new URL("../'+activation.active.path+'",import.meta.url)'));
+console.log("V18 candidate matches exact patch and preserves V17; V19 activation pointer verified.");
