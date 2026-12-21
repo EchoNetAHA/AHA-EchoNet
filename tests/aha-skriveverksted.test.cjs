@@ -1,0 +1,17 @@
+const test=require("node:test"),assert=require("node:assert/strict"),api=require("../js/ahaSkriveverksted.js");
+const core=["M01","M02","M14","M15"];
+const style={schema:"aha.stilprofil.v1",name:"Eksempel",genre:"essay",fields:{ordvalg:"presist",feature:"observerende",essay:"resonnerende"}};
+const enrich={schema:"aha.berikelsesjournal.v1",sources:[{library:"sprak",path:"knowledge/example.json",count:1,sha256:"a".repeat(64)}],selected:[{library:"sprak",id:"sp-x",label:"ord",status:"kandidat",reason:"presisjon"}],ownSuggestions:["egen idé"],context:"sammenstilling"};
+test("empty project",()=>{const p=api.fresh("Feature",core);assert.equal(p.fields.original,"");assert.equal(api.readiness(p).complete,false);});
+test("round trip preserves both drafts and imported records",()=>{const p=api.fresh("Feature",core);p.fields.original="Første tekst";p.fields.revised="Ny tekst";p.style=style;p.enrichment=enrich;const q=api.validate(JSON.parse(JSON.stringify(p)));assert.equal(q.fields.original,"Første tekst");assert.equal(q.fields.revised,"Ny tekst");assert.equal(q.style.fields.feature,"observerende");assert.equal(q.enrichment.selected[0].id,"sp-x");});
+test("genre selects feature profile, not previous essay preference",()=>{const p=api.fresh("Feature",core);p.style=style;const b=api.brief(p,"plan");assert.match(b,/Sjangertilpasset stil: observerende/);assert.doesNotMatch(b,/resonnerende/);});
+test("brief distinguishes imported and own material",()=>{const p=api.fresh("Feature",core);p.enrichment=enrich;const b=api.brief(p,"plan");assert.match(b,/ikke etterkontrollert/);assert.match(b,/sprak\/sp-x/);assert.match(b,/Egne forslag: egen idé/);});
+test("invalid method rejected",()=>assert.throws(()=>api.fresh("Feature",["M99"])));
+test("duplicate methods rejected",()=>assert.throws(()=>api.fresh("Feature",["M01","M01"])));
+test("invalid profile rejected",()=>assert.throws(()=>api.style({...style,schema:"other"})));
+test("invalid hash rejected",()=>assert.throws(()=>api.enrich({...enrich,sources:[{...enrich.sources[0],sha256:"bad"}]})));
+test("orphan register hit rejected",()=>assert.throws(()=>api.enrich({...enrich,sources:[]})));
+test("empty text prevents complete review",()=>{const p=api.fresh("Feature",core);for(const k of Object.keys(p.checks))p.checks[k]=true;assert.equal(api.readiness(p).complete,false);});
+test("missing core method prevents complete review",()=>{const p=api.fresh("Feature",["M01"]);p.fields.original=p.fields.revised="Tekst";for(const k of Object.keys(p.checks))p.checks[k]=true;assert.equal(api.readiness(p).complete,false);});
+test("complete manual review requires both texts and core methods",()=>{const p=api.fresh("Feature",core);p.fields.original=p.fields.revised="Tekst";for(const k of Object.keys(p.checks))p.checks[k]=true;assert.equal(api.readiness(p).complete,true);p.checks.facts=false;assert.equal(api.readiness(p).complete,false);});
+test("word count handles empty and whitespace",()=>{assert.equal(api.words("  "),0);assert.equal(api.words("En  tekst\nher"),3);});
