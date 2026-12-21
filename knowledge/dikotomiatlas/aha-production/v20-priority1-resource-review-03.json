@@ -1,0 +1,215 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "resource-03",
+  "date": "2026-12-21",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "eab435c5331ad2ffc71e5c36dea58847597d98b8"
+  },
+  "counts": {
+    "reviewed": 6,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 13,
+    "combined_proposed_reviews": 19,
+    "remaining_after_all_proposed_batches": 48,
+    "distinct_source_pages": 4,
+    "quiz_items_modified": 0
+  },
+  "related_proposal": {
+    "canonical_id": "conflict:tempo_vs_kvalitet",
+    "member_ids": [
+      "conflict:tempo_vs_kvalitet",
+      "meta:kvalitet_vs_tempo"
+    ],
+    "kind": "shared_axis_distinct_provenance",
+    "status": "proposed_not_activated"
+  },
+  "limitations": [
+    "NASA and ASQ publications are technical and methodological guidance, not universal empirical validation.",
+    "Six record reviews correspond to five provisional axes in this batch. Historical IDs and grouping remain unchanged.",
+    "Previous reviews not independently re-approved here."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:ideal_vs_budsjett",
+      "poles": [
+        "Ideal",
+        "Budsjett"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_resource_constraint",
+      "existing_meaning": "Ønsket utforming eller mål kan møte begrensede økonomiske ressurser.",
+      "existing_nuance": "Endret omfang, prioritering og utforming kan gjøre deler av idealet gjennomførbart.",
+      "assessment": "Ideal er et mål eller preferanse, budsjett en ressursramme. Konflikten oppstår bare når alternativene som oppfyller målet overskrider rammen.",
+      "constructed_counterexample": "Et prosjekt reduserer kostnaden ved å fjerne en funksjon som ikke bidrar til hovedmålet.",
+      "source": {
+        "title": "NASA Systems Engineering Handbook, 2.5 Cost Effectiveness Considerations",
+        "url": "https://www.nasa.gov/reference/2-5-cost-effectiveness-considerations/",
+        "kind": "institutional_technical_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "§2.5, opening paragraphs on cost-effectiveness and trade studies",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Alternative designs can sometimes improve effectiveness without greater cost; other choices entail resource trade-offs.",
+        "limitation": "Teknisk veiledning, ikke empirisk dokumentasjon av et konkret budsjett eller en allmenn normativ teori."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing analysis question examined; no exhaustive quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:ideal_vs_gjennomforbarhet",
+      "poles": [
+        "Ideal",
+        "Gjennomførbarhet"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "goal_constraint_distinction",
+      "existing_meaning": "Et ønsket resultat vurderes mot betingelsene som gjør det mulig å realisere.",
+      "existing_nuance": "Endrede ressurser, trinnvis innføring eller en annen metode kan gjøre idealet mer realistisk.",
+      "assessment": "Skill ønsket mål fra den konkrete implementasjonens mulighetsbetingelser; identifiser hvilke krav som er absolutte og hvilke som er justerbare.",
+      "constructed_counterexample": "Et ønsket tiltak er teknisk mulig med en alternativ konstruksjon, men ikke med den første foreslåtte metoden.",
+      "source": {
+        "title": "NASA Systems Engineering Handbook, 4.0 System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/",
+        "kind": "institutional_technical_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "§4.4.1.2.3–4, analysis and selection of design alternatives",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Alternatives are assessed against objectives, technical feasibility, costs, schedule and risk before selection.",
+        "limitation": "Avgrenset til systemutvikling; sier ikke om et bestemt politisk eller moralsk ideal er realiserbart."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing analysis question examined; no exhaustive quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:kvalitet_vs_tidsfrist",
+      "poles": [
+        "Kvalitet",
+        "Tidsfrist"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_constraint_on_assurance",
+      "existing_meaning": "Krav til arbeidets resultat kan kollidere med en fast leveringsdato.",
+      "existing_nuance": "Avgrensning, bedre planlegging og trinnvis levering kan redusere konflikten.",
+      "assessment": "Skille mellom kvalitetsterskel, omfang, frist og tilgjengelige ressurser. Tidspress er ikke i seg selv grunn til å senke ufravikelige krav.",
+      "constructed_counterexample": "En leveranse avgrenses slik at sikkerhetskritiske tester kan gjennomføres før fristen, mens kosmetiske forbedringer utsettes.",
+      "source": {
+        "title": "NASA Systems Engineering Handbook, 6.8 Decision Analysis",
+        "url": "https://www.nasa.gov/reference/6-8-decision-analysis/",
+        "kind": "institutional_technical_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "§6.8.1, process description, timeframes and level of rigor",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Decision analysis may be adapted to urgency and uncertainty; accurate decisions are still a goal when time is limited.",
+        "limitation": "Retningslinjer for beslutningsanalyse; ikke en effektstudie av frister på produktkvalitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing analysis question examined; no exhaustive quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:tempo_vs_kvalitet",
+      "poles": [
+        "Tempo",
+        "Kvalitet"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_process_tradeoff",
+      "existing_meaning": "Arbeidshastighet og resultatets egenskaper kan påvirke hverandre under bestemte arbeidsvilkår.",
+      "existing_nuance": "Bedre arbeidsflyt kan øke både hastighet og kvalitet; tidspress kan også redusere kvaliteten.",
+      "assessment": "Tempo og kvalitet er målbare egenskaper ved en prosess, ikke logiske motsetninger. Skille arbeidshastighet fra total gjennomløpstid og feilrate.",
+      "constructed_counterexample": "En automatisert validering fjerner manuell ventetid og oppdager flere feil før levering.",
+      "source": {
+        "title": "ASQ, Continuous Improvement",
+        "url": "https://asq.org/quality-resources/continuous-improvement/",
+        "kind": "professional_methodological_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "The Continuous Process Improvement Model, PDCA and process methods",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Process improvement methods target both shorter cycle times and fewer defects; the results of changes should be measured.",
+        "limitation": "Metodebeskrivelse, ikke belegg for at høyere arbeidstempo alltid øker eller svekker kvalitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing analysis question examined; no exhaustive quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:kvalitet_vs_tempo",
+      "poles": [
+        "Kvalitet",
+        "Tempo"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_process_tradeoff",
+      "existing_meaning": "Arbeidets egenskaper vurderes mot hastigheten det utføres med.",
+      "existing_nuance": "God organisering kan øke begge; kobling til den bevarte aksen tempo_vs_kvalitet er kandidat, ikke automatisk identitet.",
+      "assessment": "Samme generelle avveining som tempo–kvalitet, med omvendt ordstilling og separat proveniens. Foreslå felles faglig akse uten å fjerne noen artikkel-ID.",
+      "constructed_counterexample": "En bedre arbeidsrekkefølge reduserer både omarbeid og gjennomløpstid uten at arbeidstakerne må skynde seg.",
+      "source": {
+        "title": "ASQ, Continuous Improvement",
+        "url": "https://asq.org/quality-resources/continuous-improvement/",
+        "kind": "professional_methodological_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "The Continuous Process Improvement Model, PDCA and process methods",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Process methods can address defects and cycle time simultaneously, using measurements to assess change.",
+        "limitation": "Kilden gir metodisk støtte, ikke automatisk identitet mellom historiske artikler eller deres proveniens."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing analysis question examined; no exhaustive quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:detalj_vs_helhet",
+      "poles": [
+        "Detalj",
+        "Helhet"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "part_whole_levels_of_analysis",
+      "existing_meaning": "En del kan undersøkes isolert eller som del av et større system.",
+      "existing_nuance": "Detaljer kan forandre helheten, og helheten gir detaljene mening.",
+      "assessment": "Detalj og helhet er analyse- og beskrivelsesnivåer. Et element kan vurderes selvstendig og i relasjon til systemets krav.",
+      "constructed_counterexample": "En komponent vurderes både for egen styrke og for hvordan den påvirker systemets samlede sikkerhet.",
+      "source": {
+        "title": "NASA Systems Engineering Handbook, 4.0 System Design Processes",
+        "url": "https://www.nasa.gov/reference/4-0-system-design-processes/",
+        "kind": "institutional_technical_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "§4.4.1.2.5, Increase the Resolution of the Design",
+        "checked_on": "2026-12-21",
+        "supported_claim": "System design is progressively decomposed and refined; requirements at a higher level guide requirements of constituent elements.",
+        "limitation": "Teknisk eksempel på del–helhet, ikke en universell mereologisk teori."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing analysis question examined; no exhaustive quiz mapping performed."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
