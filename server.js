@@ -15,6 +15,7 @@ import { buildRuntimeManifest } from "./server/ahaRuntimeManifest.js";
 import { createResearchOperationReadHandler } from "./server/ahaResearchOperationReadEndpoint.mjs";
 import { createResearchMapReadHandler } from "./server/ahaResearchMapReadEndpoint.mjs";
 import { classifyOpenAIError } from "./server/ahaOpenAIError.js";
+import { createWritingHandler, createOpenAIWritingAdapter } from "./server/ahaWritingEndpoint.mjs";
 
 const PORT = Number(process.env.PORT || 3030);
 const VOYAGE_API_KEY = process.env.VOYAGE_API_KEY;
@@ -394,6 +395,13 @@ app.post("/api/aha-agent/embed", async (req, res) => {
     res.status(500).json({ ok: false, error: "internal_error" });
   }
 });
+
+app.post("/api/aha-agent/writing", createWritingHandler({
+  enabled: process.env.AHA_WRITING_ENABLED === "true",
+  publicKey: process.env.AHA_WRITING_AUTH_PUBLIC_KEY,
+  operatorId: process.env.AHA_WRITING_OPERATOR_ID,
+  adapter: createOpenAIWritingAdapter({openai, model:OPENAI_MODEL})
+}));
 
 app.post("/api/aha-agent/chat", async (req, res) => {
   try {
