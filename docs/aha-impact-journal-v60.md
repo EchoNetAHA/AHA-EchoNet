@@ -1,0 +1,3 @@
+# V60 – vedvarende privat revisjonsjournal
+
+Et uavhengig vurdert forslag fra V59 kan nå lagres i en separat lokal SQLite-journal. To ferske forhåndsvisninger må stemme med godkjent digest, som binder tidligere kunnskapsversjoner, abonnementer, kildebelegg og vurdering. Identisk gjentakelse gir ikke ny rad. Lesing validerer kontrollsum og markerer historisk beslutning som ikke gjenvalidert. Journalen er ikke kanonisk kunnskap eller faktisk varsellevering. Katalog og filer må være eierprivate, ingen eksterne kall, ingen automatisk faglig godkjenning. Syntetisk test dekker to berørte påstander, to varsler, endret kontekst, idempotens og manipulert rad. Faktisk privat driftsmiljø og autentisert redaksjonell kontroll gjenstår.
