@@ -88,6 +88,22 @@ function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
  if(m.doi!==doi||m.pmcid!==pmcid||!["CC-BY-4.0","CC0-1.0"].includes(m.license))throw Error("invalid_inspection");
  return m;
 }
+// Shared OA transport for separately approved, durably reserved research work.
+// Fixed endpoints, exact DOI, unique OA PMCID, original JATS license validation.
+export async function acquirePublicOpenFullText({doi,fetcher,networkApproved=false,beforeRequest}={}){
+ if(networkApproved!==true||!doiOk(doi)||typeof fetcher!=="function"||typeof beforeRequest!=="function")throw Error("explicit_oa_acquisition_required");
+ const u=new URL(root+"search");u.searchParams.set("query",'DOI:"'+doi+'"');u.searchParams.set("format","json");u.searchParams.set("resultType","lite");u.searchParams.set("pageSize","10");
+ await beforeRequest();
+ const meta=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await download(u.href,fetcher,{maxBytes:512000,mime:"application/json"})));
+ if(!Array.isArray(meta?.resultList?.result)||meta.resultList.result.length>10)throw Error("invalid_oa_metadata");
+ const ids=[...new Set(meta.resultList.result.filter(x=>typeof x?.doi==="string"&&x.doi.toLowerCase()===doi&&x.isOpenAccess==="Y"&&pmcOk(x.pmcid)).map(x=>x.pmcid))];
+ if(ids.length!==1)throw Error("unique_open_access_match_required");
+ const pmcid=ids[0],provider="europe-pmc",url=articleUrl(provider,pmcid);
+ await beforeRequest();
+ const raw=await download(url,fetcher,{maxBytes:4000000,mime:"application/xml,text/xml"}),m=inspectXml(raw,doi,pmcid,true,provider);
+ if(!Array.isArray(m.blocks)||!m.blocks.length||m.blocks.length>256||m.blocks.some((b,i)=>b.id!==pmcid+":"+(i+1)||typeof b.text!=="string"||b.text.length<12||b.text.length>4000||byteHash(b.text)!==b.sha256))throw Error("invalid_archive_blocks");
+ return {raw,receipt:{doi,pmcid,url,provider,license:m.license,sha256:byteHash(raw),byteCount:raw.length,status:"archived-awaiting-factual-review",independence:"not-established",publicationAllowed:false},anchors:m.blocks.map(({id,section,sha256})=>({id,section,sha256})),coverage:m.coverage,omittedParagraphs:m.omittedParagraphs};
+}
 // Read-only reopen of an exact approved archive; no implicit download.
 export function readOpenFullTextBlocks({context,approval,filename,editorialApproval=false}={}){
  if(editorialApproval!==true||!id(approval?.executionReviewRef)||!isAbsolute(filename??""))return blocked("explicit_archive_review_required");
