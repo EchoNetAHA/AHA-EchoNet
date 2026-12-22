@@ -1,0 +1,323 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "capital-05",
+  "date": "2026-12-21",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "dab46c52204e682fb271dd41ff22308ef1e8a3bc"
+  },
+  "counts": {
+    "reviewed": 10,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 29,
+    "combined_proposed_reviews": 39,
+    "remaining_after_all_proposed_batches": 28,
+    "distinct_source_pages": 5,
+    "distinct_publications": 3,
+    "quiz_items_modified": 0
+  },
+  "limitations": [
+    "Bounded textual support, not full theory validation or causal estimates.",
+    "Economic extraction lacks a dedicated theory source here; value-added definition only supports the production side.",
+    "No change to V19, historical IDs or quizzes."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:verdiskaping_vs_verdiekstraksjon",
+      "poles": [
+        "Verdiskaping",
+        "Verdiekstraksjon"
+      ],
+      "original_relation": "okonomisk_spenning",
+      "proposed_classification": "production_and_distribution_distinction",
+      "existing_meaning": "Skaping av økonomisk eller sosial verdi og tilegnelse av eksisterende verdi er analytisk forskjellige prosesser.",
+      "existing_nuance": "En aktør kan bidra til produksjon og samtidig motta avkastning; vurderingen krever konkrete kriterier.",
+      "assessment": "Skill produksjon, inntektsfordeling og eventuell økonomisk rente. Ekstraksjon må gis egne kriterier; utbetaling til eiere er ikke i seg selv bevis på ekstraksjon.",
+      "constructed_counterexample": "En fabrikk produserer varer og fordeler inntekten til arbeidstakere og eiere.",
+      "source": {
+        "title": "OECD – Value added by activity",
+        "url": "https://www.oecd.org/en/data/indicators/value-added-by-activity.html",
+        "kind": "official_statistical_definition",
+        "evidence": "retrieved_page_passage",
+        "locator": "Definition",
+        "checked_on": "2026-12-21",
+        "supported_claim": "OECD avgrenser verdiskaping i nasjonalregnskapet til produksjonsverdi fratrukket produktinnsats og knytter inntekten til arbeids- og kapitalbidrag.",
+        "limitation": "Kilden definerer bruttoprodukt, ikke verdiekstraksjon eller sosial verdi. Sistnevnte begreper krever separat teori og belegg."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:eierskap_vs_ansvar",
+      "poles": [
+        "Eierskap",
+        "Ansvar"
+      ],
+      "original_relation": "normativ_spenning",
+      "proposed_classification": "ownership_rights_and_governance_duties",
+      "existing_meaning": "Rettigheter til å disponere en virksomhet kan settes opp mot forpliktelser knyttet til dens virksomhet og konsekvenser.",
+      "existing_nuance": "Eierskap kan medføre både rettigheter og ansvar.",
+      "assessment": "Skill aksjonærens rettigheter, styrets plikter og selskapets ansvar. Ikke tilskriv alle styreplikter direkte til enhver eier.",
+      "constructed_counterexample": "En aksjonær stemmer på generalforsamlingen mens styret følger opp selskapets lovpålagte plikter.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – II. Shareholder rights",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-5.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "II.A–II.B",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Prinsippene beskriver rettigheter til blant annet stemmegivning, informasjon, overskuddsandel og deltakelse i grunnleggende selskapsendringer.",
+        "limitation": "Internasjonale prinsipper, ikke uttømmende norsk selskapsrett. Ansvarssiden trenger separat rettslig vurdering."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:arbeidsplasser_vs_kapitalmakt",
+      "poles": [
+        "Arbeidsplasser",
+        "Kapitalmakt"
+      ],
+      "original_relation": "interessekonflikt",
+      "proposed_classification": "employment_outcomes_and_control_rights",
+      "existing_meaning": "Hensynet til sysselsetting kan stå i spenning til beslutningsmakt knyttet til eierskap og kapitaldisponering.",
+      "existing_nuance": "Eierbeslutninger kan også opprettholde og skape arbeidsplasser.",
+      "assessment": "Sysselsetting er et resultatmål, kapitalmakt en styringsdimensjon. Utfallet av eierbeslutninger må undersøkes konkret.",
+      "constructed_counterexample": "Eiere finansierer utvidelse av en virksomhet samtidig som ansatte er representert i styret.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – VI. Sustainability and resilience",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-9.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "VI.D–VI.D.3",
+        "checked_on": "2026-12-21",
+        "supported_claim": "OECD fremmer samarbeid mellom kapitalgivere og andre interessenter og anerkjenner arbeidstakermedvirkning som mulig styringsmekanisme.",
+        "limitation": "Normativ styringsveiledning; dokumenterer ikke at en bestemt eierstruktur øker eller reduserer sysselsetting."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:samfunnsrolle_vs_eiermakt",
+      "poles": [
+        "Samfunnsrolle",
+        "Eiermakt"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "stakeholder_interests_and_ownership_governance",
+      "existing_meaning": "En virksomhets betydning for et lokalsamfunn eller offentligheten kan stå i spenning til eierens beslutningsrett.",
+      "existing_nuance": "Avtaler, institusjoner og demokratisk regulering kan synliggjøre samfunnshensyn.",
+      "assessment": "Skille formål, faktisk samfunnsvirkning og eiernes beslutningsrett. De kan koordineres gjennom styringsordninger.",
+      "constructed_counterexample": "En virksomhet har vedtektsfestet samfunnsformål og mekanismer som beskytter aksjonærrettigheter.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – VI. Sustainability and resilience",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-9.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "VI.B.1; VI.D.1",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Prinsippene omtaler selskapsformer som kan kombinere fortjeneste med samfunnsformål, samt interessentrettigheter etter lov eller avtale.",
+        "limitation": "Selskapsformer og rettigheter varierer mellom jurisdiksjoner; ingen universell prioriteringsregel."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:avkastning_vs_lojalitet_til_virksomhet",
+      "poles": [
+        "Avkastning",
+        "Lojalitet til virksomheten"
+      ],
+      "original_relation": "interessekonflikt",
+      "proposed_classification": "return_and_fiduciary_duty_distinction",
+      "existing_meaning": "Ønske om økonomisk avkastning kan møte forpliktelser til virksomhetens drift, ansatte og langsiktige formål.",
+      "existing_nuance": "Langsiktig eierskap kan støtte både virksomhet og avkastning.",
+      "assessment": "Skill avkastning som økonomisk resultat fra lojalitet som plikt. Presiser hvem som har plikten og overfor hvem.",
+      "constructed_counterexample": "Styret avviser en kortsiktig gevinst fordi den kan skade selskapets langsiktige drift.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – V. Board responsibilities",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-8.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "V.A og kommentar om lojalitetsplikten",
+        "checked_on": "2026-12-21",
+        "supported_claim": "OECD skiller styrets aktsomhets- og lojalitetsplikt og knytter hensyn til interessenter til langsiktig selskapsresultat.",
+        "limitation": "Kilden gjelder særlig styrets rolle; personlig lojalitet eller norsk juridisk ansvar kan ikke avledes generelt."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:lojalitet_vs_lønnsomhet",
+      "poles": [
+        "Lojalitet",
+        "Lønnsomhet"
+      ],
+      "original_relation": "interessekonflikt",
+      "proposed_classification": "relational_commitment_and_profitability",
+      "existing_meaning": "Forpliktelser til ansatte, samarbeidspartnere eller kunder kan komme i spenning med økonomiske resultatkrav.",
+      "existing_nuance": "Langvarige relasjoner kan bidra til lønnsomhet, men ikke nødvendigvis under alle vilkår.",
+      "assessment": "Lojalitet og lønnsomhet er forskjellige kriterier. Mulig samspill er en hypotese som må prøves, ikke en garanti.",
+      "constructed_counterexample": "En virksomhet investerer i opplæring og bevarer kompetanse fremfor å kutte bemanning umiddelbart.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – V. Board responsibilities",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-8.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "V.A, kommentar om ansatte, kunder og lokalsamfunn",
+        "checked_on": "2026-12-21",
+        "supported_claim": "OECD beskriver hvordan interessenthensyn kan understøtte langsiktig virksomhetsutvikling.",
+        "limitation": "Veiledningen fastslår ikke kausal effektstørrelse av lojalitet på lønnsomhet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:langsiktighet_vs_uttak",
+      "poles": [
+        "Langsiktighet",
+        "Uttak"
+      ],
+      "original_relation": "temporal_interessekonflikt",
+      "proposed_classification": "intertemporal_capital_allocation",
+      "existing_meaning": "Reinvestering og langsiktig kapasitet kan konkurrere med uttak av midler i dag.",
+      "existing_nuance": "Uttak og reinvestering kan kombineres dersom kapitalbehov og risiko vurderes.",
+      "assessment": "Skill kontantuttak, investering og finansielle buffere. Konflikten avhenger av kapitalbehov, tidshorisont og risiko.",
+      "constructed_counterexample": "En virksomhet fordeler tilgjengelige midler mellom vedlikehold, reserve og utbytte.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – VI. Sustainability and resilience",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-9.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "VI.C.2; VI.B",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Styret bør vurdere kapitalstruktur og finansiell robusthet opp mot strategi og risiko; langsiktige tiltak kan medføre kortsiktig kontantutlegg.",
+        "limitation": "Prinsippene angir ikke optimal utbyttepolitikk eller konkrete uttaksgrenser."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:visjon_vs_kontantstrom",
+      "poles": [
+        "Visjon",
+        "Kontantstrøm"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "strategic_objective_and_liquidity_constraint",
+      "existing_meaning": "Langsiktige ambisjoner kan møte behovet for tilgjengelige betalingsmidler på kort sikt.",
+      "existing_nuance": "Etappevis utvikling og finansiering kan gjøre visjonen mulig uten å overse likviditeten.",
+      "assessment": "Visjon er et strategisk mål, kontantstrøm et finansielt mål over en periode. Kontantstrøm er ikke det samme som beholdning av likvide midler.",
+      "constructed_counterexample": "En langsiktig utbygging deles i etapper for å håndtere faktiske betalinger.",
+      "source": {
+        "title": "IFRS Foundation – IAS 7 Statement of Cash Flows",
+        "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows.html/",
+        "kind": "official_standard_summary",
+        "evidence": "retrieved_official_summary",
+        "locator": "IAS 7, oversikten over kontantstrøm fra drift, investering og finansiering",
+        "checked_on": "2026-12-21",
+        "supported_claim": "IAS 7 skiller kontantstrømmer etter aktivitet og krever at ikke-kontante investerings- og finansieringstransaksjoner opplyses separat.",
+        "limitation": "Offisiell standardsammendrag, ikke full standardtekst eller råd om optimal finansiering."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:abstrakt_verdi_vs_reelt_arbeid",
+      "poles": [
+        "Abstrakt verdi",
+        "Reelt arbeid"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "monetary_measure_and_production_process",
+      "existing_meaning": "Finansielle eller regnskapsmessige verdimål kan skilles fra konkrete arbeidsprosesser og leveranser.",
+      "existing_nuance": "Finansielle verdier kan reflektere forventet produksjon, men er ikke identiske med utført arbeid.",
+      "assessment": "Skill monetær verdsetting, arbeidsinnsats og fysisk eller sosial leveranse. Finansielle formuesverdier er dessuten et annet mål enn bruttoprodukt.",
+      "constructed_counterexample": "En tjeneste kan ha høy målt verdiskaping uten at antall arbeidstimer alene forklarer beløpet.",
+      "source": {
+        "title": "OECD – Value added by activity",
+        "url": "https://www.oecd.org/en/data/indicators/value-added-by-activity.html",
+        "kind": "official_statistical_definition",
+        "evidence": "retrieved_page_passage",
+        "locator": "Definition",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Bruttoprodukt måles monetært gjennom produksjon og produktinnsats; definisjonen skiller ikke arbeidet ut som eneste kilde til inntekt.",
+        "limitation": "Nasjonalregnskapsdefinisjon, ikke en generell verditeori eller metode for måling av all samfunnsnytte."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:investorkrav_vs_offentlig_hensyn",
+      "poles": [
+        "Investorkrav",
+        "Offentlige hensyn"
+      ],
+      "original_relation": "interessekonflikt",
+      "proposed_classification": "conditional_investor_and_public_interest_tradeoff",
+      "existing_meaning": "Avkastningsmål kan komme i konflikt med samfunnshensyn i utbygging og drift.",
+      "existing_nuance": "Forutsigbare krav og avtaler kan gjøre samfunnshensyn til del av prosjektets økonomi.",
+      "assessment": "Identifiser hvilke investorkrav og offentlige krav som er rettslig bindende, avtalte eller ønskede. Konflikten er betinget.",
+      "constructed_counterexample": "Et prosjekt kalkulerer med miljøkrav og kontraktsfestede samfunnshensyn før investeringsbeslutningen.",
+      "source": {
+        "title": "G20/OECD Principles of Corporate Governance 2023 – VI. Sustainability and resilience",
+        "url": "https://www.oecd.org/en/publications/g20-oecd-principles-of-corporate-governance-2023_ed750b30-en/full-report/component-9.html",
+        "kind": "international_policy_principles",
+        "evidence": "retrieved_page_passage",
+        "locator": "Innledning til VI; VI.D.1",
+        "checked_on": "2026-12-21",
+        "supported_claim": "OECD skiller selskapsstyring fra offentlige rammevilkår for samfunns- og miljøvirkninger.",
+        "limitation": "Styringsprinsippene avgjør ikke et bestemt utbyggingsprosjekts interesseavveining."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
