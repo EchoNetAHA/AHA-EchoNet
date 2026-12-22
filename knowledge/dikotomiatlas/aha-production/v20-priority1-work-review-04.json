@@ -1,0 +1,322 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "work-04",
+  "date": "2026-12-21",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "dab46c52204e682fb271dd41ff22308ef1e8a3bc"
+  },
+  "counts": {
+    "reviewed": 10,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 19,
+    "combined_proposed_reviews": 29,
+    "remaining_after_all_proposed_batches": 38,
+    "distinct_source_pages": 3,
+    "quiz_items_modified": 0
+  },
+  "limitations": [
+    "Legal and regulatory support is limited to the relevant employment and occupational health context.",
+    "No independent empirical effect estimates or general philosophical theory validation.",
+    "No changes to active V19, historical IDs, or quizzes."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:lojalitet_vs_selvoppholdelse",
+      "poles": [
+        "Lojalitet",
+        "Selvoppholdelse"
+      ],
+      "original_relation": "normativ_spenning",
+      "proposed_classification": "conditional_obligation_and_safety",
+      "existing_meaning": "Forpliktelser overfor arbeidsgiver eller kolleger kan møte behovet for å verne egen helse, inntekt eller sikkerhet.",
+      "existing_nuance": "Å sette grenser kan bidra til varig samarbeid.",
+      "assessment": "Lojalitet til arbeidsgiver og vern av liv og helse er ikke logiske motsetninger. Skill legitimt samarbeid, lovpålagt sikkerhetsatferd og personlig selvbeskyttelse.",
+      "constructed_counterexample": "En ansatt avbryter en farlig arbeidsoperasjon og varsler, slik at kolleger og virksomhet beskyttes.",
+      "source": {
+        "title": "Arbeidsmiljøloven",
+        "url": "https://www.arbeidstilsynet.no/regelverk/lover/arbeidsmiljoloven--aml/",
+        "kind": "primary_legislation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 2-3 andre ledd bokstav b–c; § 2 A-1 første–andre ledd",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidstaker har plikt til å melde fra om fare og avbryte farlig arbeid; loven gir også rett til varsling om kritikkverdige forhold.",
+        "limitation": "Lovgrunnlaget gjelder konkrete arbeidsrettslige vilkår, ikke en generell teori om lojalitet eller rett til å avvise alle arbeidsoppgaver."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:fagstolthet_vs_underdanighet",
+      "poles": [
+        "Fagstolthet",
+        "Underdanighet"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "professional_autonomy_within_mandate",
+      "existing_meaning": "Selvstendig faglig vurdering kan komme under press fra hierarkiske forventninger om lydighet.",
+      "existing_nuance": "En arbeidsordre kan være legitim uten at fagarbeideren må oppgi sitt skjønn.",
+      "assessment": "Skill faglig selvstendighet fra selvfølelse og blind lydighet; ikke bruk underdanighet som synonym for etterlevelse av legitime instrukser.",
+      "constructed_counterexample": "En fagarbeider følger en legitim arbeidsordre, men velger faglig forsvarlig metode innenfor mandatet.",
+      "source": {
+        "title": "Arbeidsmiljøloven",
+        "url": "https://www.arbeidstilsynet.no/regelverk/lover/arbeidsmiljoloven--aml/",
+        "kind": "primary_legislation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 4-2 andre ledd bokstav a, c, e",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidssituasjonen skal gi muligheter for faglig utvikling, selvbestemmelse, innflytelse og faglig ansvar.",
+        "limitation": "Loven regulerer tilrettelegging, ikke fagstolthet som psykologisk størrelse."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:ansvar_vs_kontroll",
+      "poles": [
+        "Ansvar",
+        "Kontroll"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "responsibility_and_decision_rights_distinction",
+      "existing_meaning": "En person kan holdes ansvarlig for resultater uten tilsvarende myndighet over beslutninger og ressurser.",
+      "existing_nuance": "Ansvar og beslutningsmyndighet kan fordeles eksplisitt.",
+      "assessment": "Avgrens kontroll til reelt handlingsrom, beslutningsmyndighet eller ressurstilgang. Undersøk samsvar med ansvar, ikke en nødvendig motsetning.",
+      "constructed_counterexample": "En skiftleder får myndighet til å stanse en farlig maskin og har ansvar for sikker drift innenfor skiftet.",
+      "source": {
+        "title": "Arbeidsmiljøloven",
+        "url": "https://www.arbeidstilsynet.no/regelverk/lover/arbeidsmiljoloven--aml/",
+        "kind": "primary_legislation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 2-3 tredje ledd; § 4-2 andre ledd bokstav c",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidstaker som leder eller kontrollerer andre har HMS-plikter innen eget ansvarsområde, samtidig som arbeidet skal gi rom for faglig ansvar og innflytelse.",
+        "limitation": "Bestemmelsene etablerer ikke en universell likhet mellom ansvar og beslutningsmyndighet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:gulvlogikk_vs_ledersprak",
+      "poles": [
+        "Gulvlogikk",
+        "Lederspråk"
+      ],
+      "original_relation": "erkjennelsesskille",
+      "proposed_classification": "situated_knowledge_and_formal_representation",
+      "existing_meaning": "Arbeidets konkrete krav kan beskrives annerledes av dem som utfører det enn av ledelsen.",
+      "existing_nuance": "Felles begreper og observasjoner kan synliggjøre begge nivåers kunnskap.",
+      "assessment": "Skillet gjelder lokal erfaringskunnskap og ledelsens representasjoner, ikke nødvendigvis to motstridende virkelighetsoppfatninger. Begrepene er redaksjonelle.",
+      "constructed_counterexample": "En produksjonsplan suppleres med operatørenes registrerte observasjoner av ventetid og feil.",
+      "source": {
+        "title": "Forskrift om utførelse av arbeid",
+        "url": "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-utforelse-av-arbeid/",
+        "kind": "primary_regulation_with_regulator_commentary",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 1A-2 fjerde ledd bokstav a–d og kommentaren til bokstav a",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Psykososial risikokartlegging skal involvere arbeidstakere og representanter, være tilpasset virksomheten og dokumenteres.",
+        "limitation": "Forskriften støtter medvirkning i risikokartlegging; den validerer ikke begrepene gulvlogikk eller lederspråk som etablerte teorier."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:stabilitet_vs_bemanningspress",
+      "poles": [
+        "Stabilitet",
+        "Bemanningspress"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_capacity_and_workload_relation",
+      "existing_meaning": "Behovet for forutsigbar arbeidsdrift kan møte krav om redusert eller fleksibel bemanning.",
+      "existing_nuance": "Bedre arbeidsorganisering kan avhjelpe enkelte kapasitetsproblemer, men ikke erstatte all nødvendig bemanning.",
+      "assessment": "Skill bemanningsnivå, faktisk arbeidsmengde og stabilitet i leveranser. Belastningen må vurderes konkret.",
+      "constructed_counterexample": "Ved sykefravær omprioriteres oppgaver og reservepersonell settes inn for å bevare tjenestekvalitet.",
+      "source": {
+        "title": "Forskrift om utførelse av arbeid",
+        "url": "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-utforelse-av-arbeid/",
+        "kind": "primary_regulation_with_regulator_commentary",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 1A-2 og kommentaren til fjerde ledd bokstav c",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Endret bemanning er blant forholdene som kan utløse ny kartlegging av psykososial risiko.",
+        "limitation": "Forskriften fastsetter ikke en generell optimal bemanningsnorm eller kausal effekt på driftsstabilitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:menneskelig_slitasje_vs_operativ_flyt",
+      "poles": [
+        "Menneskelig slitasje",
+        "Operativ flyt"
+      ],
+      "original_relation": "arbeidsmiljokonflikt",
+      "proposed_classification": "workload_health_and_throughput_dimensions",
+      "existing_meaning": "Krav om uavbrutt produksjon eller tjenesteyting kan øke belastningen på dem som utfører arbeidet.",
+      "existing_nuance": "Pauser, avlastning og reservekapasitet kan gjøre driften mer robust.",
+      "assessment": "Operativ flyt og helse er forskjellige resultatdimensjoner. Kartlegg arbeidskrav, støtte og restitusjon fremfor å anta at god flyt krever slitasje.",
+      "constructed_counterexample": "Et team fordeler belastende oppgaver, innfører avlastning og planlegger kontinuitet ved pauser.",
+      "source": {
+        "title": "Arbeidstilsynet – Psykososialt arbeidsmiljø",
+        "url": "https://www.arbeidstilsynet.no/arbeidsmiljo/psykososialt-arbeidsmiljo/",
+        "kind": "official_regulatory_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Avsnittene Emosjonelle krav og belastninger; Arbeidsmengde og tidspress; Støtte og hjelp",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Langvarig stor arbeidsbelastning kan øke helserisiko; støtte og restitusjon kan påvirke belastningen.",
+        "limitation": "Offentlig veiledning oppsummerer risikofaktorer, uten å dokumentere effekten av den foreslåtte organiseringen i et konkret tilfelle."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:strategi_vs_narhet_til_arbeidet",
+      "poles": [
+        "Strategi",
+        "Nærhet til arbeidet"
+      ],
+      "original_relation": "erkjennelsesskille",
+      "proposed_classification": "complementary_planning_and_operational_knowledge",
+      "existing_meaning": "Overordnet planlegging kan miste kontakt med konkrete arbeidsprosesser og lokale erfaringer.",
+      "existing_nuance": "Strategi kan utvikles gjennom kunnskap fra dem som utfører arbeidet.",
+      "assessment": "Overordnet planlegging og nærhet til arbeidsutførelsen kan kombineres gjennom medvirkning og tilbakemelding.",
+      "constructed_counterexample": "En virksomhetsstrategi utformes med observasjoner fra utførende team, og justeres etter utprøving.",
+      "source": {
+        "title": "Arbeidsmiljøloven",
+        "url": "https://www.arbeidstilsynet.no/regelverk/lover/arbeidsmiljoloven--aml/",
+        "kind": "primary_legislation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 4-2 første og tredje ledd",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidstakere skal informeres om og medvirke ved utformingen av arbeidssystemer; vesentlig omstilling krever nødvendig informasjon og medvirkning.",
+        "limitation": "Regelen gjelder arbeidssystemer og omstilling, ikke en generell lov om all strategisk beslutningstaking."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:autonomi_vs_lojalitet",
+      "poles": [
+        "Autonomi",
+        "Lojalitet"
+      ],
+      "original_relation": "normativ_spenning",
+      "proposed_classification": "independent_normative_and_relational_dimensions",
+      "existing_meaning": "Selvstendig vurdering settes opp mot troskap til en person, gruppe eller organisasjon.",
+      "existing_nuance": "Kritikk og selvstendighet kan være uttrykk for lojalitet til et felles formål.",
+      "assessment": "Autonomi er handlingsrom og selvstendig vurdering, mens lojalitet er en relasjonell forpliktelse. De kan være forenlige.",
+      "constructed_counterexample": "En medarbeider støtter virksomhetens formål ved å påpeke en feil og foreslå en bedre metode.",
+      "source": {
+        "title": "Arbeidstilsynet – Psykososialt arbeidsmiljø",
+        "url": "https://www.arbeidstilsynet.no/arbeidsmiljo/psykososialt-arbeidsmiljo/",
+        "kind": "official_regulatory_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Avsnittene Selvbestemmelse og innflytelse; Integritet og verdighet",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidstilsynet beskriver betydningen av handlingsrom, tydelige rammer, faglig skjønn og trygt rom for å si ifra.",
+        "limitation": "Veiledningen støtter handlingsrom og faglig dialog, ikke en uttømmende definisjon av lojalitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:menneske_vs_organisasjon",
+      "poles": [
+        "Menneske",
+        "Organisasjon"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "individual_needs_and_institutional_arrangements",
+      "existing_meaning": "Enkeltmenneskets behov og erfaringer kan komme i konflikt med institusjonelle ordninger.",
+      "existing_nuance": "Organisasjoner er avhengige av mennesker og kan utformes for å ivareta dem.",
+      "assessment": "Individ og organisasjon er analysenivåer, ikke gjensidig utelukkende kategorier. Konkretiser hvilke ordninger som møter hvilke behov.",
+      "constructed_counterexample": "En organisasjon tilpasser arbeidsoppgaver og teknologi slik at ansatte kan utføre arbeidet forsvarlig.",
+      "source": {
+        "title": "Arbeidsmiljøloven",
+        "url": "https://www.arbeidstilsynet.no/regelverk/lover/arbeidsmiljoloven--aml/",
+        "kind": "primary_legislation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 4-2 andre ledd bokstav a–b; § 4-3 første og tredje ledd",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidet skal tilrettelegges etter arbeidstakerens forutsetninger og ivareta helse, integritet og verdighet.",
+        "limitation": "Arbeidsrettslig støtte i ansettelsesforhold, ikke en generell teori om alle organisasjoner."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:risiko_vs_ansvar",
+      "poles": [
+        "Risiko",
+        "Ansvar"
+      ],
+      "original_relation": "normativ_spenning",
+      "proposed_classification": "risk_exposure_and_accountability_distinction",
+      "existing_meaning": "Den som beslutter å ta en risiko, er ikke alltid den som bærer konsekvensene eller har ansvar for dem.",
+      "existing_nuance": "Avtaler, tilsyn og tydelig ansvarsfordeling kan knytte risiko til beslutningsmyndighet.",
+      "assessment": "Skill hvem som beslutter, hvem som eksponeres, og hvem som har plikt til å forebygge. Risiko er ikke det motsatte av ansvar.",
+      "constructed_counterexample": "En arbeidsgiver organiserer et skift der de ansatte er utsatt for belastning, og må selv følge opp tiltak.",
+      "source": {
+        "title": "Forskrift om utførelse av arbeid",
+        "url": "https://www.arbeidstilsynet.no/regelverk/forskrifter/forskrift-om-utforelse-av-arbeid/",
+        "kind": "primary_regulation_with_regulator_commentary",
+        "evidence": "retrieved_page_passage",
+        "locator": "§ 1A-2 og § 1A-3",
+        "checked_on": "2026-12-21",
+        "supported_claim": "Arbeidsgiver har plikt til kartlegging, risikovurdering og risikoreduserende tiltak i samarbeid med arbeidstakere og representanter.",
+        "limitation": "Kilden gjelder psykososial arbeidsmiljørisiko; økonomisk, juridisk og moralsk ansvar utenfor dette krever egne kilder."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
