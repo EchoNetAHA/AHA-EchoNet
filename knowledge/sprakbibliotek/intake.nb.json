@@ -54,7 +54,8 @@
     "ordskatt_42",
     "ordskatt_43",
     "ordskatt_44",
-    "ordskatt_45"
+    "ordskatt_45",
+    "ordskatt_46"
   ],
   "entries": [
     {
@@ -99685,6 +99686,955 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02397",
+      "headword": "neverkont",
+      "original_forms": [
+        "neverkont"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bæresekk fremstilt ved fletting av strimler av bjørkenever.",
+      "sources": [
+        {
+          "title": "NAOB – neverkont",
+          "url": "https://naob.no/ordbok/neverkont",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02398",
+      "headword": "kont",
+      "original_forms": [
+        "kont"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flettet bæreveske med skulderrem eller ryggremmer.",
+      "sources": [
+        {
+          "title": "NAOB – kont",
+          "url": "https://naob.no/ordbok/kont",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "dialektalt"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra finsk kontti.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kont",
+            "url": "https://naob.no/ordbok/kont",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02399",
+      "headword": "kurvmaker",
+      "original_forms": [
+        "kurvmaker"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som lager kurver og andre flettede produkter.",
+      "sources": [
+        {
+          "title": "NAOB – kurvmaker",
+          "url": "https://naob.no/ordbok/kurvmaker",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er -maker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kurvmaker",
+            "url": "https://naob.no/ordbok/kurvmaker",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02400",
+      "headword": "kurvarbeid",
+      "original_forms": [
+        "kurvarbeid"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fremstilling av kurver, eller gjenstander flettet av blant annet vidjer, strå og spon.",
+      "sources": [
+        {
+          "title": "NAOB – kurvarbeid",
+          "url": "https://naob.no/ordbok/kurvarbeid",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02401",
+      "headword": "sponkurv",
+      "original_forms": [
+        "sponkurv"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kurv laget ved å flette tynne trestrimler.",
+      "sources": [
+        {
+          "title": "NAOB – sponkurv",
+          "url": "https://naob.no/ordbok/sponkurv",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er spon.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sponkurv",
+            "url": "https://naob.no/ordbok/sponkurv",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02402",
+      "headword": "vidjebånd",
+      "original_forms": [
+        "vidjebånd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bånd av vidjer brukt til å binde eller feste noe.",
+      "sources": [
+        {
+          "title": "NAOB – vidjebånd",
+          "url": "https://naob.no/ordbok/vidjeb%C3%A5nd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02403",
+      "headword": "kurvfating",
+      "original_forms": [
+        "kurvfating"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flettet overstell til en vogn.",
+      "sources": [
+        {
+          "title": "NAOB – kurvfating",
+          "url": "https://naob.no/ordbok/kurvfating",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd viser til kurv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kurvfating",
+            "url": "https://naob.no/ordbok/kurvfating",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02404",
+      "headword": "flettverk",
+      "original_forms": [
+        "flettverk"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Materiale eller konstruksjon dannet ved å flette deler sammen.",
+      "sources": [
+        {
+          "title": "NAOB – flettverk",
+          "url": "https://naob.no/ordbok/flettverk",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av flette og verk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flettverk",
+            "url": "https://naob.no/ordbok/flettverk",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02405",
+      "headword": "kurv",
+      "original_forms": [
+        "kurv"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Beholder, tradisjonelt av flettet materiale, til å oppbevare eller bære ting i.",
+      "sources": [
+        {
+          "title": "NAOB – kurv",
+          "url": "https://naob.no/ordbok/kurv",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via dansk kurv og middelnedertysk korf fra latin corbis; tilsvarer norrønt korf.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kurv",
+            "url": "https://naob.no/ordbok/kurv",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02406",
+      "headword": "spon",
+      "original_forms": [
+        "spon"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tynn treflis eller treskive som oppstår ved bearbeiding av tre; også brukt som taktekking.",
+      "sources": [
+        {
+          "title": "NAOB – spon",
+          "url": "https://naob.no/ordbok/spon",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt spónn, spánn.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – spon",
+            "url": "https://naob.no/ordbok/spon",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02407",
+      "headword": "nevertak",
+      "original_forms": [
+        "nevertak"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tak der never utgjør en del av tekkingen, ofte sammen med torv.",
+      "sources": [
+        {
+          "title": "NAOB – nevertak",
+          "url": "https://naob.no/ordbok/nevertak",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02408",
+      "headword": "skurd",
+      "original_forms": [
+        "skurd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utskjæring i tre eller annet materiale, eller selve den utskårne dekorasjonen.",
+      "sources": [
+        {
+          "title": "NAOB – skurd",
+          "url": "https://naob.no/ordbok/skurd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Samme ord som substantivet skur (hankjønn).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skurd",
+            "url": "https://naob.no/ordbok/skurd",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02409",
+      "headword": "treskurd",
+      "original_forms": [
+        "treskurd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kunstnerisk utskjæring i tre, eller et ornament laget på denne måten.",
+      "sources": [
+        {
+          "title": "NAOB – treskurd",
+          "url": "https://naob.no/ordbok/treskurd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er skurd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – treskurd",
+            "url": "https://naob.no/ordbok/treskurd",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02410",
+      "headword": "karveskurd",
+      "original_forms": [
+        "karveskurd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Geometrisk dekorasjon skåret skrått ned i en treflate.",
+      "sources": [
+        {
+          "title": "NAOB – karveskurd",
+          "url": "https://naob.no/ordbok/karveskurd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av karve og skurd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – karveskurd",
+            "url": "https://naob.no/ordbok/karveskurd",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02411",
+      "headword": "kerbsnitt",
+      "original_forms": [
+        "kerbsnitt"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Betegnelse på karveskurd, en geometrisk utskjæringsteknikk.",
+      "sources": [
+        {
+          "title": "NAOB – kerbsnitt",
+          "url": "https://naob.no/ordbok/kerbsnitt",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Kerbschnitt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kerbsnitt",
+            "url": "https://naob.no/ordbok/kerbsnitt",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02412",
+      "headword": "krølleskurd",
+      "original_forms": [
+        "krølleskurd",
+        "krøllskurd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Treskjæring med slyngede former og akantusmotiver.",
+      "sources": [
+        {
+          "title": "NAOB – krølleskurd",
+          "url": "https://naob.no/ordbok/kr%C3%B8lleskurd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02413",
+      "headword": "krillskurd",
+      "original_forms": [
+        "krillskurd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Treskjæring med ornamenter formet som akantusranker.",
+      "sources": [
+        {
+          "title": "NAOB – krillskurd",
+          "url": "https://naob.no/ordbok/krillskurd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er krill.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – krillskurd",
+            "url": "https://naob.no/ordbok/krillskurd",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02414",
+      "headword": "benskurd",
+      "original_forms": [
+        "benskurd",
+        "beinskurd"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kunstnerisk utskjæring i bein, eller kunsten å utføre slikt arbeid.",
+      "sources": [
+        {
+          "title": "NAOB – benskurd",
+          "url": "https://naob.no/ordbok/benskurd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er skurd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – benskurd",
+            "url": "https://naob.no/ordbok/benskurd",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02415",
+      "headword": "treskjærer",
+      "original_forms": [
+        "treskjærer"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som lager utskårne figurer og dekorasjoner av tre.",
+      "sources": [
+        {
+          "title": "NAOB – treskjærer",
+          "url": "https://naob.no/ordbok/treskj%C3%A6rer",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er skjærer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – treskjærer",
+            "url": "https://naob.no/ordbok/treskj%C3%A6rer",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02416",
+      "headword": "rosemaling",
+      "original_forms": [
+        "rosemaling"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tradisjonell norsk dekorasjonsmaling med motiver fra barokk og rokokko.",
+      "sources": [
+        {
+          "title": "NAOB – rosemaling",
+          "url": "https://naob.no/ordbok/rosemaling",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02417",
+      "headword": "husflid",
+      "original_forms": [
+        "husflid"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Produksjon av bruks- og pynteting i hjemmet, blant annet for salg.",
+      "sources": [
+        {
+          "title": "NAOB – husflid",
+          "url": "https://naob.no/ordbok/husflid",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra dansk husflid.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – husflid",
+            "url": "https://naob.no/ordbok/husflid",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02418",
+      "headword": "bygdehåndverk",
+      "original_forms": [
+        "bygdehåndverk"
+      ],
+      "batches": [
+        "ordskatt_46"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverk på landsbygda, gjerne med røtter i stedlige tradisjoner.",
+      "sources": [
+        {
+          "title": "NAOB – bygdehåndverk",
+          "url": "https://naob.no/ordbok/bygdeh%C3%A5ndverk",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -99771,7 +100721,8 @@
     "ordskatt_42": "Ordskatten – slakting, speking, salting, røyking og matkonservering",
     "ordskatt_43": "Ordskatten – ølbrygging, maltproduksjon, gjæring og tradisjonelle drikker",
     "ordskatt_44": "Ordskatten – ildsteder, kjøkkenredskaper og tradisjonell matlaging",
-    "ordskatt_45": "Ordskatten – tønnebinding, lagging, trekar og bøkkerhåndverk"
+    "ordskatt_45": "Ordskatten – tønnebinding, lagging, trekar og bøkkerhåndverk",
+    "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
