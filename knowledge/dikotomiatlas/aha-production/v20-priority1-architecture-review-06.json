@@ -1,0 +1,324 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "architecture-06",
+  "date": "2026-12-22",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "f207509fe515c68351d7c5c3da63ecaac29f2914"
+  },
+  "counts": {
+    "reviewed": 10,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 39,
+    "combined_proposed_reviews": 49,
+    "remaining_after_all_proposed_batches": 18,
+    "distinct_source_pages": 5,
+    "distinct_publications": 4,
+    "quiz_items_modified": 0
+  },
+  "limitations": [
+    "Bounded textual support; historical and institutional normative texts do not establish causal effects.",
+    "UN-Habitat PDF text was accessible, screenshot retrieval failed.",
+    "Earlier batches counted by unique record IDs, not independently re-verified in this batch.",
+    "No change to V19, historical IDs or quizzes."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:teori_vs_praksis",
+      "poles": [
+        "Teori",
+        "Praksis"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "complementary_modes_of_knowledge",
+      "existing_meaning": "Teori gir begreper og forklaringer; praksis er handling og erfaring i konkrete situasjoner.",
+      "existing_nuance": "Teori kan utvikles gjennom praksis, og praksis kan være teoretisk informert.",
+      "assessment": "Teori og praksis er forskjellige kunnskapsformer som kan støtte hverandre; ikke et uttømmende valg mellom to metoder.",
+      "constructed_counterexample": "En arkitekt endrer en teoretisk modell etter å ha prøvd en konstruksjon i praksis.",
+      "source": {
+        "title": "Vitruvius, The Ten Books on Architecture, Book I, Chapter I, Morgan translation (1914)",
+        "url": "https://textbookofarchitecture.com/read/vitruvius/1/1",
+        "kind": "primary_historical_text_in_translation",
+        "evidence": "retrieved_page_passage",
+        "locator": "I.1 §§1–2, 15",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Vitruvius beskriver praktisk ferdighet og teoretisk begrunnelse som nødvendige deler av arkitektens kompetanse.",
+        "limitation": "Historisk arkitekturteori, ikke en allmenn empirisk teori om læring."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:estetikk_vs_funksjon",
+      "poles": [
+        "Estetikk",
+        "Funksjon"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "distinct_compatible_quality_dimensions",
+      "existing_meaning": "En gjenstands eller bygnings uttrykk kan vurderes separat fra dens bruksegenskaper.",
+      "existing_nuance": "Utforming kan samtidig bidra til estetisk erfaring og bedre bruk.",
+      "assessment": "Estetisk og funksjonell kvalitet bør vurderes separat og samlet; konkrete konflikter er mulige, ikke nødvendige.",
+      "constructed_counterexample": "En lesesal får både god akustikk og et gjennomarbeidet visuelt uttrykk.",
+      "source": {
+        "title": "Vitruvius, The Ten Books on Architecture, Book I, Chapter III, Morgan translation (1914)",
+        "url": "https://textbookofarchitecture.com/read/vitruvius/1/3",
+        "kind": "primary_historical_text_in_translation",
+        "evidence": "retrieved_page_passage",
+        "locator": "I.3 §2",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Vitruvius behandler bruksegnethet og skjønnhet sammen med holdbarhet som krav til bygg.",
+        "limitation": "Historisk normativ teori, ikke en moderne universell estetisk målestokk."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:form_vs_funksjon",
+      "poles": [
+        "Form",
+        "Funksjon"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "design_property_and_use_relationship",
+      "existing_meaning": "Form beskriver utforming, mens funksjon beskriver hva noe gjør eller muliggjør.",
+      "existing_nuance": "En trapp kan være både forbindelse, møtested og estetisk uttrykk.",
+      "assessment": "Form er en egenskap ved utformingen, funksjon beskriver bruk eller virkning. Samme form kan tjene flere funksjoner.",
+      "constructed_counterexample": "En bred trapp brukes til både ferdsel og uformelt opphold.",
+      "source": {
+        "title": "Vitruvius, The Ten Books on Architecture, Book I, Chapter III, Morgan translation (1914)",
+        "url": "https://textbookofarchitecture.com/read/vitruvius/1/3",
+        "kind": "primary_historical_text_in_translation",
+        "evidence": "retrieved_page_passage",
+        "locator": "I.3 §2",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Romorganisering forbindes med bruksegnethet, mens proporsjoner forbindes med utseende.",
+        "limitation": "Kilden illustrerer forholdet, men dokumenterer ikke den senere funksjonalismens teorier."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:funksjonsdeling_vs_blandet_by",
+      "poles": [
+        "Funksjonsdeling",
+        "Blandet by"
+      ],
+      "original_relation": "planleggingsspenning",
+      "proposed_classification": "conditional_spatial_organization_choices",
+      "existing_meaning": "Byfunksjoner kan organiseres i atskilte områder eller integreres i samme nabolag.",
+      "existing_nuance": "Noen funksjoner krever skjerming, mens andre kan kombineres.",
+      "assessment": "Skill skala og kompatibilitet; funksjonsdeling og blandet bruk kan kombineres innen samme by.",
+      "constructed_counterexample": "En bydel kombinerer boliger og butikker, men skjermer støyende produksjon.",
+      "source": {
+        "title": "UN-Habitat, Five Principles of Sustainable Neighbourhood Planning (May 2014)",
+        "url": "https://unhabitat.org/sites/default/files/2019/10/64._5_principles_of_neighbourhood_design.pdf#page=5",
+        "kind": "institutional_planning_guidance",
+        "evidence": "retrieved_pdf_text_passage",
+        "locator": "Principle 3: Explanation and objectives, page 5",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Veiledningen foreslår nærhet mellom forenlige arealformål, med vurdering av støy og forurensning.",
+        "limitation": "Tekstuttrekk lest; skjermbilde av PDF-siden kunne ikke hentes. Anbefalinger, ikke universelle arealnormer."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:ikonbygg_vs_hverdagsbygg",
+      "poles": [
+        "Ikonbygg",
+        "Hverdagsbygg"
+      ],
+      "original_relation": "estetisk_spenning",
+      "proposed_classification": "symbolic_and_everyday_use_dimensions",
+      "existing_meaning": "Et bygg kan vurderes som symbolsk landemerke eller som del av den daglige brukssammenhengen.",
+      "existing_nuance": "Et landemerke kan også fungere godt i hverdagen.",
+      "assessment": "Ikonstatus og hverdagsbruk er forskjellige egenskaper. Vurder symbolsk betydning og bruksverdi uavhengig.",
+      "constructed_counterexample": "Et gjenkjennelig bibliotek fungerer som daglig møtested.",
+      "source": {
+        "title": "European Commission, Towards a shared culture of architecture – The Report",
+        "url": "https://op.europa.eu/webpub/eac/high-quality-built-environment/en/the-report.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "The Report, avsnittene om kvalitetskriterier og sosial samhandling",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Rapporten vurderer arkitektur ut fra flere hensyn, blant annet praktisk bruk, kulturelle behov og tilhørighet.",
+        "limitation": "Indirekte rammeverk; kilden definerer ikke ikonbygg som arkitekturtypologi."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:estetikk_vs_kapital",
+      "poles": [
+        "Estetikk",
+        "Kapital"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "aesthetic_quality_and_economic_constraints",
+      "existing_meaning": "Estetiske ambisjoner kan møte økonomiske interesser og rammer.",
+      "existing_nuance": "Økonomiske hensyn kan både finansiere og begrense estetiske løsninger.",
+      "assessment": "Skill finansiering, avkastningskrav og ressurskostnad. Estetikk er ikke nødvendigvis i konflikt med alle former for kapital.",
+      "constructed_counterexample": "Et rimelig, lokalt materiale brukes til et visuelt sammenhengende fasadeuttrykk.",
+      "source": {
+        "title": "European Commission, Towards a shared culture of architecture – The Report",
+        "url": "https://op.europa.eu/webpub/eac/high-quality-built-environment/en/the-report.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "The Report, avsnitt om åtte kriterier, tilpasningskostnader og kvalitetsmål",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Rapporten inkluderer økonomiske og estetiske hensyn i en flerdimensjonal kvalitetsvurdering.",
+        "limitation": "Normativ veiledning; ingen teori om kapitalmakt eller kausal effekt av kapital på estetikk."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:originalitet_vs_kontekst",
+      "poles": [
+        "Originalitet",
+        "Kontekst"
+      ],
+      "original_relation": "estetisk_spenning",
+      "proposed_classification": "innovation_and_context_compatibility",
+      "existing_meaning": "En nyskapende utforming kan vurderes mot eksisterende omgivelser og kulturelle sammenhenger.",
+      "existing_nuance": "En original løsning kan vokse fram av lokale forhold.",
+      "assessment": "Originalitet og konteksttilpasning kan være forenlige; vurder hvilken egenskap ved omgivelsene som er relevant.",
+      "constructed_counterexample": "Et nytt bygg bruker et selvstendig formspråk, men tilpasses gateløp og skala.",
+      "source": {
+        "title": "UNESCO Recommendation on the Historic Urban Landscape (2011)",
+        "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
+        "kind": "primary_policy_recommendation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§§9, 12–13",
+        "checked_on": "2026-12-22",
+        "supported_claim": "UNESCO fremhever kreativitet samtidig som nye inngrep skal ta hensyn til historiske miljøer og regionale sammenhenger.",
+        "limitation": "Avgrenset til historiske bylandskap, ikke en generell definisjon av kunstnerisk originalitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:estetisk_visjon_vs_realokonomi",
+      "poles": [
+        "Estetisk visjon",
+        "Realøkonomi"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "design_objective_and_resource_constraints",
+      "existing_meaning": "Ønsket kunstnerisk eller arkitektonisk uttrykk kan møte begrensninger i arbeidskraft, materialer og finansiering.",
+      "existing_nuance": "Materialvalg, omprosjektering og etappebygging kan bevare deler av visjonen.",
+      "assessment": "Skill realressurser som materialer og arbeid fra penger og finansiering. Vurder alternative løsninger mot estetiske krav.",
+      "constructed_counterexample": "Et prosjekt endrer konstruksjonsmetode uten å oppgi hovedideen i det arkitektoniske uttrykket.",
+      "source": {
+        "title": "European Commission, Towards a shared culture of architecture – The Report",
+        "url": "https://op.europa.eu/webpub/eac/high-quality-built-environment/en/the-report.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "The Report, avsnittene om tilpasningskostnad og estetiske, tekniske og økonomiske mål",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Rapporten anbefaler å behandle designmål og økonomiske krav i samme kvalitetsarbeid.",
+        "limitation": "Kilden støtter samordnet vurdering, ikke en generell realøkonomisk modell eller konkret kostnadsberegning."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:langsiktig_by_vs_kortsiktig_gevinst",
+      "poles": [
+        "Langsiktig byutvikling",
+        "Kortsiktig gevinst"
+      ],
+      "original_relation": "temporal_interessekonflikt",
+      "proposed_classification": "intertemporal_planning_tradeoff",
+      "existing_meaning": "Langsiktige virkninger av byutvikling kan stå mot raske økonomiske eller politiske gevinster.",
+      "existing_nuance": "Raske gevinster kan finansiere langsiktige tiltak, dersom virkningen faktisk sikres.",
+      "assessment": "Gevinstens tidshorisont, mottaker og konsekvenser må spesifiseres. Langsiktig kvalitet og kortsiktig inntekt kan samvirke.",
+      "constructed_counterexample": "Inntekt fra ombruk finansierer vedlikehold, med bindende vernekrav.",
+      "source": {
+        "title": "UNESCO Recommendation on the Historic Urban Landscape (2011)",
+        "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
+        "kind": "primary_policy_recommendation",
+        "evidence": "retrieved_page_passage",
+        "locator": "§§11, 18, 22",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Anbefalingen knytter nye økonomiske aktiviteter til vern og bærekraft på kort og lang sikt.",
+        "limitation": "Normativ anbefaling; ikke bevis for at et bestemt prosjekt finansierer langsiktig vern."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:fremdrift_vs_inkludering",
+      "poles": [
+        "Framdrift",
+        "Inkludering"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "participation_and_project_schedule_dimensions",
+      "existing_meaning": "Rask gjennomføring kan settes opp mot involvering av flere berørte grupper.",
+      "existing_nuance": "Tidlig medvirkning kan redusere konflikter senere, men det krever planlagt kapasitet.",
+      "assessment": "Framdrift kan måles med milepæler og inkludering med hvem som har reell innflytelse; tidskonflikten må undersøkes i prosjektet.",
+      "constructed_counterexample": "Et tidlig møte med berørte brukere avdekker tilgjengelighetsbehov før detaljprosjektering.",
+      "source": {
+        "title": "European Commission, Towards a shared culture of architecture – The Report",
+        "url": "https://op.europa.eu/webpub/eac/high-quality-built-environment/en/the-report.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "The Report, avsnitt om informert medvirkning og anbefalinger for beslutningsprosesser",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Rapporten anbefaler aktiv involvering og avveining av interesser i romlig planlegging.",
+        "limitation": "Kilden støtter medvirkning, men beviser ikke at medvirkning forkorter gjennomføringstiden."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
