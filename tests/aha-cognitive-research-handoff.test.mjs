@@ -881,6 +881,31 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal(settleBudgetedImpact(settle).status,"already_settled");
  assert.equal(readBudgetedImpactResult({...settle}).status,"historical_execution_result");
  const afterBudget=await previewBudgetedImpact(bpArgs);assert.equal(afterBudget.portfolio.plan.selected.length,0);assert.equal(afterBudget.portfolio.ledger.spent.time,1);
+ const collectFile=join(dir,"source-budget.sqlite"),archiveDirectory=join(dir,"new-source-archive");
+ await import("node:fs/promises").then(fs=>fs.mkdir(archiveDirectory,{mode:0o700}));
+ const sourceArgs={...planArgs,assessments:[estimates[1]],investigations:[options[1]]};
+ assert.equal(initializeImpactBudget({...budgetInit,filename:collectFile}).status,"budget_initialized");
+ const sourceContext={filename:collectFile,readCurrent:async()=>sourceArgs,operatorApproved:true};
+ const sourcePortfolio=await previewBudgetedImpact(sourceContext);
+ const sourceOption=sourcePortfolio.portfolio.plan.selected[0].id;
+ const discoveryQuestion="How does urban heat exposure affect older adults?";
+ const sourcePlanArgs={...sourceContext,optionId:sourceOption,discoveryQuestion};
+ const sp=await previewBudgetedSourceCollection(sourcePlanArgs);assert.equal(sp.status,"awaiting_source_approval");assert.ok(sp.record.candidates.some(c=>c.id==="cdc-heat-older-adults"));
+ let sourceCalls=0;
+ const collectArgs={...sourcePlanArgs,archiveDirectory,budgetDigest:sp.budgetDigest,sourcePlanDigest:sp.sourcePlanDigest,sourceId:"cdc-heat-older-adults",executionRef:"synthetic-source-run",networkApproved:true,fetcher:async url=>{sourceCalls++;const response=new Response("<html><body><p>Synthetic source text for a retrieval regression.</p></body></html>",{headers:{"content-type":"text/html"}});Object.defineProperty(response,"url",{value:url});return response;}};
+ assert.equal((await executeBudgetedSourceCollection({...collectArgs,networkApproved:false})).status,"blocked");assert.equal(sourceCalls,0);
+ assert.equal((await executeBudgetedSourceCollection({...collectArgs,sourceId:"arbitrary-url"})).status,"blocked");assert.equal(sourceCalls,0);
+ const collected=await executeBudgetedSourceCollection(collectArgs);assert.equal(collected.status,"source_archived_awaiting_review_and_settlement");assert.equal(collected.sourceRequests,1);assert.equal(collected.receipt.claim_status,"not_reviewed");assert.equal(collected.verifiedObservations,0);
+ assert.equal((await executeBudgetedSourceCollection(collectArgs)).status,"blocked");assert.equal(sourceCalls,1);
+ const reservedSource=await previewBudgetedImpact(sourceContext);assert.equal(reservedSource.portfolio.ledger.reserved.time,2);
+ assert.equal(readBudgetedImpactResult({filename:collectFile,runId:collected.runId,resultDigest:collected.resultDigest,operatorApproved:true}).status,"historical_execution_result");
+ assert.equal(settleBudgetedImpact({filename:collectFile,runId:collected.runId,resultDigest:collected.resultDigest,budgetDigest:reservedSource.budgetDigest,consumed:{cost:0,time:1,effort:1},reviewerRef:"synthetic-source-accounting",operatorApproved:true}).status,"settled");
+ const failFile=join(dir,"source-failure.sqlite");assert.equal(initializeImpactBudget({...budgetInit,filename:failFile}).status,"budget_initialized");
+ const failPlan=await previewBudgetedSourceCollection({...sourcePlanArgs,filename:failFile});assert.equal(failPlan.status,"awaiting_source_approval");
+ const failed=await executeBudgetedSourceCollection({...collectArgs,filename:failFile,budgetDigest:failPlan.budgetDigest,sourcePlanDigest:failPlan.sourcePlanDigest,fetcher:async()=>{sourceCalls++;throw Error("synthetic transport failure");}});
+ assert.equal(failed.status,"blocked");assert.equal(failed.sourceRequests,1);
+ const heldPlan=await previewBudgetedImpact({...sourceContext,filename:failFile});assert.equal(heldPlan.portfolio.ledger.reserved.time,2);assert.equal(heldPlan.portfolio.plan.selected.length,0);
+
 
 
 
@@ -908,4 +933,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection} from "../server/ahaResearchImpactExecution.js";
