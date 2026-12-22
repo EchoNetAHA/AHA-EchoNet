@@ -865,6 +865,23 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal(bothResult.status,"executed_awaiting_review");assert.equal(bothResult.findings.find(x=>x.gapId===low).status,"additional_evidence_required");assert.equal(bothResult.findings.find(x=>x.gapId===low).source.length,0);
  const exdb=new DatabaseSync(execFile);try{exdb.exec("UPDATE aha_impact_execution_v1 SET result='{}'");}finally{exdb.close();}
  assert.equal((await executeLocalImpactAudit(execArgs)).status,"blocked");
+ const budgetFile=join(dir,"impact-budget.sqlite"),budgetInit={filename:budgetFile,periodRef:"synthetic-period",budgets:planArgs.budgets,units:planArgs.units,operatorApproved:true};
+ const bi=initializeImpactBudget(budgetInit);assert.equal(bi.status,"budget_initialized");
+ assert.equal(initializeImpactBudget({...budgetInit,budgets:{cost:0,time:10,effort:1}}).status,"blocked");
+ const bpArgs={filename:budgetFile,readCurrent:async()=>planArgs,operatorApproved:true};
+ const bp=await previewBudgetedImpact(bpArgs);assert.equal(bp.status,"awaiting_execution_review");assert.equal(bp.budgetDigest,bi.budgetDigest);
+ const be={...bpArgs,budgetDigest:bp.budgetDigest,portfolioDigest:bp.approvalDigest,optionId:bp.portfolio.plan.selected[0].id,executionRef:"synthetic-budget-execution"};
+ const run=await executeBudgetedImpactAudit(be);assert.equal(run.status,"executed_awaiting_settlement");
+ assert.equal((await executeBudgetedImpactAudit(be)).status,"blocked");
+ const reservedPlan=await previewBudgetedImpact(bpArgs);assert.equal(reservedPlan.portfolio.ledger.reserved.time,2);assert.equal(reservedPlan.portfolio.plan.selected.length,0);
+ const settle={filename:budgetFile,runId:run.runId,resultDigest:run.resultDigest,budgetDigest:reservedPlan.budgetDigest,consumed:{cost:0,time:1,effort:1},reviewerRef:"synthetic-accounting-review",operatorApproved:true};
+ assert.equal(settleBudgetedImpact({...settle,reviewerRef:be.executionRef}).status,"blocked");
+ assert.equal(settleBudgetedImpact({...settle,consumed:{cost:0,time:3,effort:1}}).status,"blocked");
+ const settled=settleBudgetedImpact(settle);assert.equal(settled.status,"settled");assert.equal(settled.ledger.spent.time,1);assert.equal(settled.ledger.reserved.time,0);assert.equal(settled.ledger.available.time,1);assert.equal(settled.resolvedGaps,0);
+ assert.equal(settleBudgetedImpact(settle).status,"already_settled");
+ assert.equal(readBudgetedImpactResult({...settle}).status,"historical_execution_result");
+ const afterBudget=await previewBudgetedImpact(bpArgs);assert.equal(afterBudget.portfolio.plan.selected.length,0);assert.equal(afterBudget.portfolio.ledger.spent.time,1);
+
 
 
 
@@ -891,4 +908,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult} from "../server/ahaResearchImpactExecution.js";
