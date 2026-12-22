@@ -905,6 +905,21 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  const failed=await executeBudgetedSourceCollection({...collectArgs,filename:failFile,budgetDigest:failPlan.budgetDigest,sourcePlanDigest:failPlan.sourcePlanDigest,fetcher:async()=>{sourceCalls++;throw Error("synthetic transport failure");}});
  assert.equal(failed.status,"blocked");assert.equal(failed.sourceRequests,1);
  const heldPlan=await previewBudgetedImpact({...sourceContext,filename:failFile});assert.equal(heldPlan.portfolio.ledger.reserved.time,2);assert.equal(heldPlan.portfolio.plan.selected.length,0);
+ const scholarlyFile=join(dir,"scholarly-budget.sqlite");assert.equal(initializeImpactBudget({...budgetInit,filename:scholarlyFile}).status,"budget_initialized");
+ const scholarlyContext={...sourceContext,filename:scholarlyFile,optionId:sourceOption,query:"urban heat exposure older adults",queryReviewRef:"synthetic-public-query-review",publicQueryApproved:true,limit:4};
+ const scholarlyPlan=await previewBudgetedScholarlyDiscovery(scholarlyContext);assert.equal(scholarlyPlan.status,"awaiting_scholarly_discovery_approval");
+ let metadataCalls=0;
+ const metadataArgs={...scholarlyContext,budgetDigest:scholarlyPlan.budgetDigest,sourcePlanDigest:scholarlyPlan.sourcePlanDigest,networkApproved:true,executionRef:"synthetic-metadata-run",fetcher:async url=>{
+  metadataCalls++;assert.equal(new URL(url).origin,"https://api.crossref.org");assert.equal(new URL(url).searchParams.get("query.bibliographic"),scholarlyContext.query);
+  const response=new Response(JSON.stringify({status:"ok","message-type":"work-list",message:{items:[{DOI:"10.1234/abc",title:["Already reviewed"]},{DOI:"10.5555/synthetic-new",title:["Synthetic new article"]},{DOI:"10.5555/SYNTHETIC-NEW",title:["Duplicate"]},{DOI:"invalid",title:["Invalid"]}]}}),{headers:{"content-type":"application/json"}});Object.defineProperty(response,"url",{value:url});return response;
+ }};
+ assert.equal((await executeBudgetedScholarlyDiscovery({...metadataArgs,publicQueryApproved:false})).status,"blocked");assert.equal(metadataCalls,0);
+ assert.equal((await executeBudgetedScholarlyDiscovery({...metadataArgs,query:"changed"})).status,"blocked");assert.equal(metadataCalls,0);
+ const metadataResult=await executeBudgetedScholarlyDiscovery(metadataArgs);assert.equal(metadataResult.status,"metadata_candidates_awaiting_review_and_settlement");assert.equal(metadataResult.candidates.length,1);assert.equal(metadataResult.candidates[0].doi,"10.5555/synthetic-new");assert.equal(metadataResult.candidates[0].fullTextRetrieved,false);assert.equal(metadataResult.verifiedObservations,0);
+ assert.equal((await executeBudgetedScholarlyDiscovery(metadataArgs)).status,"blocked");assert.equal(metadataCalls,1);
+ const metadataReserved=await previewBudgetedImpact({...sourceContext,filename:scholarlyFile});assert.equal(metadataReserved.portfolio.ledger.reserved.time,2);
+ assert.equal(settleBudgetedImpact({filename:scholarlyFile,runId:metadataResult.runId,resultDigest:metadataResult.resultDigest,budgetDigest:metadataReserved.budgetDigest,consumed:{cost:0,time:1,effort:1},reviewerRef:"synthetic-metadata-accounting",operatorApproved:true}).status,"settled");
+
 
 
 
@@ -933,4 +948,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery} from "../server/ahaResearchImpactExecution.js";

@@ -52,6 +52,12 @@ async function metadata(p,fetcher){
  }
  return candidates;
 }
+// Shared transport for independently budget-reserved public metadata requests.
+// Callers must persist a reservation before invoking this adapter.
+export async function fetchPublicCrossrefMetadata({query,limit=4,originalUrls=[],fetcher,networkApproved=false}={}){
+ if(networkApproved!==true||!str(query,500)||!Number.isSafeInteger(limit)||limit<1||limit>12||!Array.isArray(originalUrls)||originalUrls.length>64||originalUrls.some(u=>!str(u,1000))||typeof fetcher!=="function")throw Error("explicit_public_metadata_request_required");
+ return metadata({query,limit,originalUrls},fetcher);
+}
 // One attempt per exact approval digest, at most twelve attempts per trusted
 // local ledger. Interrupted/failed reservations are not retried implicitly.
 export async function runResearchSourceDiscovery({readCurrent,approval,filename,fetcher,networkApproved=false}={}){
