@@ -56,7 +56,8 @@
     "ordskatt_44",
     "ordskatt_45",
     "ordskatt_46",
-    "ordskatt_47"
+    "ordskatt_47",
+    "ordskatt_48"
   ],
   "entries": [
     {
@@ -101782,6 +101783,1090 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02446",
+      "headword": "pottemaker",
+      "original_forms": [
+        "pottemaker"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som lager potter og andre produkter av leire.",
+      "sources": [
+        {
+          "title": "NAOB – pottemaker",
+          "url": "https://naob.no/ordbok/pottemaker",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er -maker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pottemaker",
+            "url": "https://naob.no/ordbok/pottemaker",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02447",
+      "headword": "pottemakeri",
+      "original_forms": [
+        "pottemakeri"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fremstilling av keramikk og andre leirvarer.",
+      "sources": [
+        {
+          "title": "NAOB – pottemakeri",
+          "url": "https://naob.no/ordbok/pottemakeri",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er -makeri.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pottemakeri",
+            "url": "https://naob.no/ordbok/pottemakeri",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02448",
+      "headword": "potteri",
+      "original_forms": [
+        "potteri"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Pottemakerfaget, leirvarer fremstilt i dette faget eller, i eldre språkbruk, fabrikk for slike varer.",
+      "sources": [
+        {
+          "title": "NAOB – potteri",
+          "url": "https://naob.no/ordbok/potteri",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk poterie, avledet av pot (potte); jf. nederlandsk potterij.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – potteri",
+            "url": "https://naob.no/ordbok/potteri",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02449",
+      "headword": "pottemakerarbeid",
+      "original_forms": [
+        "pottemakerarbeid"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Pottemakerens yrkesarbeid eller de keramiske gjenstandene som arbeidet resulterer i.",
+      "sources": [
+        {
+          "title": "NAOB – pottemakerarbeid",
+          "url": "https://naob.no/ordbok/pottemakerarbeid",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02450",
+      "headword": "keramikk",
+      "original_forms": [
+        "keramikk"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Fremstilling av brente leirvarer, og fellesbetegnelse for slike gjenstander.",
+      "sources": [
+        {
+          "title": "NAOB – keramikk",
+          "url": "https://naob.no/ordbok/keramikk",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra gresk keramike (tekhne), leirvarekunst, av keramos (leire).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – keramikk",
+            "url": "https://naob.no/ordbok/keramikk",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02451",
+      "headword": "keramiker",
+      "original_forms": [
+        "keramiker"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Person som yrkesmessig fremstiller keramikk.",
+      "sources": [
+        {
+          "title": "NAOB – keramiker",
+          "url": "https://naob.no/ordbok/keramiker",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig fra tysk Keramiker, avledet av Keramik.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – keramiker",
+            "url": "https://naob.no/ordbok/keramiker",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02452",
+      "headword": "fajanse",
+      "original_forms": [
+        "fajanse"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Keramikk som er dekket av en ugjennomsiktig glasur med tinninnhold.",
+      "sources": [
+        {
+          "title": "NAOB – fajanse",
+          "url": "https://naob.no/ordbok/fajanse",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk faïence, eldre fayence, fra bynavnet Faenza i Italia.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fajanse",
+            "url": "https://naob.no/ordbok/fajanse",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02453",
+      "headword": "majolika",
+      "original_forms": [
+        "majolika"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Keramikk med fargerike mønstre på tinnglasur, særlig forbundet med italiensk kunsthåndverk fra 1500-tallet.",
+      "sources": [
+        {
+          "title": "NAOB – majolika",
+          "url": "https://naob.no/ordbok/majolika",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra italiensk maiolica, dannet etter øynavnet Mallorca.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – majolika",
+            "url": "https://naob.no/ordbok/majolika",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02454",
+      "headword": "terrakotta",
+      "original_forms": [
+        "terrakotta"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rødbrun, brent leire uten glasur, og gjenstander laget av dette materialet.",
+      "sources": [
+        {
+          "title": "NAOB – terrakotta",
+          "url": "https://naob.no/ordbok/terrakottaer",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra italiensk terra cotta, brent jord eller leire.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – terrakotta",
+            "url": "https://naob.no/ordbok/terrakottaer",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02455",
+      "headword": "porselen",
+      "original_forms": [
+        "porselen"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hardt keramisk materiale som kan være gjennomskinnelig, fremstilt blant annet av kaolin og feltspat.",
+      "sources": [
+        {
+          "title": "NAOB – porselen",
+          "url": "https://naob.no/ordbok/porselen",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02456",
+      "headword": "glasur",
+      "original_forms": [
+        "glasur"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glasslignende overflatebelegg, særlig på keramiske varer.",
+      "sources": [
+        {
+          "title": "NAOB – glasur",
+          "url": "https://naob.no/ordbok/glasur",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Glasur, avledet av Glas (glass).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glasur",
+            "url": "https://naob.no/ordbok/glasur",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02457",
+      "headword": "glasere",
+      "original_forms": [
+        "glasere"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Legge et tynt, glassaktig overflatebelegg på blant annet keramikk.",
+      "sources": [
+        {
+          "title": "NAOB – glasere",
+          "url": "https://naob.no/ordbok/glasere",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk glasieren, av Glas, trolig etter fransk glacer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glasere",
+            "url": "https://naob.no/ordbok/glasere",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02458",
+      "headword": "begitning",
+      "original_forms": [
+        "begitning",
+        "begitting"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Dekorativt leirbelegg på keramikk, gjerne påført i flytende form før videre behandling.",
+      "sources": [
+        {
+          "title": "NAOB – begitning",
+          "url": "https://naob.no/ordbok/begitning",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Verbalsubstantiv av begitte, med endelsen -ning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – begitning",
+            "url": "https://naob.no/ordbok/begitning",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02459",
+      "headword": "stentøy",
+      "original_forms": [
+        "stentøy",
+        "steintøy",
+        "stentøi"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Brent leire eller keramiske gjenstander av ildfast leire, ofte med glasur.",
+      "sources": [
+        {
+          "title": "NAOB – stentøy",
+          "url": "https://naob.no/ordbok/stent%C3%B8y",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter nedertysk stenen tug (leirkar); jf. tysk Steinzeug.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – stentøy",
+            "url": "https://naob.no/ordbok/stent%C3%B8y",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02460",
+      "headword": "leirgods",
+      "original_forms": [
+        "leirgods"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Keramikk av leire brent ved lavere temperatur enn det som trengs for full sintring.",
+      "sources": [
+        {
+          "title": "NAOB – leirgods",
+          "url": "https://naob.no/ordbok/tekanner",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er gods.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – leirgods",
+            "url": "https://naob.no/ordbok/tekanner",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02461",
+      "headword": "steingods",
+      "original_forms": [
+        "steingods",
+        "stengods"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Keramiske gjenstander av lys, kaolinholdig leire som er hardbrent og sintret.",
+      "sources": [
+        {
+          "title": "NAOB – steingods",
+          "url": "https://naob.no/ordbok/stengods",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av stein og gods.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – steingods",
+            "url": "https://naob.no/ordbok/stengods",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02462",
+      "headword": "sintre",
+      "original_forms": [
+        "sintre"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Om keramiske eller andre mineralpartikler: bindes og herdes ved oppvarming under smeltepunktet.",
+      "sources": [
+        {
+          "title": "NAOB – sintre",
+          "url": "https://naob.no/ordbok/sintern",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk sintern.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sintre",
+            "url": "https://naob.no/ordbok/sintern",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02463",
+      "headword": "kakkel",
+      "original_forms": [
+        "kakkel"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Brent leirplate, gjerne glasert på forsiden, brukt på ovner, vegger eller gulv.",
+      "sources": [
+        {
+          "title": "NAOB – kakkel",
+          "url": "https://naob.no/ordbok/kakler",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Kachel, trolig fra gresk kakkabos (gryte).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kakkel",
+            "url": "https://naob.no/ordbok/kakler",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02464",
+      "headword": "amfora",
+      "original_forms": [
+        "amfora"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stort, vanligvis eggformet leirkar med to hanker fra antikkens middelhavsområde.",
+      "sources": [
+        {
+          "title": "NAOB – amfora",
+          "url": "https://naob.no/ordbok/amfora",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via latin amphora fra gresk amphoreus, dannet med amphi (på begge sider) og en avledning av pherein (bære).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – amfora",
+            "url": "https://naob.no/ordbok/amfora",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02465",
+      "headword": "krukke",
+      "original_forms": [
+        "krukke"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kar med flat bunn til oppbevaring, for eksempel fremstilt av keramikk eller glass.",
+      "sources": [
+        {
+          "title": "NAOB – krukke",
+          "url": "https://naob.no/ordbok/krukke",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt krukka, med opphav i middelnedertysk kruke eller gammelengelsk crocca.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – krukke",
+            "url": "https://naob.no/ordbok/krukke",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02466",
+      "headword": "kaolin",
+      "original_forms": [
+        "kaolin"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Leire rik på mineraler fra kaolingruppen, et sentralt råstoff til porselen.",
+      "sources": [
+        {
+          "title": "NAOB – kaolin",
+          "url": "https://naob.no/ordbok/Kaolin",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via fransk kaolin fra kinesisk Kao-ling, navnet på en ås i Kina.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kaolin",
+            "url": "https://naob.no/ordbok/Kaolin",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02467",
+      "headword": "pipeleire",
+      "original_forms": [
+        "pipeleire"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Formbar lys leire som blir hvit ved brenning, blant annet brukt i produksjon av tobakkspiper.",
+      "sources": [
+        {
+          "title": "NAOB – pipeleire",
+          "url": "https://naob.no/ordbok/pipeleire",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er pipe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pipeleire",
+            "url": "https://naob.no/ordbok/pipeleire",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02468",
+      "headword": "leirtøy",
+      "original_forms": [
+        "leirtøy"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for varer og bruksgjenstander av leire.",
+      "sources": [
+        {
+          "title": "NAOB – leirtøy",
+          "url": "https://naob.no/ordbok/leirt%C3%B8y",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er tøy.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – leirtøy",
+            "url": "https://naob.no/ordbok/leirt%C3%B8y",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02469",
+      "headword": "dreieskive",
+      "original_forms": [
+        "dreieskive"
+      ],
+      "batches": [
+        "ordskatt_48"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Roterbar skive eller plattform omkring en vertikal akse.",
+      "sources": [
+        {
+          "title": "NAOB – dreieskive",
+          "url": "https://naob.no/ordbok/dreieskive",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -101870,7 +102955,8 @@
     "ordskatt_44": "Ordskatten – ildsteder, kjøkkenredskaper og tradisjonell matlaging",
     "ordskatt_45": "Ordskatten – tønnebinding, lagging, trekar og bøkkerhåndverk",
     "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid",
-    "ordskatt_47": "Ordskatten – lærarbeid, garving, skomaker- og salmakerhåndverk"
+    "ordskatt_47": "Ordskatten – lærarbeid, garving, skomaker- og salmakerhåndverk",
+    "ordskatt_48": "Ordskatten – pottemakerhåndverk, keramikk, glasering og leirkar"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
