@@ -852,6 +852,20 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await planImpactResearchPortfolio({...planArgs,assessments:[{...estimates[0],queueDigest:"0".repeat(64)}]})).status,"blocked");
  assert.equal((await planImpactResearchPortfolio({...planArgs,context:{...queueArgs,asOf:"2026-12-18"}})).status,"blocked");
  assert.equal((await planImpactResearchPortfolio({...planArgs,budgets:{cost:-1,time:2,effort:1}})).status,"blocked");
+ const execFile=join(dir,"local-execution.sqlite");
+ const execArgs={filename:execFile,readCurrent:async()=>planArgs,portfolioDigest:portfolio.approvalDigest,optionId:selected.id,executionRef:"synthetic-local-audit",operatorApproved:true};
+ assert.equal((await executeLocalImpactAudit({...execArgs,operatorApproved:false})).status,"blocked");
+ const executed=await executeLocalImpactAudit(execArgs);assert.equal(executed.status,"executed_awaiting_review");assert.equal(executed.findings.length,1);assert.equal(executed.findings[0].status,"existing_source_review_revalidated");assert.equal(executed.findings[0].source[0].locators[0].quoteSha256.length,64);assert.equal(executed.resolvedGaps,0);
+ const replayed=await executeLocalImpactAudit(execArgs);assert.equal(replayed.status,"already_executed");assert.equal(replayed.resultDigest,executed.resultDigest);
+ assert.equal((await executeLocalImpactAudit({...execArgs,executionRef:"different"})).status,"blocked");
+ assert.equal((await executeLocalImpactAudit({...execArgs,portfolioDigest:"0".repeat(64)})).status,"blocked");
+ const bothArgs={...planArgs,budgets:{cost:0,time:4,effort:2},investigations:[{...options[0],covers:[...options[0].covers,...options[1].covers],resources:{cost:0,time:4,effort:2}}]};
+ const both=await planImpactResearchPortfolio(bothArgs);assert.equal(both.status,"awaiting_execution_review");
+ const bothResult=await executeLocalImpactAudit({...execArgs,filename:join(dir,"both-execution.sqlite"),readCurrent:async()=>bothArgs,portfolioDigest:both.approvalDigest,optionId:both.portfolio.plan.selected[0].id});
+ assert.equal(bothResult.status,"executed_awaiting_review");assert.equal(bothResult.findings.find(x=>x.gapId===low).status,"additional_evidence_required");assert.equal(bothResult.findings.find(x=>x.gapId===low).source.length,0);
+ const exdb=new DatabaseSync(execFile);try{exdb.exec("UPDATE aha_impact_execution_v1 SET result='{}'");}finally{exdb.close();}
+ assert.equal((await executeLocalImpactAudit(execArgs)).status,"blocked");
+
 
 
  const journalDb=new DatabaseSync(journalFile);try{journalDb.exec("UPDATE aha_impact_journal_v1 SET body='{}'");}finally{journalDb.close();}
@@ -876,3 +890,5 @@ import {previewNorwegianEvidence,reviewNavigatedEvidence,previewNavigatedKnowled
 import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../server/ahaResearchImpactJournal.js";
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
+
+import {executeLocalImpactAudit} from "../server/ahaResearchImpactExecution.js";
