@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
-import {readFile,mkdtemp,rm} from "node:fs/promises";
+import {readFile,mkdtemp,rm,writeFile,chmod} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {reviewCognitiveReceipts} from "../server/ahaResearchCognitiveReview.js";
@@ -933,8 +933,20 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await executeBudgetedFullText({...articleExec,candidateId:"unknown"})).status,"blocked");assert.equal(articleCalls,0);
  const article=await executeBudgetedFullText(articleExec);assert.equal(article.status,"fulltext_archived_awaiting_review_and_settlement");assert.equal(article.sourceRequests,2);assert.equal(article.receipt.license,"CC-BY-4.0");assert.equal(article.anchors.length,1);assert.equal(article.verifiedObservations,0);
  assert.equal((await executeBudgetedFullText(articleExec)).status,"blocked");assert.equal(articleCalls,2);
+ const evidenceArgs={...articleContext,archiveDirectory,runId:article.runId,resultDigest:article.resultDigest,reviewerRef:"synthetic-independent-reviewer"};
+ assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");
  const articleReserved=await previewBudgetedImpact(articleContext);assert.equal(articleReserved.portfolio.ledger.reserved.time,2);
  assert.equal(settleBudgetedImpact({filename:scholarlyFile,runId:article.runId,resultDigest:article.resultDigest,budgetDigest:articleReserved.budgetDigest,consumed:{cost:0,time:1,effort:1},reviewerRef:"synthetic-article-accounting",operatorApproved:true}).status,"settled");
+ const evidence=await readBudgetedFullTextEvidence(evidenceArgs);
+ assert.equal(evidence.status,"evidence_ready_for_independent_review");assert.equal(evidence.packet.blocks[0].text,"Synthetic article body only.");assert.equal(evidence.packet.blocks[0].sha256,article.anchors[0].sha256);assert.equal(evidence.packet.sourceRequests,0);assert.equal(evidence.packet.modelCalls,0);assert.equal(evidence.packet.publicationAllowed,false);assert.equal(evidence.packet.verifiedObservations,0);
+ assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).packetDigest,evidence.packetDigest);
+ for(const change of [{operatorApproved:false},{reviewerRef:article.executionRef},{resultDigest:"0".repeat(64)},{readCurrent:async()=>({...articleArgs,queueDigest:"0".repeat(64)})}])assert.equal((await readBudgetedFullTextEvidence({...evidenceArgs,...change})).status,"blocked");
+ const archiveFile=join(archiveDirectory,article.archiveRef),original=await readFile(archiveFile);
+ await chmod(archiveFile,0o644);assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");await chmod(archiveFile,0o600);
+ await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");await writeFile(archiveFile,original);
+ assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).packetDigest,evidence.packetDigest);
+ assert.equal(articleCalls,2);
+
 
 
 
@@ -965,4 +977,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence} from "../server/ahaResearchImpactExecution.js";

@@ -2,13 +2,13 @@
 import {createHash} from "node:crypto";
 import {DatabaseSync} from "node:sqlite";
 import {isAbsolute,dirname,resolve} from "node:path";
-import {lstatSync,realpathSync,openSync,closeSync,constants} from "node:fs";
-import {planImpactResearchPortfolio} from "./ahaResearchImpactQueue.js";
+import {lstatSync,realpathSync,openSync,closeSync,fstatSync,constants} from "node:fs";
+import {planImpactResearchPortfolio,previewImpactResearchQueue} from "./ahaResearchImpactQueue.js";
 import {reviewNavigatedEvidence} from "./ahaResearchNorwegianEvidence.js";
 import {replayResearchBudget} from "./ahaResearchDynamicPortfolio.js";
 import {discoverCatalogSources,publicSourceEntry,collectPublicSource} from "../experiments/insight-reasoning/public-source-collector.mjs";
 import {readFileSync,writeFileSync,fsyncSync} from "node:fs";
-import {acquirePublicOpenFullText} from "./ahaResearchOpenFullText.js";
+import {acquirePublicOpenFullText,verifyOpenFullTextArchive} from "./ahaResearchOpenFullText.js";
 import {fetchPublicCrossrefMetadata} from "./ahaResearchSourceDiscovery.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const sha=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
@@ -391,4 +391,43 @@ export async function executeBudgetedFullText({filename,archiveDirectory,readCur
   if(reserved)try{db.prepare("UPDATE aha_impact_budget_results_v1 SET state='held' WHERE run_id=? AND state='reserved'").run(runId);}catch{}
   return {...blocked("fulltext_collection_failed_or_held"),sourceRequests,...(runId?{runId}:{})};
  }finally{db?.close();}
+}
+
+// No new reservation or source request: only a settled, private archive may
+// become a current review packet, never an automatically accepted observation.
+export async function readBudgetedFullTextEvidence({filename,archiveDirectory,readCurrent,runId,resultDigest,reviewerRef,operatorApproved=false}={}){
+ if(operatorApproved!==true||typeof readCurrent!=="function"||!id(runId)||!sha(resultDigest)||!id(reviewerRef))return blocked("explicit_evidence_review_required");
+ let db,fd;
+ try{
+  if(!isAbsolute(filename??""))return blocked("private_database_required");
+  collectionDirectory(dirname(filename));collectionDirectory(archiveDirectory);
+  for(const suffix of ["","-journal","-wal","-shm"]){
+   try{const st=lstatSync(filename+suffix);if(!st.isFile()||st.uid!==process.getuid()||(st.mode&0o077)!==0)throw Error("private_file_required");}
+   catch(e){if(!suffix||e.code!=="ENOENT")throw e;}
+  }
+  db=new DatabaseSync(filename,{readOnly:true});
+  const budget=readBudget(db);
+  const row=db.prepare("SELECT * FROM aha_impact_budget_results_v1 WHERE run_id=?").get(runId);
+  if(!budget||row?.state!=="settled"||row.digest!==resultDigest||typeof row.body!=="string"||Buffer.byteLength(row.body)>1000000)return blocked("settled_fulltext_required");
+  const result=JSON.parse(row.body);
+  if(hash(result)!==resultDigest||result.runId!==runId||result.approval!==row.approval||result.schema!=="aha_budgeted_fulltext_v1"||result.scientificDecision!=="not-reviewed"||result.publicationAllowed!==false||result.canonicalWrite!==false||result.verifiedObservations!==0||result.resolvedGaps!==0||reviewerRef===result.executionRef||!sha(result.receipt?.sha256)||result.archiveRef!==result.receipt.sha256+".xml")return blocked("fulltext_result_integrity_or_independence");
+  const fresh=async()=>{
+   const input=await readCurrent(),q=await previewImpactResearchQueue(input.context);
+   if(q.status!=="awaiting_resource_assessment"||q.approvalDigest!==input.queueDigest)throw Error("current_queue_required");
+   const binding=q.bindings.find(b=>b.gapId===result.gapId&&b.knowledgeVersion===result.knowledgeVersion);
+   if(!binding)throw Error("stale_archive_gap");
+   const finding=auditFindings(input,{bindings:q.bindings},{covers:[binding.gapId]})[0];
+   if(finding.status!=="additional_evidence_required")throw Error("additional_evidence_not_required");
+   return {queueDigest:q.approvalDigest,binding};
+  };
+  const current=await fresh();
+  fd=openSync(resolve(archiveDirectory,result.archiveRef),constants.O_RDONLY|constants.O_NOFOLLOW);
+  const st=fstatSync(fd);
+  if(!st.isFile()||st.uid!==process.getuid()||(st.mode&0o077)!==0||st.size!==result.receipt.byteCount||st.size<1||st.size>4000000)return blocked("private_archive_integrity");
+  const inspected=verifyOpenFullTextArchive({raw:readFileSync(fd),receipt:result.receipt,anchors:result.anchors,coverage:result.coverage,omittedParagraphs:result.omittedParagraphs});
+  if(hash(await fresh())!==hash(current)||readBudget(db)?.digest!==budget.digest)return blocked("review_context_changed");
+  const packet={schema:"aha_budgeted_fulltext_review_packet_v1",runId,resultDigest,reviewerRef,queueDigest:current.queueDigest,gapId:result.gapId,knowledgeVersion:result.knowledgeVersion,knowledgeClaim:current.binding.knowledgeClaim,statement:current.binding.statement,receipt:result.receipt,...inspected,scientificDecision:"pending-independent-assessment",sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  return {status:"evidence_ready_for_independent_review",packet,packetDigest:hash(packet)};
+ }catch{return blocked("archive_review_failed_or_context_changed");}
+ finally{if(fd!==undefined)closeSync(fd);db?.close();}
 }
