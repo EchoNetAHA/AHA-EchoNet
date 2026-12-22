@@ -7,7 +7,8 @@ import {planImpactResearchPortfolio} from "./ahaResearchImpactQueue.js";
 import {reviewNavigatedEvidence} from "./ahaResearchNorwegianEvidence.js";
 import {replayResearchBudget} from "./ahaResearchDynamicPortfolio.js";
 import {discoverCatalogSources,publicSourceEntry,collectPublicSource} from "../experiments/insight-reasoning/public-source-collector.mjs";
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync,fsyncSync} from "node:fs";
+import {acquirePublicOpenFullText} from "./ahaResearchOpenFullText.js";
 import {fetchPublicCrossrefMetadata} from "./ahaResearchSourceDiscovery.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const sha=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
@@ -329,5 +330,65 @@ export async function executeBudgetedScholarlyDiscovery({filename,readCurrent,bu
  }catch{
   if(reserved)try{db.prepare("UPDATE aha_impact_budget_results_v1 SET state='held' WHERE run_id=? AND state='reserved'").run(runId);}catch{}
   return {...blocked("scholarly_discovery_failed_or_held"),sourceRequests,...(runId?{runId}:{})};
+ }finally{db?.close();}
+}
+
+// A new, separately budgeted option is required for a selected, settled metadata candidate.
+async function fulltextPlan(db,readCurrent,b,optionId,metadataRunId,metadataDigest,candidateId,reviewRef){
+ if(!id(metadataRunId)||!sha(metadataDigest)||!id(candidateId)||!id(reviewRef))throw Error("explicit_candidate_review_required");
+ const row=db.prepare("SELECT * FROM aha_impact_budget_results_v1 WHERE run_id=?").get(metadataRunId);
+ if(row?.state!=="settled"||row.digest!==metadataDigest||typeof row.body!=="string"||Buffer.byteLength(row.body)>1000000)throw Error("settled_metadata_required");
+ const old=JSON.parse(row.body);
+ if(hash(old)!==metadataDigest||old.approval!==row.approval||old.runId!==metadataRunId||old.schema!=="aha_budgeted_scholarly_discovery_v1"||old.provider!=="crossref"||!Array.isArray(old.candidates)||old.candidates.length>8)throw Error("metadata_integrity");
+ const candidate=old.candidates.find(c=>c.id===candidateId);
+ if(!candidate||typeof candidate.doi!=="string"||candidate.id!=="doi:"+hash(candidate.doi)||candidate.provider!=="crossref"||candidate.fullTextRetrieved!==false||candidate.status!=="metadata-candidate-awaiting-review")throw Error("reviewed_candidate_required");
+ const {input,p}=await budgetPlan(readCurrent,b),selected=p.portfolio.plan.selected.find(o=>o.id===optionId);
+ if(!selected||selected.covers.length!==1||selected.resources.cost!==0||selected.id===old.optionId)throw Error("new_single_zero_cost_option_required");
+ const finding=auditFindings(input,p,selected)[0];
+ if(finding?.status!=="additional_evidence_required"||finding.gapId!==old.gapId||finding.knowledgeVersion!==old.knowledgeVersion)throw Error("metadata_gap_changed");
+ const record={schema:"aha_impact_fulltext_plan_v1",periodRef:b.periodRef,portfolioDigest:p.approvalDigest,optionId,gapId:finding.gapId,knowledgeVersion:finding.knowledgeVersion,metadataRunId,metadataDigest,candidateId,doi:candidate.doi,candidateDigest:hash(candidate),reviewRef,provider:"europe-pmc",maxRequests:2};
+ return {record,selected,sourcePlanDigest:hash(record)};
+}
+export async function previewBudgetedFullText({filename,readCurrent,optionId,metadataRunId,metadataDigest,candidateId,reviewRef,operatorApproved=false}={}){
+ if(operatorApproved!==true||typeof readCurrent!=="function"||!id(optionId))return blocked("explicit_fulltext_plan_required");
+ let db;
+ try{
+  db=budgetDb(filename);const b=readBudget(db);if(!b)return blocked("initialize_budget_first");
+  const p=await fulltextPlan(db,readCurrent,b.body,optionId,metadataRunId,metadataDigest,candidateId,reviewRef);
+  if(readBudget(db)?.digest!==b.digest)return blocked("budget_changed");
+  return {status:"awaiting_fulltext_approval",budgetDigest:b.digest,sourcePlanDigest:p.sourcePlanDigest,record:p.record,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false};
+ }catch{return blocked("fulltext_plan_failed");}finally{db?.close();}
+}
+export async function executeBudgetedFullText({filename,archiveDirectory,readCurrent,budgetDigest,sourcePlanDigest,optionId,metadataRunId,metadataDigest,candidateId,reviewRef,executionRef,fetcher=globalThis.fetch,operatorApproved=false,networkApproved=false}={}){
+ if(operatorApproved!==true||networkApproved!==true||typeof readCurrent!=="function"||typeof fetcher!=="function"||!sha(budgetDigest)||!sha(sourcePlanDigest)||!id(optionId)||!id(executionRef))return blocked("explicit_fulltext_execution_required");
+ let db,runId,reserved=false,sourceRequests=0;
+ try{
+  collectionDirectory(archiveDirectory);db=budgetDb(filename);const b=readBudget(db);
+  if(!b||b.digest!==budgetDigest)return blocked("budget_changed");
+  const fresh=()=>fulltextPlan(db,readCurrent,b.body,optionId,metadataRunId,metadataDigest,candidateId,reviewRef);
+  const p=await fresh();if(p.sourcePlanDigest!==sourcePlanDigest)return blocked("source_plan_changed");
+  const approval=hash({budgetDigest,sourcePlanDigest,archiveDirectory,executionRef}),start={id:"start:"+approval,runId:"run:"+approval,action:"start",reviewRef:executionRef,option:p.selected};
+  runId=start.runId;
+  tx(db,()=>{
+   if(readBudget(db)?.digest!==budgetDigest)throw Error("budget_changed");
+   const next={...b.body,events:[...b.body.events,start]};
+   if(!replayResearchBudget(next.budgets,next.events))throw Error("reservation_rejected");
+   db.prepare("INSERT INTO aha_impact_budget_results_v1 VALUES(?,?,'reserved',NULL,NULL)").run(runId,approval);
+   writeBudget(db,next,budgetDigest);
+  });reserved=true;
+  const check=async()=>{if((await fresh()).sourcePlanDigest!==sourcePlanDigest)throw Error("source_plan_changed");};
+  const acquired=await acquirePublicOpenFullText({doi:p.record.doi,networkApproved:true,beforeRequest:check,fetcher:async(...args)=>{if(sourceRequests>=2)throw Error("source_request_limit");sourceRequests++;return fetcher(...args);}});
+  await check();collectionDirectory(archiveDirectory);
+  const archiveRef=acquired.receipt.sha256+".xml",file=resolve(archiveDirectory,archiveRef);
+  const verify=()=>{const st=lstatSync(file);if(!st.isFile()||st.uid!==process.getuid()||(st.mode&0o077)!==0||st.size!==acquired.receipt.byteCount||createHash("sha256").update(readFileSync(file)).digest("hex")!==acquired.receipt.sha256)throw Error("archive_integrity");};
+  try{const fd=openSync(file,"wx",0o600);try{writeFileSync(fd,acquired.raw);fsyncSync(fd);}finally{closeSync(fd);}}catch(e){if(e.code!=="EEXIST")throw e;}
+  verify();await check();
+  const result={schema:"aha_budgeted_fulltext_v1",runId,approval,portfolioDigest:p.record.portfolioDigest,sourcePlanDigest,optionId,executionRef,gapId:p.record.gapId,knowledgeVersion:p.record.knowledgeVersion,metadataDigest,candidateId,receipt:acquired.receipt,archiveRef,anchors:acquired.anchors,coverage:acquired.coverage,omittedParagraphs:acquired.omittedParagraphs,sourceRequests,modelCalls:0,scientificDecision:"not-reviewed",verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  const bytes=JSON.stringify(result),digest=hash(result);if(Buffer.byteLength(bytes)>1000000)throw Error("result_size");
+  if(db.prepare("UPDATE aha_impact_budget_results_v1 SET state='review',body=?,digest=? WHERE run_id=? AND state='reserved'").run(bytes,digest,runId).changes!==1)throw Error("reservation_changed");
+  reserved=false;return {...result,status:"fulltext_archived_awaiting_review_and_settlement",resultDigest:digest};
+ }catch{
+  if(reserved)try{db.prepare("UPDATE aha_impact_budget_results_v1 SET state='held' WHERE run_id=? AND state='reserved'").run(runId);}catch{}
+  return {...blocked("fulltext_collection_failed_or_held"),sourceRequests,...(runId?{runId}:{})};
  }finally{db?.close();}
 }
