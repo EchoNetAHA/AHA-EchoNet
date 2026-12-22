@@ -55,7 +55,8 @@
     "ordskatt_43",
     "ordskatt_44",
     "ordskatt_45",
-    "ordskatt_46"
+    "ordskatt_46",
+    "ordskatt_47"
   ],
   "entries": [
     {
@@ -100635,6 +100636,1152 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02419",
+      "headword": "garve",
+      "original_forms": [
+        "garve"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Omdanne rå dyrehuder til lær gjennom bearbeiding.",
+      "sources": [
+        {
+          "title": "NAOB – garve",
+          "url": "https://naob.no/ordbok/garve",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk garwen eller gerwen; beslektet med gjøre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – garve",
+            "url": "https://naob.no/ordbok/garve",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02420",
+      "headword": "garver",
+      "original_forms": [
+        "garver"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Yrkesutøver som bearbeider dyrehuder til lær.",
+      "sources": [
+        {
+          "title": "NAOB – garver",
+          "url": "https://naob.no/ordbok/garver",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av garve med -er.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – garver",
+            "url": "https://naob.no/ordbok/garver",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02421",
+      "headword": "skinner",
+      "original_forms": [
+        "skinner"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre yrkesbetegnelse for en garver.",
+      "sources": [
+        {
+          "title": "NAOB – skinner",
+          "url": "https://naob.no/ordbok/skinner",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [
+          "eldre"
+        ],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av skinn med -er.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skinner",
+            "url": "https://naob.no/ordbok/skinner",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02422",
+      "headword": "garvejern",
+      "original_forms": [
+        "garvejern"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Samlebetegnelse for jernredskaper til garverarbeid.",
+      "sources": [
+        {
+          "title": "NAOB – garvejern",
+          "url": "https://naob.no/ordbok/garvejern",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er jern.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – garvejern",
+            "url": "https://naob.no/ordbok/garvejern",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02423",
+      "headword": "garvestoff",
+      "original_forms": [
+        "garvestoff"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Materiale eller kjemisk stoff som benyttes ved garving.",
+      "sources": [
+        {
+          "title": "NAOB – garvestoff",
+          "url": "https://naob.no/ordbok/garvestoff",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02424",
+      "headword": "garveekstrakt",
+      "original_forms": [
+        "garveekstrakt"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Konsentrert vannbasert uttrekk av materiale til garving.",
+      "sources": [
+        {
+          "title": "NAOB – garveekstrakt",
+          "url": "https://naob.no/ordbok/garveekstrakt",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er ekstrakt.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – garveekstrakt",
+            "url": "https://naob.no/ordbok/garveekstrakt",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02425",
+      "headword": "semske",
+      "original_forms": [
+        "semske"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bearbeide huder ved fettgarving slik at skinnet blir mykt.",
+      "sources": [
+        {
+          "title": "NAOB – semske",
+          "url": "https://naob.no/ordbok/semske",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Trolig knyttet til semsklær og middelnedertyske former som sēmesch; opphavet er usikkert, muligens fransk chamois, gems.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – semske",
+            "url": "https://naob.no/ordbok/semske",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02426",
+      "headword": "semskgarve",
+      "original_forms": [
+        "semskgarve",
+        "semsgarve"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bearbeide hud med tran og fett for å få et mykt og smidig skinn som tåler vask.",
+      "sources": [
+        {
+          "title": "NAOB – semskgarve",
+          "url": "https://naob.no/ordbok/semskgarve",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02427",
+      "headword": "narv",
+      "original_forms": [
+        "narv"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Yttersiden av lær der hårene opprinnelig satt; også et innpresset overflatemønster.",
+      "sources": [
+        {
+          "title": "NAOB – narv",
+          "url": "https://naob.no/ordbok/narv",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk narwe, med betydningen arr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – narv",
+            "url": "https://naob.no/ordbok/narv",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02428",
+      "headword": "narvside",
+      "original_forms": [
+        "narvside"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Den siden av en hud som har båret hårene, i motsetning til kjøttsiden.",
+      "sources": [
+        {
+          "title": "NAOB – narvside",
+          "url": "https://naob.no/ordbok/narvside",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er narv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – narvside",
+            "url": "https://naob.no/ordbok/narvside",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02429",
+      "headword": "narve",
+      "original_forms": [
+        "narve"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bearbeide lær med et narvejern eller gi materialet et presset overflatemønster.",
+      "sources": [
+        {
+          "title": "NAOB – narve",
+          "url": "https://naob.no/ordbok/narve",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Avledet av narv.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – narve",
+            "url": "https://naob.no/ordbok/narve",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02430",
+      "headword": "buntmaker",
+      "original_forms": [
+        "buntmaker"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som tilbereder pels og driver handel med pelsvarer.",
+      "sources": [
+        {
+          "title": "NAOB – buntmaker",
+          "url": "https://naob.no/ordbok/buntmaker",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk buntmaker, med bunt (pelsverk), opprinnelig av adjektivet bunt, brokete.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – buntmaker",
+            "url": "https://naob.no/ordbok/buntmaker",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02431",
+      "headword": "skinnfell",
+      "original_forms": [
+        "skinnfell"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Teppe eller fell fremstilt av skinn der hårene er beholdt.",
+      "sources": [
+        {
+          "title": "NAOB – skinnfell",
+          "url": "https://naob.no/ordbok/skinnfell",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt skinnfeldr.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skinnfell",
+            "url": "https://naob.no/ordbok/skinnfell",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02432",
+      "headword": "salmaker",
+      "original_forms": [
+        "salmaker",
+        "sadelmaker"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som fremstiller saler, seler og lignende utstyr.",
+      "sources": [
+        {
+          "title": "NAOB – salmaker",
+          "url": "https://naob.no/ordbok/salmakeren",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk sadelmaker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – salmaker",
+            "url": "https://naob.no/ordbok/salmakeren",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02433",
+      "headword": "salgjord",
+      "original_forms": [
+        "salgjord"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rem som går rundt hestens buk og holder salen eller seletøyet på plass.",
+      "sources": [
+        {
+          "title": "NAOB – salgjord",
+          "url": "https://naob.no/ordbok/salgjord",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02434",
+      "headword": "skomaker",
+      "original_forms": [
+        "skomaker"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som fremstiller eller reparerer sko og annet fottøy.",
+      "sources": [
+        {
+          "title": "NAOB – skomaker",
+          "url": "https://naob.no/ordbok/skomaker",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra middelnedertysk schōmaker.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – skomaker",
+            "url": "https://naob.no/ordbok/skomaker",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02435",
+      "headword": "skolest",
+      "original_forms": [
+        "skolest"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Form som brukes til å tilpasse og bygge opp en sko.",
+      "sources": [
+        {
+          "title": "NAOB – skolest",
+          "url": "https://naob.no/ordbok/skolest",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02436",
+      "headword": "syl",
+      "original_forms": [
+        "syl"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spisst håndredskap til å lage hull i blant annet lær og tre.",
+      "sources": [
+        {
+          "title": "NAOB – syl",
+          "url": "https://naob.no/ordbok/syl",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Beslektet med sy; muligens en dansk eller svensk form.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – syl",
+            "url": "https://naob.no/ordbok/syl",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02437",
+      "headword": "bektråd",
+      "original_forms": [
+        "bektråd"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tråd behandlet med bek, særlig til søm i skomakerarbeid.",
+      "sources": [
+        {
+          "title": "NAOB – bektråd",
+          "url": "https://naob.no/ordbok/bektråd",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02438",
+      "headword": "beksøm",
+      "original_forms": [
+        "beksøm"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sømteknikk der man bruker beket tråd; også betegnelse på støvler sydd slik.",
+      "sources": [
+        {
+          "title": "NAOB – beksøm",
+          "url": "https://naob.no/ordbok/beksøm",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er bek; støvelbetydningen er forkortet fra beksømstøvler.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – beksøm",
+            "url": "https://naob.no/ordbok/beksøm",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02439",
+      "headword": "binnsåle",
+      "original_forms": [
+        "binnsåle",
+        "bindsåle"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Den innerste sålen som skoens overlær festes til.",
+      "sources": [
+        {
+          "title": "NAOB – binnsåle",
+          "url": "https://naob.no/ordbok/binns%C3%A5le",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Binnsohle eller Binnensohle, av binnen og Sohle.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – binnsåle",
+            "url": "https://naob.no/ordbok/binns%C3%A5le",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02440",
+      "headword": "overlær",
+      "original_forms": [
+        "overlær"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Delen av en sko som omslutter foten ovenfor sålen.",
+      "sources": [
+        {
+          "title": "NAOB – overlær",
+          "url": "https://naob.no/ordbok/overl%C3%A6r",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02441",
+      "headword": "randsy",
+      "original_forms": [
+        "randsy"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Feste en skos ytre og indre såle ved å sy gjennom lærranden.",
+      "sources": [
+        {
+          "title": "NAOB – randsy",
+          "url": "https://naob.no/ordbok/randsy",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02442",
+      "headword": "avsy",
+      "original_forms": [
+        "avsy"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Utføre randsøm med maskin eller sy sålesøm.",
+      "sources": [
+        {
+          "title": "NAOB – avsy",
+          "url": "https://naob.no/ordbok/avsy",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "verb"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02443",
+      "headword": "sålesøm",
+      "original_forms": [
+        "sålesøm"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Søm som forbinder skoens såle og overlær.",
+      "sources": [
+        {
+          "title": "NAOB – sålesøm",
+          "url": "https://naob.no/ordbok/s%C3%A5les%C3%B8m",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02444",
+      "headword": "skosøm",
+      "original_forms": [
+        "skosøm"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Spiker til å feste skosåler; også spiker til å feste hestesko.",
+      "sources": [
+        {
+          "title": "NAOB – skosøm",
+          "url": "https://naob.no/ordbok/skos%C3%B8m",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02445",
+      "headword": "skojern",
+      "original_forms": [
+        "skojern"
+      ],
+      "batches": [
+        "ordskatt_47"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skohorn; i skomakerfaget også et jernbeslag til hælen.",
+      "sources": [
+        {
+          "title": "NAOB – skojern",
+          "url": "https://naob.no/ordbok/skojern",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "klaer"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -100722,7 +101869,8 @@
     "ordskatt_43": "Ordskatten – ølbrygging, maltproduksjon, gjæring og tradisjonelle drikker",
     "ordskatt_44": "Ordskatten – ildsteder, kjøkkenredskaper og tradisjonell matlaging",
     "ordskatt_45": "Ordskatten – tønnebinding, lagging, trekar og bøkkerhåndverk",
-    "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid"
+    "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid",
+    "ordskatt_47": "Ordskatten – lærarbeid, garving, skomaker- og salmakerhåndverk"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
