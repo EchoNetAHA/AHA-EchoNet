@@ -6,6 +6,9 @@ import {lstatSync,realpathSync,openSync,closeSync,constants} from "node:fs";
 import {planImpactResearchPortfolio} from "./ahaResearchImpactQueue.js";
 import {reviewNavigatedEvidence} from "./ahaResearchNorwegianEvidence.js";
 import {replayResearchBudget} from "./ahaResearchDynamicPortfolio.js";
+import {discoverCatalogSources,publicSourceEntry,collectPublicSource} from "../experiments/insight-reasoning/public-source-collector.mjs";
+import {readFileSync} from "node:fs";
+import {fetchPublicCrossrefMetadata} from "./ahaResearchSourceDiscovery.js";
 const hash=x=>createHash("sha256").update(JSON.stringify(x)).digest("hex");
 const sha=x=>typeof x==="string"&&/^[a-f0-9]{64}$/.test(x);
 const id=x=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=160;
@@ -206,4 +209,125 @@ export function readBudgetedImpactResult({filename,runId,resultDigest,operatorAp
   if(hash(result)!==resultDigest||result.runId!==runId||result.approval!==row.approval)return blocked("result_integrity");
   return {status:"historical_execution_result",result,resultDigest,settlement:row.state,currentAuthorization:"requires-revalidation",publicationAllowed:false};
  }catch{return blocked("result_read_failed");}finally{db?.close();}
+}
+
+// A narrow real network execution path: exactly one catalog source for one
+// selected research gap. Candidate relevance and scientific validity are not inferred.
+function collectionDirectory(directory){
+ if(!isAbsolute(directory??"")||realpathSync(directory)!==resolve(directory))throw Error("canonical_archive_required");
+ const s=lstatSync(directory);
+ if(!s.isDirectory()||s.uid!==process.getuid()||(s.mode&0o077)!==0)throw Error("private_archive_required");
+}
+async function collectionPlan(readCurrent,b,optionId,discoveryQuestion){
+ if(typeof discoveryQuestion!=="string"||discoveryQuestion.trim()!==discoveryQuestion||!discoveryQuestion.length||discoveryQuestion.length>1000)throw Error("explicit_discovery_question_required");
+ const {input,p}=await budgetPlan(readCurrent,b);
+ const option=p.portfolio.plan.selected.find(o=>o.id===optionId);
+ if(!option||option.covers.length!==1||option.resources.cost!==0)throw Error("single_zero_cost_option_required");
+ const gap=p.bindings.find(x=>x.gapId===option.covers[0]);
+ if(!gap)throw Error("current_gap_required");
+ const audit=auditFindings(input,p,option);
+ if(audit.length!==1||audit[0].status!=="additional_evidence_required")throw Error("additional_source_needed");
+ const candidates=discoverCatalogSources({question:discoveryQuestion,limit:3});
+ const record={schema:"aha_impact_source_plan_v1",portfolioDigest:p.approvalDigest,periodRef:b.periodRef,optionId,gapId:gap.gapId,knowledgeClaim:gap.knowledgeClaim,knowledgeVersion:gap.knowledgeVersion,discoveryQuestion,candidates};
+ return {p,option,record,sourcePlanDigest:hash(record)};
+}
+export async function previewBudgetedSourceCollection({filename,readCurrent,optionId,discoveryQuestion,operatorApproved=false}={}){
+ if(operatorApproved!==true||typeof readCurrent!=="function"||!id(optionId))return blocked("explicit_source_planning_required");
+ let db;
+ try{
+  db=budgetDb(filename);const b=readBudget(db);if(!b)return blocked("initialize_budget_first");
+  const p=await collectionPlan(readCurrent,b.body,optionId,discoveryQuestion);
+  if(readBudget(db)?.digest!==b.digest)return blocked("budget_changed");
+  return {status:p.record.candidates.length?"awaiting_source_approval":"no_catalog_match",budgetDigest:b.digest,sourcePlanDigest:p.sourcePlanDigest,record:p.record,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false};
+ }catch{return blocked("source_plan_failed");}finally{db?.close();}
+}
+export async function executeBudgetedSourceCollection({filename,archiveDirectory,readCurrent,budgetDigest,sourcePlanDigest,optionId,sourceId,discoveryQuestion,executionRef,fetcher=globalThis.fetch,operatorApproved=false,networkApproved=false}={}){
+ if(operatorApproved!==true||networkApproved!==true||typeof readCurrent!=="function"||typeof fetcher!=="function"||!sha(budgetDigest)||!sha(sourcePlanDigest)||!id(optionId)||!id(sourceId)||!id(executionRef))return blocked("explicit_network_execution_required");
+ let db,runId,reserved=false,sourceRequests=0;
+ try{
+  collectionDirectory(archiveDirectory);
+  db=budgetDb(filename);const b=readBudget(db);
+  if(!b||b.digest!==budgetDigest)return blocked("budget_changed");
+  const p=await collectionPlan(readCurrent,b.body,optionId,discoveryQuestion),candidate=p.record.candidates.find(c=>c.id===sourceId),entry=publicSourceEntry(sourceId);
+  if(p.sourcePlanDigest!==sourcePlanDigest||!candidate||!entry||entry.url!==candidate.url)return blocked("approved_catalog_candidate_required");
+  const approval=hash({budgetDigest,sourcePlanDigest,optionId,sourceId,url:entry.url,archiveDirectory,executionRef}),start={id:"start:"+approval,runId:"run:"+approval,action:"start",reviewRef:executionRef,option:p.option};
+  runId=start.runId;
+  tx(db,()=>{
+   if(readBudget(db)?.digest!==budgetDigest)throw Error("budget_changed");
+   const next={...b.body,events:[...b.body.events,start]};
+   if(!replayResearchBudget(next.budgets,next.events))throw Error("reservation_rejected");
+   db.prepare("INSERT INTO aha_impact_budget_results_v1 VALUES(?,?,'reserved',NULL,NULL)").run(runId,approval);
+   writeBudget(db,next,budgetDigest);
+  });reserved=true;
+  if((await collectionPlan(readCurrent,b.body,optionId,discoveryQuestion)).sourcePlanDigest!==sourcePlanDigest)throw Error("source_plan_changed");
+  collectionDirectory(archiveDirectory);
+  // Count actual attempted transport calls, not a claimed successful acquisition.
+  const receipt=await collectPublicSource({id:sourceId,archiveDirectory,networkApproved:true,fetcher:async(...args)=>{if(sourceRequests>=1)throw Error("source_request_limit");sourceRequests++;return fetcher(...args);}});
+  const archivePath=resolve(archiveDirectory,receipt.archive_ref),stat=lstatSync(archivePath);
+  if(!stat.isFile()||stat.uid!==process.getuid()||(stat.mode&0o077)!==0||stat.size!==receipt.bytes||stat.size>512000||createHash("sha256").update(readFileSync(archivePath)).digest("hex")!==receipt.sha256)throw Error("archive_integrity");
+  if((await collectionPlan(readCurrent,b.body,optionId,discoveryQuestion)).sourcePlanDigest!==sourcePlanDigest)throw Error("source_plan_changed");
+  const result={schema:"aha_budgeted_source_collection_v1",runId,approval,portfolioDigest:p.p.approvalDigest,sourcePlanDigest,optionId,executionRef,gapId:p.record.gapId,knowledgeVersion:p.record.knowledgeVersion,receipt,sourceRequests,modelCalls:0,scientificDecision:"not-reviewed",verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  const bytes=JSON.stringify(result),digest=hash(result);
+  if(db.prepare("UPDATE aha_impact_budget_results_v1 SET state='review',body=?,digest=? WHERE run_id=? AND state='reserved'").run(bytes,digest,runId).changes!==1)throw Error("reservation_changed");
+  reserved=false;
+  return {...result,status:"source_archived_awaiting_review_and_settlement",resultDigest:digest};
+ }catch{
+  if(reserved)try{db.prepare("UPDATE aha_impact_budget_results_v1 SET state='held' WHERE run_id=? AND state='reserved'").run(runId);}catch{}
+  return {...blocked("source_collection_failed_or_held"),sourceRequests,...(runId?{runId}:{})};
+ }finally{db?.close();}
+}
+
+// Scholarly metadata discovery: a broader search, not acquisition or scientific review.
+async function scholarlyPlan(readCurrent,b,optionId,query,queryReviewRef,limit){
+ if(!id(queryReviewRef)||typeof query!=="string"||query.trim()!==query||!query.length||query.length>500||/[\u0000-\u001f\u007f]/.test(query)||!Number.isSafeInteger(limit)||limit<1||limit>8)throw Error("explicit_public_query_required");
+ const {input,p}=await budgetPlan(readCurrent,b);
+ const selected=p.portfolio.plan.selected.find(o=>o.id===optionId);
+ if(!selected||selected.covers.length!==1||selected.resources.cost!==0)throw Error("single_zero_cost_option_required");
+ const finding=auditFindings(input,p,selected)[0];
+ if(finding?.status!=="additional_evidence_required")throw Error("additional_source_needed");
+ const r=reviewNavigatedEvidence({...input.context.impact.assessment,editorialApproval:true});
+ if(r.status!=="scientific_review_candidate")throw Error("current_original_review_required");
+ const originalUrls=[...new Set(r.scientificReview.matrix.map(m=>"https://doi.org/"+m.doi))].sort();
+ const record={schema:"aha_impact_scholarly_plan_v1",provider:"crossref",periodRef:b.periodRef,portfolioDigest:p.approvalDigest,optionId,gapId:finding.gapId,knowledgeVersion:finding.knowledgeVersion,query,queryReviewRef,limit,originalUrls,maxRequests:1};
+ return {selected,record,sourcePlanDigest:hash(record)};
+}
+export async function previewBudgetedScholarlyDiscovery({filename,readCurrent,optionId,query,queryReviewRef,limit=4,publicQueryApproved=false,operatorApproved=false}={}){
+ if(publicQueryApproved!==true||operatorApproved!==true||typeof readCurrent!=="function"||!id(optionId))return blocked("explicit_public_query_approval_required");
+ let db;
+ try{
+  db=budgetDb(filename);const b=readBudget(db);if(!b)return blocked("initialize_budget_first");
+  const p=await scholarlyPlan(readCurrent,b.body,optionId,query,queryReviewRef,limit);
+  if(readBudget(db)?.digest!==b.digest)return blocked("budget_changed");
+  return {status:"awaiting_scholarly_discovery_approval",budgetDigest:b.digest,sourcePlanDigest:p.sourcePlanDigest,record:p.record,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,publicationAllowed:false};
+ }catch{return blocked("scholarly_plan_failed");}finally{db?.close();}
+}
+export async function executeBudgetedScholarlyDiscovery({filename,readCurrent,budgetDigest,sourcePlanDigest,optionId,query,queryReviewRef,limit=4,executionRef,fetcher=globalThis.fetch,publicQueryApproved=false,operatorApproved=false,networkApproved=false}={}){
+ if(publicQueryApproved!==true||operatorApproved!==true||networkApproved!==true||typeof readCurrent!=="function"||typeof fetcher!=="function"||!sha(budgetDigest)||!sha(sourcePlanDigest)||!id(optionId)||!id(executionRef))return blocked("explicit_scholarly_execution_required");
+ let db,runId,reserved=false,sourceRequests=0;
+ try{
+  db=budgetDb(filename);const b=readBudget(db);if(!b||b.digest!==budgetDigest)return blocked("budget_changed");
+  const fresh=()=>scholarlyPlan(readCurrent,b.body,optionId,query,queryReviewRef,limit);
+  const p=await fresh();if(p.sourcePlanDigest!==sourcePlanDigest)return blocked("source_plan_changed");
+  const approval=hash({budgetDigest,sourcePlanDigest,optionId,executionRef,provider:"crossref"}),start={id:"start:"+approval,runId:"run:"+approval,action:"start",reviewRef:executionRef,option:p.selected};
+  runId=start.runId;
+  tx(db,()=>{
+   if(readBudget(db)?.digest!==budgetDigest)throw Error("budget_changed");
+   const next={...b.body,events:[...b.body.events,start]};
+   if(!replayResearchBudget(next.budgets,next.events))throw Error("reservation_rejected");
+   db.prepare("INSERT INTO aha_impact_budget_results_v1 VALUES(?,?,'reserved',NULL,NULL)").run(runId,approval);
+   writeBudget(db,next,budgetDigest);
+  });reserved=true;
+  if((await fresh()).sourcePlanDigest!==sourcePlanDigest)throw Error("source_plan_changed");
+  const candidates=await fetchPublicCrossrefMetadata({query,limit,originalUrls:p.record.originalUrls,networkApproved:true,fetcher:async(...args)=>{if(sourceRequests>=1)throw Error("source_request_limit");sourceRequests++;return fetcher(...args);}});
+  if((await fresh()).sourcePlanDigest!==sourcePlanDigest)throw Error("source_plan_changed");
+  const result={schema:"aha_budgeted_scholarly_discovery_v1",runId,approval,portfolioDigest:p.record.portfolioDigest,sourcePlanDigest,optionId,executionRef,gapId:p.record.gapId,knowledgeVersion:p.record.knowledgeVersion,provider:"crossref",candidates,sourceRequests,modelCalls:0,scientificDecision:"not-reviewed",verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  const bytes=JSON.stringify(result),digest=hash(result);
+  if(Buffer.byteLength(bytes)>1000000)throw Error("result_size");
+  if(db.prepare("UPDATE aha_impact_budget_results_v1 SET state='review',body=?,digest=? WHERE run_id=? AND state='reserved'").run(bytes,digest,runId).changes!==1)throw Error("reservation_changed");
+  reserved=false;
+  return {...result,status:"metadata_candidates_awaiting_review_and_settlement",resultDigest:digest};
+ }catch{
+  if(reserved)try{db.prepare("UPDATE aha_impact_budget_results_v1 SET state='held' WHERE run_id=? AND state='reserved'").run(runId);}catch{}
+  return {...blocked("scholarly_discovery_failed_or_held"),sourceRequests,...(runId?{runId}:{})};
+ }finally{db?.close();}
 }
