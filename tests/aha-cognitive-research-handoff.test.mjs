@@ -972,6 +972,16 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  const third=await previewBudgetedScientificAssessment(thirdArgs);assert.equal((await registerBudgetedScientificAssessment({...thirdArgs,expectedReviewDigest:third.reviewDigest,registrationApproved:true})).status,"assessment_registered_awaiting_independent_decision");
  const disagreement=await previewBudgetedEvidenceSynthesis({...synthArgs,reviewDigests:[second.reviewDigest,third.reviewDigest]});assert.equal(disagreement.record.counts.distinctArticles,1);assert.equal(disagreement.record.counts.conflictedArticles,1);assert.equal(disagreement.record.disposition,"conflicting_evidence_requires_review");
  await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await previewBudgetedEvidenceSynthesis(synthArgs)).status,"blocked");await writeFile(archiveFile,original);
+ const kd={reviewerRef:"synthetic-decision-reviewer",reviewRef:"synthetic-decision",knowledgeClaim:synth.record.knowledgeClaim,knowledgeVersion:synth.record.knowledgeVersion,claimScope:synth.record.claimScope,action:"request-additional-evidence",reason:"One synthetic article cannot establish the conclusion.",nextCheck:"Identify a distinct independent data source."};
+ const kdArgs={synthesisContext:synthArgs,synthesisDigest:synth.synthesisDigest,decision:kd,operatorApproved:true};
+ const open=await previewBudgetedKnowledgeDecision(kdArgs);assert.equal(open.status,"knowledge_gap_remains_open");assert.equal(open.record.event,null);assert.equal(open.record.previousStatus,"stale");assert.equal(open.record.resolvedGaps,0);assert.equal(open.record.canonicalWrite,false);
+ assert.equal((await previewBudgetedKnowledgeDecision(kdArgs)).decisionDigest,open.decisionDigest);
+ for(const change of [{reviewerRef:synthArgs.synthesizerRef},{reviewerRef:assessment.reviewerRef},{knowledgeVersion:"wrong"},{reason:""},{statement:"unauthorized change"},{action:"propose-revision",statement:"Synthetic alternative",eventId:"new-version",dependsOn:[]}])assert.equal((await previewBudgetedKnowledgeDecision({...kdArgs,decision:{...kd,...change}})).status,"blocked");
+ assert.equal((await previewBudgetedKnowledgeDecision({...kdArgs,synthesisDigest:"0".repeat(64)})).status,"blocked");
+ assert.equal((await previewBudgetedKnowledgeDecision({...kdArgs,operatorApproved:false})).status,"blocked");
+ const disputedContext={...synthArgs,reviewDigests:[second.reviewDigest,third.reviewDigest]};
+ const disputed=await previewBudgetedKnowledgeDecision({...kdArgs,synthesisContext:disputedContext,synthesisDigest:disagreement.synthesisDigest,decision:{...kd,action:"hold"}});assert.equal(disputed.status,"knowledge_gap_remains_open");assert.equal(disputed.record.event,null);
+ await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await previewBudgetedKnowledgeDecision(kdArgs)).status,"blocked");await writeFile(archiveFile,original);
  assert.equal(articleCalls,2);
 
 
@@ -1004,4 +1014,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence,previewBudgetedScientificAssessment,registerBudgetedScientificAssessment,previewBudgetedEvidenceSynthesis} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence,previewBudgetedScientificAssessment,registerBudgetedScientificAssessment,previewBudgetedEvidenceSynthesis,previewBudgetedKnowledgeDecision} from "../server/ahaResearchImpactExecution.js";

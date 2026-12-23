@@ -5,6 +5,8 @@ import {isAbsolute,dirname,resolve} from "node:path";
 import {lstatSync,realpathSync,openSync,closeSync,fstatSync,constants} from "node:fs";
 import {planImpactResearchPortfolio,previewImpactResearchQueue} from "./ahaResearchImpactQueue.js";
 import {reviewNavigatedEvidence} from "./ahaResearchNorwegianEvidence.js";
+import {readImpactJournal} from "./ahaResearchImpactJournal.js";
+import {replayResearchKnowledge} from "./ahaResearchKnowledgeRevision.js";
 import {replayResearchBudget} from "./ahaResearchDynamicPortfolio.js";
 import {discoverCatalogSources,publicSourceEntry,collectPublicSource} from "../experiments/insight-reasoning/public-source-collector.mjs";
 import {readFileSync,writeFileSync,fsyncSync} from "node:fs";
@@ -530,4 +532,46 @@ export async function previewBudgetedEvidenceSynthesis({filename,archiveDirector
   return {status:"evidence_synthesis_candidate",record,synthesisDigest:hash(record)};
  }catch{return blocked("evidence_synthesis_failed");}
  finally{db?.close();}
+}
+
+// Separate decision over a revalidated synthesis; current knowledge is replayed
+// including the original journal event. Only a preview is produced.
+export async function previewBudgetedKnowledgeDecision({synthesisContext,synthesisDigest,decision,operatorApproved=false}={}){
+ const str=(x,max)=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=max;
+ if(operatorApproved!==true||!sha(synthesisDigest)||!decision||!id(decision.reviewerRef)||!id(decision.reviewRef)||!str(decision.reason,4000)||!str(decision.nextCheck,2000)||!["hold","request-additional-evidence","propose-revision"].includes(decision.action))return blocked("explicit_synthesis_decision_required");
+ try{
+  const p=await previewBudgetedEvidenceSynthesis(synthesisContext);
+  if(p.status!=="evidence_synthesis_candidate"||p.synthesisDigest!==synthesisDigest)return blocked("synthesis_changed");
+  const r=p.record,d=decision;
+  if(d.reviewerRef===r.synthesizerRef||r.articles.some(a=>a.assessments.some(v=>v.reviewerRef===d.reviewerRef)))return blocked("separate_decision_reviewer_required");
+  if(d.knowledgeClaim!==r.knowledgeClaim||d.knowledgeVersion!==r.knowledgeVersion||d.claimScope!==r.claimScope)return blocked("decision_claim_binding_changed");
+  const input=await synthesisContext.readCurrent(),context=input.context,q=await previewImpactResearchQueue(context);
+  if(q.status!=="awaiting_resource_assessment"||q.approvalDigest!==r.queueDigest||input.queueDigest!==r.queueDigest)return blocked("decision_queue_changed");
+  const stored=readImpactJournal({filename:context.filename,recordDigest:context.recordDigest,localReadApproved:true});
+  if(stored.status!=="historical_impact_record")return blocked("current_impact_journal_required");
+  const events=[...context.impact.events,stored.record.event],subscriptions=context.impact.subscriptions??[],ledger=replayResearchKnowledge(events,subscriptions);
+  const head=ledger?.heads.find(h=>h.claim===r.knowledgeClaim),v=ledger?.versions.find(v=>v.id===r.knowledgeVersion&&v.claim===r.knowledgeClaim);
+  if(!head||head.version!==r.knowledgeVersion||head.scope!==r.claimScope||v?.statement!==r.claim||!["contested","stale","withdrawn"].includes(head.status))return blocked("current_reopened_claim_required");
+  let event=null,changes=[],notices=[],reopened=[],independenceAssessments=[];
+  if(d.action==="propose-revision"){
+   // No revision from one article, unresolved conflicts, or a simple vote.
+   if(r.counts.distinctArticles<2||r.counts.conflictedArticles||r.counts.undeterminedArticles||r.counts.supportingArticles&&r.counts.counterArticles||r.articles.some(a=>a.partialOrUncertain!==0)||!id(d.eventId)||!str(d.statement,4000)||d.statement===r.claim||!Array.isArray(d.dependsOn)||d.dependsOn.length>32||!d.dependsOn.every(id)||new Set(d.dependsOn).size!==d.dependsOn.length)return blocked("comparable_multiple_article_evidence_required");
+   if(!Array.isArray(d.independenceAssessments)||d.independenceAssessments.length!==r.articles.length)return blocked("explicit_study_independence_review_required");
+   const refs=new Set();
+   for(const a of r.articles){
+    const matches=d.independenceAssessments.filter(x=>x?.doi===a.source.doi),i=matches[0];
+    if(matches.length!==1||i.sourceSha256!==a.source.sha256||!id(i.studyRef)||refs.has(i.studyRef)||!str(i.independenceReason,2000)||!str(i.methodReason,2000)||!str(i.relevanceToRevision,2000))return blocked("distinct_study_basis_required");
+    refs.add(i.studyRef);independenceAssessments.push({doi:i.doi,sourceSha256:i.sourceSha256,studyRef:i.studyRef,independenceReason:i.independenceReason,methodReason:i.methodReason,relevanceToRevision:i.relevanceToRevision});
+   }
+   event={id:d.eventId,claim:r.knowledgeClaim,scope:r.claimScope,expected:r.knowledgeVersion,action:"revise",statement:d.statement,dependsOn:[...d.dependsOn],evidenceRef:"budgeted-evidence-synthesis:"+synthesisDigest,reviewRef:d.reviewRef,reason:d.reason};
+   const after=replayResearchKnowledge([...events,event],subscriptions);
+   if(!after)return blocked("projected_knowledge_revision_rejected");
+   changes=after.journal.at(-1).changes;const changed=new Set(changes.map(x=>x.claim));
+   notices=after.outbox.filter(n=>n.event===event.id);reopened=after.reopened.filter(x=>changed.has(x.claim));
+  }else if(["eventId","statement","dependsOn","independenceAssessments"].some(k=>d[k]!==undefined))return blocked("hold_cannot_change_knowledge");
+  const again=await previewBudgetedEvidenceSynthesis(synthesisContext);
+  if(again.status!=="evidence_synthesis_candidate"||again.synthesisDigest!==synthesisDigest)return blocked("decision_context_changed");
+  const record={schema:"aha_budgeted_knowledge_decision_v1",synthesisDigest,reviewDigests:r.reviewDigests,queueDigest:r.queueDigest,journalDigest:context.recordDigest,projectedLedgerDigest:hash({events,subscriptions}),knowledgeClaim:r.knowledgeClaim,knowledgeVersion:r.knowledgeVersion,claimScope:r.claimScope,previousStatus:head.status,reviewerRef:d.reviewerRef,reviewRef:d.reviewRef,action:d.action,reason:d.reason,nextCheck:d.nextCheck,independenceAssessments,independenceStatus:event?"reviewer-attested-not-independently-verified":"not-established",event,changes,notices,reopened,sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  return {status:event?"knowledge_revision_proposal":"knowledge_gap_remains_open",record,decisionDigest:hash(record)};
+ }catch{return blocked("knowledge_decision_failed");}
 }

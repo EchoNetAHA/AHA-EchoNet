@@ -1,0 +1,3 @@
+# V76 – kontrollert kunnskapsbeslutning
+
+En særskilt vurderer kan holde et gjenåpnet kunnskapshull åpent eller be om mer evidens. En revisjonsforhåndsvisning krever minst to distinkte artikler uten uavklarte motsetninger eller manglende omfang, begrunnet metode- og uavhengighetsvurdering per artikkel, eksakt gjeldende kunnskapsversjon og eksplisitt ny ordlyd og avhengigheter. Gjenbruk versjonert kunnskapsreplay for å beregne følgevirkninger og varsler. Ingen faktisk revisjon, levering, faktagodkjenning eller publisering. Uavhengighet er vurderers dokumenterte påstand, ikke verifisert identitet eller studiebelegg. Regresjon dekker hold, utilstrekkelig evidens og avvisning av endrede arkiver; positiv flerartikkelrevisjon krever videre integrasjonstest.
