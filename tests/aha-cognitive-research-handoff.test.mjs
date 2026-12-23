@@ -945,6 +945,19 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  await chmod(archiveFile,0o644);assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");await chmod(archiveFile,0o600);
  await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");await writeFile(archiveFile,original);
  assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).packetDigest,evidence.packetDigest);
+ const block=evidence.packet.blocks[0];
+ const assessment={claim:evidence.packet.statement,claimScope:evidence.packet.claimScope,reviewerRef:evidence.packet.reviewerRef,relation:"uncertain",scopeMatch:"unresolved",strength:null,reason:"Synthetic text does not establish a scientific finding.",method:"Synthetic fixture, no empirical method.",limitations:"No actual data.",alternativeExplanation:"No real inference is possible.",locators:[{blockId:block.id,blockSha256:block.sha256,offset:0,length:block.text.length,quote:block.text}]};
+ const assessmentArgs={evidenceContext:evidenceArgs,packetDigest:evidence.packetDigest,assessment,operatorApproved:true};
+ const ap=await previewBudgetedScientificAssessment(assessmentArgs);assert.equal(ap.status,"scientific_assessment_candidate");assert.equal(ap.record.disposition,"insufficient_or_uncertain_evidence");assert.equal(ap.record.resolvedGaps,0);assert.equal(ap.record.canonicalWrite,false);
+ for(const change of [{claim:"different"},{reviewerRef:article.executionRef},{limitations:""},{locators:[{...assessment.locators[0],quote:"Invented quotation"}]},{relation:"supports",locators:[]}])assert.equal((await previewBudgetedScientificAssessment({...assessmentArgs,assessment:{...assessment,...change}})).status,"blocked");
+ assert.equal((await previewBudgetedScientificAssessment({...assessmentArgs,packetDigest:"0".repeat(64)})).status,"blocked");
+ const conditional=await previewBudgetedScientificAssessment({...assessmentArgs,assessment:{...assessment,relation:"contradicts",strength:"association",scopeMatch:"partial"}});assert.equal(conditional.record.disposition,"scope_requires_reassessment");
+ const registration={...assessmentArgs,expectedReviewDigest:ap.reviewDigest,registrationApproved:true};
+ assert.equal((await registerBudgetedScientificAssessment({...registration,registrationApproved:false})).status,"blocked");
+ assert.equal((await registerBudgetedScientificAssessment({...registration,expectedReviewDigest:"0".repeat(64)})).status,"blocked");
+ assert.equal((await registerBudgetedScientificAssessment(registration)).status,"assessment_registered_awaiting_independent_decision");
+ assert.equal((await registerBudgetedScientificAssessment(registration)).status,"assessment_already_registered");
+ await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await registerBudgetedScientificAssessment(registration)).status,"blocked");await writeFile(archiveFile,original);
  assert.equal(articleCalls,2);
 
 
@@ -977,4 +990,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence,previewBudgetedScientificAssessment,registerBudgetedScientificAssessment} from "../server/ahaResearchImpactExecution.js";

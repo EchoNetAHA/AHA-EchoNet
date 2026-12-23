@@ -426,8 +426,58 @@ export async function readBudgetedFullTextEvidence({filename,archiveDirectory,re
   if(!st.isFile()||st.uid!==process.getuid()||(st.mode&0o077)!==0||st.size!==result.receipt.byteCount||st.size<1||st.size>4000000)return blocked("private_archive_integrity");
   const inspected=verifyOpenFullTextArchive({raw:readFileSync(fd),receipt:result.receipt,anchors:result.anchors,coverage:result.coverage,omittedParagraphs:result.omittedParagraphs});
   if(hash(await fresh())!==hash(current)||readBudget(db)?.digest!==budget.digest)return blocked("review_context_changed");
-  const packet={schema:"aha_budgeted_fulltext_review_packet_v1",runId,resultDigest,reviewerRef,queueDigest:current.queueDigest,gapId:result.gapId,knowledgeVersion:result.knowledgeVersion,knowledgeClaim:current.binding.knowledgeClaim,statement:current.binding.statement,receipt:result.receipt,...inspected,scientificDecision:"pending-independent-assessment",sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  const packet={schema:"aha_budgeted_fulltext_review_packet_v1",runId,resultDigest,reviewerRef,queueDigest:current.queueDigest,gapId:result.gapId,knowledgeVersion:result.knowledgeVersion,knowledgeClaim:current.binding.knowledgeClaim,statement:current.binding.statement,claimScope:current.binding.scope,receipt:result.receipt,...inspected,scientificDecision:"pending-independent-assessment",sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
   return {status:"evidence_ready_for_independent_review",packet,packetDigest:hash(packet)};
  }catch{return blocked("archive_review_failed_or_context_changed");}
  finally{if(fd!==undefined)closeSync(fd);db?.close();}
+}
+
+// The reviewer supplies judgments; anchored quotes establish provenance, not truth.
+// A single article cannot itself close a research gap or revise canonical knowledge.
+export async function previewBudgetedScientificAssessment({evidenceContext,packetDigest,assessment,operatorApproved=false}={}){
+ if(operatorApproved!==true||!sha(packetDigest)||!assessment)return blocked("explicit_scientific_assessment_required");
+ const str=(x,max)=>typeof x==="string"&&x.trim()===x&&x.length>0&&x.length<=max;
+ try{
+  const a=await readBudgetedFullTextEvidence(evidenceContext);
+  if(a.status!=="evidence_ready_for_independent_review"||a.packetDigest!==packetDigest)return blocked("evidence_packet_changed");
+  const p=a.packet,s=assessment;
+  if(s.claim!==p.statement||s.claimScope!==p.claimScope||s.reviewerRef!==p.reviewerRef||!["supports","contradicts","uncertain","not_addressed"].includes(s.relation)||!["full","partial","unresolved"].includes(s.scopeMatch)||![null,"observation","association","causal"].includes(s.strength)||!str(s.reason,2000)||!str(s.method,1000)||!str(s.limitations,2000)||!str(s.alternativeExplanation,2000)||!Array.isArray(s.locators)||s.locators.length>8)return blocked("invalid_scientific_assessment");
+  const directional=["supports","contradicts"].includes(s.relation);
+  if(directional&&(!s.locators.length||s.strength===null))return blocked("original_evidence_required");
+  const seen=new Set(),locators=s.locators.map(l=>{
+   const b=p.blocks.find(x=>x.id===l?.blockId&&x.sha256===l.blockSha256);
+   if(!b||!Number.isSafeInteger(l.offset)||l.offset<0||!Number.isSafeInteger(l.length)||l.length<12||l.length>1500||l.offset+l.length>b.text.length||b.text.slice(l.offset,l.offset+l.length)!==l.quote||!str(l.quote,1500))throw Error("unanchored_excerpt");
+   const key=JSON.stringify([b.id,l.offset,l.length]);if(seen.has(key))throw Error("duplicate_excerpt");seen.add(key);
+   return {blockId:b.id,blockSha256:b.sha256,section:b.section,offset:l.offset,length:l.length,quote:l.quote};
+  });
+  const disposition=!directional?"insufficient_or_uncertain_evidence":s.scopeMatch!=="full"?"scope_requires_reassessment":s.relation==="contradicts"?"counterevidence_requires_independent_decision":"support_requires_independent_decision";
+  const record={schema:"aha_budgeted_scientific_assessment_v1",runId:p.runId,resultDigest:p.resultDigest,packetDigest,queueDigest:p.queueDigest,gapId:p.gapId,knowledgeClaim:p.knowledgeClaim,knowledgeVersion:p.knowledgeVersion,claim:p.statement,claimScope:p.claimScope,reviewerRef:p.reviewerRef,source:{doi:p.receipt.doi,pmcid:p.receipt.pmcid,sha256:p.receipt.sha256,license:p.receipt.license,coverage:p.coverage,omittedParagraphs:p.omittedParagraphs,independence:"not-established"},assessment:{relation:s.relation,scopeMatch:s.scopeMatch,strength:s.strength,reason:s.reason,method:s.method,limitations:s.limitations,alternativeExplanation:s.alternativeExplanation,locators},disposition,scientificDecision:"reviewer-assessment-awaiting-independent-decision",sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  return {status:"scientific_assessment_candidate",record,reviewDigest:hash(record)};
+ }catch{return blocked("scientific_assessment_failed");}
+}
+
+// Append-only private assessments. Approval binds exact source, review, and claim version.
+export async function registerBudgetedScientificAssessment({expectedReviewDigest,registrationApproved=false,...args}={}){
+ if(registrationApproved!==true||!sha(expectedReviewDigest))return blocked("explicit_assessment_registration_required");
+ let db;
+ try{
+  const preview=await previewBudgetedScientificAssessment(args);
+  if(preview.status!=="scientific_assessment_candidate"||preview.reviewDigest!==expectedReviewDigest)return blocked("scientific_assessment_changed");
+  const r=preview.record,bytes=JSON.stringify(r);
+  if(Buffer.byteLength(bytes)>100000)return blocked("assessment_size");
+  db=budgetDb(args.evidenceContext.filename);
+  return tx(db,()=>{
+   const row=db.prepare("SELECT state,digest,body FROM aha_impact_budget_results_v1 WHERE run_id=?").get(r.runId);
+   if(!row||row.state!=="settled"||row.digest!==r.resultDigest||typeof row.body!=="string"||hash(JSON.parse(row.body))!==r.resultDigest)return blocked("settled_source_changed");
+   db.exec("CREATE TABLE IF NOT EXISTS aha_impact_scientific_assessments_v1 (digest TEXT PRIMARY KEY, run_id TEXT NOT NULL, body TEXT NOT NULL)");
+   const previous=db.prepare("SELECT run_id,body FROM aha_impact_scientific_assessments_v1 WHERE digest=?").get(expectedReviewDigest);
+   if(previous){
+    if(previous.run_id!==r.runId||previous.body!==bytes)return blocked("assessment_integrity");
+    return {...preview,status:"assessment_already_registered"};
+   }
+   db.prepare("INSERT INTO aha_impact_scientific_assessments_v1 VALUES(?,?,?)").run(expectedReviewDigest,r.runId,bytes);
+   return {...preview,status:"assessment_registered_awaiting_independent_decision"};
+  });
+ }catch{return blocked("assessment_registration_failed");}
+ finally{db?.close();}
 }
