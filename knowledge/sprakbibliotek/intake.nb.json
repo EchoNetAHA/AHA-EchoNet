@@ -103973,6 +103973,44 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02499",
+      "headword": "kuli",
+      "original_forms": [
+        "kuli"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Utdatert og nedsettende betegnelse på en indisk eller kinesisk kroppsarbeider. Uttrykket «ta det kuli» har et annet opphav og betyr å ta det rolig.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – kuli",
+          "url": "https://ordbokene.no/bm/32631",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
