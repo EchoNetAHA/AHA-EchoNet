@@ -57,7 +57,8 @@
     "ordskatt_45",
     "ordskatt_46",
     "ordskatt_47",
-    "ordskatt_48"
+    "ordskatt_48",
+    "sensitive_ord_1"
   ],
   "entries": [
     {
@@ -40831,7 +40832,8 @@
         "tater"
       ],
       "batches": [
-        "lesenotater_3"
+        "lesenotater_3",
+        "sensitive_ord_1"
       ],
       "status": "kildekontrollert",
       "review_flags": [
@@ -102867,6 +102869,348 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02470",
+      "headword": "neger",
+      "original_forms": [
+        "neger"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på personer med svart eller mørkebrun hudfarge. Ordet var tidligere vanlig også i nøytral bruk, men oppfattes i dag av mange som nedsettende; hudfarge bør bare nevnes når den er relevant.",
+      "sources": [
+        {
+          "title": "Språkrådet – Bruk av ordet «neger»",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/bruk-av-ordet-neger/",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02471",
+      "headword": "lapp",
+      "original_forms": [
+        "lapp"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på en samisk person, tidligere også brukt i offentlig forvaltning. Same er betegnelsen i dag; lapp har også andre betydninger i norsk.",
+      "sources": [
+        {
+          "title": "Språkrådet – Sensitive ords liv og død",
+          "url": "https://sprakradet.no/arkiv/finn-lapp-og-neger-litt-om-sensitive-ords-liv-og-dod/",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02472",
+      "headword": "sigøyner",
+      "original_forms": [
+        "sigøyner"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre og fortsatt brukt betegnelse på en rom. Mange oppfatter den som belastende, mens noen norske rom bruker og foretrekker den som selvbetegnelse. Rom er offisiell betegnelse.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – sigøynere",
+          "url": "https://snl.no/sig%C3%B8ynere",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02473",
+      "headword": "eskimo",
+      "original_forms": [
+        "eskimo"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Tidligere samlebetegnelse for flere arktiske urfolk, blant annet inuitter og yupiker. Navnet på den aktuelle gruppen er mer presist; inuitter omfatter ikke alle gruppene.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – eskimo",
+          "url": "https://snl.no/eskimo",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02474",
+      "headword": "mulatt",
+      "original_forms": [
+        "mulatt"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på en person med blandet svart og hvit bakgrunn. Ordet kan oppfattes som nedsettende; beskriv bakgrunn konkret dersom den er relevant.",
+      "sources": [
+        {
+          "title": "NAOB – mulatt",
+          "url": "https://naob.no/ordbok/mulatt",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02475",
+      "headword": "hottentott",
+      "original_forms": [
+        "hottentott"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på en person fra folkegruppen khoi-khoi i det sørlige Afrika. Betegnelsen regnes nå som nedsettende.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – khoi-khoi",
+          "url": "https://snl.no/khoi-khoi",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02476",
+      "headword": "mongoloid",
+      "original_forms": [
+        "mongoloid"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Historisk betegnelse som blant annet ble brukt om personer med Downs syndrom, og som nå oppfattes som støtende. Person med Downs syndrom er en mer presis omtale.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – mongoloid",
+          "url": "https://snl.no/mongoloid",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02477",
+      "headword": "mongolisme",
+      "original_forms": [
+        "mongolisme"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Tidligere medisinsk navn på Downs syndrom, knyttet til en foreldet inndeling etter forestilte menneskeraser.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – John Langdon Down",
+          "url": "https://snl.no/John_Langdon_Down",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02478",
+      "headword": "åndssvak",
+      "original_forms": [
+        "åndssvak"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Tidligere betegnelse på personer med ulike former for kognitiv funksjonsnedsettelse, blant annet utviklingshemming. Begrepet oppfattes i dag som nedsettende.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – åndssvak",
+          "url": "https://snl.no/%C3%A5ndssvak",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -102956,7 +103300,8 @@
     "ordskatt_45": "Ordskatten – tønnebinding, lagging, trekar og bøkkerhåndverk",
     "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid",
     "ordskatt_47": "Ordskatten – lærarbeid, garving, skomaker- og salmakerhåndverk",
-    "ordskatt_48": "Ordskatten – pottemakerhåndverk, keramikk, glasering og leirkar"
+    "ordskatt_48": "Ordskatten – pottemakerhåndverk, keramikk, glasering og leirkar",
+    "sensitive_ord_1": "Sensitive ord – språkhistorie og betegnelser"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
@@ -103075,6 +103420,14 @@
         "field": "domains",
         "values": [
           "natur_og_geografi"
+        ]
+      },
+      {
+        "id": "sensitive_ord",
+        "label": "Sensitive ord og språkhistorie",
+        "field": "batch",
+        "values": [
+          "sensitive_ord_1"
         ]
       }
     ]

@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,2439);
+assert.equal(api.stats(entries).checked,2448);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,1711);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -28,9 +28,9 @@ assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrol
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,2468);
+assert.equal(entries.length,2477);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
-assert.equal(data.collections.items.length,14);
+assert.equal(data.collections.items.length,15);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
 assert.equal(api.search(entries,{query:"halsstarrig"})[0].id,"sp-00361");
 assert.ok(api.search(entries,{collection:data.collections.items.find(c=>c.id==="farger")}).some(e=>e.headword==="korngul"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,2439);
+assert.equal(api.stats(entries).checked,2448);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2604,3 +2604,9 @@ for(const [word,urls,limitation] of [
  assert.equal(api.search(entries,{query:"stengods"})[0].id,"sp-02461");
  assert.equal(api.search(entries,{query:"orv"})[0].id,"sp-01428");
 }
+
+// Sensitive ord: historisk kontekst og søkbar samling.
+const sensitive=data.collections.items.find(c=>c.id==="sensitive_ord");
+assert.equal(api.search(entries,{collection:sensitive}).length,10);
+assert.ok(api.search(entries,{query:"sigøyner",collection:sensitive})[0].meaning.includes("selvbetegnelse"));
+assert.ok(api.search(entries,{query:"åndssvak",collection:sensitive})[0].review_flags.includes("historisk_eller_sensitiv_bruk"));
