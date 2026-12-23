@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
-import {readFile,mkdtemp,rm} from "node:fs/promises";
+import {readFile,mkdtemp,rm,writeFile,chmod} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {reviewCognitiveReceipts} from "../server/ahaResearchCognitiveReview.js";
@@ -905,8 +905,8 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  const failed=await executeBudgetedSourceCollection({...collectArgs,filename:failFile,budgetDigest:failPlan.budgetDigest,sourcePlanDigest:failPlan.sourcePlanDigest,fetcher:async()=>{sourceCalls++;throw Error("synthetic transport failure");}});
  assert.equal(failed.status,"blocked");assert.equal(failed.sourceRequests,1);
  const heldPlan=await previewBudgetedImpact({...sourceContext,filename:failFile});assert.equal(heldPlan.portfolio.ledger.reserved.time,2);assert.equal(heldPlan.portfolio.plan.selected.length,0);
- const scholarlyFile=join(dir,"scholarly-budget.sqlite");assert.equal(initializeImpactBudget({...budgetInit,filename:scholarlyFile}).status,"budget_initialized");
- const scholarlyContext={...sourceContext,filename:scholarlyFile,optionId:sourceOption,query:"urban heat exposure older adults",queryReviewRef:"synthetic-public-query-review",publicQueryApproved:true,limit:4};
+ const scholarlyFile=join(dir,"scholarly-budget.sqlite"),scholarlyBudgets={cost:0,time:4,effort:2},scholarlyArgs={...sourceArgs,budgets:scholarlyBudgets};assert.equal(initializeImpactBudget({...budgetInit,filename:scholarlyFile,budgets:scholarlyBudgets}).status,"budget_initialized");
+ const scholarlyContext={...sourceContext,filename:scholarlyFile,readCurrent:async()=>scholarlyArgs,optionId:sourceOption,query:"urban heat exposure older adults",queryReviewRef:"synthetic-public-query-review",publicQueryApproved:true,limit:4};
  const scholarlyPlan=await previewBudgetedScholarlyDiscovery(scholarlyContext);assert.equal(scholarlyPlan.status,"awaiting_scholarly_discovery_approval");
  let metadataCalls=0;
  const metadataArgs={...scholarlyContext,budgetDigest:scholarlyPlan.budgetDigest,sourcePlanDigest:scholarlyPlan.sourcePlanDigest,networkApproved:true,executionRef:"synthetic-metadata-run",fetcher:async url=>{
@@ -917,8 +917,37 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await executeBudgetedScholarlyDiscovery({...metadataArgs,query:"changed"})).status,"blocked");assert.equal(metadataCalls,0);
  const metadataResult=await executeBudgetedScholarlyDiscovery(metadataArgs);assert.equal(metadataResult.status,"metadata_candidates_awaiting_review_and_settlement");assert.equal(metadataResult.candidates.length,1);assert.equal(metadataResult.candidates[0].doi,"10.5555/synthetic-new");assert.equal(metadataResult.candidates[0].fullTextRetrieved,false);assert.equal(metadataResult.verifiedObservations,0);
  assert.equal((await executeBudgetedScholarlyDiscovery(metadataArgs)).status,"blocked");assert.equal(metadataCalls,1);
- const metadataReserved=await previewBudgetedImpact({...sourceContext,filename:scholarlyFile});assert.equal(metadataReserved.portfolio.ledger.reserved.time,2);
+ const metadataReserved=await previewBudgetedImpact({...sourceContext,filename:scholarlyFile,readCurrent:async()=>scholarlyArgs});assert.equal(metadataReserved.portfolio.ledger.reserved.time,2);
  assert.equal(settleBudgetedImpact({filename:scholarlyFile,runId:metadataResult.runId,resultDigest:metadataResult.resultDigest,budgetDigest:metadataReserved.budgetDigest,consumed:{cost:0,time:1,effort:1},reviewerRef:"synthetic-metadata-accounting",operatorApproved:true}).status,"settled");
+ const articleArgs={...scholarlyArgs,investigations:[{...options[1],id:"candidate-fulltext-option"}]};
+ const articleContext={filename:scholarlyFile,readCurrent:async()=>articleArgs,operatorApproved:true};
+ const articlePortfolio=await previewBudgetedImpact(articleContext);assert.equal(articlePortfolio.status,"awaiting_execution_review");
+ const articlePlanArgs={...articleContext,optionId:articlePortfolio.portfolio.plan.selected[0].id,metadataRunId:metadataResult.runId,metadataDigest:metadataResult.resultDigest,candidateId:metadataResult.candidates[0].id,reviewRef:"synthetic-article-review"};
+ const articlePlan=await previewBudgetedFullText(articlePlanArgs);assert.equal(articlePlan.status,"awaiting_fulltext_approval");
+ let articleCalls=0;
+ const articleExec={...articlePlanArgs,archiveDirectory,budgetDigest:articlePlan.budgetDigest,sourcePlanDigest:articlePlan.sourcePlanDigest,executionRef:"synthetic-article-execution",networkApproved:true,fetcher:async url=>{
+  articleCalls++;
+  if(articleCalls===1)return epmcResponse(url,JSON.stringify({resultList:{result:[{doi:"10.5555/synthetic-new",pmcid:"PMC123",isOpenAccess:"Y"}]}}),"application/json");
+  return epmcResponse(url,jats(undefined,"10.5555/synthetic-new","123"),"application/xml");
+ }};
+ assert.equal((await executeBudgetedFullText({...articleExec,candidateId:"unknown"})).status,"blocked");assert.equal(articleCalls,0);
+ const article=await executeBudgetedFullText(articleExec);assert.equal(article.status,"fulltext_archived_awaiting_review_and_settlement");assert.equal(article.sourceRequests,2);assert.equal(article.receipt.license,"CC-BY-4.0");assert.equal(article.anchors.length,1);assert.equal(article.verifiedObservations,0);
+ assert.equal((await executeBudgetedFullText(articleExec)).status,"blocked");assert.equal(articleCalls,2);
+ const evidenceArgs={...articleContext,archiveDirectory,runId:article.runId,resultDigest:article.resultDigest,reviewerRef:"synthetic-independent-reviewer"};
+ assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");
+ const articleReserved=await previewBudgetedImpact(articleContext);assert.equal(articleReserved.portfolio.ledger.reserved.time,2);
+ assert.equal(settleBudgetedImpact({filename:scholarlyFile,runId:article.runId,resultDigest:article.resultDigest,budgetDigest:articleReserved.budgetDigest,consumed:{cost:0,time:1,effort:1},reviewerRef:"synthetic-article-accounting",operatorApproved:true}).status,"settled");
+ const evidence=await readBudgetedFullTextEvidence(evidenceArgs);
+ assert.equal(evidence.status,"evidence_ready_for_independent_review");assert.equal(evidence.packet.blocks[0].text,"Synthetic article body only.");assert.equal(evidence.packet.blocks[0].sha256,article.anchors[0].sha256);assert.equal(evidence.packet.sourceRequests,0);assert.equal(evidence.packet.modelCalls,0);assert.equal(evidence.packet.publicationAllowed,false);assert.equal(evidence.packet.verifiedObservations,0);
+ assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).packetDigest,evidence.packetDigest);
+ for(const change of [{operatorApproved:false},{reviewerRef:article.executionRef},{resultDigest:"0".repeat(64)},{readCurrent:async()=>({...articleArgs,queueDigest:"0".repeat(64)})}])assert.equal((await readBudgetedFullTextEvidence({...evidenceArgs,...change})).status,"blocked");
+ const archiveFile=join(archiveDirectory,article.archiveRef),original=await readFile(archiveFile);
+ await chmod(archiveFile,0o644);assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");await chmod(archiveFile,0o600);
+ await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).status,"blocked");await writeFile(archiveFile,original);
+ assert.equal((await readBudgetedFullTextEvidence(evidenceArgs)).packetDigest,evidence.packetDigest);
+ assert.equal(articleCalls,2);
+
+
 
 
 
@@ -948,4 +977,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence} from "../server/ahaResearchImpactExecution.js";

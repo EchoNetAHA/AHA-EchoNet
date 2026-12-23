@@ -88,6 +88,22 @@ function inspectXml(raw,doi,pmcid,extract=false,provider="europe-pmc"){
  if(m.doi!==doi||m.pmcid!==pmcid||!["CC-BY-4.0","CC0-1.0"].includes(m.license))throw Error("invalid_inspection");
  return m;
 }
+// Shared OA transport for separately approved, durably reserved research work.
+// Fixed endpoints, exact DOI, unique OA PMCID, original JATS license validation.
+export async function acquirePublicOpenFullText({doi,fetcher,networkApproved=false,beforeRequest}={}){
+ if(networkApproved!==true||!doiOk(doi)||typeof fetcher!=="function"||typeof beforeRequest!=="function")throw Error("explicit_oa_acquisition_required");
+ const u=new URL(root+"search");u.searchParams.set("query",'DOI:"'+doi+'"');u.searchParams.set("format","json");u.searchParams.set("resultType","lite");u.searchParams.set("pageSize","10");
+ await beforeRequest();
+ const meta=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(await download(u.href,fetcher,{maxBytes:512000,mime:"application/json"})));
+ if(!Array.isArray(meta?.resultList?.result)||meta.resultList.result.length>10)throw Error("invalid_oa_metadata");
+ const ids=[...new Set(meta.resultList.result.filter(x=>typeof x?.doi==="string"&&x.doi.toLowerCase()===doi&&x.isOpenAccess==="Y"&&pmcOk(x.pmcid)).map(x=>x.pmcid))];
+ if(ids.length!==1)throw Error("unique_open_access_match_required");
+ const pmcid=ids[0],provider="europe-pmc",url=articleUrl(provider,pmcid);
+ await beforeRequest();
+ const raw=await download(url,fetcher,{maxBytes:4000000,mime:"application/xml,text/xml"}),m=inspectXml(raw,doi,pmcid,true,provider);
+ if(!Array.isArray(m.blocks)||!m.blocks.length||m.blocks.length>256||m.blocks.some((b,i)=>b.id!==pmcid+":"+(i+1)||typeof b.text!=="string"||b.text.length<12||b.text.length>4000||byteHash(b.text)!==b.sha256))throw Error("invalid_archive_blocks");
+ return {raw,receipt:{doi,pmcid,url,provider,license:m.license,sha256:byteHash(raw),byteCount:raw.length,status:"archived-awaiting-factual-review",independence:"not-established",publicationAllowed:false},anchors:m.blocks.map(({id,section,sha256})=>({id,section,sha256})),coverage:m.coverage,omittedParagraphs:m.omittedParagraphs};
+}
 // Read-only reopen of an exact approved archive; no implicit download.
 export function readOpenFullTextBlocks({context,approval,filename,editorialApproval=false}={}){
  if(editorialApproval!==true||!id(approval?.executionReviewRef)||!isAbsolute(filename??""))return blocked("explicit_archive_review_required");
@@ -156,4 +172,13 @@ export async function runOpenFullText({readCurrent,approval,filename,fetcher,net
   const safe=new Set(["response_rejected","response_size","invalid_bytes","empty_response","invalid_oa_metadata","unique_open_access_match_required","xml_identity_or_license_rejected","invalid_inspection","fulltext_context_changed","reservation_lost","jats_size","jats_unsafe_xml","jats_oai_envelope","jats_article_root","jats_missing_body","jats_doi_identity","jats_pmc_identity","jats_unsupported_license","jats_missing_or_conflicting_license"]);
   return {...blocked("fulltext_unavailable_or_context_changed"),sourceRequests:requests,failureStage:stage,failureCode:safe.has(e?.message)?e.message:stage==="oa_metadata"||stage==="xml_transport"?transportFailureCode(e):"unclassified",...(e?.licenseDiagnostic?{licenseDiagnostic:e.licenseDiagnostic}:{})};
  }finally{if(db)db.close();}
+}
+
+// Re-inspect stored bytes before exposing original passages to an independent reviewer.
+export function verifyOpenFullTextArchive({raw,receipt,anchors,coverage,omittedParagraphs}={}){
+ if(!Buffer.isBuffer(raw)||!raw.length||raw.length>4000000||!doiOk(receipt?.doi)||!pmcOk(receipt?.pmcid)||receipt.provider!=="europe-pmc"||receipt.url!==articleUrl(receipt.provider,receipt.pmcid)||receipt.byteCount!==raw.length||receipt.sha256!==byteHash(raw)||receipt.status!=="archived-awaiting-factual-review"||receipt.publicationAllowed!==false||receipt.independence!=="not-established")throw Error("archive_integrity");
+ const m=inspectXml(raw,receipt.doi,receipt.pmcid,true,receipt.provider);
+ if(m.license!==receipt.license||!Array.isArray(m.blocks)||!m.blocks.length||m.blocks.length>256||m.blocks.some((b,i)=>b.id!==receipt.pmcid+":"+(i+1)||typeof b.text!=="string"||b.text.length<12||b.text.length>4000||byteHash(b.text)!==b.sha256))throw Error("invalid_archive_blocks");
+ if(hash(m.blocks.map(({id,section,sha256})=>({id,section,sha256})))!==hash(anchors)||hash(m.coverage)!==hash(coverage)||m.omittedParagraphs!==omittedParagraphs)throw Error("archive_anchor_integrity");
+ return {blocks:m.blocks,coverage:m.coverage,omittedParagraphs:m.omittedParagraphs};
 }
