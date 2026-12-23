@@ -103674,7 +103674,8 @@
       "headword": "ching chong",
       "original_forms": [
         "ching chong",
-        "ching-chong"
+        "ching-chong",
+        "ching chang chong"
       ],
       "batches": [
         "sensitive_ord_1"
@@ -103691,6 +103692,13 @@
           "verification": "verified",
           "checked_on": "2026-12-23",
           "supports": "meaning"
+        },
+        {
+          "title": "Høgskolen i Innlandet – studie av elevers erfaringer med rasisme",
+          "url": "https://brage.inn.no/inn-xmlui/bitstream/handle/11250/3019376/no.inn%3Ainspera%3A111369988%3A30848621.pdf?isAllowed=y&sequence=1",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "variant"
         }
       ],
       "related_cliche_ids": [],
@@ -103937,20 +103945,295 @@
       "batches": [
         "sensitive_ord_1"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "historisk_eller_sensitiv_bruk",
-        "kilde_mangler"
+        "historisk_eller_sensitiv_bruk"
       ],
-      "meaning": null,
-      "sources": [],
+      "meaning": "Rasialisert utrop nevnt i en svensk forskningsartikkel om stereotyp etterligning av minoriteter. Kilden angir ikke hvilken folkegruppe dette konkrete utropet var rettet mot, eller om det er brukt i Norge.",
+      "sources": [
+        {
+          "title": "Hübinette og Räterlinck – Race and performativity in contemporary Sweden, note 1",
+          "url": "https://www.tobiashubinette.se/race_performativity.pdf",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
       "related_cliche_ids": [],
       "lexical": {
         "domains": [
           "historie_og_samfunn",
           "språk_og_litteratur"
         ],
-        "word_classes": [],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02499",
+      "headword": "den gule fare",
+      "original_forms": [
+        "den gule fare"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Historisk rasistisk slagord som fremstilte østasiatiske folk som en trussel mot hvite. Uttrykket bygger på foreldede forestillinger om biologisk atskilte menneskeraser.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – den gule fare",
+          "url": "https://snl.no/den_gule_fare",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02500",
+      "headword": "kineseri",
+      "original_forms": [
+        "kineseri"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Har flere betydninger, blant annet gjenstander i kinesisk stil. Ordet har også vært brukt om overdreven fastholding ved seremonier, basert på eldre europeiske stereotypier om kinesere.",
+      "sources": [
+        {
+          "title": "NAOB – kineseri",
+          "url": "https://naob.no/ordbok/kineseri",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02501",
+      "headword": "en chopper som hopper",
+      "original_forms": [
+        "en chopper som hopper"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Formulering som en ungdom med filippinsk bakgrunn forteller at hun har fått som nedsettende kommentar på nett. Kilden dokumenterer ett vitnesbyrd; utbredelsen er ikke kartlagt.",
+      "sources": [
+        {
+          "title": "Ung.no – erfaring med nedsettende kommentarer",
+          "url": "https://www.ung.no/oss/FN1662ANqAj7ecd8FjPC0K",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02502",
+      "headword": "temu/shein worker",
+      "original_forms": [
+        "temu/shein worker"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Engelsk formulering om en arbeider for Temu eller Shein. En ungdom med filippinsk bakgrunn forteller at hun har fått den som nedsettende kommentar om utseendet sitt; kilden dokumenterer én erfaring.",
+      "sources": [
+        {
+          "title": "Ung.no – erfaring med nedsettende kommentarer",
+          "url": "https://www.ung.no/oss/FN1662ANqAj7ecd8FjPC0K",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02503",
+      "headword": "spiser du hund",
+      "original_forms": [
+        "spiser du hund"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Spørsmål som kan stilles oppriktig, men som også er dokumentert brukt som påtrengende, stereotypiserende kommentar mot personer med østasiatisk bakgrunn. Betydningen avhenger av situasjonen.",
+      "sources": [
+        {
+          "title": "Hessaa-Szwinto – Erfaringer med rasisme blant personer med opprinnelse fra Øst-Asia i Norge",
+          "url": "https://www.researchgate.net/publication/368261050_Erfaringer_med_rasisme_blant_personer_med_opprinnelse_fra_Ost-Asia_i_Norge",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02504",
+      "headword": "gå hjem og spis ris",
+      "original_forms": [
+        "gå hjem og spis ris"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Nedsettende beskjed dokumentert i fortellinger om mobbing av personer med asiatisk bakgrunn. Uttrykket kombinerer en matstereotypi med avvisning.",
+      "sources": [
+        {
+          "title": "Bergens Tidende – personlig beretning om rasisme",
+          "url": "https://www.bt.no/btmeninger/debatt/i/41kGrV/eg-oenskte-meg-lyst-haar-lys-hud-og-aa-sjaa-norsk-ut-eg-var-saa-lei",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02505",
+      "headword": "dra tilbake til Kina",
+      "original_forms": [
+        "dra tilbake til Kina"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Avvisende tilrop dokumentert i forskning om rasisme mot personer med østasiatisk bakgrunn i Norge. Det kan bygge på en feilaktig antakelse om både nasjonalitet og tilhørighet.",
+      "sources": [
+        {
+          "title": "Hessaa-Szwinto – Erfaringer med rasisme blant personer med opprinnelse fra Øst-Asia i Norge",
+          "url": "https://www.researchgate.net/publication/368261050_Erfaringer_med_rasisme_blant_personer_med_opprinnelse_fra_Ost-Asia_i_Norge",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
         "register": [],
         "classification_status": "redaksjonelt_utkast",
         "etymology": null,
