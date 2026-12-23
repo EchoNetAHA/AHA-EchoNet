@@ -958,6 +958,20 @@ test("language reviewer can correct or hold anchored machine drafts without rewr
  assert.equal((await registerBudgetedScientificAssessment(registration)).status,"assessment_registered_awaiting_independent_decision");
  assert.equal((await registerBudgetedScientificAssessment(registration)).status,"assessment_already_registered");
  await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await registerBudgetedScientificAssessment(registration)).status,"blocked");await writeFile(archiveFile,original);
+ const secondContext={...evidenceArgs,reviewerRef:"synthetic-second-reviewer"};
+ const secondPacket=await readBudgetedFullTextEvidence(secondContext);
+ const secondArgs={evidenceContext:secondContext,packetDigest:secondPacket.packetDigest,assessment:{...assessment,reviewerRef:secondContext.reviewerRef,relation:"supports",scopeMatch:"full",strength:"association"},operatorApproved:true};
+ const second=await previewBudgetedScientificAssessment(secondArgs);assert.equal(second.status,"scientific_assessment_candidate");
+ const synthArgs={filename:scholarlyFile,archiveDirectory,readCurrent:articleContext.readCurrent,reviewDigests:[ap.reviewDigest,second.reviewDigest],synthesizerRef:"synthetic-synthesis-reviewer",operatorApproved:true};
+ assert.equal((await previewBudgetedEvidenceSynthesis(synthArgs)).status,"blocked");
+ assert.equal((await registerBudgetedScientificAssessment({...secondArgs,expectedReviewDigest:second.reviewDigest,registrationApproved:true})).status,"assessment_registered_awaiting_independent_decision");
+ const synth=await previewBudgetedEvidenceSynthesis(synthArgs);assert.equal(synth.status,"evidence_synthesis_candidate");assert.equal(synth.record.counts.assessments,2);assert.equal(synth.record.counts.distinctArticles,1);assert.equal(synth.record.disposition,"single_article_requires_additional_sources");assert.equal(synth.record.resolvedGaps,0);
+ assert.equal((await previewBudgetedEvidenceSynthesis({...synthArgs,reviewDigests:[...synthArgs.reviewDigests].reverse()})).synthesisDigest,synth.synthesisDigest);
+ for(const change of [{operatorApproved:false},{synthesizerRef:assessment.reviewerRef},{reviewDigests:[ap.reviewDigest,ap.reviewDigest]},{reviewDigests:[ap.reviewDigest,"0".repeat(64)]},{readCurrent:async()=>({...articleArgs,queueDigest:"0".repeat(64)})}])assert.equal((await previewBudgetedEvidenceSynthesis({...synthArgs,...change})).status,"blocked");
+ const thirdArgs={...secondArgs,assessment:{...secondArgs.assessment,relation:"contradicts"}};
+ const third=await previewBudgetedScientificAssessment(thirdArgs);assert.equal((await registerBudgetedScientificAssessment({...thirdArgs,expectedReviewDigest:third.reviewDigest,registrationApproved:true})).status,"assessment_registered_awaiting_independent_decision");
+ const disagreement=await previewBudgetedEvidenceSynthesis({...synthArgs,reviewDigests:[second.reviewDigest,third.reviewDigest]});assert.equal(disagreement.record.counts.distinctArticles,1);assert.equal(disagreement.record.counts.conflictedArticles,1);assert.equal(disagreement.record.disposition,"conflicting_evidence_requires_review");
+ await writeFile(archiveFile,Buffer.alloc(original.length,32));assert.equal((await previewBudgetedEvidenceSynthesis(synthArgs)).status,"blocked");await writeFile(archiveFile,original);
  assert.equal(articleCalls,2);
 
 
@@ -990,4 +1004,4 @@ import {previewImpactJournal,commitImpactJournal,readImpactJournal} from "../ser
 
 import {previewImpactResearchQueue,planImpactResearchPortfolio} from "../server/ahaResearchImpactQueue.js";
 
-import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence,previewBudgetedScientificAssessment,registerBudgetedScientificAssessment} from "../server/ahaResearchImpactExecution.js";
+import {executeLocalImpactAudit,initializeImpactBudget,previewBudgetedImpact,executeBudgetedImpactAudit,settleBudgetedImpact,readBudgetedImpactResult,previewBudgetedSourceCollection,executeBudgetedSourceCollection,previewBudgetedScholarlyDiscovery,executeBudgetedScholarlyDiscovery,previewBudgetedFullText,executeBudgetedFullText,readBudgetedFullTextEvidence,previewBudgetedScientificAssessment,registerBudgetedScientificAssessment,previewBudgetedEvidenceSynthesis} from "../server/ahaResearchImpactExecution.js";

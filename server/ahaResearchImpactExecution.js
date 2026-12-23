@@ -481,3 +481,53 @@ export async function registerBudgetedScientificAssessment({expectedReviewDigest
  }catch{return blocked("assessment_registration_failed");}
  finally{db?.close();}
 }
+
+// Synthesis is a selected, auditable evidence matrix, not a majority vote.
+// Multiple reviews of one DOI are grouped, and study independence remains unknown.
+export async function previewBudgetedEvidenceSynthesis({filename,archiveDirectory,readCurrent,reviewDigests,synthesizerRef,operatorApproved=false}={}){
+ if(operatorApproved!==true||!id(synthesizerRef)||typeof readCurrent!=="function"||!Array.isArray(reviewDigests)||reviewDigests.length<2||reviewDigests.length>12||!reviewDigests.every(sha)||new Set(reviewDigests).size!==reviewDigests.length)return blocked("explicit_synthesis_selection_required");
+ let db;
+ try{
+  if(!isAbsolute(filename??""))return blocked("private_database_required");
+  collectionDirectory(dirname(filename));collectionDirectory(archiveDirectory);
+  for(const suffix of ["","-journal","-wal","-shm"]){
+   try{const st=lstatSync(filename+suffix);if(!st.isFile()||st.uid!==process.getuid()||(st.mode&0o077)!==0)throw Error("private_file_required");}
+   catch(e){if(!suffix||e.code!=="ENOENT")throw e;}
+  }
+  db=new DatabaseSync(filename,{readOnly:true});
+  const budget=readBudget(db);if(!budget)return blocked("current_budget_required");
+  const read=db.prepare("SELECT run_id,body FROM aha_impact_scientific_assessments_v1 WHERE digest=?");
+  const records=[];
+  for(const digest of [...reviewDigests].sort()){
+   const row=read.get(digest);
+   if(!row||typeof row.body!=="string"||Buffer.byteLength(row.body)>100000)return blocked("registered_assessment_required");
+   const r=JSON.parse(row.body);
+   if(hash(r)!==digest||r.schema!=="aha_budgeted_scientific_assessment_v1"||row.run_id!==r.runId||r.reviewerRef===synthesizerRef)return blocked("assessment_integrity_or_reviewer_separation");
+   const p=await previewBudgetedScientificAssessment({evidenceContext:{filename,archiveDirectory,readCurrent,runId:r.runId,resultDigest:r.resultDigest,reviewerRef:r.reviewerRef,operatorApproved:true},packetDigest:r.packetDigest,assessment:{...r.assessment,claim:r.claim,claimScope:r.claimScope,reviewerRef:r.reviewerRef},operatorApproved:true});
+   if(p.status!=="scientific_assessment_candidate"||p.reviewDigest!==digest||JSON.stringify(p.record)!==row.body)return blocked("assessment_or_archive_changed");
+   records.push({digest,record:r});
+  }
+  const first=records[0].record;
+  const binding=r=>[r.queueDigest,r.gapId,r.knowledgeClaim,r.knowledgeVersion,r.claim,r.claimScope];
+  if(records.some(x=>hash(binding(x.record))!==hash(binding(first))))return blocked("mixed_claim_or_version");
+  const groups=new Map();
+  for(const {digest,record:r} of records){
+   const source=r.source,key=source.doi,old=groups.get(key);
+   if(old&&hash(old.source)!==hash(source))return blocked("conflicting_article_snapshots");
+   const g=old??{source,assessments:[]};g.assessments.push({reviewDigest:digest,reviewerRef:r.reviewerRef,disposition:r.disposition,...r.assessment});groups.set(key,g);
+  }
+  const articles=[...groups.values()].sort((a,b)=>a.source.doi.localeCompare(b.source.doi)).map(g=>{
+   const directional=g.assessments.filter(a=>a.scopeMatch==="full"&&["supports","contradicts"].includes(a.relation));
+   const relations=[...new Set(directional.map(a=>a.relation))].sort();
+   return {...g,reviewAgreement:relations.length===2?"conflicting":relations.length===1?relations[0]:"undetermined",partialOrUncertain:g.assessments.length-directional.length};
+  });
+  const support=articles.filter(g=>g.reviewAgreement==="supports").length,counter=articles.filter(g=>g.reviewAgreement==="contradicts").length,conflict=articles.filter(g=>g.reviewAgreement==="conflicting").length;
+  const disposition=conflict||support&&counter?"conflicting_evidence_requires_review":articles.length<2?"single_article_requires_additional_sources":support||counter?"directional_evidence_requires_independence_and_method_review":"insufficient_comparable_evidence";
+  // Revalidate all selected immutable records and the current queue after the last archive read.
+  const input=await readCurrent(),q=await previewImpactResearchQueue(input.context);
+  if(q.status!=="awaiting_resource_assessment"||q.approvalDigest!==first.queueDigest||input.queueDigest!==first.queueDigest||readBudget(db)?.digest!==budget.digest||records.some(({digest,record})=>read.get(digest)?.body!==JSON.stringify(record)))return blocked("synthesis_context_changed");
+  const record={schema:"aha_budgeted_evidence_synthesis_v1",synthesizerRef,reviewDigests:[...reviewDigests].sort(),queueDigest:first.queueDigest,gapId:first.gapId,knowledgeClaim:first.knowledgeClaim,knowledgeVersion:first.knowledgeVersion,claim:first.claim,claimScope:first.claimScope,articles,counts:{assessments:records.length,distinctArticles:articles.length,supportingArticles:support,counterArticles:counter,conflictedArticles:conflict,undeterminedArticles:articles.length-support-counter-conflict},disposition,selectionCoverage:"explicit-selection-not-comprehensive",studyIndependence:"not-established",scientificDecision:"requires-independent-method-and-scope-assessment",sourceRequests:0,modelCalls:0,verifiedObservations:0,resolvedGaps:0,canonicalWrite:false,publicationAllowed:false};
+  return {status:"evidence_synthesis_candidate",record,synthesisDigest:hash(record)};
+ }catch{return blocked("evidence_synthesis_failed");}
+ finally{db?.close();}
+}
