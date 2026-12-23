@@ -8274,7 +8274,8 @@
         "Evneveik"
       ],
       "batches": [
-        "ordliste_2"
+        "ordliste_2",
+        "sensitive_ord_1"
       ],
       "status": "kildekontrollert",
       "review_flags": [
@@ -103192,6 +103193,462 @@
         {
           "title": "Store norske leksikon – åndssvak",
           "url": "https://snl.no/%C3%A5ndssvak",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02479",
+      "headword": "buskmann",
+      "original_forms": [
+        "buskmann"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse brukt om sanfolk i det sørlige Afrika. Betegnelsen oppfattes i dag som nedlatende; san er en samlebetegnelse for flere grupper.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – san",
+          "url": "https://snl.no/san_-_folkegruppe",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02480",
+      "headword": "finn",
+      "original_forms": [
+        "finn"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Historisk brukt om en same; i dag kan slik bruk være et skjellsord. Ordet brukes også om en person fra Finland, og finnes i navn og stedsnavn.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – finner (samer)",
+          "url": "https://snl.no/finner_-_samer",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02481",
+      "headword": "mor",
+      "original_forms": [
+        "mor"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Foreldet betegnelse brukt om blant andre maurere, marokkanere og andre muslimske befolkninger. Den kan i dag oppfattes som nedsettende. Ordet har også en annen, vanlig betydning: mamma.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – mor (folk)",
+          "url": "https://snl.no/mor_-_folk",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02482",
+      "headword": "innfødt",
+      "original_forms": [
+        "innfødt"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Betyr blant annet en person som er født og oppvokst på et sted. Som kollektiv betegnelse på koloniserte folkeslag kan ordet ha nedsettende koloniale undertoner; i noen tilfeller er urfolk en mer presis betegnelse.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – innfødt",
+          "url": "https://snl.no/innf%C3%B8dt",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02483",
+      "headword": "orientaler",
+      "original_forms": [
+        "orientaler"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Betegnelse for en person fra det som er blitt kalt Orienten; brukes særlig om eldre forhold. Betegnelsen er bred, og det kan være mer presist å navngi personen eller den aktuelle gruppen.",
+      "sources": [
+        {
+          "title": "NAOB – orientaler",
+          "url": "https://naob.no/ordbok/orientaler",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02484",
+      "headword": "haleneger",
+      "original_forms": [
+        "haleneger"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Foreldet og nedsettende betegnelse som bygde på rasistiske forestillinger om mørkhudede mennesker; har også vært brukt som skjellsord.",
+      "sources": [
+        {
+          "title": "NAOB – haleneger",
+          "url": "https://naob.no/ordbok/haleneger",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02485",
+      "headword": "bladneger",
+      "original_forms": [
+        "bladneger"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre, nedsettende betegnelse for en journalist; uttrykket viser hvordan rasistisk språk også er brukt i yrkesbetegnelser.",
+      "sources": [
+        {
+          "title": "NAOB – bladneger",
+          "url": "https://naob.no/ordbok/bladneger",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02486",
+      "headword": "negerarbeid",
+      "original_forms": [
+        "negerarbeid"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Nedsettende og støtende eldre betegnelse på slitsomt, lite ansett eller rutinepreget arbeid. Ordet knytter forestillinger om arbeid til en rasistisk personbetegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – negerarbeid",
+          "url": "https://naob.no/ordbok/negerarbeid",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02487",
+      "headword": "negresse",
+      "original_forms": [
+        "negresse"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse brukt om en kvinne med mørk hud og bakgrunn i Afrika sør for Sahara. Ordet kan oppfattes som støtende.",
+      "sources": [
+        {
+          "title": "NAOB – negresse",
+          "url": "https://naob.no/ordbok/negresse",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02488",
+      "headword": "negerinne",
+      "original_forms": [
+        "negerinne"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Foreldet betegnelse brukt om en kvinne med mørk hud og bakgrunn i Afrika sør for Sahara. Ordet oppfattes nå som støtende.",
+      "sources": [
+        {
+          "title": "NAOB – negerinne",
+          "url": "https://naob.no/ordbok/negerinne",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02489",
+      "headword": "negroid",
+      "original_forms": [
+        "negroid"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre adjektiv brukt i raseklassifisering og om antatte trekk hos mennesker med afrikansk bakgrunn. Ordet kan nå oppfattes som støtende.",
+      "sources": [
+        {
+          "title": "NAOB – negroid",
+          "url": "https://naob.no/ordbok/negroid",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02490",
+      "headword": "sinnssyk",
+      "original_forms": [
+        "sinnssyk"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre fagterm brukt om personer med psykose eller alvorlig psykisk lidelse. Som personbeskrivelse kan ordet oppfattes som støtende. Det brukes også i overført betydning, for eksempel om noe ekstremt.",
+      "sources": [
+        {
+          "title": "NAOB – sinnssyk",
+          "url": "https://naob.no/ordbok/sinnssyk",
           "verification": "verified",
           "checked_on": "2026-12-23",
           "supports": "meaning"
