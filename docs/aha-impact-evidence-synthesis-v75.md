@@ -1,0 +1,3 @@
+# V75 – sammenstilling av faglige vurderinger
+
+Velg 2–12 registrerte vurderinger. Gjenvalider originalarkiv, sitater, vurderingsdigest og aktuell kunnskapsversjon. Grupper etter DOI (flere vurderinger av samme artikkel telles ikke som flere studier), synliggjør faglig uenighet, delvis omfang og usikkerhet. Ulike arkivversjoner av samme artikkel avvises. Utvalgets fullstendighet og studienes uavhengighet er ikke etablert. Ingen avstemning, faktagodkjenning, kanonisk endring eller publisering. Syntetisk regresjon for flere vurderinger av samme artikkel, motstrid, ugyldig utvalg, originalendring og stabil rekkefølge.
