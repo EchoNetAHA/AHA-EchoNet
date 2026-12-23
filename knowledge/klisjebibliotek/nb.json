@@ -15543,7 +15543,16 @@
       "alternative": "Beskriv de enkelte følelsene og situasjonen de oppstår i.",
       "variants": [],
       "origin": null,
-      "sources": [],
+      "sources": [
+        {
+          "title": "ARK – Jeg håper du er død, bokomtale av Mina Edvardsens roman (2022)",
+          "url": "https://www.ark.no/produkt/jeg-haper-du-er-dod-9788241959455",
+          "supports": "usage",
+          "verification": "verified",
+          "checked_at": "2026-12-23",
+          "evidence_note": "Nær form: «kort vei ... mellom kjærlighet og hat» i omtalen av en roman om motstridende følelser mellom søsken. Dokumenterer språkbruk i bokomtalen, ikke uttrykkets opphav eller en generell psykologisk regel."
+        }
+      ],
       "status": "utkast"
     },
     {
