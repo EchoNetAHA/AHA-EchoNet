@@ -5,7 +5,7 @@
   "status": "active",
   "canonical_source": {
     "repository": "Paradispartiet/History-Go",
-    "source_ref": "0e693a0c489580288446c00deb6a076b12c14eb5",
+    "source_ref": "69e9ffcb0531d2ce1074dbd45332e05855570674",
     "pin_mode": "exact_commit",
     "paths": {
       "release": "data/fagverk/fagverk_release.json",
@@ -15,12 +15,12 @@
     }
   },
   "expected": {
-    "registry_sha256": "8a749c2fa0bdfc08ad3267613ab74445761df95b55b124613b1931fe621b626f",
+    "registry_sha256": "7f84fd502705df2e41eb1a9252ba617d584ab4b21e3f9195e30e18fe8488a8b6",
     "subject_inventory_sha256": "1cdf54ba9dc36ffb21da65a7f01f547953afa13a13da52d189f1b0f83975fd2b",
-    "fag_manifest_sha256": "c852e90f6b71c943e12082c6d780a96ff16d5adce9f72b8b5977ce715d3c8b58",
+    "fag_manifest_sha256": "8b2fcde29d322411706c43fa54abac941075a7b65659fc87057de82446be7dd3",
     "root_subject_count": 19,
     "specialization_count": 1,
-    "chapter_count": 190,
+    "chapter_count": 191,
     "missing_file_count": 0
   },
   "consumer_policy": {
