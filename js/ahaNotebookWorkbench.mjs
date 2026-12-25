@@ -1,35 +1,24 @@
 import * as core from './ahaNotebookCore.mjs';
 import {exportNotebookDocx,DOCX_MIME} from './ahaNotebookDocx.mjs';
 import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
-// Private development preview: NEVER load live notes, auth IDs, or AHARepository.
-const OWNER='synthetic-aha-notebook-demo';
-const KEY='aha_notebook_synthetic_preview_v1';
+import {validateNotebookWorkspace} from './ahaNotebookCloudStore.mjs';
+// Shared editor, no authentication or persistence mechanism implied by the UI.
+export function mountNotebookWorkbench({ownerId,initialWorkspace,persistDraft,modeLabel='Privat prøve',initialStatus='Privat utviklingsprøve'}={}){
+ const OWNER=ownerId,copy=value=>JSON.parse(JSON.stringify(value));
+ if(typeof persistDraft!=='function'||!validateNotebookWorkspace(initialWorkspace,OWNER))throw Error('invalid_workspace');
 const $=id=>document.getElementById(id);
 const now=()=>new Date().toISOString();
 const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
 const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
-function seed(){
- let s=core.createWorkspace(OWNER);
- s=core.createNotebook(s,{ownerId:OWNER,id:'example_book',title:'History Go'});
- s=core.createFolder(s,{ownerId:OWNER,id:'example_oslo',notebookId:'example_book',title:'Oslo'});
- s=core.createFolder(s,{ownerId:OWNER,id:'example_culture',notebookId:'example_book',parentId:'example_oslo',title:'Kultur'});
- s=core.createNotebook(s,{ownerId:OWNER,id:'example_personal',title:'Egne notater'});
- return core.importLegacyNote(s,{id:'example_note',title:'Saga kino – eksempel',text:'Et syntetisk eksempel på hvordan et stedsnotat kan bli et fullverdig dokument.\n\nHer kan jeg samle fakta, egne tanker og kilder.',placeId:'saga_kino',type:'place',createdAt:'2026-12-25T18:00:00Z',visibility:'private'},{ownerId:OWNER,source:'historygo',notebookId:'example_book',folderId:'example_culture'});
-}
-function load(){
- try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s?.schema===core.WORKSPACE_SCHEMA&&s.ownerId===OWNER){ // synthetic namespace only
-   for(const d of s.documents){if(d.ownerId!==OWNER)throw Error('owner_mismatch');core.documentText(d);}
-   return s;
- }}catch{}
- return seed();
-}
-let state=load(),bookId='example_book',folderId='example_culture',selected=null,trashMode=false,timer=null,savedSelection=null;
+let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false;
+const bindings=new AbortController();
+const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:bindings.signal});
 const undoStack=new Map(),redoStack=new Map();
-function setStatus(message){$('saveStatus').textContent=message;}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));setStatus('Lagret i utviklingsprøven');}catch{setStatus('Ikke lagret – lagringsfeil');}}
-function current(){return state.documents.find(x=>x.id===selected);}
+function setStatus(message){if(!disposed)$('saveStatus').textContent=message;}
+function persist(){if(disposed)return;try{persistDraft(copy(state),setStatus);}catch{setStatus('Ikke lagret – lagringsfeil');}}
+function current(){return state?.documents.find(x=>x.id===selected);}
 function button(label,handler,current=false,sub=null){
- const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-current',String(current));b.addEventListener('click',handler);
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-current',String(current));b.addEventListener('click',()=>{if(!disposed)handler();});
  if(sub){let sm=document.createElement('small');sm.textContent=sub;b.append(sm);}return b;
 }
 function selectFolder(b,f=null){
@@ -57,7 +46,7 @@ function renderList(){
  q?core.search(state,{ownerId:OWNER,query:q}):state.documents.filter(x=>!x.deletedAt&&x.notebookId===bookId&&x.folderId===folderId);
  rows.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
  $('documentsTitle').textContent=trashMode?'Papirkurv':q?'Søkeresultater':'Dokumenter';
- $('newDocument').disabled=trashMode;
+ $('newDocument').disabled=trashMode||!bookId;$('newFolder').disabled=trashMode||!bookId;
  for(const n of rows)root.append(button(n.title,()=>openDocument(n.id),n.id===selected,folderName(n)+' · '+new Date(n.updatedAt).toLocaleDateString('nb-NO')));
  if(!rows.length){const p=document.createElement('p');p.className='small';p.textContent=trashMode?'Papirkurven er tom.':'Ingen dokumenter her ennå.';root.append(p);}
 }
@@ -72,9 +61,11 @@ function updateWords(blocks){
  try{const text=core.documentText({blocks});$('wordCount').textContent=(text.trim()?text.trim().split(/\s+/u).length:0)+' ord';}catch{}
 }
 function renderEditor(d){
- $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;if(!d)return;
+ editorDirty=false;
+ $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;
+ if(!d){$('documentTitle').value='';$('documentBody').replaceChildren();$('documentContext').textContent='';$('wordCount').textContent='';$('moveTo').replaceChildren();savedSelection=null;return;}
  $('documentTitle').value=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
- $('documentContext').textContent=folderName(d)+(d.provenance.placeId?' · Sted: '+d.provenance.placeId:'')+' · Privat prøve';
+ $('documentContext').textContent=folderName(d)+(d.provenance.placeId?' · Sted: '+d.provenance.placeId:'')+' · '+modeLabel;
  renderDocument($('documentBody'),d);renderMove(d);updateWords(d.blocks);
  $('trashDocument').hidden=!!d.deletedAt;$('restoreDocument').hidden=!d.deletedAt;$('moveButton').disabled=!!d.deletedAt;
  document.querySelectorAll('.ribbon button,#linkForm input,#linkForm button').forEach(el=>el.disabled=!!d.deletedAt);
@@ -86,18 +77,20 @@ function openDocument(id){
 function snapshot(d){return {title:d.title,blocks:JSON.parse(JSON.stringify(d.blocks))};}
 function push(map,id,v){const items=map.get(id)||[];items.push(v);map.set(id,items.slice(-50));}
 function flush(){
+ if(disposed)return false;
  if(timer){clearTimeout(timer);timer=null;}
+ if(!editorDirty)return true;
  const d=current();if(!d||d.deletedAt)return true;
  try{
    const title=$('documentTitle').value.trim()||'Uten tittel';
    const blocks=readDocumentBlocks($('documentBody'));
-   if(title===d.title&&JSON.stringify(blocks)===JSON.stringify(d.blocks))return true;
+   if(title===d.title&&JSON.stringify(blocks)===JSON.stringify(d.blocks)){editorDirty=false;return true;}
    const next=core.saveDocument(state,{ownerId:OWNER,expectedRevision:d.revision,now:now(),document:{...d,title,blocks}});
-   push(undoStack,d.id,snapshot(d));redoStack.delete(d.id);state=next;persist();updateWords(blocks);renderList();
+   push(undoStack,d.id,snapshot(d));redoStack.delete(d.id);state=next;editorDirty=false;persist();updateWords(blocks);renderList();
    $('undo').disabled=false;$('redo').disabled=true;return true;
  }catch(e){setStatus('Ikke lagret: '+e.message);return false;}
 }
-function schedule(){if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
+function schedule(){if(disposed)return;editorDirty=true;if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
 function applyHistory(from,to){
  if(!flush())return;const d=current(),items=from.get(d?.id)||[];
  if(!d||!items.length)return;
@@ -112,20 +105,20 @@ function useSelection(fn){
  try{if(fn(root,s)!==false)schedule();else setStatus('Merk tekst eller plasser markøren i dokumentet.');}
  catch(e){setStatus('Kan ikke utføre: '+e.message);}
 }
-document.addEventListener('selectionchange',()=>{const s=document.getSelection();if(s?.rangeCount){const r=s.getRangeAt(0),root=$('documentBody');if(root.contains(r.startContainer)&&root.contains(r.endContainer))savedSelection=r.cloneRange();}});
-for(const b of document.querySelectorAll('.ribbon button'))b.addEventListener('mousedown',e=>e.preventDefault());
-for(const b of document.querySelectorAll('[data-mark]'))b.addEventListener('click',()=>useSelection((root,s)=>formatSelection(root,b.dataset.mark,s)));
-for(const b of document.querySelectorAll('[data-block]'))b.addEventListener('click',()=>useSelection((root,s)=>setBlockType(root,b.dataset.block,s)));
+listen(document,'selectionchange',()=>{const s=document.getSelection();if(s?.rangeCount){const r=s.getRangeAt(0),root=$('documentBody');if(root.contains(r.startContainer)&&root.contains(r.endContainer))savedSelection=r.cloneRange();}});
+for(const b of document.querySelectorAll('.ribbon button'))listen(b,'mousedown',e=>e.preventDefault());
+for(const b of document.querySelectorAll('[data-mark]'))listen(b,'click',()=>useSelection((root,s)=>formatSelection(root,b.dataset.mark,s)));
+for(const b of document.querySelectorAll('[data-block]'))listen(b,'click',()=>useSelection((root,s)=>setBlockType(root,b.dataset.block,s)));
 $('bullets').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'list',ordered:false,items:[{blocks:[paragraph('Punkt')]}]},s));
 $('numbers').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'list',ordered:true,items:[{blocks:[paragraph('Punkt')]}]},s));
 $('table').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'table',rows:[[ {blocks:[paragraph('Overskrift 1')]},{blocks:[paragraph('Overskrift 2')]}],[{blocks:[paragraph('')]},{blocks:[paragraph('')]}]]},s));
 $('rule').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'rule'},s));
 $('linkForm').onsubmit=e=>{e.preventDefault();const url=$('linkAddress').value;useSelection((r,s)=>linkSelection(r,url,s));};
 $('undo').onclick=()=>applyHistory(undoStack,redoStack);$('redo').onclick=()=>applyHistory(redoStack,undoStack);
-$('documentBody').addEventListener('input',schedule);$('documentTitle').addEventListener('input',schedule);
-$('documentBody').addEventListener('paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
-$('documentBody').addEventListener('drop',e=>e.preventDefault());
-$('searchNotes').addEventListener('input',renderList);
+listen($('documentBody'),'input',schedule);listen($('documentTitle'),'input',schedule);
+listen($('documentBody'),'paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
+listen($('documentBody'),'drop',e=>e.preventDefault());
+listen($('searchNotes'),'input',renderList);
 $('newBook').onclick=()=>{$('bookForm').hidden=false;$('bookName').focus();};
 $('newFolder').onclick=()=>{$('folderForm').hidden=false;$('folderName').focus();};
 for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=()=>$(el.dataset.cancel+'Form').hidden=true;
@@ -145,5 +138,40 @@ $('exportDocx').onclick=()=>{
  catch(e){setStatus(e.message==='unsupported_attachment'?'Word-eksport støtter ikke vedlegg ennå. Originalen er beholdt.':'Kunne ikke eksportere Word-dokumentet: '+e.message);}
 };
 $('printDoc').onclick=()=>{if(flush())window.print();};
-window.addEventListener('pagehide',flush);
-renderTree();renderList();openDocument(state.documents.find(d=>!d.deletedAt)?.id??null);setStatus('Privat utviklingsprøve');
+listen(window,'pagehide',flush);
+function initializeView(preferred={}){
+ const active=state.documents.filter(d=>!d.deletedAt);
+ let first=active.find(d=>d.id===preferred.id);
+ const hasBook=state.notebooks.some(b=>b.id===preferred.bookId);
+ if(!first&&hasBook){
+  const folder=state.folders.find(f=>f.id===preferred.folderId&&f.notebookId===preferred.bookId);
+  const wantedFolder=folder?.id??null;
+  first=active.find(d=>d.notebookId===preferred.bookId&&d.folderId===wantedFolder);
+  bookId=preferred.bookId;folderId=wantedFolder;
+ }else{
+  first=first??active[0];bookId=first?.notebookId??state.notebooks[0]?.id??null;folderId=first?.folderId??null;
+ }
+ selected=null;trashMode=false;savedSelection=null;editorDirty=false;
+ $('searchNotes').value='';renderTree();renderList();openDocument(first?.id??null);
+}
+function replaceWorkspace(next,{status,preferredId}={}){
+ if(disposed||!validateNotebookWorkspace(next,OWNER))throw Error('invalid_workspace');
+ if(timer){clearTimeout(timer);timer=null;}
+ const preferred={id:preferredId??selected,bookId,folderId};undoStack.clear();redoStack.clear();state=copy(next);initializeView(preferred);if(status)setStatus(status);
+}
+function dispose(){
+ if(disposed)return;disposed=true;if(timer){clearTimeout(timer);timer=null;}
+ bindings.abort();
+ for(const id of ['bullets','numbers','table','rule','undo','redo','newBook','newFolder','newDocument','moveButton','trashView','trashDocument','restoreDocument','exportJson','exportText','exportDocx','printDoc'])$(id).onclick=null;
+ for(const id of ['linkForm','bookForm','folderForm']){$(id).onsubmit=null;$(id).reset();$(id).hidden=id!=='linkForm';}
+ for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=null;
+ for(const id of ['booksTree','documentsList','documentBody','moveTo'])$(id).replaceChildren();
+ for(const id of ['documentTitle','searchNotes','bookName','folderName','linkAddress'])$(id).value='';
+ for(const id of ['documentContext','wordCount'])$(id).textContent='';
+ $('documentBody').contentEditable='false';$('documentEditor').hidden=true;$('emptyEditor').hidden=false;
+ undoStack.clear();redoStack.clear();savedSelection=null;state=null;bookId=null;folderId=null;selected=null;
+}
+initializeView();setStatus(initialStatus);
+return Object.freeze({flush,replaceWorkspace,dispose,selection:()=>({bookId,folderId}),setStatus});
+
+}

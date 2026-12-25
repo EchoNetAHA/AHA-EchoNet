@@ -8,8 +8,8 @@ let auth=A, profile=A, writes=0, stored=new Map(), legacy=[
  {id:'old-b',profile_id:B,title:'Other owner',text:'Not ours',created_at:now,updated_at:now}
 ];
 const client={auth:{getUser:async()=>({data:{user:auth?{id:auth}:null}})},from(table){
- let method='read',payload,filters={};
- const q={select(){return q;},eq(k,v){filters[k]=v;return q;},insert(v){method='insert';payload=v;return q;},
+ let method='read',payload,filters={},cursor=null,limit=1000;
+ const q={select(){return q;},eq(k,v){filters[k]=v;return q;},order(k){assert.equal(k,'id');return q;},gt(k,v){assert.equal(k,'id');cursor=v;return q;},limit(n){limit=n;return q;},insert(v){method='insert';payload=v;return q;},
  update(v){method='update';payload=v;return q;},
  async maybeSingle(){
    if(table==='aha_notes')throw Error('wrong query');
@@ -22,7 +22,7 @@ const client={auth:{getUser:async()=>({data:{user:auth?{id:auth}:null}})},from(t
    if(filters.profile_id!==auth||stored.get(auth)?.revision!==filters.revision)return {data:null,error:null};
    writes++;stored.set(auth,{...stored.get(auth),...payload});return {data:stored.get(auth),error:null};
  },
- then(resolve){ if(table!=='aha_notes')throw Error('wrong query');resolve({data:legacy.filter(r=>r.profile_id===auth&&r.profile_id===filters.profile_id),error:null});}
+ then(resolve){ if(table!=='aha_notes')throw Error('wrong query');resolve({data:legacy.filter(r=>r.profile_id===auth&&r.profile_id===filters.profile_id&&(!cursor||r.id>cursor)).sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0).slice(0,limit),error:null});}
  };
  return q;
 }};

@@ -7,6 +7,10 @@
 </head>
 <body>
 <header class="topbar"><a href="notes.html" class="brand">AHA Notes</a><span class="pilot">Utviklingsprøve · syntetiske notater</span><span id="saveStatus" role="status" aria-live="polite">Klargjør …</span></header>
+<section id="ownerControls" class="owner-controls" aria-label="Privat eierøkt" hidden>
+ <div class="owner-actions"><button id="ownerRetrySave" type="button">Lagre på nytt</button><button id="ownerReload" type="button">Last inn serverversjon</button><button id="ownerLegacyPreview" type="button">Hent tidligere notater</button></div>
+ <p id="ownerSyncStatus" role="status" class="owner-warning"></p><p id="ownerLegacyStatus" role="status"></p><div id="ownerLegacyList"></div><button id="ownerLegacyApply" type="button" hidden>Kopier valgte notater og lagre</button>
+</section>
 <main class="notebook-layout">
   <aside class="books-pane" aria-label="Notatbøker og mapper">
     <div class="pane-head"><h2>Notatbøker</h2><button id="newBook" type="button">+ Bok</button></div>
@@ -39,6 +43,6 @@
     </div>
   </section>
 </main>
-<script type="module" src="js/ahaNotebookWorkbench.mjs"></script>
+<script type="module" src="js/ahaNotebookSyntheticWorkbench.mjs"></script>
 </body>
 </html>

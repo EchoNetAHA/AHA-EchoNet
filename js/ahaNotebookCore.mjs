@@ -169,6 +169,11 @@ export function importLegacyNote(s,legacy,{ownerId,source,notebookId,folderId=nu
   if(legacyText.length>MAX_TEXT)fail('invalid_document_size');
   const blocks=[{type:'paragraph',runs:[{text:legacyText,marks:[]}]}];
   const provenance=provenanceFromLegacy(legacy,source);
+  // Keep original legacy tag vocabulary. The source row itself stays untouched.
+  if(source==='aha_notes'&&legacy.tags!=null){
+    if(!Array.isArray(legacy.tags)||legacy.tags.some(v=>typeof v!=='string'))fail('invalid_legacy_tags');
+    provenance.legacyTags=[...legacy.tags];
+  }
   // Retain the literal old title if formatting/whitespace normalization changed it.
   if(rawTitle!==displayTitle)provenance.legacyTitle=rawTitle;
   const deletedAt=legacy.deleted_at?when(legacy.deleted_at):null;
