@@ -1,4 +1,5 @@
 import * as core from './ahaNotebookCore.mjs';
+import {exportNotebookDocx,DOCX_MIME} from './ahaNotebookDocx.mjs';
 import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
 // Private development preview: NEVER load live notes, auth IDs, or AHARepository.
 const OWNER='synthetic-aha-notebook-demo';
@@ -138,6 +139,11 @@ $('restoreDocument').onclick=()=>{const d=current();if(!d)return;state=core.rest
 function download(data,name,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('exportJson').onclick=()=>{if(!flush())return;const d=current();download(core.exportDocument(state,{ownerId:OWNER,id:d.id}),d.id+'.json','application/json');};
 $('exportText').onclick=()=>{if(!flush())return;const d=current();download(d.title+'\n\n'+core.documentText(d),d.id+'.txt','text/plain');};
+$('exportDocx').onclick=()=>{
+ if(!flush())return;const d=current();if(!d)return;
+ try{const bytes=exportNotebookDocx(state,{ownerId:OWNER,id:d.id});download(bytes,d.id+'.docx',DOCX_MIME);setStatus('Word-dokument eksportert');}
+ catch(e){setStatus(e.message==='unsupported_attachment'?'Word-eksport støtter ikke vedlegg ennå. Originalen er beholdt.':'Kunne ikke eksportere Word-dokumentet: '+e.message);}
+};
 $('printDoc').onclick=()=>{if(flush())window.print();};
 window.addEventListener('pagehide',flush);
 renderTree();renderList();openDocument(state.documents.find(d=>!d.deletedAt)?.id??null);setStatus('Privat utviklingsprøve');

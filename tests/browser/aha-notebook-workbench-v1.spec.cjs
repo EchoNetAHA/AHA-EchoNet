@@ -25,3 +25,19 @@ test('synthetic AHA notebook workbench edits structured documents; legacy notes 
  expect(await page.evaluate(()=>localStorage.getItem('aha_notes_v1'))).toBe('[{"id":"legacy-protected","text":"must remain unchanged"}]');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
 });
+test('Word export downloads a native DOCX without mutating the synthetic note or legacy data',async({page})=>{
+ const fs=require('node:fs/promises');
+ await page.goto('/notes-workbench.html');
+ await expect(page.locator('#documentTitle')).toHaveValue(/Saga kino/);
+ const before=await page.evaluate(()=>localStorage.getItem('aha_notebook_synthetic_preview_v1'));
+ const downloadPromise=page.waitForEvent('download');
+ await page.getByRole('button',{name:'Word (.docx)',exact:true}).click();
+ const download=await downloadPromise;expect(download.suggestedFilename()).toMatch(/\.docx$/);
+ const bytes=await fs.readFile(await download.path());
+ expect(bytes.readUInt32LE(0)).toBe(0x04034b50);
+ expect(bytes.readUInt32LE(bytes.length-22)).toBe(0x06054b50);
+ expect(bytes.includes(Buffer.from('word/document.xml'))).toBe(true);
+ expect(bytes.includes(Buffer.from('Saga kino'))).toBe(true);
+ expect(bytes.includes(Buffer.from('synthetic-aha-notebook-demo'))).toBe(false);
+ expect(await page.evaluate(()=>localStorage.getItem('aha_notebook_synthetic_preview_v1'))).toBe(before);
+});
