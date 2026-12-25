@@ -1073,6 +1073,10 @@
 
     async function recordSemanticDocumentShadow(payload, ingestResult) {
       const sequence = ++semanticShadowSequence;
+      // Canonical source-policy/middleware rejection is not a semantic input.
+      // Invalidate earlier pending shadow work but do not replace a valid
+      // earlier document with skipped or failed source material.
+      if (ingestResult?.ok === false || ingestResult?.skipped_insight === true) return null;
       const api = typeof getSemanticDocumentApi === "function" ? getSemanticDocumentApi() : null;
       if (!api?.buildShadowSemanticDocument || !api?.recordShadowSemanticDocument) return null;
       try {

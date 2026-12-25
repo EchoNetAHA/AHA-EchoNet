@@ -153,3 +153,29 @@ short complete literal may be selected; a manually typed short or ambiguous
 fragment still fails the old guard. The optional anchor is not a new source or
 reviewer and does not grant substantive approval. Existing model-output schema,
 source consent, historical proof and no-write/no-synthesis policy remain intact.
+
+## 25 December 2026: preserve source-only policy across capture and delayed responses
+
+The canonical source capture previously emitted the same source-only event for
+both genuine source-only material and the internal candidate capture that merely
+avoids duplicate signal creation. In addition, arbitrary top-level input flags
+are not part of the persisted source schema. The new regression reproduces a
+genuine top-level source-only marker being lost, and even a shadow model handler
+attempting its injected endpoint on that stored event.
+
+Genuine source-only inputs now persist their policy in existing source metadata,
+emit the source-only event once, and bypass candidate creation even if the
+insight engine is unavailable. Technical candidate capture is not classified as
+source-only; it no longer emits that misleading event. The chat runtime does not
+construct a semantic shadow after actual canonical rejection/skip. The existing
+chat result-count contract and legacy fallback remain unchanged.
+
+The opt-in model-shadow event handler and existing synthesis handler revalidate
+the current exact source/document/model snapshot after asynchronous completion
+and at readback. Clear/unbind invalidates outstanding responses. Explicit
+local-only/source-only flags, restricted or unavailable sources, assistant
+material and duplicate source identities fail closed before a new model-handler
+request. This is an event-handler lifecycle fix, not cancellation of already
+transmitted requests or a claim of production privacy proof. Tests use injected
+endpoint doubles only; no real provider request or production write is needed.
+Existing historical quality-gate proof assets are unchanged.

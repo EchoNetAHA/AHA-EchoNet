@@ -97,12 +97,12 @@ function makeRuntime(options = {}) {
   const fetchCalls = [];
   const events = [];
   const runtime = api.create({
-    getSourcesApi: () => ({ loadSourceEvents: () => [{ id: "src_std", source_type: "chat", text: sourceText }] }),
+    getSourcesApi: () => ({ loadSourceEvents: () => options.getSources?options.getSources():[{ id: "src_std", source_type: "chat", text: sourceText }] }),
     getSemanticDocumentApi: () => ({
-      getLastShadowSemanticDocument: () => options.doc || doc,
+      getLastShadowSemanticDocument: () => options.getDoc?options.getDoc():options.doc||doc,
       sha256Hex: (text) => options.hashOverride ? options.hashOverride(text) : crypto.createHash("sha256").update(text, "utf8").digest("hex")
     }),
-    getModelShadowRuntime: () => ({ getLastModelShadow: () => options.modelShadow || modelShadow }),
+    getModelShadowRuntime: () => ({ getLastModelShadow: () => options.getShadow?options.getShadow():options.modelShadow||modelShadow }),
     getQualityGateApi: () => context.AHAInsightQualityGateV2,
     getAgentUrl: () => "https://agent.example/api/aha-agent/semantic-document",
     fetchImpl: options.fetchImpl || (async (url, init) => {
@@ -183,6 +183,67 @@ async function run() {
     assert.equal(fetchCalls.length, 0);
   }
 
+  const event={source_event_id:"src_std",source_text_hash:sourceHash};
+  for(const operation of ["source_removed","source_changed","duplicate_source","doc_changed","model_changed","model_revoked","clear","unbind","disabled"]){
+    let live=[{id:"src_std",source_type:"chat",text:sourceText}],currentDoc=doc,currentModel=modelShadow,enabled=true,resolve;
+    const response=new Promise(r=>{resolve=r;});
+    const {runtime,events}=makeRuntime({getSources:()=>live,getDoc:()=>currentDoc,getShadow:()=>currentModel,isEnabled:()=>enabled,fetchImpl:()=>response});
+    runtime.bind();
+    const pending=runtime.handleModelShadow(event);
+    if(operation==="source_removed")live=[];
+    if(operation==="source_changed")live=[{...live[0],text:sourceText+" En endring."}];
+    if(operation==="duplicate_source")live=[...live,{...live[0]}];
+    if(operation==="doc_changed")currentDoc={...doc,id:"new-doc"};
+    if(operation==="model_changed")currentModel={...modelShadow,response_id:"new-model-result"};
+    if(operation==="model_revoked")currentModel=null;
+    if(operation==="clear")runtime.clear();
+    if(operation==="unbind")runtime.unbind();
+    if(operation==="disabled")enabled=false;
+    resolve({ok:true,json:async()=>structuredClone(synthesisEnvelope)});
+    assert.equal(await pending,null,operation);
+    assert.equal(runtime.getLastSynthesisShadow(),null,operation);assert.equal(runtime.getLastGateEvaluation(),null,operation);
+    assert.equal(events.length,0,operation);
+  }
+  {
+    let currentModel=modelShadow;
+    const {runtime}=makeRuntime({getShadow:()=>currentModel});
+    assert.ok(await runtime.handleModelShadow(event));assert.ok(runtime.getLastGateEvaluation());
+    currentModel=null;
+    assert.equal(runtime.getLastSynthesisShadow(),null);assert.equal(runtime.getLastGateEvaluation(),null);
+    assert.equal(runtime.getStatus().eligible_count,null);
+    currentModel=modelShadow;assert.equal(runtime.getLastSynthesisShadow(),null);
+  }
+
+  {
+    // Actual semantic-document → model-shadow → synthesis handler, with only
+    // injected endpoint results. A revoked source must invalidate BOTH stages.
+    const c={console};c.window=c;
+    for(const file of ["ahaChatIngestRuntime","ahaSemanticModelShadowBridge","ahaInsightQualityGateV2","ahaInsightSynthesisRuntimeV2"])
+      vm.runInNewContext(fs.readFileSync("js/"+file+".js","utf8"),c);
+    const sem=c.AHASemanticDocument;
+    const current=sem.applyClaimsRelations(sem.buildShadowSemanticDocument({source_event_id:"src_std",source_text:sourceText,source_type:"chat"}),sourceText);
+    sem.recordShadowSemanticDocument(current);
+    let sources=[{id:"src_std",source_type:"chat",source_app:"test",text:sourceText,user_created:true}],resolve,modelCalls=0,synthesisCalls=0;
+    const modelResult={ok:true,schema:"aha_semantic_model_contract_v1",model:"synthetic-only",response_id:"model-r1",
+      policy:{source_text_returned:false,canonical_write:false,persistent_write:false,meta_write:false,synthesis_allowed:false},
+      analysis:{schema:"aha_semantic_model_output_v1",entities:[],concepts:[],
+        propositions:sentenceTexts.map(text=>({kind:"source_claim",text,confidence:"high",evidence_quotes:[text]})),relations:[],unresolved_inferences:[]}};
+    const common={getSourcesApi:()=>({loadSourceEvents:()=>sources}),getSemanticDocumentApi:()=>sem,getAgentUrl:()=>"test-double",isEnabled:()=>true};
+    const model=c.AHASemanticModelShadowBridge.create({...common,fetchImpl:async()=>{modelCalls++;return {ok:true,json:async()=>modelResult};}});
+    const response=new Promise(r=>{resolve=r;}),summaries=[];
+    const synth=c.AHAInsightSynthesisRuntimeV2.create({...common,getModelShadowRuntime:()=>model,
+      getQualityGateApi:()=>c.AHAInsightQualityGateV2,fetchImpl:()=>{synthesisCalls++;return response;},
+      dispatchEvent:e=>summaries.push(e),CustomEventImpl:class{constructor(type,init){this.type=type;this.detail=init.detail;}}});
+    assert.ok(await model.handleSemanticDocumentShadow(event));assert.equal(modelCalls,1);
+    const pending=synth.handleModelShadow(event);assert.equal(synthesisCalls,1);
+    // No persistent writes, no remote calls: this is a simulated revocation.
+    sources=[{...sources[0],local_only:true}];
+    resolve({ok:true,json:async()=>structuredClone(synthesisEnvelope)});
+    assert.equal(await pending,null);assert.equal(model.getLastModelShadow(),null);
+    assert.equal(synth.getLastGateEvaluation(),null);assert.equal(summaries.length,0);
+    assert.equal(await model.handleSemanticDocumentShadow(event),null);assert.equal(modelCalls,1);
+    assert.equal(await synth.handleModelShadow(event),null);assert.equal(synthesisCalls,1);
+  }
   console.log("aha-insight-synthesis-runtime-v2 passed");
 }
 
