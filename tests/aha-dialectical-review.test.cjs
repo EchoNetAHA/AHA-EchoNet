@@ -54,3 +54,45 @@ test("missing classifier fails closed and never produces a draft",()=>{
   assert.equal(r.prepare(h.src.id,h.selection).status,"relation_classifier_unavailable");
   assert.throws(()=>r.review(h.src.id,h.selection,h.packet,draft()),/Stale/);
 });
+
+test("same words but revised source kind invalidate review material",()=>{
+  for(const mutate of [
+    h=>h.src.source_type="article",
+    h=>h.src.source_app="other_app"
+  ]){
+    const h=harness(),p=h.packet;
+    assert.equal(p.incoming.source_type,h.src.source_type);
+    assert.equal(p.incoming.source_app,h.src.source_app);
+    mutate(h);
+    // Text and IDs still match: provenance is the thing that changed.
+    assert.equal(h.review.prepare(h.src.id,h.selection).packets[0].incoming.text,p.incoming.text);
+    assert.throws(()=>h.review.review(h.src.id,h.selection,p,draft()),/Stale/);
+  }
+});
+test("source anchor preserves the kind and origin app as declared",()=>{
+  const h=harness(),d=h.review.review(h.src.id,h.selection,h.packet,draft());
+  assert.equal(d.source_anchor.source_type,h.src.source_type);
+  assert.equal(d.source_anchor.source_app,h.src.source_app);
+  assert.equal(d.source_anchor.interpretation_verified,false);
+  assert.equal(d.semantic_value_verified,false);
+});
+
+test("a newer confirmation of the same prior wording invalidates retained review",()=>{
+  const h=harness();
+  let version="2026-01-01T00:00:00Z";
+  const priorText=h.rows[1].text;
+  const memory={summarizeMemory:()=>({confirmedClaims:[{claimId:"claim-1",claimText:priorText,createdAt:version}]}),
+    getLatestFeedbackForClaim:()=>({claimId:"claim-1",claimText:priorText,createdAt:version,response:"stemmer"})};
+  const comparison=h.context.AHADialecticalComparison.create({sourceBridge:h.bridge,getMemory:()=>memory});
+  const review=h.context.AHADialecticalReview.create({comparison});
+  const selection={claim_ids:["claim-1"],corpus_ids:[]};
+  const packet=review.prepare(h.src.id,selection).packets[0];
+  assert.equal(packet.prior.feedback_version,version);
+  assert.equal(review.review(h.src.id,selection,packet,draft()).status,"draft_for_human_review");
+  version="2026-01-02T00:00:00Z";
+  const next=review.prepare(h.src.id,selection).packets[0];
+  assert.equal(next.prior.claim,packet.prior.claim);
+  assert.equal(next.prior.feedback_version,version);
+  assert.throws(()=>review.review(h.src.id,selection,packet,draft()),/Stale/);
+  assert.equal(review.review(h.src.id,selection,next,draft()).prior_statement.feedback_version,version);
+});

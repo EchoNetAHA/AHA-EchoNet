@@ -83,7 +83,8 @@
           title:item.claim,text:item.claim,excerpt:item.claim,weight:1},incoming.source_text,{ignoreSourceWeight:true});
         if(!Number.isFinite(score?.score)||score.score<=0)continue;
         ranked.push({prior:{kind:item.kind,record_id:item.record_id,origin_id:item.origin_id,
-          claim:item.claim,source_truth_verified:false},
+          claim:item.claim,...(item.kind==="confirmed_self_insight"?{feedback_version:item.feedback_version}:{}),
+          source_truth_verified:false},
           retrieval_score:score.score,retrieval_method:"existing_personal_lexical_scorer",
           review_required:true,evidence_relation_verified:false});
       }
@@ -92,7 +93,8 @@
       const comparisons=ranked.filter(r=>{const k=norm(r.prior.claim);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,MAX_RETURN);
       return {...result,status:comparisons.length?"material_for_review":"no_relevant_prior",
         incoming:comparisons.length?{source_event_id:incoming.source_event_id,corpus_id:incoming.corpus_id,
-          text:incoming.source_text,source_truth_verified:false}:null,comparisons};
+          text:incoming.source_text,source_type:incoming.source_type??null,
+          source_app:incoming.source_app??null,source_truth_verified:false}:null,comparisons};
     }
     function prepareNext(input){const selected=selection(input);return compare(sourceBridge.readNext(),selected);}
     function prepareCurrent(id,input){const selected=selection(input);if(!validId(id))throw new TypeError("Invalid source ID");return compare(sourceBridge.readCurrent(id),selected);}

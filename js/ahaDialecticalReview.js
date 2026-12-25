@@ -80,6 +80,7 @@
         throw new Error("Distinguish preservation, change and alternative explanations");
       return {...base,status:"draft_for_human_review",contribution,preserved,changed,alternative,open_question,
         prior_statement:live.prior,source_anchor:{source_event_id:sourceId,corpus_id:live.incoming.corpus_id,
+          source_type:live.incoming.source_type??null,source_app:live.incoming.source_app??null,
           quote,start_utf16:start,end_utf16:start+quote.length,interpretation_verified:false},
         revision_allowed:false};
     }

@@ -72,3 +72,17 @@ test("legacy corpus records with unstable synthesized dates preserve packet iden
   assert.notEqual(edited.prior.claim,first.prior.claim);
   assert.deepEqual(h.writes,[]);
 });
+
+test("confirmed statement packet retains the actual feedback version",()=>{
+  const h=harness(),before=h.comparison.prepareNext(selected).comparisons.find(c=>c.prior.record_id==="confirmed");
+  const original=h.memory.getLatestFeedbackForClaim(before.prior.claim);
+  assert.equal(before.prior.feedback_version,original.createdAt);
+  const m=h.memory.loadMemory();
+  // Change exactly the confirmed record without changing its wording.
+  const confirmed=m.feedback.find(f=>f.claimId==="confirmed");
+  confirmed.createdAt=new Date(Date.now()+20000).toISOString();
+  h.memory.saveMemory(m);
+  const after=h.comparison.prepareCurrent("incoming",selected).comparisons.find(c=>c.prior.record_id==="confirmed");
+  assert.equal(after.prior.claim,before.prior.claim);
+  assert.notEqual(after.prior.feedback_version,before.prior.feedback_version);
+});
