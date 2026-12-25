@@ -1,0 +1,207 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "operations-continuity-08",
+  "date": "2026-12-25",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "c9b15a346cdb830a6a276b8406ca22cd2431a951",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "c9b15a346cdb830a6a276b8406ca22cd2431a951"
+  },
+  "counts": {
+    "reviewed": 6,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 61,
+    "combined_proposed_reviews": 67,
+    "remaining_after_all_proposed_batches": 0,
+    "distinct_source_pages": 5,
+    "distinct_publications": 5,
+    "quiz_items_modified": 0
+  },
+  "limitations": [
+    "Main 39 proposals plus 22 disjoint proposals on open #1677 and #1678, not activated. Verify the two branches and coordinate integration before accepting this private candidate.",
+    "Sources support only the expressly stated component; no inferred universal binary, causal effect, new fact or training approval.",
+    "No changes to canonical V19, historical IDs or quiz content."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:drift_vs_budsjett",
+      "poles": [
+        "Drift",
+        "Budsjett"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_operational_resource_constraint",
+      "existing_meaning": "Løpende behov for arbeidskraft, vedlikehold og tjenester kan avvike fra økonomiske rammer.",
+      "existing_nuance": "Planlegging av vedlikehold og omprioritering kan redusere avstanden mellom rammene og behovene.",
+      "assessment": "Drift er utførelsen av oppgavene en virksomhet må ivareta over tid. Budsjettet angir de økonomiske rammene for dette arbeidet. Spenningen oppstår når nødvendige oppgaver og tilgjengelige ressurser ikke passer sammen, ikke som en motsetning mellom økonomisk planlegging og god drift. En forsvarlig vedlikeholdsplan kan gjøre behovene synlige før budsjettet fastsettes. Dersom et faktisk gap består, må analysen vise hva som ikke kan gjennomføres, og hvilke konsekvenser avgrensningen har.",
+      "constructed_counterexample": "Et kulturhus setter av penger til planlagt vedlikehold før året begynner, slik at budsjettrammen bidrar til stabil drift.",
+      "source": {
+        "title": "DFØ – Veileder i etatsstyring, Innledning",
+        "url": "https://www.dfo.no/innledning-2",
+        "kind": "official_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Innledning, disponible ressursrammer og mål/resultatkrav",
+        "checked_on": "2026-12-25",
+        "supported_claim": "Veilederen knytter virksomhetens formål, mål og resultatkrav til de ressursene og virkemidlene den faktisk har fått.",
+        "limitation": "Gjelder statlige virksomheter og dokumenterer ikke en generell årsakseffekt av budsjett eller driftsform."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:historisk_arv_vs_ny_ekstraksjon",
+      "poles": [
+        "Historisk arv",
+        "Ny ekstraksjon"
+      ],
+      "original_relation": "temporal_interessekonflikt",
+      "proposed_classification": "conditional_reuse_and_distribution_of_benefits",
+      "existing_meaning": "Opparbeidede ressurser, institusjoner eller tradisjoner kan utnyttes til nye inntekter på måter som endrer arvens funksjon.",
+      "existing_nuance": "Ny bruk kan finansiere vedlikehold av arven, men kan også svekke den.",
+      "assessment": "Historisk arv omfatter verdier og praksiser som er utviklet over tid. Ny økonomisk bruk kan gi ressurser til bevaring, men også endre hvem som får nytte av arven og hvordan den brukes. Begrepet ekstraksjon bør reserveres for en konkret dokumentert tilegnelse med tydelige fordelingskriterier. Inntekt fra et kulturminne er ikke i seg selv ekstraksjon. Skillet går mellom bruk som understøtter vern og fellesskap, og bruk som eventuelt fortrenger verdiene eller fratar andre tilgang. Det må dokumenteres i den enkelte saken.",
+      "constructed_counterexample": "Et historisk verksted brukes til et åpent håndverksmuseum, og inntektene fra besøksdriften bidrar til å vedlikeholde bygningen.",
+      "source": {
+        "title": "UNESCO – Recommendation on the Historic Urban Landscape, 2011",
+        "url": "https://www.unesco.org/en/legal-affairs/recommendation-historic-urban-landscape-including-glossary-definitions",
+        "kind": "international_policy_recommendation",
+        "evidence": "retrieved_page_passage",
+        "locator": "Punkt 4–5",
+        "checked_on": "2026-12-25",
+        "supported_claim": "Anbefalingen legger vekt på at kulturarvvern og bærekraftig utvikling kan behandles samlet, med sosiale, kulturelle og økonomiske forhold.",
+        "limitation": "Anbefalingen er rettet mot historiske bylandskap, definerer ikke ekstraksjon og dokumenterer ingen bestemt fordelingsvirkning."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:tempo_i_kapital_vs_tid_i_drift",
+      "poles": [
+        "Tempo i kapital",
+        "Tid i drift"
+      ],
+      "original_relation": "temporal_spenning",
+      "proposed_classification": "different_financing_and_operational_time_horizons",
+      "existing_meaning": "Kapital kan omdisponeres raskere enn produksjonsprosesser, kompetanse og organisasjoner kan endres.",
+      "existing_nuance": "Finansiering kan tilpasses produksjonens tidshorisont.",
+      "assessment": "En finansieringsbeslutning og en praktisk omstilling er ulike prosesser med egne tidshorisonter. Midler kan gjøre en endring mulig, men de kan ikke erstatte gjennomføring, opplæring, utstyr eller koordinering. Hvor raskt hver prosess skjer, må undersøkes i det aktuelle tilfellet. Kapital er ikke alltid raskt tilgjengelig, og drift trenger ikke alltid endres langsomt. Finansieringens varighet og omstillingens faktiske behov kan planlegges sammen.",
+      "constructed_counterexample": "En virksomhet får finansiering til nytt utstyr, men avtaler opplæring parallelt slik at medarbeiderne er klare når det tas i bruk.",
+      "source": {
+        "title": "OECD – Enabling SMEs to Scale Up, 2019",
+        "url": "https://www.oecd.org/en/publications/strengthening-smes-and-entrepreneurship-for-productivity-and-inclusive-growth_c19b6f97-en/full-report/component-5.html",
+        "kind": "research_and_policy_report",
+        "evidence": "retrieved_page_passage",
+        "locator": "Enabling SMEs to Scale Up, avsnitt om ferdighetsbehov ved vekst",
+        "checked_on": "2026-12-25",
+        "supported_claim": "Rapporten beskriver at vekst i små og mellomstore virksomheter kan innebære nye krav til praktiske, finansielle og ledelsesmessige ferdigheter.",
+        "limitation": "Rapporten måler ikke en generell hastighetsforskjell mellom kapitaloverføring og organisatorisk omstilling."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:vekst_vs_stabilitet",
+      "poles": [
+        "Vekst",
+        "Stabilitet"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "conditional_growth_capacity_coordination",
+      "existing_meaning": "Utvidelse av produksjon, omsetning eller organisasjon kan utfordre eksisterende kapasitet og forutsigbarhet.",
+      "existing_nuance": "Trinnvis vekst og tilpasset kapasitet kan gi stabil utvikling.",
+      "assessment": "Vekst kan bety flere ansatte, økt omsetning eller et større tjenestetilbud, mens stabilitet handler om hvor robust og forutsigbar driften er. En konflikt kan oppstå når utvidelsen går raskere enn kapasiteten til å levere, organisere og finansiere den. Stabil vekst krever derfor at man undersøker hvilken kapasitet som faktisk må bygges ut. Vekst og stabilitet er ikke hverandres motpoler. Utvidelse som skjer i takt med ressurser og kompetanse kan bidra til en mer robust virksomhet.",
+      "constructed_counterexample": "Et lite museum utvider åpningstidene gradvis etter at flere guider er opplært og etterspørselen er kartlagt.",
+      "source": {
+        "title": "OECD – Rethinking SME scale up and growth policies",
+        "url": "https://www.oecd.org/en/publications/financing-growth-and-turning-data-into-business_81c738f0-en/full-report/component-4.html",
+        "kind": "research_and_policy_report",
+        "evidence": "retrieved_page_passage",
+        "locator": "Avsnitt om vekstdrivere og heterogene skaleringstilpasninger",
+        "checked_on": "2026-12-25",
+        "supported_claim": "Rapporten skiller mellom innovasjon, investeringer i blant annet ferdigheter og nettverksutvidelse som mulige vekstdrivere, og viser at virksomheters utviklingsforløp varierer.",
+        "limitation": "Kilden viser ikke at vekst i seg selv skaper ustabilitet, eller at en bestemt vekstrate garanterer stabilitet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:ideal_vs_drift",
+      "poles": [
+        "Ideal",
+        "Drift"
+      ],
+      "original_relation": "praktisk_konflikt",
+      "proposed_classification": "purpose_and_operational_prerequisites",
+      "existing_meaning": "Et uttalt mål møter de tilbakevendende kravene som gjør at en virksomhet fungerer.",
+      "existing_nuance": "Drift kan være forutsetningen for å virkeliggjøre idealet; konflikten må undersøkes konkret.",
+      "assessment": "Et ideal uttrykker hva en virksomhet ønsker å oppnå eller stå for. Drift er de gjentatte arbeidsoppgavene og beslutningene som omskaper formålet til faktisk aktivitet. Dersom arbeidsrutinene ikke støtter formålet, kan avstanden mellom uttalt ambisjon og gjennomført praksis bli stor. Drift er ikke en lavere eller mindre meningsfull form for aktivitet enn et ideal. Vurder om den konkrete rutinen er nødvendig, om den kan forbedres, eller om den faktisk står i veien for formålet.",
+      "constructed_counterexample": "Et bibliotek har fri tilgang til kunnskap som ideal. Katalogisering, åpningstider og bemanning gjør dette idealet mulig i praksis.",
+      "source": {
+        "title": "DFØ – Veileder i etatsstyring, Innledning",
+        "url": "https://www.dfo.no/innledning-2",
+        "kind": "official_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Innledning, disponible ressursrammer og mål/resultatkrav",
+        "checked_on": "2026-12-25",
+        "supported_claim": "Veilederen knytter virksomhetens formål, mål og resultatkrav til de ressursene og virkemidlene den faktisk har fått.",
+        "limitation": "Gjelder statlige virksomheter og dokumenterer ikke en generell årsakseffekt av budsjett eller driftsform."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:mening_vs_reproduksjon",
+      "poles": [
+        "Mening",
+        "Reproduksjon"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "meaning_and_continuity_distinction",
+      "existing_meaning": "Et formål eller en erfaring av mening kan avvike fra gjentakelse og videreføring av en praksis.",
+      "existing_nuance": "Gjentakelse kan vedlikeholde mening og samtidig åpne for endring.",
+      "assessment": "Mening betegner her betydningen en praksis har for dem som deltar i den, mens reproduksjon betegner at praksisen videreføres over tid. Begrepene svarer på forskjellige spørsmål. En gjentatt praksis kan fortsatt oppleves som meningsfull, og betydningen kan også endres når nye generasjoner viderefører den. Det må undersøkes hva som gjentas og hvordan deltakerne selv tolker det. Videreføring er verken bevis på at betydningen er uendret eller på at den har forsvunnet.",
+      "constructed_counterexample": "En lokal sangtradisjon videreføres årlig, men nye deltakere tilpasser den til sine erfaringer uten at fellesskapet mister opplevelsen av kontinuitet.",
+      "source": {
+        "title": "UNESCO – Convention for the Safeguarding of the Intangible Cultural Heritage, 2003",
+        "url": "https://ich.unesco.org/en/convention",
+        "kind": "international_convention",
+        "evidence": "retrieved_page_passage",
+        "locator": "Artikkel 2.1, definisjon av immateriell kulturarv",
+        "checked_on": "2026-12-25",
+        "supported_claim": "Konvensjonen beskriver levende kulturarv som praksiser som føres videre, omskapes av fellesskap og bidrar til identitet og kontinuitet.",
+        "limitation": "Dette gjelder levende kulturarv, ikke en universell teori om individuell mening og sosial reproduksjon."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "No exhaustive semantic quiz mapping performed."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
