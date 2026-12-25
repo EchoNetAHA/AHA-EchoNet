@@ -516,7 +516,14 @@
     const text = String(span?.text || "").trim();
     if (!text || !/\.$/u.test(text) || /\?/u.test(text)) return false;
     const words = normalizeSemanticKey(text).split(/\s+/).filter(Boolean);
-    return words.length >= 5 && words.length <= 80 && /\p{L}/u.test(text);
+    if(words.length>=5&&words.length<=80&&/\p{L}/u.test(text))return true;
+    // Preserve short explicit declarations such as "Koret har nøkkelen."
+    // This is a narrow structural fallback, not syntactic or semantic proof.
+    const dependentStart=new Set(["hvis","dersom","fordi","at","når","mens","selv","som","om"].map(normalizeSemanticKey));
+    const finiteMarkers=new Set(["er","var","har","hadde","ble","blir","fikk","viser","rapporterte",
+      "registrerte","stemte","oppga","målte","sendte","fortalte","kan","må","skal","vil"].map(normalizeSemanticKey));
+    return words.length>=3&&words.length<=4&&!dependentStart.has(words[0])&&
+      words.slice(1,-1).some(w=>finiteMarkers.has(w));
   }
 
   function mentionsInsideSpan(items, span) {
@@ -535,11 +542,16 @@
       .filter(isSourceClaimSpan)
       .sort((a, b) => a.start_offset - b.start_offset);
 
-    return spans.map((span, index) => {
+    // Preserve the old long-claim identifiers for the same source/document.
+    // Additional short literals have a separate ordinal namespace.
+    let longOrdinal=0,shortOrdinal=0;
+    return spans.map((span) => {
+      const short=normalizeSemanticKey(span.text).split(/\s+/).filter(Boolean).length<5;
+      const ordinal=short?"short_"+String(++shortOrdinal).padStart(3,"0"):String(++longOrdinal).padStart(3,"0");
       const mentionedEntities = mentionsInsideSpan(doc.entities, span);
       const mentionedConcepts = mentionsInsideSpan(doc.concepts, span);
       return {
-        id: `clm_${doc.source_text_hash.slice(0, 12)}_${String(index + 1).padStart(3, "0")}`,
+        id: `clm_${doc.source_text_hash.slice(0, 12)}_${ordinal}`,
         kind: "source_claim",
         text: span.text,
         normalized_key: normalizeSemanticKey(span.text),
@@ -598,9 +610,13 @@
       });
     });
 
-    return pending.map((relation, index) => Object.assign({
-      id: `rel_${doc.source_text_hash.slice(0, 12)}_${String(index + 1).padStart(3, "0")}`
-    }, relation));
+    // New short-claim relations must not renumber existing long-claim relations.
+    let longOrdinal=0,shortOrdinal=0;
+    return pending.map(relation=>{
+      const short=/_short_\d+$/u.test(relation.from_id);
+      const ordinal=short?"short_"+String(++shortOrdinal).padStart(3,"0"):String(++longOrdinal).padStart(3,"0");
+      return Object.assign({id:`rel_${doc.source_text_hash.slice(0,12)}_${ordinal}`},relation);
+    });
   }
 
   function applyClaimsRelations(document, sourceText) {

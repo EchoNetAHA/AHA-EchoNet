@@ -90,7 +90,9 @@
       return {...out,status:"awaiting_explicit_review"};
     }
     function review(sourceId,selection,packet,decision){
-      exact(decision,["relation","reason","incoming_quote","contribution","preserved","changed","alternative","open_question","uncertainty"]);
+      const explicitAnchor=decision&&Object.hasOwn(decision,"incoming_anchor");
+      const fields=["relation","reason","incoming_quote","contribution","preserved","changed","alternative","open_question","uncertainty"];
+      exact(decision,explicitAnchor?[...fields,"incoming_anchor"]:fields);
       const current=prepare(sourceId,selection);
       // Reconstruct from live approvals and exact content instead of trusting a cached packet.
       const live=current.packets.find(p=>JSON.stringify(p)===JSON.stringify(packet));
@@ -100,13 +102,29 @@
         prior_record_id:live.prior.record_id,prior_kind:live.prior.kind,relation:decision.relation,
         reason,uncertainty,author:"explicit_local_reviewer",...policy};
       if(suppressions.has(decision.relation)){
+        if(explicitAnchor)throw new Error("Suppressed review cannot select an evidence anchor");
         for(const k of ["incoming_quote","contribution","preserved","changed","alternative","open_question"])
           if(decision[k]!==null)throw new Error("Suppressed review cannot generate an insight");
         return {...base,status:"suppressed_by_reviewer"};
       }
       if(!contributions.has(decision.relation))throw new Error("Invalid review relation");
-      const quote=text(decision.incoming_quote,4000),start=live.incoming.text.indexOf(quote);
-      if(quote.length<12||start<0||live.incoming.text.indexOf(quote,start+1)>=0)
+      const quote=text(decision.incoming_quote,4000);
+      let start=live.incoming.text.indexOf(quote);
+      if(explicitAnchor){
+        // Only a complete literal span in the current validated document can
+        // disambiguate a repeated quote or a very short source declaration.
+        const anchor=decision.incoming_anchor,context=live.source_claim_context;
+        exact(anchor,["claim_id","source_text_hash","start_utf16","end_utf16"]);
+        const matches=context.claims.filter(c=>c.id===anchor.claim_id);
+        const claim=matches[0];
+        if(context.status!=="literal_claim_inventory"||!context.source_text_hash||
+           anchor.source_text_hash!==context.source_text_hash||matches.length!==1||
+           !Number.isInteger(anchor.start_utf16)||!Number.isInteger(anchor.end_utf16)||
+           anchor.start_utf16!==claim.start_utf16||anchor.end_utf16!==claim.end_utf16||
+           quote!==claim.text||live.incoming.text.slice(anchor.start_utf16,anchor.end_utf16)!==quote)
+          throw new Error("Invalid or stale source quote anchor");
+        start=anchor.start_utf16;
+      }else if(quote.length<12||start<0||live.incoming.text.indexOf(quote,start+1)>=0)
         throw new Error("Missing or ambiguous source quote");
       const contribution=text(decision.contribution),preserved=text(decision.preserved),changed=text(decision.changed),
         alternative=text(decision.alternative),open_question=text(decision.open_question);
@@ -118,7 +136,8 @@
         prior_statement:live.prior,source_anchor:{source_event_id:sourceId,corpus_id:live.incoming.corpus_id,
           source_type:live.incoming.source_type??null,source_app:live.incoming.source_app??null,
           quote,start_utf16:start,end_utf16:start+quote.length,
-          ...quoteClaimContext(live.source_claim_context,start,start+quote.length),interpretation_verified:false},
+          ...quoteClaimContext(live.source_claim_context,start,start+quote.length),
+          ...(explicitAnchor?{selection_method:"explicit_literal_span"}:{}),interpretation_verified:false},
         revision_allowed:false};
     }
     return Object.freeze({prepare,review});

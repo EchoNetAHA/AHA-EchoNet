@@ -133,3 +133,23 @@ The existing product projection and saturation tests must distinguish exact
 same-source replays from distinct-source equal wording. Historical production
 activation proof files and their controller/safety-module hashes are unchanged.
 A passing local test or CI is not a new live production proof.
+
+## 25 December 2026: exact selection of literal source material
+
+Three- and four-word declarative candidates with an explicit finite marker can
+be included in the existing read-only shadow document. This narrow structural
+fallback is not grammar or truth verification. Dependent openings, questions
+and obvious fragments remain excluded. Long-claim and long-relation IDs keep
+their previous ordinal namespace for the same source; additive short literals
+and their structural relations use a separate ordinal namespace.
+
+The existing manual reviewer can select a complete literal source sentence by
+its claim ID, source hash and exact UTF-16 span. The browser form displays
+numbered source sentences next to the existing quote field; selecting one fills
+that exact quote. Editing the quote clears the selection. Reopening or revising
+a draft reconstructs the approved source and validates the anchor again.
+Repeated wording is no longer silently tied to its first occurrence, and a
+short complete literal may be selected; a manually typed short or ambiguous
+fragment still fails the old guard. The optional anchor is not a new source or
+reviewer and does not grant substantive approval. Existing model-output schema,
+source consent, historical proof and no-write/no-synthesis policy remain intact.

@@ -192,3 +192,41 @@ test("two explicitly linked drafts retain separate evidence and cascade removal 
  expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
  expect(external).toEqual([]);expect(errors).toEqual([]);
 });
+
+test("explicit source sentence picker distinguishes repeated wording and keeps its location on revision",async({page})=>{
+ const {external,errors}=await open(page);
+ const text=quote+" En annen gruppe arbeidet med lyd. "+quote+" De har lov.";
+ await put(page,{notes:[{...seed.notes[0],text}],sources:[{...seed.sources[0],text}],corpus:[{...seed.corpus[0],text},seed.corpus[1]]});
+ const before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ await choose(page);await page.locator("#pilot-inspect").click();await page.locator("#pilot-discuss").click();
+ const picker=page.locator("#pilot-source-claim");
+ await expect(picker).toBeVisible();
+ const labels=await picker.locator("option").allTextContents();
+ const repeated=labels.filter(s=>s.endsWith(quote));expect(repeated).toHaveLength(2);
+ await picker.selectOption({label:repeated[1]});
+ await expect(page.locator("#pilot-incoming_quote")).toHaveValue(quote);
+ await page.locator("#pilot-incoming_quote").fill("Faste rammer styrker");
+ await expect(picker).toHaveValue("");
+ await picker.selectOption({label:repeated[1]});
+ // A selected exact occurrence allows retaining a quote that is ambiguous in manual mode.
+ for(const [key,value] of Object.entries({contribution:"Rammer kan ha ulik effekt avhengig av handlingsrom.",
+  preserved:"Rammer påvirker mulighetene.",changed:"Virkningen er betinget.",alternative:"Gruppene har ulik erfaring.",
+  open_question:"Hva skiller handlingsrommet?",reason:"Situasjonene kan ha ulikt utfall.",uncertainty:"Ingen sikker årsak."}))
+    await page.locator("#pilot-"+key).fill(value);
+ await page.locator("#pilot-submit").click();
+ await expect(page.locator("#pilot-result")).toContainText("Ditt lokale refleksjonsutkast");
+ await page.locator("#pilot-revise").click();
+ await expect(picker.locator("option:checked")).toHaveText(repeated[1]);
+ await expect(page.locator("#pilot-incoming_quote")).toHaveValue(quote);
+ const short=labels.find(s=>s.endsWith("De har lov."));expect(short).toBeTruthy();
+ await picker.selectOption({label:short});
+ await expect(page.locator("#pilot-incoming_quote")).toHaveValue("De har lov.");
+ await page.locator("#pilot-submit").click();await expect(page.locator("#pilot-result")).toContainText("Ditt lokale refleksjonsutkast");
+ await page.locator("#pilot-keep").click();
+ await expect(page.locator("#pilot-reflections")).toBeVisible();
+ await expect(page.locator("#pilot-reflection-list")).toContainText("De har lov.");
+ await page.locator("#pilot-stop").click();
+ expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);
+ expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+});

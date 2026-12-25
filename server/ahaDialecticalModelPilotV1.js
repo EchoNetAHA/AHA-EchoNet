@@ -80,7 +80,9 @@ async function runCase({client,model},example,lineageAnchor=null){
   }catch{return {...base,status:"provider_error"};}
   try{
     if(typeof raw==="string"){if(raw.length>16000)throw Error("Output too large");raw=JSON.parse(raw);}
-    if(!raw||JSON.stringify(raw).length>16000)throw Error("Invalid output");
+    if(!raw||typeof raw!=="object"||Array.isArray(raw)||JSON.stringify(raw).length>16000||
+       Object.keys(raw).sort().join(",")!==FIELDS.slice().sort().join(","))throw Error("Invalid output");
+    // The model schema does not authorize the new explicit human selection.
     const validated=review.review(sourceId,selection,packet,raw);
     // Do not mislabel a provider-authored draft as a human-authored review.
     const {author,model_called,...draft}=validated;
@@ -173,7 +175,7 @@ export function revalidateSyntheticBenchmarkDraft(caseId, draft){
   if(validated.status!==draft.status)throw Error("Draft status mismatch");
   if(positive){
     const a=validated.source_anchor,b=draft.source_anchor;
-    if(!b||["source_event_id","corpus_id","quote","start_utf16","end_utf16"].some(k=>a[k]!==b[k]))
+    if(!b||Object.hasOwn(b,"selection_method")||["source_event_id","corpus_id","quote","start_utf16","end_utf16"].some(k=>a[k]!==b[k]))
       throw Error("Draft source anchor mismatch");
     for(const key of ["source_text_hash","literal_claim_ids","claim_alignment"]){
       if(Object.hasOwn(b,key)&&JSON.stringify(a[key])!==JSON.stringify(b[key]))

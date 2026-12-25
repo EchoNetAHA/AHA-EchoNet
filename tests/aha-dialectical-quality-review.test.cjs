@@ -66,3 +66,10 @@ test("replayed new review rejects forged structural claim anchors",async()=>{
   assert.throws(()=>make(bad),/structural source anchor mismatch/);
  }
 });
+
+test("synthetic benchmark replay cannot impersonate an explicit manual source selector",async()=>{
+ const {makeDialecticalQualityWorksheet:make}=await api(),report=await fakeReport();
+ const row=report.rows.find(r=>r.draft?.source_anchor);
+ row.draft.source_anchor.selection_method="explicit_literal_span";
+ assert.throws(()=>make(report),/source anchor mismatch/);
+});

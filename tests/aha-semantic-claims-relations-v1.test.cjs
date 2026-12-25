@@ -194,6 +194,38 @@ async function run() {
   }
   assert.equal(api.validateSemanticDocument(repeated,repeatingText).ok,true);
 
+  // Short complete declarations are literal source material, not truth
+  // verification. Headings, bare fragments and dependent clauses remain out.
+  const shortText=["Koret har nøkkelen.","Prisen var lik.","Kandidaten har bestått prøven.",
+    "Redaksjonen registrerte 110 tekster.","Alle ti stemte for.","Porten er ikke åpen.",
+    "Kort fragment her.","Oversikt over vedlikehold.","Hvis døren er låst.","Når porten er åpen.","At døren var stengt.","Er døren låst?"].join("\n");
+  const shortBase=api.buildShadowSemanticDocument({source_event_id:"short-literal-cases",
+    source_text:shortText,source_type:"chat",generated_at:"2026-08-19T21:45:00.000Z"});
+  const shortDoc=api.applyClaimsRelations(shortBase,shortText);
+  assert.deepEqual(Array.from(shortDoc.claims,c=>c.text),shortText.split("\n").slice(0,6));
+  assert.equal(api.validateSemanticDocument(shortDoc,shortText).ok,true);
+  for(const c of shortDoc.claims){
+    assert.equal(c.interpretation_status,"not_interpreted");
+    assert.equal(shortText.slice(c.spans[0].start_offset,c.spans[0].end_offset),c.text);
+  }
+  assert.equal(shortDoc.quality.semantic_quality_gate.synthesis_allowed,false);
+
+  // Existing long literals and their relations keep the old ordinal namespace
+  // even when additional short literals appear earlier in the same source.
+  const insertedText="NRK har tiltak. "+sourceText;
+  const insertedBase=api.buildShadowSemanticDocument({source_event_id:"legacy-ids-with-short",source_text:insertedText,source_type:"chat"});
+  const inserted=api.applyClaimsRelations(api.applyEntitiesConcepts(insertedBase,insertedText,subjectMatches),insertedText);
+  const prefix=inserted.source_text_hash.slice(0,12);
+  const longClaims=inserted.claims.filter(c=>!c.id.includes("_short_"));
+  const longRelations=inserted.relations.filter(r=>!r.from_id.includes("_short_"));
+  assert.equal(longClaims.length,3);
+  assert.equal(longRelations.length,4);
+  assert.deepEqual(Array.from(longClaims,c=>c.id),[1,2,3].map(n=>`clm_${prefix}_00${n}`));
+  assert.deepEqual(Array.from(longRelations,r=>r.id),[1,2,3,4].map(n=>`rel_${prefix}_00${n}`));
+  assert.ok(inserted.claims.some(c=>c.text==="NRK har tiltak."&&c.id===`clm_${prefix}_short_001`));
+  assert.ok(inserted.relations.some(r=>r.from_id.endsWith("_short_001")&&r.id===`rel_${prefix}_short_001`));
+  assert.equal(api.validateSemanticDocument(inserted,insertedText).ok,true);
+
   const viaEngine = await api.buildEnrichedShadowSemanticDocument({
     source_event_id: "src_claims_relations_engine",
     source_text: sourceText,

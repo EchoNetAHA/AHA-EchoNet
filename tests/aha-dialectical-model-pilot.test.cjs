@@ -48,3 +48,17 @@ test("incomplete response and provider failure are distinct and never expose raw
  let calls=0;const e=await run({client:{responses:{create:async()=>{calls++;throw Error("private secret");}}},model:"demo",allowPaidSynthetic:true});
  assert.equal(e.status,"provider_error");assert.equal(calls,1);assert.ok(!JSON.stringify(e).includes("private secret"));
 });
+
+test("model output may not use the optional explicit human source selector",async()=>{
+ const {runSyntheticDialecticalPilot:run}=await pilot();
+ // Construct even a correct source anchor from the known synthetic fixture.
+ const a=fake({status:"completed",output_parsed:good});
+ const valid=await run({client:a.client,model:"demo",allowPaidSynthetic:true});
+ const {source_anchor:anchor}=valid.draft;
+ assert.equal(anchor.claim_alignment,"within_single_literal_claim");
+ const b=fake({status:"completed",output_parsed:{...good,incoming_anchor:{
+   claim_id:anchor.literal_claim_ids[0],source_text_hash:anchor.source_text_hash,
+   start_utf16:anchor.start_utf16,end_utf16:anchor.end_utf16}}});
+ const result=await run({client:b.client,model:"demo",allowPaidSynthetic:true});
+ assert.equal(result.status,"rejected_model_output");assert.equal(b.calls.length,1);
+});

@@ -145,6 +145,31 @@
       ["uncertainty","Hva er fortsatt usikkert?",""]]){
       fields[key]=addField(form,key,label,initialDecision?.[key]??initial,max);
     }
+    let sourceChoice=null;
+    const context=packet.source_claim_context,claims=context?.status==="literal_claim_inventory"?context.claims:[];
+    if(claims.length){
+      const label=el("label","Velg en bestemt setning i kilden (valgfritt)");
+      sourceChoice=el("select");sourceChoice.id="pilot-source-claim";label.htmlFor=sourceChoice.id;
+      const manual=el("option","Skriv eget entydig sitat");manual.value="";sourceChoice.append(manual);
+      claims.forEach((claim,i)=>{
+        const o=el("option",(i+1)+". "+claim.text);o.value=String(i);sourceChoice.append(o);
+      });
+      // Keep the source picker adjacent to the existing quote input.
+      const quoteLabel=fields.incoming_quote.previousSibling;
+      form.insertBefore(label,quoteLabel);form.insertBefore(sourceChoice,quoteLabel);
+      const chosen=initialDecision?.incoming_anchor;
+      if(chosen?.source_text_hash===context.source_text_hash){
+        const i=claims.findIndex(c=>c.id===chosen.claim_id&&c.start_utf16===chosen.start_utf16&&
+          c.end_utf16===chosen.end_utf16&&c.text===fields.incoming_quote.value);
+        if(i>=0)sourceChoice.value=String(i);
+      }
+      sourceChoice.addEventListener("change",()=>{
+        if(sourceChoice.value!=="")fields.incoming_quote.value=claims[Number(sourceChoice.value)].text;
+      });
+      fields.incoming_quote.addEventListener("input",()=>{
+        if(sourceChoice.value!==""&&fields.incoming_quote.value!==claims[Number(sourceChoice.value)].text)sourceChoice.value="";
+      });
+    }
     const footer=el("div");footer.className="pilot-actions";
     const submit=el("button","Vis utkast");submit.type="submit";submit.id="pilot-submit";
     const cancel=button("Avbryt","pilot-cancel");cancel.addEventListener("click",()=>{if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}if(onCancel){onCancel();return;}heading.remove();form.remove();if(actions)card.append(actions);});
@@ -155,6 +180,11 @@
       event.preventDefault();
       const decision={relation:relation.value};
       for(const [key,input] of Object.entries(fields))decision[key]=input.value;
+      if(sourceChoice&&sourceChoice.value!==""){
+        const c=claims[Number(sourceChoice.value)];
+        if(decision.incoming_quote===c.text)decision.incoming_anchor={claim_id:c.id,
+          source_text_hash:context.source_text_hash,start_utf16:c.start_utf16,end_utf16:c.end_utf16};
+      }
       try{const d=pilot.submit(packet,decision);showDraft(card,packet,decision,d);$("pilot-status").textContent="Utkast kontrollert mot gjeldende kilder.";}
       catch{
         if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret eller godkjenningen er trukket tilbake.";return;}

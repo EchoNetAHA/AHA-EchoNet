@@ -213,3 +213,22 @@ test("linked history requires explicit existing same-prior different-source pare
  assert.throws(()=>session.save(p,draft,{parent_id:b}),/incompatible/);
  assert.equal(session.history(b).length,2);
 });
+
+test("retained exact source selection preserves the selected occurrence and rechecks consent",()=>{
+ const h=actualNote(fixture()),session=h.session(),quote=h.source.text;
+ const text=quote+" En annen gruppe arbeidet med lyd. "+quote;
+ h.source.text=text;h.rows[0].text=text;h.notes[0].text=text;
+ const p=h.pilot.inspect("s",selection).packets[0];
+ const ctx=p.source_claim_context,claims=ctx.claims.filter(c=>c.text===quote),c=claims[1];
+ assert.equal(claims.length,2);
+ const decision={...draft,incoming_anchor:{claim_id:c.id,source_text_hash:ctx.source_text_hash,start_utf16:c.start_utf16,end_utf16:c.end_utf16}};
+ const id=session.save(p,decision);
+ const row=session.history(id)[0];
+ assert.equal(row.draft.source_anchor.start_utf16,text.lastIndexOf(quote));
+ assert.equal(row.draft.source_anchor.selection_method,"explicit_literal_span");
+ assert.equal(row.draft.canonical_write,false);assert.equal(row.draft.persistent_write,false);
+ h.pilot.stop();
+ assert.equal(session.list()[0].draft.source_anchor.start_utf16,text.lastIndexOf(quote));
+ h.rows[0].consent.useForKnowledge=false;
+ assert.equal(session.list().length,0);
+});

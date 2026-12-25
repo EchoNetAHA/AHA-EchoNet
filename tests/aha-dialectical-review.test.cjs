@@ -144,3 +144,45 @@ test("malformed structural data fails closed without turning into approval",()=>
   assert.equal(r.source_anchor.claim_alignment,"structural_context_unavailable");
   assert.equal(r.semantic_value_verified,false);
 });
+
+test("explicit exact literal selection can distinguish two occurrences without guessing",()=>{
+  const h=harness();vm.runInContext(fs.readFileSync("js/ahaChatIngestRuntime.js","utf8"),h.context);
+  const quote="Faste rammer styrker kreativ utforskning.";
+  h.src.text=quote+" En annen gruppe arbeidet med lyd. "+quote;
+  h.rows[0].text=h.src.text;
+  const packet=h.review.prepare(h.src.id,h.selection).packets[0],context=packet.source_claim_context;
+  const matches=context.claims.filter(c=>c.text===quote);
+  assert.equal(matches.length,2);assert.notEqual(matches[0].id,matches[1].id);
+  const c=matches[1],decision={...draft(),incoming_quote:quote,incoming_anchor:{
+    claim_id:c.id,source_text_hash:context.source_text_hash,start_utf16:c.start_utf16,end_utf16:c.end_utf16}};
+  assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...draft(),incoming_quote:quote}),/ambiguous/);
+  const r=h.review.review(h.src.id,h.selection,packet,decision);
+  assert.equal(r.source_anchor.start_utf16,h.src.text.lastIndexOf(quote));
+  assert.equal(r.source_anchor.claim_alignment,"within_single_literal_claim");
+  assert.equal(r.source_anchor.selection_method,"explicit_literal_span");
+  assert.deepEqual(JSON.parse(JSON.stringify(r.source_anchor.literal_claim_ids)),[c.id]);
+  assert.equal(r.source_anchor.interpretation_verified,false);assert.equal(r.revision_allowed,false);
+  for(const a of [{claim_id:matches[0].id},{start_utf16:matches[0].start_utf16},{source_text_hash:"bad"},{end_utf16:c.end_utf16-1}]){
+    assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...decision,incoming_anchor:{...decision.incoming_anchor,...a}}),/stale source quote/);
+  }
+  assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...decision,incoming_quote:"Faste rammer styrker"}),/stale source quote/);
+  h.src.text+=" En endring.";h.rows[0].text=h.src.text;
+  assert.throws(()=>h.review.review(h.src.id,h.selection,packet,decision),/Stale/);
+});
+
+test("a complete short statement can be selected but arbitrary short fragments cannot",()=>{
+  const h=harness();vm.runInContext(fs.readFileSync("js/ahaChatIngestRuntime.js","utf8"),h.context);
+  h.src.text="Faste rammer styrker kreativ utforskning. De har lov.";
+  h.rows[0].text=h.src.text;
+  const packet=h.review.prepare(h.src.id,h.selection).packets[0],context=packet.source_claim_context;
+  const c=context.claims.find(c=>c.text==="De har lov.");
+  assert.ok(c);
+  assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...draft(),incoming_quote:c.text}),/source quote/);
+  const decision={...draft(),incoming_quote:c.text,incoming_anchor:{claim_id:c.id,source_text_hash:context.source_text_hash,
+    start_utf16:c.start_utf16,end_utf16:c.end_utf16}};
+  const r=h.review.review(h.src.id,h.selection,packet,decision);
+  assert.equal(r.source_anchor.quote,c.text);assert.equal(r.semantic_value_verified,false);
+  assert.equal(r.source_anchor.interpretation_verified,false);
+  assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...decision,incoming_quote:"har lov"}),/stale source quote/);
+  assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...decision,relation:"unrelated"}),/Suppressed review/);
+});
