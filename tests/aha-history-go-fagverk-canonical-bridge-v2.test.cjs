@@ -148,6 +148,21 @@ function createContext(fetchImpl, globals = {}) {
   const failedClosed = await failedClosedContext.AHASubjectEngine.matchText('livsskriving fortelling selvframstilling');
   assert.deepEqual(Array.from(failedClosed), []);
 
+  // Real deployment index corruptions must fail closed, not degrade to an incomplete canonical taxonomy.
+  for (const mutate of [
+    index => { index.summary.chapter_count -= 1; },
+    index => { index.subjects.find(s => s.chapters.length).chapters.pop(); },
+    index => { index.subjects[0].emner[0].source_ref = '0'.repeat(40); },
+    index => { index.subjects[0].kind = 'specialization'; },
+    index => { index.subjects[0].supplements.pop(); },
+  ]) {
+    const corrupted = structuredClone(canonicalIndex);
+    mutate(corrupted);
+    const context = createContext(repoFetch(new Map([
+      ['/data/integrations/runtime/history-go-fagverk-canonical-index.v2.json', response(corrupted)]
+    ])));
+    assert.deepEqual(Array.from(await context.AHASubjectEngine.matchText('livsskriving fortelling selvframstilling')), []);
+  }
   console.log('AHA canonical History-Go Fagverk bridge V2 regression: passed');
 })().catch((error) => {
   console.error(error);
