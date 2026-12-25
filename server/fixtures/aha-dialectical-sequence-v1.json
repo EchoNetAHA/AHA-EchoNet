@@ -1,0 +1,23 @@
+{
+  "format": "aha-dialectical-sequence-v1",
+  "mode": "synthetic",
+  "id": "costumes",
+  "prior": "Felles merkeregler kan gjøre kostymer lettere å finne i et teaterlager.",
+  "steps": [
+    {
+      "id": "costumes-1",
+      "incoming": "I et fiktivt teaterlager fant medarbeiderne kostymer raskere etter at alle merkelapper fikk samme format. Midlertidige gjester kjente likevel ikke forkortelsene på merkelappene og ba om hjelp. Gruppene hadde ulik erfaring med lageret.",
+      "expected": "contribution"
+    },
+    {
+      "id": "costumes-2",
+      "incoming": "I et fiktivt teaterlager ble merkereglene trykket på nytt papir med grønn kant. Forkortelsene og formatet var uendret. Ingen undersøkte hvor lett medarbeidere eller gjester fant kostymene.",
+      "expected": "suppress"
+    },
+    {
+      "id": "costumes-3",
+      "incoming": "I et fiktivt teaterlager fikk gjestene fullstendige ord i stedet for forkortelser på merkingen. De fant vanlige kostymer uten hjelp, men måtte fortsatt spørre når kostymene var registrert under en tidligere forestilling. De ansatte hadde tilgang til et register over tidligere forestillinger.",
+      "expected": "contribution"
+    }
+  ]
+}

@@ -184,13 +184,30 @@
       || (accessStatus && accessStatus !== "full");
   }
 
+  function dispatchSourceOnly(sourceEvent) {
+    try { global.dispatchEvent(new CustomEvent("aha:source-only", { detail: { sourceEvent } })); }
+    catch {}
+  }
+
   function ingest(input) {
-    const sourceEvent = sourcesApi()?.addSourceEvent?.(input) || null;
+    return ingestInternal(input, false);
+  }
+
+  function ingestInternal(input, technicalCapture) {
+    const original = input || {};
+    // AHASources persists meta, not arbitrary top-level input flags. Bind real
+    // source-only intent to the stored event before any downstream processing.
+    // The internal candidate-capture bypass is not a privacy instruction.
+    const realSourceOnly = !technicalCapture && isSourceEventOnlyInput(original);
+    const storedInput = realSourceOnly ? Object.assign({}, original, {
+      meta: Object.assign({}, original.meta || {}, { source_event_only: true, semantic_insight_eligible: false })
+    }) : input;
+    const sourceEvent = sourcesApi()?.addSourceEvent?.(storedInput) || null;
     // AHASources.createSourceEvent stripper top-level theme_id / subject_id /
     // field_id og beholder bare det som er en del av source-event-schemaet.
     // For å unngå at theme_id forsvinner inn i ingest, leser vi fra both
     // det lagrede source-eventet og det opprinnelige input-objektet.
-    const src = sourceEvent || input || {};
+    const src = sourceEvent || storedInput || {};
     const inp = input || {};
     const text = cleanTextForAnalysis(src.text || src.title || inp.text || inp.title || "");
 
@@ -201,9 +218,7 @@
     // egne svar — de skal vises i chat og ligge i source-loggen, men ikke
     // forurense innsiktskammeret med AI-oppsummeringer.
     if (isSourceEventOnlyInput(inp) || isSourceEventOnlyInput(src)) {
-      try {
-        global.dispatchEvent(new CustomEvent("aha:source-only", { detail: { sourceEvent: src } }));
-      } catch {}
+      if (!technicalCapture) dispatchSourceOnly(src);
       return { ok: true, sourceEvent: src, signal: null, meta: null, skipped_insight: true };
     }
 
@@ -292,8 +307,14 @@
   }
 
   function ingestWithCandidatesCore(input, candidates) {
+    // A genuine source-only input never needs the insight engine. Capture it
+    // once with its durable policy and do not manufacture candidate material.
+    if (isSourceEventOnlyInput(input)) {
+      const result = ingest(input);
+      return result?.ok ? { ...result, items: [], reason: "source_event_only" } : result;
+    }
     const baseInput = Object.assign({}, input || {}, { skip_insight: true });
-    const sourceOnly = ingest(baseInput);
+    const sourceOnly = ingestInternal(baseInput, true);
     if (!sourceOnly?.ok) return sourceOnly;
     if (
       !insightsApi() ||
@@ -310,6 +331,7 @@
       meta: Object.assign({}, sourceEvent.meta || {}, { skip_insight: false })
     });
     if (isSourceEventOnlyInput(input) || isSourceEventOnlyInput(sourceEventPolicy)) {
+      dispatchSourceOnly(sourceEvent);
       return { ok: true, sourceEvent, items: [], skipped_insight: true, reason: "source_event_only" };
     }
     const engine = insightsApi();

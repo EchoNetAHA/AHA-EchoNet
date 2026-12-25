@@ -75,7 +75,7 @@ const equivalentB = makeInsight({
   insight: "Delvis standardisering bevarer sammenlignbarhet samtidig som valgfrie felt gir nødvendig fleksibilitet.",
   concepts: ["fleksibilitet", "standardisering", "sammenlignbarhet"],
   quality: 0.91,
-  source: "b"
+  source: "a"
 });
 const resonantC = makeInsight({
   id: "ins_c",
@@ -125,7 +125,7 @@ assert.ok(collapsed);
 assert.deepEqual(Array.from(collapsed.member_ids), ["ins_a", "ins_b"]);
 assert.equal(collapsed.equivalence_collapsed, true);
 assert.equal(collapsed.quality.max_score, 0.91);
-assert.ok(collapsed.provenance.evidence.length >= 4);
+assert.equal(collapsed.provenance.evidence.length, 2, "exact replay does not add independent evidence");
 assert.equal(collapsed.causal_status, "not_causal");
 assert.ok(collapsed.concept_keys.includes("standardisering"));
 
@@ -237,6 +237,31 @@ const reverse = api.project({ insights: [...input].reverse() });
 assert.equal(reverse.projection_id, result.projection_id);
 assert.deepEqual(reverse.projections, result.projections);
 assert.equal(reverse.validation.valid, true);
+
+// Identical statement wording under independent source IDs must retain
+// two separate evidence-bearing units pending semantic review.
+const separateSource = makeInsight({id:"other_source",insight:equivalentA.candidate.insight,
+  concepts:equivalentA.semantic_concepts,source:"other-source"});
+const separate = api.project({insights:[equivalentA,separateSource]});
+assert.equal(separate.validation.valid,true);
+assert.equal(separate.core.insight_units.length,2);
+assert.equal(separate.core.equivalence_groups.length,0);
+
+const roleA=makeInsight({id:"role_a",insight:"Skolen sendte rapporten til kommunen.",concepts:["rapport"],source:"school"});
+const roleB=makeInsight({id:"role_b",insight:"Kommunen sendte rapporten til skolen.",concepts:["rapport"],source:"municipality"});
+const reversedRoles=api.project({insights:[roleA,roleB]});
+assert.equal(reversedRoles.validation.valid,true);
+assert.equal(reversedRoles.core.insight_units.length,2);
+assert.equal(reversedRoles.core.equivalence_groups.length,0);
+assert.ok(reversedRoles.projections.insights.some(item=>item.insight===roleA.candidate.insight));
+assert.ok(reversedRoles.projections.insights.some(item=>item.insight===roleB.candidate.insight));
+
+// Same ID with conflicting content must not collapse or choose a winner.
+const ambiguous = api.project({insights:[roleA,{...roleB,id:roleA.id},distinctD]});
+assert.equal(ambiguous.trusted_input_count,1);
+assert.equal(ambiguous.excluded_input_count,2);
+assert.equal(ambiguous.core.insight_units.length,1);
+assert.ok(ambiguous.exclusions.every(x=>x.blocking_reasons.includes("ambiguous_insight_id")));
 
 // No trusted inputs => fail closed, and no surface receives candidates.
 const blockedOnly = api.project({ insights: [blockedE] });

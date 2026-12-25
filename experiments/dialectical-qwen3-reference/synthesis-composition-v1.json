@@ -1,0 +1,368 @@
+{
+  "format": "aha-synthesis-composition-v1",
+  "mode": "synthetic",
+  "author": "ChatGPT development fixture, not independent",
+  "training_approved": false,
+  "groups": [
+    [
+      "library-synthesis",
+      "Et fiktivt bibliotekprogram",
+      [
+        [
+          [
+            "Utlånsregisteret viste flere hjemlån etter programmet.",
+            "Utlånsregisteret viste færre hjemlån etter programmet."
+          ],
+          [
+            "antall hjemlån økte",
+            "antall hjemlån sank"
+          ]
+        ],
+        [
+          [
+            "En analyse av deltakere fant den største endringen blant nye låntakere.",
+            "En analyse av deltakere fant den største endringen blant erfarne låntakere."
+          ],
+          [
+            "endringen var størst blant nye låntakere",
+            "endringen var størst blant erfarne låntakere"
+          ]
+        ],
+        [
+          [
+            "Ny oppfølging fant at mønsteret fortsatt var synlig etter seks måneder.",
+            "Ny oppfølging fant at mønsteret ikke lenger var synlig etter seks måneder."
+          ],
+          [
+            "mønsteret vedvarte etter et halvt år",
+            "mønsteret forsvant innen et halvt år"
+          ]
+        ]
+      ]
+    ],
+    [
+      "ceramics-synthesis",
+      "Et fiktivt forsøk med leirvarer",
+      [
+        [
+          [
+            "Mikroskopi viste at langsom avkjøling ga mindre sprekkdannelse.",
+            "Mikroskopi viste at langsom avkjøling ga mer sprekkdannelse."
+          ],
+          [
+            "langsom kjøling reduserte sprekkdannelse",
+            "langsom kjøling økte sprekkdannelse"
+          ]
+        ],
+        [
+          [
+            "Forskjellen i sprekktall var størst for tykkveggede prøver.",
+            "Forskjellen i sprekktall var størst for tynnveggede prøver."
+          ],
+          [
+            "forskjellen var størst for tykke vegger",
+            "forskjellen var størst for tynne vegger"
+          ]
+        ],
+        [
+          [
+            "En ny prøveserie med glasur gjentok det samme mønsteret.",
+            "En ny prøveserie med glasur gjentok ikke det samme mønsteret."
+          ],
+          [
+            "mønsteret ble gjentatt med glasur",
+            "mønsteret ble ikke gjentatt med glasur"
+          ]
+        ]
+      ]
+    ],
+    [
+      "orchard-synthesis",
+      "En fiktiv studie av fruktdyrking",
+      [
+        [
+          [
+            "Høstingen viste høyere eplevekt med jorddekke.",
+            "Høstingen viste lavere eplevekt med jorddekke."
+          ],
+          [
+            "jorddekke økte eplevekten",
+            "jorddekke reduserte eplevekten"
+          ]
+        ],
+        [
+          [
+            "Forskjellen var mest markert i de tørre delbedene.",
+            "Forskjellen var mest markert i de fuktige delbedene."
+          ],
+          [
+            "forskjellen var størst i tørre bed",
+            "forskjellen var størst i fuktige bed"
+          ]
+        ],
+        [
+          [
+            "Neste sesong ble samme vektmønster observert.",
+            "Neste sesong var det tidligere vektmønsteret borte."
+          ],
+          [
+            "mønsteret gjentok seg året etter",
+            "mønsteret uteble året etter"
+          ]
+        ]
+      ]
+    ],
+    [
+      "music-synthesis",
+      "En fiktiv øvingsstudie",
+      [
+        [
+          [
+            "Lydopptak viste mindre tempovariasjon etter metronomøving.",
+            "Lydopptak viste større tempovariasjon etter metronomøving."
+          ],
+          [
+            "metronomøving stabiliserte tempoet",
+            "metronomøving gjorde tempoet mindre stabilt"
+          ]
+        ],
+        [
+          [
+            "Endringen var sterkest hos nybegynnere.",
+            "Endringen var sterkest hos viderekomne."
+          ],
+          [
+            "nybegynnerne hadde størst endring",
+            "viderekomne hadde størst endring"
+          ]
+        ],
+        [
+          [
+            "En senere gjennomspilling uten metronom viste samme effekt.",
+            "En senere gjennomspilling uten metronom viste ikke samme effekt."
+          ],
+          [
+            "effekten var også synlig uten metronom",
+            "effekten var ikke synlig uten metronom"
+          ]
+        ]
+      ]
+    ],
+    [
+      "packaging-synthesis",
+      "Et fiktivt emballasjeforsøk",
+      [
+        [
+          [
+            "Falletestene viste færre skadde varer med den nye emballasjen.",
+            "Falletestene viste flere skadde varer med den nye emballasjen."
+          ],
+          [
+            "ny emballasje reduserte fallskader",
+            "ny emballasje økte fallskader"
+          ]
+        ],
+        [
+          [
+            "Endringen i skadetall var størst for lette varer.",
+            "Endringen i skadetall var størst for tunge varer."
+          ],
+          [
+            "lette varer hadde størst endring",
+            "tunge varer hadde størst endring"
+          ]
+        ],
+        [
+          [
+            "En ny test i kalde omgivelser gjentok skademønsteret.",
+            "En ny test i kalde omgivelser gjentok ikke skademønsteret."
+          ],
+          [
+            "mønsteret gjentok seg i kulde",
+            "mønsteret gjentok seg ikke i kulde"
+          ]
+        ]
+      ]
+    ],
+    [
+      "classroom-synthesis",
+      "En fiktiv studie av undervisning",
+      [
+        [
+          [
+            "En kort pause før oppgaven ga høyere gjennomsnittspoeng.",
+            "En kort pause før oppgaven ga lavere gjennomsnittspoeng."
+          ],
+          [
+            "pausen bedret prøveresultatet",
+            "pausen svekket prøveresultatet"
+          ]
+        ],
+        [
+          [
+            "Endringen var mest markert for elever med lite forkunnskap.",
+            "Endringen var mest markert for elever med mye forkunnskap."
+          ],
+          [
+            "elever med lite forkunnskap hadde størst endring",
+            "elever med mye forkunnskap hadde størst endring"
+          ]
+        ],
+        [
+          [
+            "En ny prøve neste uke viste det samme poengmønsteret.",
+            "En ny prøve neste uke viste ikke det samme poengmønsteret."
+          ],
+          [
+            "mønsteret gjentok seg neste uke",
+            "mønsteret uteble neste uke"
+          ]
+        ]
+      ]
+    ],
+    [
+      "museum-synthesis",
+      "Et fiktivt museumsforsøk",
+      [
+        [
+          [
+            "Utgangsregistreringen viste lengre besøkstid med lydguide.",
+            "Utgangsregistreringen viste kortere besøkstid med lydguide."
+          ],
+          [
+            "lydguiden forlenget besøket",
+            "lydguiden forkortet besøket"
+          ]
+        ],
+        [
+          [
+            "Tidsforskjellen var størst for førstegangsbesøkende.",
+            "Tidsforskjellen var størst for tidligere besøkende."
+          ],
+          [
+            "førstegangsbesøkende hadde størst endring",
+            "tidligere besøkende hadde størst endring"
+          ]
+        ],
+        [
+          [
+            "En ny utstilling med lydguide viste samme tidsmønster.",
+            "En ny utstilling med lydguide viste ikke samme tidsmønster."
+          ],
+          [
+            "mønsteret gjentok seg i en ny utstilling",
+            "mønsteret uteble i en ny utstilling"
+          ]
+        ]
+      ]
+    ],
+    [
+      "tram-synthesis",
+      "En fiktiv trikkestudie",
+      [
+        [
+          [
+            "Signalprioritet ga kortere målt kjøretid mellom holdeplassene.",
+            "Signalprioritet ga lengre målt kjøretid mellom holdeplassene."
+          ],
+          [
+            "signalprioritet forkortet kjøretiden",
+            "signalprioritet forlenget kjøretiden"
+          ]
+        ],
+        [
+          [
+            "Tidsforskjellen var størst i rushtiden.",
+            "Tidsforskjellen var størst utenom rushtiden."
+          ],
+          [
+            "forskjellen var størst i rushtiden",
+            "forskjellen var størst utenom rushtiden"
+          ]
+        ],
+        [
+          [
+            "En ny måling på en annen linje gjentok tidsmønsteret.",
+            "En ny måling på en annen linje gjentok ikke tidsmønsteret."
+          ],
+          [
+            "mønsteret ble gjentatt på en annen linje",
+            "mønsteret ble ikke gjentatt på en annen linje"
+          ]
+        ]
+      ]
+    ],
+    [
+      "seed-synthesis",
+      "En fiktiv studie av frølagring",
+      [
+        [
+          [
+            "Kjølig lagring ga høyere spireandel etter ett år.",
+            "Kjølig lagring ga lavere spireandel etter ett år."
+          ],
+          [
+            "kjølig lagring bedret spireandelen",
+            "kjølig lagring svekket spireandelen"
+          ]
+        ],
+        [
+          [
+            "Endringen var størst hos frø med tykt frøskall.",
+            "Endringen var størst hos frø med tynt frøskall."
+          ],
+          [
+            "tykkskallede frø hadde størst endring",
+            "tynnskallede frø hadde størst endring"
+          ]
+        ],
+        [
+          [
+            "En ny måling etter to års lagring viste det samme mønsteret.",
+            "En ny måling etter to års lagring viste ikke det samme mønsteret."
+          ],
+          [
+            "mønsteret gjentok seg etter to år",
+            "mønsteret uteble etter to år"
+          ]
+        ]
+      ]
+    ],
+    [
+      "stage-synthesis",
+      "Et fiktivt forsøk med scenegardiner",
+      [
+        [
+          [
+            "Lydmåleren viste lavere lydtrykk med den nye gardinen.",
+            "Lydmåleren viste høyere lydtrykk med den nye gardinen."
+          ],
+          [
+            "gardinen reduserte lydtrykket",
+            "gardinen økte lydtrykket"
+          ]
+        ],
+        [
+          [
+            "Lydforskjellen var størst ved høye frekvenser.",
+            "Lydforskjellen var størst ved lave frekvenser."
+          ],
+          [
+            "forskjellen var størst ved høye frekvenser",
+            "forskjellen var størst ved lave frekvenser"
+          ]
+        ],
+        [
+          [
+            "En ny måling i et større rom viste samme lydmønster.",
+            "En ny måling i et større rom viste ikke samme lydmønster."
+          ],
+          [
+            "mønsteret gjentok seg i et større rom",
+            "mønsteret uteble i et større rom"
+          ]
+        ]
+      ]
+    ]
+  ]
+}

@@ -348,8 +348,9 @@
 
   function buildTrustedEntries(items) {
     const saturation = saturationApi();
+    const readinessRows=saturation.describeInventoryReadiness(items);
     return arr(items).map((item, index) => {
-      const readiness = saturation.describeReadiness(item);
+      const readiness = readinessRows[index];
       return {
         index,
         item,
@@ -1284,10 +1285,10 @@
     const classifier = relationApi();
     const saturation = saturationApi();
     const items = arr(input.insights || input.v2_insights || input.items);
-    if (!classifier?.classifySet || !saturation?.describeReadiness) {
+    if (!classifier?.classifySet || !saturation?.describeInventoryReadiness) {
       const reasons = [];
       if (!classifier?.classifySet) reasons.push("relation_classifier_v2_unavailable");
-      if (!saturation?.describeReadiness) reasons.push("insight_saturation_v2_unavailable");
+      if (!saturation?.describeInventoryReadiness) reasons.push("insight_saturation_v2_unavailable");
       return emptyResult(reasons, items.length);
     }
 

@@ -516,7 +516,14 @@
     const text = String(span?.text || "").trim();
     if (!text || !/\.$/u.test(text) || /\?/u.test(text)) return false;
     const words = normalizeSemanticKey(text).split(/\s+/).filter(Boolean);
-    return words.length >= 5 && words.length <= 80 && /\p{L}/u.test(text);
+    if(words.length>=5&&words.length<=80&&/\p{L}/u.test(text))return true;
+    // Preserve short explicit declarations such as "Koret har nøkkelen."
+    // This is a narrow structural fallback, not syntactic or semantic proof.
+    const dependentStart=new Set(["hvis","dersom","fordi","at","når","mens","selv","som","om"].map(normalizeSemanticKey));
+    const finiteMarkers=new Set(["er","var","har","hadde","ble","blir","fikk","viser","rapporterte",
+      "registrerte","stemte","oppga","målte","sendte","fortalte","kan","må","skal","vil"].map(normalizeSemanticKey));
+    return words.length>=3&&words.length<=4&&!dependentStart.has(words[0])&&
+      words.slice(1,-1).some(w=>finiteMarkers.has(w));
   }
 
   function mentionsInsideSpan(items, span) {
@@ -535,11 +542,16 @@
       .filter(isSourceClaimSpan)
       .sort((a, b) => a.start_offset - b.start_offset);
 
-    return spans.map((span, index) => {
+    // Preserve the old long-claim identifiers for the same source/document.
+    // Additional short literals have a separate ordinal namespace.
+    let longOrdinal=0,shortOrdinal=0;
+    return spans.map((span) => {
+      const short=normalizeSemanticKey(span.text).split(/\s+/).filter(Boolean).length<5;
+      const ordinal=short?"short_"+String(++shortOrdinal).padStart(3,"0"):String(++longOrdinal).padStart(3,"0");
       const mentionedEntities = mentionsInsideSpan(doc.entities, span);
       const mentionedConcepts = mentionsInsideSpan(doc.concepts, span);
       return {
-        id: `clm_${doc.source_text_hash.slice(0, 12)}_${String(index + 1).padStart(3, "0")}`,
+        id: `clm_${doc.source_text_hash.slice(0, 12)}_${ordinal}`,
         kind: "source_claim",
         text: span.text,
         normalized_key: normalizeSemanticKey(span.text),
@@ -578,7 +590,7 @@
           from_id: claim.id,
           to_id: entityId,
           epistemic_status: "source_structural",
-          evidence_anchor_ids: Array.from(new Set(claim.evidence_anchor_ids.concat(target.evidence_anchor_ids || []))),
+          evidence_anchor_ids: Array.from(new Set(relationEvidenceSpans(claim,target).map(span=>span.anchor_id))),
           evidence_spans: relationEvidenceSpans(claim, target),
           source: "co_occurrence_within_source_claim"
         });
@@ -591,16 +603,20 @@
           from_id: claim.id,
           to_id: conceptId,
           epistemic_status: "source_structural",
-          evidence_anchor_ids: Array.from(new Set(claim.evidence_anchor_ids.concat(target.evidence_anchor_ids || []))),
+          evidence_anchor_ids: Array.from(new Set(relationEvidenceSpans(claim,target).map(span=>span.anchor_id))),
           evidence_spans: relationEvidenceSpans(claim, target),
           source: "co_occurrence_within_source_claim"
         });
       });
     });
 
-    return pending.map((relation, index) => Object.assign({
-      id: `rel_${doc.source_text_hash.slice(0, 12)}_${String(index + 1).padStart(3, "0")}`
-    }, relation));
+    // New short-claim relations must not renumber existing long-claim relations.
+    let longOrdinal=0,shortOrdinal=0;
+    return pending.map(relation=>{
+      const short=/_short_\d+$/u.test(relation.from_id);
+      const ordinal=short?"short_"+String(++shortOrdinal).padStart(3,"0"):String(++longOrdinal).padStart(3,"0");
+      return Object.assign({id:`rel_${doc.source_text_hash.slice(0,12)}_${ordinal}`},relation);
+    });
   }
 
   function applyClaimsRelations(document, sourceText) {
@@ -681,6 +697,11 @@
       errors.push(`invalid_${label}_offsets`);
       return false;
     }
+    const anchor=anchorIds.get(span.anchor_id);
+    if (anchor && (span.start_offset < anchor.start_offset || span.end_offset > anchor.end_offset
+        || String(anchor.text).slice(span.start_offset-anchor.start_offset,span.end_offset-anchor.start_offset)!==span.text)) {
+      errors.push(`${label}_not_exact_anchor_slice`);
+    }
     if (source != null) {
       if (span.start_offset < 0 || span.end_offset > source.length) {
         errors.push(`${label}_out_of_bounds`);
@@ -714,7 +735,7 @@
     }
   }
 
-  function validateClaim(claim, index, source, anchorIds, entityIds, conceptIds, errors) {
+  function validateClaim(claim, index, source, anchorIds, entities, concepts, errors) {
     if (!claim || typeof claim !== "object") {
       errors.push(`invalid_claim:${index}`);
       return;
@@ -724,6 +745,7 @@
     if (claim.epistemic_status !== "source_explicit") errors.push(`invalid_claim_epistemic_status:${index}`);
     if (claim.interpretation_status !== "not_interpreted") errors.push(`invalid_claim_interpretation_status:${index}`);
     if (claim.source !== "literal_source_sentence") errors.push(`invalid_claim_source:${index}`);
+    if(claim.normalized_key!==normalizeSemanticKey(claim.text)) errors.push(`invalid_claim_normalized_key:${index}`);
     const evidenceIds = Array.isArray(claim.evidence_anchor_ids) ? claim.evidence_anchor_ids : [];
     if (!evidenceIds.length) errors.push(`missing_claim_evidence:${index}`);
     evidenceIds.forEach((anchorId) => {
@@ -737,12 +759,16 @@
         errors.push(`claim_text_not_span:${index}`);
       }
     });
-    (Array.isArray(claim.mentioned_entity_ids) ? claim.mentioned_entity_ids : []).forEach((id) => {
-      if (!entityIds.has(id)) errors.push(`unknown_claim_entity:${index}`);
-    });
-    (Array.isArray(claim.mentioned_concept_ids) ? claim.mentioned_concept_ids : []).forEach((id) => {
-      if (!conceptIds.has(id)) errors.push(`unknown_claim_concept:${index}`);
-    });
+    const sameIds=(actual,expected)=>Array.isArray(actual)&&actual.length===expected.length
+      &&new Set(actual).size===actual.length&&expected.every(id=>actual.includes(id));
+    if(spans.length===1&&spans[0]){
+      if(!sameIds(evidenceIds,[spans[0].anchor_id]))errors.push(`claim_anchor_mismatch:${index}`);
+      for(const [kind,items,actual] of [["entity",entities,claim.mentioned_entity_ids],
+                                      ["concept",concepts,claim.mentioned_concept_ids]]){
+        const expected=mentionsInsideSpan(items,spans[0]).map(item=>item.id);
+        if(!sameIds(actual,expected))errors.push(`claim_${kind}_mentions_mismatch:${index}`);
+      }
+    }
   }
 
   function sameSpan(left, right) {
@@ -778,6 +804,9 @@
     });
     const spans = Array.isArray(relation.evidence_spans) ? relation.evidence_spans : [];
     if (spans.length < 2) errors.push(`insufficient_relation_evidence_spans:${index}`);
+    const foundIds=[...new Set(spans.map(span=>span?.anchor_id))];
+    if(evidenceIds.length!==foundIds.length||new Set(evidenceIds).size!==evidenceIds.length||
+      foundIds.some(id=>!evidenceIds.includes(id)))errors.push(`relation_anchor_mismatch:${index}`);
     spans.forEach((span, spanIndex) => {
       validateExactSourceSpan(span, `relation_span:${index}:${spanIndex}`, source, anchorIds, errors);
     });
@@ -817,7 +846,7 @@
     });
 
     const anchors = Array.isArray(doc.evidence_anchors) ? doc.evidence_anchors : [];
-    const anchorIds = new Set();
+    const anchorIds = new Map();
     let previousEnd = -1;
     const source = sourceText == null ? null : String(sourceText);
     anchors.forEach((anchor, index) => {
@@ -827,7 +856,7 @@
       }
       const id = String(anchor.id || "");
       if (!id || anchorIds.has(id)) errors.push(`invalid_anchor_id:${index}`);
-      anchorIds.add(id);
+      anchorIds.set(id,anchor);
       if (!Number.isInteger(anchor.start_offset) || !Number.isInteger(anchor.end_offset)) {
         errors.push(`invalid_anchor_offsets:${index}`);
         return;
@@ -866,7 +895,7 @@
       }
     });
     claims.forEach((claim, index) => {
-      validateClaim(claim, index, source, anchorIds, entityIds, conceptIds, errors);
+      validateClaim(claim, index, source, anchorIds, entities, concepts, errors);
       const id = String(claim?.id || "");
       if (id && itemIds.has(id)) errors.push(`duplicate_semantic_item_id:${id}`);
       if (id) { itemIds.add(id); claimIds.add(id); }
@@ -1044,6 +1073,10 @@
 
     async function recordSemanticDocumentShadow(payload, ingestResult) {
       const sequence = ++semanticShadowSequence;
+      // Canonical source-policy/middleware rejection is not a semantic input.
+      // Invalidate earlier pending shadow work but do not replace a valid
+      // earlier document with skipped or failed source material.
+      if (ingestResult?.ok === false || ingestResult?.skipped_insight === true) return null;
       const api = typeof getSemanticDocumentApi === "function" ? getSemanticDocumentApi() : null;
       if (!api?.buildShadowSemanticDocument || !api?.recordShadowSemanticDocument) return null;
       try {

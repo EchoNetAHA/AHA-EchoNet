@@ -43,6 +43,7 @@
     let requestSequence = 0;
     let lastSynthesisShadow = null;
     let lastGateEvaluation = null;
+    let lastContextKey=null;
 
     function isEnabled() {
       if (typeof isEnabledOverride === "function") return isEnabledOverride() === true;
@@ -58,7 +59,8 @@
     function findSourceEvent(sourceEventId) {
       const events = getSourcesApi()?.loadSourceEvents?.();
       if (!Array.isArray(events)) return null;
-      return events.find((event) => String(event?.id || "") === String(sourceEventId || "")) || null;
+      const matches=events.filter(event=>String(event?.id||"")===String(sourceEventId||""));
+      return matches.length===1?matches[0]:null;
     }
 
     function uniqueBy(items, keyFn) {
@@ -208,6 +210,35 @@
       catch {}
     }
 
+    // The current model-shadow getter rechecks source eligibility and identity.
+    // Reuse it rather than trusting a cached source/model result.
+    function liveContext(sourceEventId,sourceTextHash){
+      if(!isEnabled())return null;
+      try{
+        const semanticApi=getSemanticDocumentApi(),modelRuntime=getModelShadowRuntime(),gateApi=getQualityGateApi();
+        if(!semanticApi?.getLastShadowSemanticDocument||!semanticApi?.sha256Hex||
+          !modelRuntime?.getLastModelShadow||!gateApi?.evaluateSynthesisShadow)return null;
+        const deterministicDocument=semanticApi.getLastShadowSemanticDocument();
+        const modelShadow=modelRuntime.getLastModelShadow();
+        const sourceEvent=findSourceEvent(sourceEventId),sourceText=String(sourceEvent?.text||"");
+        if(!deterministicDocument||!modelShadow||!sourceEvent||!sourceText||
+           String(deterministicDocument.source_event_id||"")!==sourceEventId||
+           String(modelShadow.source_event_id||"")!==sourceEventId||
+           String(deterministicDocument.source_text_hash||"")!==sourceTextHash||
+           String(modelShadow.source_text_hash||"")!==sourceTextHash||
+           semanticApi.sha256Hex(sourceText)!==sourceTextHash)return null;
+        const key=semanticApi.sha256Hex(JSON.stringify({deterministicDocument,modelShadow,
+          source_type:sourceEvent.source_type??null,source_app:sourceEvent.source_app??null,
+          content_type:sourceEvent.content_type??null,created_at:sourceEvent.created_at??null}));
+        return {deterministicDocument,modelShadow,sourceEvent,sourceText,gateApi,key};
+      }catch{return null;}
+    }
+    function discardStale(){
+      if(lastSynthesisShadow&&liveContext(lastSynthesisShadow.source_event_id,lastSynthesisShadow.source_text_hash)?.key!==lastContextKey){
+        lastSynthesisShadow=null;lastGateEvaluation=null;lastContextKey=null;
+      }
+    }
+
     async function handleModelShadow(eventOrDetail) {
       if (!isEnabled()) return null;
       const sequence = ++requestSequence;
@@ -217,25 +248,9 @@
       const sourceTextHash = String(detail.source_text_hash || "").trim();
       if (!sourceEventId || !sourceTextHash) return null;
 
-      const semanticApi = getSemanticDocumentApi();
-      const modelRuntime = getModelShadowRuntime();
-      const gateApi = getQualityGateApi();
-      if (!semanticApi?.getLastShadowSemanticDocument || !semanticApi?.sha256Hex) return null;
-      if (!modelRuntime?.getLastModelShadow) return null;
-      if (!gateApi?.evaluateSynthesisShadow) return null;
-
-      const deterministicDocument = semanticApi.getLastShadowSemanticDocument();
-      const modelShadow = modelRuntime.getLastModelShadow();
-      if (!deterministicDocument || !modelShadow) return null;
-      if (String(deterministicDocument.source_event_id || "") !== sourceEventId) return null;
-      if (String(modelShadow.source_event_id || "") !== sourceEventId) return null;
-      if (String(deterministicDocument.source_text_hash || "") !== sourceTextHash) return null;
-      if (String(modelShadow.source_text_hash || "") !== sourceTextHash) return null;
-
-      const sourceEvent = findSourceEvent(sourceEventId);
-      const sourceText = String(sourceEvent?.text || "");
-      if (!sourceText || semanticApi.sha256Hex(sourceText) !== sourceTextHash) return null;
-
+      const context=liveContext(sourceEventId,sourceTextHash);
+      if(!context)return null;
+      const {deterministicDocument,modelShadow,sourceText,sourceEvent,gateApi}=context;
       const semanticContext = buildSemanticContext(modelShadow);
       if (!semanticContext.source_claims.length) return null;
       const envelope = await requestSynthesis(sourceText, semanticContext, {
@@ -243,7 +258,7 @@
         source_type: deterministicDocument.source_type || sourceEvent?.source_type || "unknown",
         language: deterministicDocument.language || "und"
       });
-      if (!envelope || sequence !== requestSequence) return null;
+      if (!envelope || sequence !== requestSequence || liveContext(sourceEventId,sourceTextHash)?.key!==context.key) return null;
 
       let shadow;
       try {
@@ -258,6 +273,7 @@
       if (!evaluation || evaluation.valid !== true || sequence !== requestSequence) return null;
       lastSynthesisShadow = clone(shadow);
       lastGateEvaluation = clone(evaluation);
+      lastContextKey=context.key;
 
       dispatchSummary(SYNTHESIS_EVENT_NAME, {
         schema: shadow.schema,
@@ -270,6 +286,8 @@
         canonical_write: false,
         chamber_write: false
       });
+      discardStale();
+      if(!lastSynthesisShadow||sequence!==requestSequence)return null;
       dispatchSummary(GATE_EVENT_NAME, {
         schema: evaluation.schema,
         version: evaluation.version,
@@ -282,12 +300,13 @@
         average_quality_score: evaluation.average_quality_score,
         gate: clone(evaluation.gate)
       });
-      return { synthesis_shadow: clone(lastSynthesisShadow), gate_evaluation: clone(lastGateEvaluation) };
+      discardStale();
+      return lastSynthesisShadow?{ synthesis_shadow: clone(lastSynthesisShadow), gate_evaluation: clone(lastGateEvaluation) }:null;
     }
 
-    function getLastSynthesisShadow() { return clone(lastSynthesisShadow); }
-    function getLastGateEvaluation() { return clone(lastGateEvaluation); }
-    function clear() { lastSynthesisShadow = null; lastGateEvaluation = null; }
+    function getLastSynthesisShadow() { discardStale();return clone(lastSynthesisShadow); }
+    function getLastGateEvaluation() { discardStale();return clone(lastGateEvaluation); }
+    function clear() { ++requestSequence;lastSynthesisShadow=null;lastGateEvaluation=null;lastContextKey=null; }
     const listener = (event) => { handleModelShadow(event); };
     function bind() {
       if (bound || typeof addEventListener !== "function") return false;
@@ -299,9 +318,11 @@
       if (!bound) return false;
       if (typeof removeEventListener === "function") removeEventListener(MODEL_EVENT_NAME, listener);
       bound = false;
+      clear();
       return true;
     }
     function getStatus() {
+      discardStale();
       return {
         version: SHADOW_SCHEMA,
         enabled: isEnabled(),
