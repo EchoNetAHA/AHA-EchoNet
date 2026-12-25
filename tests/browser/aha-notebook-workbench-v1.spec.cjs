@@ -1,0 +1,27 @@
+const { test, expect } = require('@playwright/test');
+test('synthetic AHA notebook workbench edits structured documents; legacy notes never touched',async({page})=>{
+ await page.addInitScript(()=>localStorage.setItem('aha_notes_v1','[{"id":"legacy-protected","text":"must remain unchanged"}]'));
+ await page.goto('/notes-workbench.html');
+ await expect(page.locator('#documentTitle')).toHaveValue(/Saga kino/);
+ await page.locator('#newBook').click();await page.locator('#bookName').fill('Studier');await page.locator('#bookForm button[type=submit]').click();
+ await page.locator('#newFolder').click();await page.locator('#folderName').fill('Kultur');await page.locator('#folderForm button[type=submit]').click();
+ await page.locator('#newFolder').click();await page.locator('#folderName').fill('Film');await page.locator('#folderForm button[type=submit]').click();
+ await page.locator('#newDocument').click();await page.locator('#documentTitle').fill('Eget dokument');
+ const body=page.locator('#documentBody');await body.click();await page.keyboard.insertText('Historie og læring');
+ await page.evaluate(()=>{const root=document.getElementById('documentBody'),walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while(t=walk.nextNode()){if(t.nodeValue.includes('Historie'))break;}if(!t)throw Error('typed text not found');const i=t.nodeValue.indexOf('Historie'),r=document.createRange();r.setStart(t,i);r.setEnd(t,i+8);const s=getSelection();s.removeAllRanges();s.addRange(r);document.dispatchEvent(new Event('selectionchange'));});
+ await page.getByRole('button',{name:'Fet',exact:true}).click();await expect(body.locator('strong')).toHaveText('Historie');
+ await expect(page.locator('#saveStatus')).toHaveText('Lagret i utviklingsprøven');
+ await page.locator('#table').click();await expect(body.locator('table td')).toHaveCount(4);
+ await expect(page.locator('#saveStatus')).toHaveText('Lagret i utviklingsprøven');
+ await page.locator('#bullets').click();await expect(body.locator('ul li')).toHaveCount(1);
+ await expect(page.locator('#saveStatus')).toHaveText('Lagret i utviklingsprøven');
+ await page.locator('#undo').click();await expect(body.locator('ul li')).toHaveCount(0);
+ await page.locator('#redo').click();await expect(body.locator('ul li')).toHaveCount(1);
+ await page.reload();await page.locator('#searchNotes').fill('Eget dokument');await page.locator('#documentsList button').first().click();
+ await expect(body.locator('strong')).toHaveText('Historie');await expect(body.locator('table td')).toHaveCount(4);
+ await page.locator('#trashDocument').click();await expect(page.locator('#documentsList button')).toHaveCount(0);
+ await page.locator('#trashView').click();await page.locator('#documentsList button').first().click();
+ await page.locator('#restoreDocument').click();await expect(body.locator('strong')).toHaveText('Historie');
+ expect(await page.evaluate(()=>localStorage.getItem('aha_notes_v1'))).toBe('[{"id":"legacy-protected","text":"must remain unchanged"}]');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+});

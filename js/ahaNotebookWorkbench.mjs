@@ -1,0 +1,143 @@
+import * as core from './ahaNotebookCore.mjs';
+import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
+// Private development preview: NEVER load live notes, auth IDs, or AHARepository.
+const OWNER='synthetic-aha-notebook-demo';
+const KEY='aha_notebook_synthetic_preview_v1';
+const $=id=>document.getElementById(id);
+const now=()=>new Date().toISOString();
+const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
+const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
+function seed(){
+ let s=core.createWorkspace(OWNER);
+ s=core.createNotebook(s,{ownerId:OWNER,id:'example_book',title:'History Go'});
+ s=core.createFolder(s,{ownerId:OWNER,id:'example_oslo',notebookId:'example_book',title:'Oslo'});
+ s=core.createFolder(s,{ownerId:OWNER,id:'example_culture',notebookId:'example_book',parentId:'example_oslo',title:'Kultur'});
+ s=core.createNotebook(s,{ownerId:OWNER,id:'example_personal',title:'Egne notater'});
+ return core.importLegacyNote(s,{id:'example_note',title:'Saga kino – eksempel',text:'Et syntetisk eksempel på hvordan et stedsnotat kan bli et fullverdig dokument.\n\nHer kan jeg samle fakta, egne tanker og kilder.',placeId:'saga_kino',type:'place',createdAt:'2026-12-25T18:00:00Z',visibility:'private'},{ownerId:OWNER,source:'historygo',notebookId:'example_book',folderId:'example_culture'});
+}
+function load(){
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s?.schema===core.WORKSPACE_SCHEMA&&s.ownerId===OWNER){ // synthetic namespace only
+   for(const d of s.documents){if(d.ownerId!==OWNER)throw Error('owner_mismatch');core.documentText(d);}
+   return s;
+ }}catch{}
+ return seed();
+}
+let state=load(),bookId='example_book',folderId='example_culture',selected=null,trashMode=false,timer=null,savedSelection=null;
+const undoStack=new Map(),redoStack=new Map();
+function setStatus(message){$('saveStatus').textContent=message;}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));setStatus('Lagret i utviklingsprøven');}catch{setStatus('Ikke lagret – lagringsfeil');}}
+function current(){return state.documents.find(x=>x.id===selected);}
+function button(label,handler,current=false,sub=null){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-current',String(current));b.addEventListener('click',handler);
+ if(sub){let sm=document.createElement('small');sm.textContent=sub;b.append(sm);}return b;
+}
+function selectFolder(b,f=null){
+ if(!flush())return false;bookId=b;folderId=f;trashMode=false;renderTree();renderList();
+}
+function renderTree(){
+ const root=$('booksTree');root.replaceChildren();let ul=document.createElement('ul');
+ const children=(list,b,parent,seen)=>{
+  for(const f of state.folders.filter(x=>x.notebookId===b&&x.parentId===parent)){
+   if(seen.has(f.id))continue;
+   const li=document.createElement('li'),next=new Set(seen);next.add(f.id);
+   li.append(button('▸ '+f.title,()=>selectFolder(b,f.id),!trashMode&&bookId===b&&folderId===f.id));
+   const nested=document.createElement('ul');children(nested,b,f.id,next);if(nested.childNodes.length)li.append(nested);list.append(li);
+  }
+ };
+ for(const book of state.notebooks){
+  const li=document.createElement('li');li.append(button('▣ '+book.title,()=>selectFolder(book.id),!trashMode&&bookId===book.id&&folderId===null));
+  const nested=document.createElement('ul');children(nested,book.id,null,new Set());if(nested.childNodes.length)li.append(nested);ul.append(li);
+ }root.append(ul);$('trashView').setAttribute('aria-current',String(trashMode));
+}
+function folderName(d){const book=state.notebooks.find(x=>x.id===d.notebookId)?.title||'Notatbok';const chain=[];let f=d.folderId,seen=new Set();while(f&&!seen.has(f)){seen.add(f);const item=state.folders.find(x=>x.id===f);if(!item)break;chain.unshift(item.title);f=item.parentId;}return [book,...chain].join(' / ');}
+function renderList(){
+ const q=$('searchNotes').value.trim(),root=$('documentsList');root.replaceChildren();
+ const rows=trashMode?core.search(state,{ownerId:OWNER,query:q,includeTrash:true}).filter(x=>x.deletedAt):
+ q?core.search(state,{ownerId:OWNER,query:q}):state.documents.filter(x=>!x.deletedAt&&x.notebookId===bookId&&x.folderId===folderId);
+ rows.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
+ $('documentsTitle').textContent=trashMode?'Papirkurv':q?'Søkeresultater':'Dokumenter';
+ $('newDocument').disabled=trashMode;
+ for(const n of rows)root.append(button(n.title,()=>openDocument(n.id),n.id===selected,folderName(n)+' · '+new Date(n.updatedAt).toLocaleDateString('nb-NO')));
+ if(!rows.length){const p=document.createElement('p');p.className='small';p.textContent=trashMode?'Papirkurven er tom.':'Ingen dokumenter her ennå.';root.append(p);}
+}
+function renderMove(d){
+ const select=$('moveTo');select.replaceChildren();
+ for(const b of state.notebooks){
+  const option=document.createElement('option');option.value=b.id+'|';option.textContent=b.title;select.append(option);
+  for(const f of state.folders.filter(x=>x.notebookId===b.id)){const o=document.createElement('option');o.value=b.id+'|'+f.id;o.textContent=folderName({notebookId:b.id,folderId:f.id});select.append(o);}
+ }select.value=d.notebookId+'|'+(d.folderId||'');
+}
+function updateWords(blocks){
+ try{const text=core.documentText({blocks});$('wordCount').textContent=(text.trim()?text.trim().split(/\s+/u).length:0)+' ord';}catch{}
+}
+function renderEditor(d){
+ $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;if(!d)return;
+ $('documentTitle').value=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
+ $('documentContext').textContent=folderName(d)+(d.provenance.placeId?' · Sted: '+d.provenance.placeId:'')+' · Privat prøve';
+ renderDocument($('documentBody'),d);renderMove(d);updateWords(d.blocks);
+ $('trashDocument').hidden=!!d.deletedAt;$('restoreDocument').hidden=!d.deletedAt;$('moveButton').disabled=!!d.deletedAt;
+ document.querySelectorAll('.ribbon button,#linkForm input,#linkForm button').forEach(el=>el.disabled=!!d.deletedAt);
+ $('undo').disabled=!!d.deletedAt||!(undoStack.get(d.id)||[]).length;$('redo').disabled=!!d.deletedAt||!(redoStack.get(d.id)||[]).length;
+}
+function openDocument(id){
+ if(!flush())return false;selected=id;savedSelection=null;renderEditor(current());renderList();
+}
+function snapshot(d){return {title:d.title,blocks:JSON.parse(JSON.stringify(d.blocks))};}
+function push(map,id,v){const items=map.get(id)||[];items.push(v);map.set(id,items.slice(-50));}
+function flush(){
+ if(timer){clearTimeout(timer);timer=null;}
+ const d=current();if(!d||d.deletedAt)return true;
+ try{
+   const title=$('documentTitle').value.trim()||'Uten tittel';
+   const blocks=readDocumentBlocks($('documentBody'));
+   if(title===d.title&&JSON.stringify(blocks)===JSON.stringify(d.blocks))return true;
+   const next=core.saveDocument(state,{ownerId:OWNER,expectedRevision:d.revision,now:now(),document:{...d,title,blocks}});
+   push(undoStack,d.id,snapshot(d));redoStack.delete(d.id);state=next;persist();updateWords(blocks);renderList();
+   $('undo').disabled=false;$('redo').disabled=true;return true;
+ }catch(e){setStatus('Ikke lagret: '+e.message);return false;}
+}
+function schedule(){if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
+function applyHistory(from,to){
+ if(!flush())return;const d=current(),items=from.get(d?.id)||[];
+ if(!d||!items.length)return;
+ const previous=items.pop();push(to,d.id,snapshot(d));
+ state=core.saveDocument(state,{ownerId:OWNER,expectedRevision:d.revision,now:now(),document:{...d,...previous}});
+ persist();renderEditor(current());renderList();
+}
+function useSelection(fn){
+ const root=$('documentBody');root.focus();
+ const s=document.getSelection();
+ if(savedSelection&&root.contains(savedSelection.startContainer)&&root.contains(savedSelection.endContainer)){s.removeAllRanges();s.addRange(savedSelection);}
+ try{if(fn(root,s)!==false)schedule();else setStatus('Merk tekst eller plasser markøren i dokumentet.');}
+ catch(e){setStatus('Kan ikke utføre: '+e.message);}
+}
+document.addEventListener('selectionchange',()=>{const s=document.getSelection();if(s?.rangeCount){const r=s.getRangeAt(0),root=$('documentBody');if(root.contains(r.startContainer)&&root.contains(r.endContainer))savedSelection=r.cloneRange();}});
+for(const b of document.querySelectorAll('.ribbon button'))b.addEventListener('mousedown',e=>e.preventDefault());
+for(const b of document.querySelectorAll('[data-mark]'))b.addEventListener('click',()=>useSelection((root,s)=>formatSelection(root,b.dataset.mark,s)));
+for(const b of document.querySelectorAll('[data-block]'))b.addEventListener('click',()=>useSelection((root,s)=>setBlockType(root,b.dataset.block,s)));
+$('bullets').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'list',ordered:false,items:[{blocks:[paragraph('Punkt')]}]},s));
+$('numbers').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'list',ordered:true,items:[{blocks:[paragraph('Punkt')]}]},s));
+$('table').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'table',rows:[[ {blocks:[paragraph('Overskrift 1')]},{blocks:[paragraph('Overskrift 2')]}],[{blocks:[paragraph('')]},{blocks:[paragraph('')]}]]},s));
+$('rule').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'rule'},s));
+$('linkForm').onsubmit=e=>{e.preventDefault();const url=$('linkAddress').value;useSelection((r,s)=>linkSelection(r,url,s));};
+$('undo').onclick=()=>applyHistory(undoStack,redoStack);$('redo').onclick=()=>applyHistory(redoStack,undoStack);
+$('documentBody').addEventListener('input',schedule);$('documentTitle').addEventListener('input',schedule);
+$('documentBody').addEventListener('paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
+$('documentBody').addEventListener('drop',e=>e.preventDefault());
+$('searchNotes').addEventListener('input',renderList);
+$('newBook').onclick=()=>{$('bookForm').hidden=false;$('bookName').focus();};
+$('newFolder').onclick=()=>{$('folderForm').hidden=false;$('folderName').focus();};
+for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=()=>$(el.dataset.cancel+'Form').hidden=true;
+$('bookForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('book');state=core.createNotebook(state,{ownerId:OWNER,id,title:$('bookName').value});$('bookForm').reset();$('bookForm').hidden=true;persist();selectFolder(id);}catch(e){setStatus(e.message);}};
+$('folderForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('folder');state=core.createFolder(state,{ownerId:OWNER,id,notebookId:bookId,parentId:folderId,title:$('folderName').value});$('folderForm').reset();$('folderForm').hidden=true;persist();selectFolder(bookId,id);}catch(e){setStatus(e.message);}};
+$('newDocument').onclick=()=>{if(!flush())return;try{const id=makeId('note');state=core.saveDocument(state,{ownerId:OWNER,expectedRevision:0,now:now(),document:{id,notebookId:bookId,folderId,title:'Uten tittel',blocks:[paragraph()]}});persist();openDocument(id);$('documentTitle').focus();$('documentTitle').select();}catch(e){setStatus(e.message);}};
+$('moveButton').onclick=()=>{if(!flush())return;try{const d=current(),[book,folder]=$('moveTo').value.split('|');state=core.moveDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,notebookId:book,folderId:folder||null,now:now()});persist();selectFolder(book,folder||null);renderEditor(current());}catch(e){setStatus(e.message);}};
+$('trashView').onclick=()=>{if(!flush())return;trashMode=true;selected=null;renderTree();renderList();renderEditor(null);};
+$('trashDocument').onclick=()=>{if(!flush())return;const d=current();if(!d)return;state=core.trashDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selected=null;renderList();renderEditor(null);};
+$('restoreDocument').onclick=()=>{const d=current();if(!d)return;state=core.restoreDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selectFolder(d.notebookId,d.folderId);renderEditor(current());};
+function download(data,name,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('exportJson').onclick=()=>{if(!flush())return;const d=current();download(core.exportDocument(state,{ownerId:OWNER,id:d.id}),d.id+'.json','application/json');};
+$('exportText').onclick=()=>{if(!flush())return;const d=current();download(d.title+'\n\n'+core.documentText(d),d.id+'.txt','text/plain');};
+$('printDoc').onclick=()=>{if(flush())window.print();};
+window.addEventListener('pagehide',flush);
+renderTree();renderList();openDocument(state.documents.find(d=>!d.deletedAt)?.id??null);setStatus('Privat utviklingsprøve');

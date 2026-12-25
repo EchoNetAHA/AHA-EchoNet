@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notatbok · AHA Notes | utviklingsprøve</title>
+<link rel="stylesheet" href="css/aha-notebook-v1.css">
+</head>
+<body>
+<header class="topbar"><a href="notes.html" class="brand">AHA Notes</a><span class="pilot">Utviklingsprøve · syntetiske notater</span><span id="saveStatus" role="status" aria-live="polite">Klargjør …</span></header>
+<main class="notebook-layout">
+  <aside class="books-pane" aria-label="Notatbøker og mapper">
+    <div class="pane-head"><h2>Notatbøker</h2><button id="newBook" type="button">+ Bok</button></div>
+    <div id="booksTree"></div>
+    <form id="bookForm" hidden><label for="bookName">Navn på notatbok</label><input id="bookName" required maxlength="120"><button type="submit">Opprett</button><button type="button" data-cancel="book">Avbryt</button></form>
+    <button id="newFolder" type="button">+ Mappe</button>
+    <form id="folderForm" hidden><label for="folderName">Navn på mappe</label><input id="folderName" required maxlength="120"><button type="submit">Opprett</button><button type="button" data-cancel="folder">Avbryt</button></form>
+    <button id="trashView" type="button">Papirkurv</button>
+    <p class="small">Notatbøker og undermapper. Klikk en mappe for å vise dokumentene.</p>
+  </aside>
+  <section class="documents-pane" aria-label="Dokumenter">
+    <div class="pane-head"><h2 id="documentsTitle">Dokumenter</h2><button id="newDocument" type="button">+ Notat</button></div>
+    <label class="sr-only" for="searchNotes">Søk i notater</label><input type="search" id="searchNotes" placeholder="Søk i alle notater …">
+    <div id="documentsList"></div>
+  </section>
+  <section class="editor-pane" aria-label="Dokumentmotor">
+    <div id="emptyEditor" hidden><h2>Velg et notat</h2><p>Åpne eller opprett et dokument fra notatboken.</p></div>
+    <div id="documentEditor">
+      <p id="documentContext" class="context"></p>
+      <label class="sr-only" for="documentTitle">Dokumenttittel</label><input id="documentTitle" class="document-title" maxlength="500" placeholder="Uten tittel">
+      <div class="ribbon" role="toolbar" aria-label="Dokumentformatering">
+        <div class="group"><button type="button" data-mark="bold" aria-label="Fet"><b>F</b></button><button type="button" data-mark="italic" aria-label="Kursiv"><i>K</i></button><button type="button" data-mark="underline" aria-label="Understrek"><u>U</u></button><button type="button" data-mark="strike" aria-label="Gjennomstreking"><s>G</s></button></div>
+        <div class="group"><button type="button" data-block="p">Normal</button><button type="button" data-block="h1">Tittel</button><button type="button" data-block="h2">H2</button><button type="button" data-block="blockquote">Sitat</button></div>
+        <div class="group"><button id="bullets" type="button">• Liste</button><button id="numbers" type="button">1. Liste</button><button id="table" type="button">Tabell</button><button id="rule" type="button">Linje</button></div>
+        <div class="group"><button id="undo" type="button">Angre</button><button id="redo" type="button">Gjør om</button></div>
+      </div>
+      <form class="link-form" id="linkForm"><label for="linkAddress">Lenke</label><input type="url" id="linkAddress" placeholder="https://…" required><button type="submit">Sett inn lenke</button></form>
+      <div id="documentBody" role="textbox" aria-label="Dokumentinnhold" aria-multiline="true" contenteditable="true" spellcheck="true" class="document-body" tabindex="0"></div>
+      <footer class="editor-footer"><span id="wordCount"></span><div class="files"><label for="moveTo">Flytt:</label><select id="moveTo"></select><button id="moveButton" type="button">Flytt</button><button id="exportJson" type="button">JSON</button><button id="exportText" type="button">Tekst</button><button id="printDoc" type="button">Skriv ut</button><button id="trashDocument" type="button" class="danger">Papirkurv</button><button id="restoreDocument" type="button" hidden>Gjenopprett</button></div></footer>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/ahaNotebookWorkbench.mjs"></script>
+</body>
+</html>
