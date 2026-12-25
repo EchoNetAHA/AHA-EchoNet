@@ -57,7 +57,8 @@
     "ordskatt_45",
     "ordskatt_46",
     "ordskatt_47",
-    "ordskatt_48"
+    "ordskatt_48",
+    "ordskatt_49"
   ],
   "entries": [
     {
@@ -102867,6 +102868,1585 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02470",
+      "headword": "glassblåser",
+      "original_forms": [
+        "glassblåser"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som former oppvarmet glass ved blåsing.",
+      "sources": [
+        {
+          "title": "NAOB – glassblåser",
+          "url": "https://naob.no/ordbok/glassbl%C3%A5ser",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er blåser.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glassblåser",
+            "url": "https://naob.no/ordbok/glassbl%C3%A5ser",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02471",
+      "headword": "glasspuster",
+      "original_forms": [
+        "glasspuster"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Håndverker som blåser glass.",
+      "sources": [
+        {
+          "title": "NAOB – glasspuster",
+          "url": "https://naob.no/ordbok/glasspuster",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02472",
+      "headword": "glassverk",
+      "original_forms": [
+        "glassverk"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Virksomhet eller fabrikk som fremstiller glass.",
+      "sources": [
+        {
+          "title": "NAOB – glassverk",
+          "url": "https://naob.no/ordbok/glassverk",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02473",
+      "headword": "glasshytte",
+      "original_forms": [
+        "glasshytte"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bygning eller avdeling der glass smeltes og blåses.",
+      "sources": [
+        {
+          "title": "NAOB – glasshytte",
+          "url": "https://naob.no/ordbok/glasshytte",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Glashütte, av Glas og Hütte.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glasshytte",
+            "url": "https://naob.no/ordbok/glasshytte",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02474",
+      "headword": "glassmasse",
+      "original_forms": [
+        "glassmasse"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Masse av glass, særlig under fremstillingen.",
+      "sources": [
+        {
+          "title": "NAOB – glassmasse",
+          "url": "https://naob.no/ordbok/glassmasse",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02475",
+      "headword": "krystallglass",
+      "original_forms": [
+        "krystallglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glass med høy glans og lysbrytningsevne, brukt blant annet til finere glassvarer og optiske linser.",
+      "sources": [
+        {
+          "title": "NAOB – krystallglass",
+          "url": "https://naob.no/ordbok/krystallglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02476",
+      "headword": "blyglass",
+      "original_forms": [
+        "blyglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tungt, lysbrytende glass som inneholder bly; også glass innfattet i bly.",
+      "sources": [
+        {
+          "title": "NAOB – blyglass",
+          "url": "https://naob.no/ordbok/blyglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02477",
+      "headword": "benglass",
+      "original_forms": [
+        "benglass",
+        "beinglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Hvitt, melkeaktig og delvis gjennomskinnelig glass.",
+      "sources": [
+        {
+          "title": "NAOB – benglass",
+          "url": "https://naob.no/ordbok/benglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02478",
+      "headword": "opalglass",
+      "original_forms": [
+        "opalglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Melkehvitt, delvis gjennomskinnelig glass; benglass.",
+      "sources": [
+        {
+          "title": "NAOB – opalglass",
+          "url": "https://naob.no/ordbok/opalglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Første ledd er opal.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – opalglass",
+            "url": "https://naob.no/ordbok/opalglass",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02479",
+      "headword": "opalin",
+      "original_forms": [
+        "opalin"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Som ligner opal i glans eller utseende.",
+      "sources": [
+        {
+          "title": "NAOB – opalin",
+          "url": "https://naob.no/ordbok/opalin",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk opalin, av opale.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – opalin",
+            "url": "https://naob.no/ordbok/opalin",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02480",
+      "headword": "kronglass",
+      "original_forms": [
+        "kronglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Klart natrium-kalsiumglass, opprinnelig brukt i vinduer.",
+      "sources": [
+        {
+          "title": "NAOB – kronglass",
+          "url": "https://naob.no/ordbok/kronglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter engelsk crown glass; betegnelsen viser til et merke i form av en hertugkrone.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kronglass",
+            "url": "https://naob.no/ordbok/kronglass",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02481",
+      "headword": "speilglass",
+      "original_forms": [
+        "speilglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Tykt, klart glass til speil eller vindusruter; også glass i et speil.",
+      "sources": [
+        {
+          "title": "NAOB – speilglass",
+          "url": "https://naob.no/ordbok/speilglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02482",
+      "headword": "trådglass",
+      "original_forms": [
+        "trådglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glassplate med innlagt metalltrådnett.",
+      "sources": [
+        {
+          "title": "NAOB – trådglass",
+          "url": "https://naob.no/ordbok/tr%C3%A5dglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02483",
+      "headword": "fluss",
+      "original_forms": [
+        "fluss"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Stoff som fremmer en smelteprosess.",
+      "sources": [
+        {
+          "title": "NAOB – fluss",
+          "url": "https://naob.no/ordbok/fluss",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Fluss, knyttet til flytende bevegelse.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – fluss",
+            "url": "https://naob.no/ordbok/fluss",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02484",
+      "headword": "glass-sliperi",
+      "original_forms": [
+        "glass-sliperi",
+        "glassliperi"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Verksted eller fabrikk for sliping av glass.",
+      "sources": [
+        {
+          "title": "NAOB – glass-sliperi",
+          "url": "https://naob.no/ordbok/glass-sliperi",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Annet ledd er sliperi.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glass-sliperi",
+            "url": "https://naob.no/ordbok/glass-sliperi",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02485",
+      "headword": "glassmaleri",
+      "original_forms": [
+        "glassmaleri"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bilde laget av sammensatte fargede glassbiter eller ved maling på glass.",
+      "sources": [
+        {
+          "title": "NAOB – glassmaleri",
+          "url": "https://naob.no/ordbok/glassmaleri",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02486",
+      "headword": "glasskunst",
+      "original_forms": [
+        "glasskunst"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kunstnerisk fremstilling eller bearbeiding av glass.",
+      "sources": [
+        {
+          "title": "NAOB – glasskunst",
+          "url": "https://naob.no/ordbok/glasskunst",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02487",
+      "headword": "rømer",
+      "original_forms": [
+        "rømer"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Historisk, gjerne grønt eller brunt vinglass med rundet beger og dekorert stett.",
+      "sources": [
+        {
+          "title": "NAOB – rømer",
+          "url": "https://naob.no/ordbok/r%C3%B8mer",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Römer, opprinnelig romer.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – rømer",
+            "url": "https://naob.no/ordbok/r%C3%B8mer",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02488",
+      "headword": "rhinskvinglass",
+      "original_forms": [
+        "rhinskvinglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Farget, ofte grønt, glass tradisjonelt brukt til rhinskvin.",
+      "sources": [
+        {
+          "title": "NAOB – rhinskvinglass",
+          "url": "https://naob.no/ordbok/rhinskvinglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02489",
+      "headword": "karaffel",
+      "original_forms": [
+        "karaffel"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flaskelignende beholder til servering av drikke.",
+      "sources": [
+        {
+          "title": "NAOB – karaffel",
+          "url": "https://naob.no/ordbok/karafler",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Omdannet fra fransk carafe, med persisk opphav; påvirket av gaffel og taffel.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – karaffel",
+            "url": "https://naob.no/ordbok/karafler",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02490",
+      "headword": "pokal",
+      "original_forms": [
+        "pokal"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drikkekar, ofte på fot; også beger som gis som premie.",
+      "sources": [
+        {
+          "title": "NAOB – pokal",
+          "url": "https://naob.no/ordbok/pokal",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Via tysk Pokal, fransk bocal og italiensk boccale, fra senlatin baucalis og gresk baukalis.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – pokal",
+            "url": "https://naob.no/ordbok/pokal",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02491",
+      "headword": "flakong",
+      "original_forms": [
+        "flakong"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten, tykkmaget eller flat flaske, særlig til parfyme eller drikke.",
+      "sources": [
+        {
+          "title": "NAOB – flakong",
+          "url": "https://naob.no/ordbok/flakonger",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk flacon, av senlatin flasco; samme opphav som flaske.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – flakong",
+            "url": "https://naob.no/ordbok/flakonger",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02492",
+      "headword": "ampulle",
+      "original_forms": [
+        "ampulle"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Liten beholder som er forseglet ved sammensmelting.",
+      "sources": [
+        {
+          "title": "NAOB – ampulle",
+          "url": "https://naob.no/ordbok/ampullen",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra latin ampulla, diminutiv av amphora.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ampulle",
+            "url": "https://naob.no/ordbok/ampullen",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02493",
+      "headword": "retorte",
+      "original_forms": [
+        "retorte"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kolbe med bøyd, avsmalnende hals, brukt blant annet til destillasjon.",
+      "sources": [
+        {
+          "title": "NAOB – retorte",
+          "url": "https://naob.no/ordbok/retorte",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra fransk retorte, av senlatin retoria, til latin retortus.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – retorte",
+            "url": "https://naob.no/ordbok/retorte",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02494",
+      "headword": "kolbe",
+      "original_forms": [
+        "kolbe"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Blant annet en glassbeholder med hals, brukt i kjemisk arbeid.",
+      "sources": [
+        {
+          "title": "NAOB – kolbe",
+          "url": "https://naob.no/ordbok/kolbe",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra tysk Kolbe, Kolben, med betydningen klubbe.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – kolbe",
+            "url": "https://naob.no/ordbok/kolbe",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02495",
+      "headword": "glar",
+      "original_forms": [
+        "glar"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Eldre eller dialektal betegnelse på glass.",
+      "sources": [
+        {
+          "title": "NAOB – glar",
+          "url": "https://naob.no/ordbok/glar",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dansk glar, fra gammeldansk glaar, glar, tilsvarende norrønt gler.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – glar",
+            "url": "https://naob.no/ordbok/glar",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02496",
+      "headword": "askehus",
+      "original_forms": [
+        "askehus"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bygning ved et glassverk der aske samles.",
+      "sources": [
+        {
+          "title": "NAOB – askehus",
+          "url": "https://naob.no/ordbok/askehus",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02497",
+      "headword": "norgesglass",
+      "original_forms": [
+        "norgesglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Sylteglass til konservering av mat, tradisjonelt med glasslokk.",
+      "sources": [
+        {
+          "title": "NAOB – norgesglass",
+          "url": "https://naob.no/ordbok/norgesglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Appellativisert varemerke Norgesglass, med stedsnavnet Norge som første ledd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – norgesglass",
+            "url": "https://naob.no/ordbok/norgesglass",
+            "verification": "verified",
+            "checked_on": "2026-12-22",
+            "supports": "etymology"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sp-02498",
+      "headword": "glassklokke",
+      "original_forms": [
+        "glassklokke"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kuppelformet glassdeksel som beskytter det som står under.",
+      "sources": [
+        {
+          "title": "NAOB – glassklokke",
+          "url": "https://naob.no/ordbok/glassklokke",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02499",
+      "headword": "rosevindu",
+      "original_forms": [
+        "rosevindu"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Rundt vindu, særlig i gotisk arkitektur, ofte med glassmaleri og radiært mønster.",
+      "sources": [
+        {
+          "title": "NAOB – rosevindu",
+          "url": "https://naob.no/ordbok/rosevindu",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv",
+          "kunst_og_musikk"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02500",
+      "headword": "glass-skår",
+      "original_forms": [
+        "glass-skår",
+        "glasskår"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bruddstykke av glass.",
+      "sources": [
+        {
+          "title": "NAOB – glass-skår",
+          "url": "https://naob.no/ordbok/glass-sk%C3%A5r",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02501",
+      "headword": "glasskule",
+      "original_forms": [
+        "glasskule"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kule av glass, for eksempel til lek eller pynt.",
+      "sources": [
+        {
+          "title": "NAOB – glasskule",
+          "url": "https://naob.no/ordbok/glasskule",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02502",
+      "headword": "glasskar",
+      "original_forms": [
+        "glasskar"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Kar fremstilt av glass.",
+      "sources": [
+        {
+          "title": "NAOB – glasskar",
+          "url": "https://naob.no/ordbok/glasskar",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02503",
+      "headword": "glass-skål",
+      "original_forms": [
+        "glass-skål"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Skål fremstilt av glass.",
+      "sources": [
+        {
+          "title": "NAOB – glass-skål",
+          "url": "https://naob.no/ordbok/glass-sk%C3%A5l",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02504",
+      "headword": "pjolterglass",
+      "original_forms": [
+        "pjolterglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Drikkeglass beregnet på pjolter.",
+      "sources": [
+        {
+          "title": "NAOB – pjolterglass",
+          "url": "https://naob.no/ordbok/pjolterglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02505",
+      "headword": "glassplate",
+      "original_forms": [
+        "glassplate"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Flat plate av glass.",
+      "sources": [
+        {
+          "title": "NAOB – glassplate",
+          "url": "https://naob.no/ordbok/glassplate",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02506",
+      "headword": "vannkaraffel",
+      "original_forms": [
+        "vannkaraffel"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Karaffel beregnet på servering av vann.",
+      "sources": [
+        {
+          "title": "NAOB – vannkaraffel",
+          "url": "https://naob.no/ordbok/vannkaraffel",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02507",
+      "headword": "enveisglass",
+      "original_forms": [
+        "enveisglass"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Glass som virker gjennomsiktig fra en mørk side mot en lys side, og speilende i motsatt retning.",
+      "sources": [
+        {
+          "title": "NAOB – enveisglass",
+          "url": "https://naob.no/ordbok/enveisglass",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02508",
+      "headword": "flaskeskår",
+      "original_forms": [
+        "flaskeskår"
+      ],
+      "batches": [
+        "ordskatt_49"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [],
+      "meaning": "Bruddstykke av en glassflaske.",
+      "sources": [
+        {
+          "title": "NAOB – flaskeskår",
+          "url": "https://naob.no/ordbok/flaskesk%C3%A5r",
+          "verification": "verified",
+          "checked_on": "2026-12-22",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "arkitektur_og_håndverk",
+          "historie_og_samfunn",
+          "hverdagsliv"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     }
   ],
   "taxonomy": {
@@ -102956,7 +104536,8 @@
     "ordskatt_45": "Ordskatten – tønnebinding, lagging, trekar og bøkkerhåndverk",
     "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid",
     "ordskatt_47": "Ordskatten – lærarbeid, garving, skomaker- og salmakerhåndverk",
-    "ordskatt_48": "Ordskatten – pottemakerhåndverk, keramikk, glasering og leirkar"
+    "ordskatt_48": "Ordskatten – pottemakerhåndverk, keramikk, glasering og leirkar",
+    "ordskatt_49": "Ordskatten – glassblåsing, glassverk, krystall og glasshåndverk"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
