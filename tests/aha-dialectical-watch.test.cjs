@@ -174,3 +174,14 @@ test("a duplicate prior ID is unavailable even when the duplicate lacks consent"
  assert.throws(()=>w.start(selection),/Prior insight unavailable/);
  assert.equal(w.status().enabled,false);
 });
+
+test("the same no-overlap source remains quiet in automatic watch, even after explicit manual review",async()=>{
+ const h=fixture();h.rows[0].text="Reproducibility og replicability er helt samme forskningsmetode.";
+ const text="Samsvar mellom resultater fra nye data kan vurderes med hensyn til måleusikkerhet og metode.";
+ h.add("manual",text);
+ assert.equal(h.pilot.inspect("src-manual",selection,{manualSelectedPrior:true}).packets[0].manual_selection_only,true);
+ const w=h.create();w.start(selection);
+ h.add("unranked",text+" Uavhengig kontroll.");
+ const result=await w.scan();assert.equal(result.active,null);assert.equal(result.outcome,"no_new_connection");
+ w.stop();
+});

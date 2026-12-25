@@ -230,3 +230,43 @@ test("explicit source sentence picker distinguishes repeated wording and keeps i
  expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
  expect(external).toEqual([]);expect(errors).toEqual([]);
 });
+
+test("explicit no-overlap comparison is visibly manual and retains a follow-up without writes",async({page})=>{
+ const {external,errors}=await open(page);
+ const prior="Reproducibility og replicability er helt samme forskningsmetode.";
+ const first="NASEMs terminologi skiller reproduksjon av beregninger på samme data fra replikasjon med nye data.";
+ const second="Samsvar mellom resultater fra nye data kan vurderes med hensyn til måleusikkerhet og metode.";
+ const data={notes:[{...seed.notes[0],text:first},{id:"note-2",title:"Ny betingelse",text:second,last_source_event_id:"src-2"}],
+ sources:[{...seed.sources[0],text:first},{...seed.sources[0],id:"src-2",title:"Ny betingelse",text:second,meta:{note_id:"note-2"}}],
+ corpus:[{...seed.corpus[0],text:first},{...seed.corpus[1],text:prior},{...seed.corpus[0],id:"new2",sourceId:"note-2",title:"Ny betingelse",text:second}]};
+ await put(page,data);
+ const before=await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()));
+ async function fillScience(sourceQuote,contribution){
+   for(const [key,value] of Object.entries({incoming_quote:sourceQuote,contribution,
+     preserved:"Begge kontrollformer gjelder etterprøvbar forskning.",changed:"Kontrollene er ikke identiske.",
+     alternative:"Andre fagtradisjoner kan definere ordene annerledes.",open_question:"Hvordan vurderes samsvar ved nye målinger?",
+     reason:"Skill beregningskontroll fra empirisk utprøving.",uncertainty:"Begrepene garanterer ikke kvalitet."}))
+     await page.locator("#pilot-"+key).fill(value);
+   await page.locator("#pilot-submit").click();
+   await expect(page.locator("#pilot-result")).toContainText("Ditt lokale refleksjonsutkast");
+ }
+ await choose(page);await page.locator("#pilot-inspect").click();await page.locator("#pilot-discuss").click();
+ await fillScience(first,"Kontroller beregningen og datainnsamlingen som to forskjellige spørsmål.");await page.locator("#pilot-keep").click();
+ await page.locator("#pilot-incoming").selectOption({label:"Ny betingelse"});
+ await page.locator("#pilot-inspect").click();
+ await expect(page.locator("#pilot-discuss")).toHaveCount(0);
+ await expect(page.locator("#pilot-status")).toContainText("Ingen språklig");
+ await page.locator("#pilot-manual-inspect").click();
+ await expect(page.locator("#pilot-status")).toContainText("Manuell gjennomgang");
+ await expect(page.locator("#pilot-result")).toContainText("Ingen ordtreff");
+ await expect(page.locator(".pilot-follow-context")).toContainText("ikke belegg");
+ await page.locator("#pilot-discuss").click();
+ await fillScience(second,"Vurder samsvar i nye datasett med den aktuelle målemetodens begrensninger.");
+ await expect(page.locator("#pilot-result")).toContainText("Du valgte sammenligningen manuelt");
+ await expect(page.locator("#pilot-link-previous")).not.toBeChecked();
+ await page.locator("#pilot-link-previous").check();await page.locator("#pilot-keep").click();
+ await expect(page.locator("#pilot-reflections")).toBeVisible();
+ expect(await page.evaluate(()=>JSON.stringify(Object.entries(localStorage).sort()))).toBe(before);
+ expect(await page.evaluate(()=>sessionStorage.length)).toBe(0);
+ expect(external).toEqual([]);expect(errors).toEqual([]);
+});

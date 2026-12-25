@@ -62,6 +62,9 @@
     }
     function choose(packets){
       if(!Array.isArray(packets)||!packets.length)return null;
+      // Explicit manual no-overlap packets can never be surfaced by a watch.
+      packets=packets.filter(packet=>packet.manual_selection_only!==true);
+      if(!packets.length)return null;
       // Optional session questions can prioritize existing comparison packets
       // only. No newly retrieved or fabricated packet is accepted.
       const selected=reflections?.prioritize?.(packets);

@@ -19,7 +19,7 @@
     return {claim_ids:[...input.claim_ids],corpus_ids:[...input.corpus_ids]};
   }
   function create({sourceBridge,getCorpus=()=>global.AHATrainingCorpus,
-    getMemory=()=>global.AHAMetaInsightsMemory,getRetrieval=()=>global.AHAPersonalRetrieval}={}){
+    getMemory=()=>global.AHAMetaInsightsMemory,getRetrieval=()=>global.AHAPersonalRetrieval,allowManualSelectedPrior=false}={}){
     if(typeof sourceBridge?.readNext!=="function"||typeof sourceBridge?.readCurrent!=="function")throw new TypeError("Existing source bridge required");
     // Share exactly the approval and identity rules between retrieval and
     // follow-up scope checks. No new source selection or lexical scoring here.
@@ -66,7 +66,7 @@
         feedback_version:item.feedback_version??null
       })));
     }
-    function compare(incoming,selected){
+    function compare(incoming,selected,manualSelectedPrior=false){
       const result={format:"aha-dialectical-comparison-v1",incoming_source_event_id:incoming?.source_event_id||null,
         status:"no_eligible_source",comparisons:[],...policy};
       if(!incoming||incoming.local_only!==true||!text(incoming.source_text))return result;
@@ -81,11 +81,13 @@
         if(norm(item.claim)===norm(incoming.source_text))continue;
         const score=scorer({source:item.source,sourceId:item.record_id,sourceType:item.sourceType,
           title:item.claim,text:item.claim,excerpt:item.claim,weight:1},incoming.source_text,{ignoreSourceWeight:true});
-        if(!Number.isFinite(score?.score)||score.score<=0)continue;
+        if(!Number.isFinite(score?.score)||score.score<0)continue;
+        const manualOnly=score.score===0&&manualSelectedPrior===true;
+        if(score.score===0&&!manualOnly)continue;
         ranked.push({prior:{kind:item.kind,record_id:item.record_id,origin_id:item.origin_id,
           claim:item.claim,...(item.kind==="confirmed_self_insight"?{feedback_version:item.feedback_version}:{}),
           source_truth_verified:false},
-          retrieval_score:score.score,retrieval_method:"existing_personal_lexical_scorer",
+          retrieval_score:score.score,retrieval_method:manualOnly?"explicit_selected_prior_no_lexical_match":"existing_personal_lexical_scorer",
           review_required:true,evidence_relation_verified:false});
       }
       ranked.sort((a,b)=>b.retrieval_score-a.retrieval_score||a.prior.kind.localeCompare(b.prior.kind)||a.prior.record_id.localeCompare(b.prior.record_id));
@@ -98,7 +100,15 @@
     }
     function prepareNext(input){const selected=selection(input);return compare(sourceBridge.readNext(),selected);}
     function prepareCurrent(id,input){const selected=selection(input);if(!validId(id))throw new TypeError("Invalid source ID");return compare(sourceBridge.readCurrent(id),selected);}
-    return Object.freeze({prepareNext,prepareCurrent,snapshotSelection});
+    function prepareManualCurrent(id,input){
+      if(allowManualSelectedPrior!==true)throw new Error("Manual comparison not enabled");
+      const selected=selection(input);
+      if(selected.claim_ids.length+selected.corpus_ids.length!==1||!validId(id))
+        throw new TypeError("Select exactly one prior for manual comparison");
+      return compare(sourceBridge.readCurrent(id),selected,true);
+    }
+    return Object.freeze({prepareNext,prepareCurrent,snapshotSelection,
+      ...(allowManualSelectedPrior===true?{prepareManualCurrent}:{})});
   }
   global.AHADialecticalComparison=Object.freeze({create});
 })(window);

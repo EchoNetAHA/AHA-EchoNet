@@ -95,7 +95,7 @@
       ["Hva bevares",draft.preserved],["Hva endres",draft.changed],["Alternativ forklaring",draft.alternative],
       ["Usikkerhet",draft.uncertainty],["Tenk videre",draft.open_question],["Begrunnelse",draft.reason]];
     for(const [label,value] of fields){const d=el("details");d.append(el("summary",label),el("p",value));card.append(d);}
-    card.append(el("p","Ditt utkast er kildeforankret, men ikke en verifisert faglig konklusjon. Det er ikke lagret."));
+    card.append(el("p",draft.manual_selection_only===true?"Du valgte sammenligningen manuelt. Ingen automatisk relevans eller faglig konklusjon er bekreftet. Utkastet er ikke lagret.":"Ditt utkast er kildeforankret, men ikke en verifisert faglig konklusjon. Det er ikke lagret."));
     const earlier=reflections.contextFor(packet);
     let link=null;
     if(earlier){
@@ -203,7 +203,7 @@
         el("p","Ditt tidligere utkast er en hypotese til refleksjon, ikke belegg for den nye kilden. Et språklig treff betyr ikke at spørsmålet er besvart."));
       card.append(context);
     }
-    card.append(el("p","Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));
+    card.append(el("p",packet.manual_selection_only===true?"Dette paret er valgt av deg. Ingen ordtreff eller verifisert forbindelse ble funnet.":"Dette er et språklig treff, ikke en verifisert motsetning eller ny innsikt."));
     const actions=el("div");actions.className="pilot-actions";
     const discuss=button("Tenk videre","pilot-discuss"),dismiss=button("Avvis","pilot-dismiss");
     discuss.addEventListener("click",()=>{if(!pilot.isCurrent(packet)){stop();$("pilot-status").textContent="Kildegrunnlaget er endret.";return;}openEditor(card,packet,actions);});
@@ -227,9 +227,29 @@
       if($("pilot-incoming").value===""||$("pilot-prior").value==="")return;
       const source=choices?.incoming[Number($("pilot-incoming").value)],prior=choices?.prior[Number($("pilot-prior").value)];
       if(!source||!prior)return;
-      const report=pilot.inspect(source.id,{claim_ids:prior.kind==="claim"?[prior.id]:[],corpus_ids:prior.kind==="corpus"?[prior.id]:[]});
+      const selected={claim_ids:prior.kind==="claim"?[prior.id]:[],corpus_ids:prior.kind==="corpus"?[prior.id]:[]};
+      const report=pilot.inspect(source.id,selected);
       if(report.status!=="awaiting_explicit_review"){
-        $("pilot-status").textContent=report.status==="no_relevant_prior"?"Ingen relevant ny forbindelse funnet.":"Kildegrunnlaget er ikke lenger tilgjengelig.";return;
+        $("pilot-status").textContent=report.status==="no_relevant_prior"?"Ingen språklig forbindelse funnet.":"Kildegrunnlaget er ikke lenger tilgjengelig.";
+        if(report.status==="no_relevant_prior"){
+          const manual=button("Undersøk det valgte paret manuelt","pilot-manual-inspect");
+          manual.addEventListener("click",()=>{
+            clearResult();renderReflections();
+            try{
+              if(watching||choices?.incoming[Number($("pilot-incoming").value)]?.id!==source.id||
+                  choices?.prior[Number($("pilot-prior").value)]?.id!==prior.id||
+                  choices?.prior[Number($("pilot-prior").value)]?.kind!==prior.kind)return;
+              const examined=pilot.inspect(source.id,selected,{manualSelectedPrior:true});
+              if(examined.status!=="awaiting_explicit_review"){
+                $("pilot-status").textContent="Det valgte paret kan ikke undersøkes.";return;
+              }
+              $("pilot-status").textContent="Manuell gjennomgang, ikke en bekreftet forbindelse.";
+              for(const p of examined.packets)showPacket(p);
+            }catch{$("pilot-status").textContent="Kildegrunnlaget kunne ikke kontrolleres.";}
+          });
+          $("pilot-result").append(el("p","Du kan fortsatt sammenligne den valgte kilden med akkurat denne tidligere innsikten. Ingen automatisk relevans er bekreftet."),manual);
+        }
+        return;
       }
       $("pilot-status").textContent="Mulig forbindelse. Ikke en ferdig innsikt.";
       for(const p of report.packets)showPacket(p);

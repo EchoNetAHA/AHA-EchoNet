@@ -6,7 +6,7 @@
   function create({getCorpus=()=>global.AHATrainingCorpus,getMemory=()=>global.AHAMetaInsightsMemory,
     getSources=()=>global.AHASources,getNotes=()=>global.AHANotes,target=global}={}){
     const bridge=global.AHADialecticalSourceBridge.create({getCorpus,getSources,getNotes,target});
-    const comparison=global.AHADialecticalComparison.create({sourceBridge:bridge,getCorpus,getMemory});
+    const comparison=global.AHADialecticalComparison.create({sourceBridge:bridge,getCorpus,getMemory,allowManualSelectedPrior:true});
     const review=global.AHADialecticalReview.create({comparison});
     let active=null;
     function stop(){active=null;bridge.stop();}
@@ -25,21 +25,27 @@
       }
       return {status:"ready",incoming,prior};
     }
-    function inspect(sourceId,selection){
+    function inspect(sourceId,selection,options={}){
       stop();
+      if(!options||typeof options!=="object"||Array.isArray(options)||Object.keys(options).some(k=>k!=="manualSelectedPrior")||
+         (Object.hasOwn(options,"manualSelectedPrior")&&options.manualSelectedPrior!==true))
+        throw new TypeError("Invalid manual comparison option");
+      const manualSelectedPrior=options.manualSelectedPrior===true;
+      if(manualSelectedPrior&&(!Array.isArray(selection?.claim_ids)||!Array.isArray(selection?.corpus_ids)||
+          selection.claim_ids.length+selection.corpus_ids.length!==1))throw new TypeError("Select exactly one prior for manual comparison");
       try{
         bridge.start([sourceId]);
         if(!bridge.queueApproved(sourceId)){stop();return {status:"no_eligible_source",packets:[]};}
         comparison.prepareNext(selection);
-        const report=review.prepare(sourceId,selection);
-        if(report.status==="awaiting_explicit_review")active={sourceId,selection:{claim_ids:[...selection.claim_ids],corpus_ids:[...selection.corpus_ids]}};
+        const report=review.prepare(sourceId,selection,manualSelectedPrior);
+        if(report.status==="awaiting_explicit_review")active={sourceId,manualSelectedPrior,selection:{claim_ids:[...selection.claim_ids],corpus_ids:[...selection.corpus_ids]}};
         else stop();
         return report;
       }catch(error){stop();throw error;}
     }
     function current(){
       if(!active)return {status:"not_active",packets:[]};
-      const report=review.prepare(active.sourceId,active.selection);
+      const report=review.prepare(active.sourceId,active.selection,active.manualSelectedPrior);
       if(report.status!=="awaiting_explicit_review")stop();
       return report;
     }
@@ -49,7 +55,7 @@
     }
     function submit(packet,decision){
       if(!active)throw new Error("No active comparison");
-      try{return review.review(active.sourceId,active.selection,packet,decision);}
+      try{return review.review(active.sourceId,active.selection,packet,decision,active.manualSelectedPrior);}
       catch(error){if(!isCurrent(packet))stop();throw error;}
     }
     // Reopen a retained historical packet using a separate, short-lived local
@@ -62,7 +68,7 @@
         corpus_ids:prior.kind==="approved_insight"?[prior.record_id]:[]};
       const verifier=create({getCorpus,getMemory,getSources,getNotes,target});
       try{
-        const report=verifier.inspect(incoming.source_event_id,selected);
+        const report=verifier.inspect(incoming.source_event_id,selected,packet.manual_selection_only===true?{manualSelectedPrior:true}:{});
         const currentPacket=report.packets?.find(p=>JSON.stringify(p)===JSON.stringify(packet));
         if(!currentPacket)throw Error("Retained material is no longer current");
         return verifier.submit(currentPacket,decision);

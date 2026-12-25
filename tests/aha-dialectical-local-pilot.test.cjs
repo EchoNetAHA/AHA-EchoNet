@@ -232,3 +232,70 @@ test("retained exact source selection preserves the selected occurrence and rech
  h.rows[0].consent.useForKnowledge=false;
  assert.equal(session.list().length,0);
 });
+
+function scienceFixture(){
+ const h=fixture();
+ h.rows[1].text="Reproducibility og replicability er helt samme forskningsmetode.";
+ h.source.text="NASEMs terminologi skiller reproduksjon av beregninger på samme data fra replikasjon med nye data.";
+ h.rows[0].text=h.source.text;
+ const next={...h.source,id:"s2",text:"Samsvar mellom resultater fra nye data kan vurderes med hensyn til måleusikkerhet og metode."};
+ h.sources.push(next);h.rows.push({...h.rows[0],id:"new2",sourceId:"s2",text:next.text});
+ return {h,next};
+}
+const scienceDraft={...draft,reason:"Undersøk om kontrollformene har ulike krav.",contribution:"Skill kontroll av beregning fra ny empirisk utprøving.",
+ preserved:"Begge gjelder etterprøvbar forskning.",changed:"Kontrollformene er ikke identiske.",
+ alternative:"Andre fag kan bruke terminologien annerledes.",open_question:"Hvordan vurderes samsvar mellom nye målinger?",uncertainty:"Begrepene gir ikke automatisk kvalitetsbevis."};
+test("explicit low-overlap follow-up stays a manual review and retains the exact earlier question",()=>{
+ const {h,next}=scienceFixture(),session=h.session();
+ const first=h.pilot.inspect("s",selection).packets[0];
+ assert.ok(first);const parent=session.save(first,{...scienceDraft,incoming_quote:h.source.text});
+ const ranked=h.pilot.inspect("s2",selection);
+ assert.equal(ranked.status,"no_relevant_prior");assert.equal(ranked.packets.length,0);
+ assert.equal(h.pilot.current().status,"not_active");
+ const manual=h.pilot.inspect("s2",selection,{manualSelectedPrior:true});
+ assert.equal(manual.status,"awaiting_explicit_review");
+ const p=manual.packets[0];assert.equal(p.manual_selection_only,true);
+ assert.equal(p.signals.relation,"uncertain");assert.equal(p.signals.lexical_overlap,0);
+ assert.equal(p.signals.conflict_verified,false);assert.equal(p.signals.direction_conflict,false);
+ assert.equal(p.source_claim_context.semantic_identity_verified,false);
+ assert.equal(session.contextFor(p).id,parent);assert.equal(session.contextFor(p).question_answered,false);
+ const decision={...scienceDraft,incoming_quote:next.text,contribution:"Vurder samsvar i nye datasett med den aktuelle målemetodens begrensninger."};
+ const child=session.save(p,decision,{parent_id:parent});
+ const retained=session.history(child);assert.equal(retained.length,2);
+ assert.equal(retained[1].draft.manual_selection_only,true);assert.equal(retained[1].draft.source_anchor.quote,next.text);
+ assert.equal(retained[1].draft.canonical_write,false);assert.equal(retained[1].draft.model_called,false);
+ h.rows[0].consent.useForKnowledge=false;assert.equal(session.list().length,0);
+ h.rows[0].consent.useForKnowledge=true;assert.equal(session.list().length,0);
+});
+test("manual fallback refuses multiple, unavailable, duplicate, and self-selected sources",()=>{
+ const {h}=scienceFixture(),opt={manualSelectedPrior:true};
+ assert.throws(()=>h.pilot.inspect("s2",{claim_ids:[],corpus_ids:["old","new"]},opt),/exactly one prior/);
+ assert.throws(()=>h.pilot.inspect("s2",selection,{manualSelectedPrior:false}),/Invalid manual/);
+ assert.equal(h.pilot.inspect("s2",{claim_ids:[],corpus_ids:["not-there"]},opt).status,"no_relevant_prior");
+ h.rows[1].status="raw";assert.equal(h.pilot.inspect("s2",selection,opt).status,"no_relevant_prior");
+ h.rows[1].status="approved";h.rows[1].text=h.sources[1].text;
+ assert.equal(h.pilot.inspect("s2",selection,opt).status,"no_relevant_prior");
+ h.rows[1].text="Annen tekst.";h.rows[1].sourceId="s2";
+ assert.equal(h.pilot.inspect("s2",selection,opt).status,"no_eligible_source");
+});
+test("manual selection does not rescue source-only or revoked evidence and cannot be forged",()=>{
+ const {h,next}=scienceFixture(),opt={manualSelectedPrior:true};
+ const p=h.pilot.inspect("s2",selection,opt).packets[0];
+ const decision={...scienceDraft,incoming_quote:next.text};
+ assert.throws(()=>h.pilot.submit({...p,manual_selection_only:false},decision),/Stale/);
+ const fresh=h.pilot.inspect("s2",selection,opt).packets[0];
+ assert.throws(()=>h.pilot.submit(fresh,{...decision,incoming_quote:"Falsk kilde."}),/source quote/);
+ const suppress={relation:"insufficient_evidence",reason:"Ingen dokumentert forbindelse.",uncertainty:"Krever mer.",incoming_quote:null,contribution:null,preserved:null,changed:null,alternative:null,open_question:null};
+ assert.equal(h.pilot.submit(fresh,suppress).status,"suppressed_by_reviewer");
+ h.rows[2].consent.useForKnowledge=false;
+ assert.throws(()=>h.pilot.submit(fresh,decision),/Stale/);
+ assert.equal(h.pilot.inspect("s2",selection,opt).status,"no_eligible_source");
+ h.rows[2].consent.useForKnowledge=true;next.meta.source_event_only=true;
+ assert.equal(h.pilot.inspect("s2",selection,opt).status,"no_eligible_source");
+});
+test("normal comparison after manual inspection never emits low-overlap packets",()=>{
+ const {h}=scienceFixture(),opt={manualSelectedPrior:true};
+ assert.equal(h.pilot.inspect("s2",selection,opt).packets[0].manual_selection_only,true);
+ h.pilot.stop();
+ assert.equal(h.pilot.inspect("s2",selection).status,"no_relevant_prior");
+});

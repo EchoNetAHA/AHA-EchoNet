@@ -50,8 +50,9 @@
   function create({comparison,getClassifier=()=>global.AHAInsightRelationClassifierV2,
     getSemanticDocument=()=>global.AHASemanticDocument}={}){
     if(typeof comparison?.prepareCurrent!=="function")throw new TypeError("Existing comparison adapter required");
-    function prepare(sourceId,selection){
-      const report=comparison.prepareCurrent(sourceId,selection);
+    function prepare(sourceId,selection,manualSelectedPrior=false){
+      if(manualSelectedPrior===true&&typeof comparison.prepareManualCurrent!=="function")throw new Error("Manual comparison not enabled");
+      const report=manualSelectedPrior===true?comparison.prepareManualCurrent(sourceId,selection):comparison.prepareCurrent(sourceId,selection);
       const out={format:"aha-dialectical-review-material-v1",source_event_id:sourceId,
         status:report.status,packets:[],...policy};
       if(report.status!=="material_for_review")return out;
@@ -62,6 +63,19 @@
       const claimContext=sourceClaimContext(report.incoming,semanticApi);
       for(const entry of report.comparisons){
         const prior=entry.prior,incoming=report.incoming;
+        if(entry.retrieval_method==="explicit_selected_prior_no_lexical_match"){
+          // Explicit selection is not evidence of relevance. Do not classify
+          // or imply a conflict; a person must examine this pair.
+          out.packets.push({prior:{...prior,evidence_kind:"previous_statement_not_original_evidence"},
+            incoming:{...incoming,evidence_kind:"approved_source_text_not_verified_fact"},
+            source_claim_context:claimContext,
+            signals:{relation:"uncertain",lexical_overlap:0,polarity_conflict:false,
+              direction_conflict:false,causal_conflict:false,conflict_verified:false,equivalence_verified:false},
+            manual_selection_only:true,
+            question:"Ingen ordtreff. Undersøk selv om den valgte kilden faktisk kan belyse den tidligere påstanden.",
+            review_required:true});
+          continue;
+        }
         const relation=classifier.classifyPair({id:"prior",insight:prior.claim},
           {id:"incoming",text:incoming.text});
         if(relation?.schema!=="aha_insight_relation_classification_v2"||
@@ -89,18 +103,19 @@
       });
       return {...out,status:"awaiting_explicit_review"};
     }
-    function review(sourceId,selection,packet,decision){
+    function review(sourceId,selection,packet,decision,manualSelectedPrior=false){
       const explicitAnchor=decision&&Object.hasOwn(decision,"incoming_anchor");
       const fields=["relation","reason","incoming_quote","contribution","preserved","changed","alternative","open_question","uncertainty"];
       exact(decision,explicitAnchor?[...fields,"incoming_anchor"]:fields);
-      const current=prepare(sourceId,selection);
+      const current=prepare(sourceId,selection,manualSelectedPrior);
       // Reconstruct from live approvals and exact content instead of trusting a cached packet.
       const live=current.packets.find(p=>JSON.stringify(p)===JSON.stringify(packet));
       if(!live)throw new Error("Stale or unavailable review material");
       const reason=text(decision.reason),uncertainty=text(decision.uncertainty);
       const base={format:"aha-dialectical-review-draft-v1",source_event_id:sourceId,
         prior_record_id:live.prior.record_id,prior_kind:live.prior.kind,relation:decision.relation,
-        reason,uncertainty,author:"explicit_local_reviewer",...policy};
+        reason,uncertainty,author:"explicit_local_reviewer",...policy,
+        ...(live.manual_selection_only===true?{manual_selection_only:true}:{})};
       if(suppressions.has(decision.relation)){
         if(explicitAnchor)throw new Error("Suppressed review cannot select an evidence anchor");
         for(const k of ["incoming_quote","contribution","preserved","changed","alternative","open_question"])
