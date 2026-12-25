@@ -16,7 +16,39 @@
     if(typeof s!=="string"||!s.trim()||s.length>max)throw new TypeError("Invalid review text");
     return s.trim();
   }
-  function create({comparison,getClassifier=()=>global.AHAInsightRelationClassifierV2}={}){
+  // Reuse the existing source document; literal sentences are evidence
+  // locations, not normalized propositions or verified semantics.
+  function sourceClaimContext(incoming,api){
+    const unavailable={status:"structural_context_unavailable",source_text_hash:null,claims:[],
+      source_coverage_non_whitespace:null,semantic_identity_verified:false};
+    if(!api?.buildShadowSemanticDocument||!api?.applyClaimsRelations||!api?.validateSemanticDocument)return unavailable;
+    try{
+      const doc=api.applyClaimsRelations(api.buildShadowSemanticDocument({
+        source_event_id:incoming.source_event_id,source_text:incoming.text,
+        source_type:incoming.source_type
+      }),incoming.text);
+      if(api.validateSemanticDocument(doc,incoming.text)?.ok!==true||
+         doc.provenance?.canonical_write!==false||doc.provenance?.persistent_write!==false||
+         doc.quality?.semantic_quality_gate?.synthesis_allowed!==false||
+         doc.source_event_id!==incoming.source_event_id||
+         doc.source_text_hash!==api.sha256Hex(incoming.text)||!Array.isArray(doc.claims))return unavailable;
+      const claims=doc.claims.map(c=>({id:c.id,text:c.text,start_utf16:c.spans[0].start_offset,
+        end_utf16:c.spans[0].end_offset,interpretation_status:c.interpretation_status}));
+      return {status:claims.length?"literal_claim_inventory":"no_literal_claims",
+        source_text_hash:doc.source_text_hash,claims,
+        source_coverage_non_whitespace:doc.quality.source_coverage_non_whitespace??null,semantic_identity_verified:false};
+    }catch{return unavailable;}
+  }
+  function quoteClaimContext(context,start,end){
+    const overlaps=context.claims.filter(c=>start<c.end_utf16&&end>c.start_utf16);
+    const within=overlaps.length===1&&start>=overlaps[0].start_utf16&&end<=overlaps[0].end_utf16;
+    return {source_text_hash:context.source_text_hash,literal_claim_ids:overlaps.map(c=>c.id),
+      claim_alignment:context.status==="structural_context_unavailable"?context.status:
+        within?"within_single_literal_claim":overlaps.length>1?"crosses_literal_claims":
+        overlaps.length?"overlaps_literal_claim":"outside_literal_claim_inventory"};
+  }
+  function create({comparison,getClassifier=()=>global.AHAInsightRelationClassifierV2,
+    getSemanticDocument=()=>global.AHASemanticDocument}={}){
     if(typeof comparison?.prepareCurrent!=="function")throw new TypeError("Existing comparison adapter required");
     function prepare(sourceId,selection){
       const report=comparison.prepareCurrent(sourceId,selection);
@@ -25,6 +57,9 @@
       if(report.status!=="material_for_review")return out;
       const classifier=getClassifier();
       if(typeof classifier?.classifyPair!=="function")return {...out,status:"relation_classifier_unavailable"};
+      let semanticApi=null;
+      try{semanticApi=getSemanticDocument();}catch{/* fall back to explicit review of raw source */}
+      const claimContext=sourceClaimContext(report.incoming,semanticApi);
       for(const entry of report.comparisons){
         const prior=entry.prior,incoming=report.incoming;
         const relation=classifier.classifyPair({id:"prior",insight:prior.claim},
@@ -37,10 +72,11 @@
         const f=relation.features;
         const conflict=f.polarity_conflict===true||f.direction_conflict===true||f.causal_conflict===true;
         const prompt=conflict?"Undersøk om påstandene faktisk gjelder samme fenomen og betingelser.":
-          relation.relation==="equivalent"?"Tilfører den nye kilden noe annet enn en omformulering?":
+          relation.relation==="equivalent"?"Sammenlign hvem eller hva, handlingen, omfanget og betingelsene før du vurderer om påstandene er like.":
           "Undersøk om den nye kilden gir en ny betingelse, mekanisme eller et moteksempel.";
         out.packets.push({prior:{...prior,evidence_kind:"previous_statement_not_original_evidence"},
           incoming:{...incoming,evidence_kind:"approved_source_text_not_verified_fact"},
+          source_claim_context:claimContext,
           signals:{relation:relation.relation,lexical_overlap:f.semantic_score,
             polarity_conflict:f.polarity_conflict===true,direction_conflict:f.direction_conflict===true,
             causal_conflict:f.causal_conflict===true,conflict_verified:false,
@@ -81,7 +117,8 @@
       return {...base,status:"draft_for_human_review",contribution,preserved,changed,alternative,open_question,
         prior_statement:live.prior,source_anchor:{source_event_id:sourceId,corpus_id:live.incoming.corpus_id,
           source_type:live.incoming.source_type??null,source_app:live.incoming.source_app??null,
-          quote,start_utf16:start,end_utf16:start+quote.length,interpretation_verified:false},
+          quote,start_utf16:start,end_utf16:start+quote.length,
+          ...quoteClaimContext(live.source_claim_context,start,start+quote.length),interpretation_verified:false},
         revision_allowed:false};
     }
     return Object.freeze({prepare,review});

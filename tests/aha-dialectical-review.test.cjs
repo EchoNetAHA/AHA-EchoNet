@@ -96,3 +96,51 @@ test("a newer confirmation of the same prior wording invalidates retained review
   assert.throws(()=>review.review(h.src.id,selection,packet,draft()),/Stale/);
   assert.equal(review.review(h.src.id,selection,next,draft()).prior_statement.feedback_version,version);
 });
+
+test("actual semantic document supplies literal claims without approving meaning",()=>{
+  const h=harness();
+  vm.runInContext(fs.readFileSync("js/ahaChatIngestRuntime.js","utf8"),h.context);
+  h.src.text="Faste rammer styrker kreativ utforskning når virkemidlene er frie. En annen gruppe hadde lengre erfaring med klipping.";
+  h.rows[0].text=h.src.text;
+  const report=h.review.prepare(h.src.id,h.selection),packet=report.packets[0];
+  const frame=packet.source_claim_context;
+  assert.equal(frame.status,"literal_claim_inventory");
+  assert.equal(frame.semantic_identity_verified,false);
+  assert.equal(frame.source_text_hash,h.context.AHASemanticDocument.sha256Hex(h.src.text));
+  assert.equal(frame.claims.length,2);
+  for(const item of frame.claims){
+    assert.equal(item.text,h.src.text.slice(item.start_utf16,item.end_utf16));
+    assert.equal(item.interpretation_status,"not_interpreted");
+  }
+  const d=h.review.review(h.src.id,h.selection,packet,draft());
+  assert.equal(d.source_anchor.claim_alignment,"within_single_literal_claim");
+  assert.deepEqual(JSON.parse(JSON.stringify(d.source_anchor.literal_claim_ids)),[frame.claims[0].id]);
+  assert.equal(d.semantic_value_verified,false);
+  const across=h.review.review(h.src.id,h.selection,packet,{...draft(),incoming_quote:h.src.text});
+  assert.equal(across.source_anchor.claim_alignment,"crosses_literal_claims");
+  assert.equal(across.source_anchor.literal_claim_ids.length,2);
+  assert.equal(h.context.AHASemanticDocument.getLastShadowSemanticDocument(),null,"do not overwrite the global chat shadow");
+});
+
+test("source context stays non-authoritative when a short statement has no structural claim",()=>{
+  const h=harness();
+  vm.runInContext(fs.readFileSync("js/ahaChatIngestRuntime.js","utf8"),h.context);
+  h.src.text="Faste rammer styrker utforskning.";
+  h.rows[0].text=h.src.text;
+  const packet=h.review.prepare(h.src.id,h.selection).packets[0];
+  assert.equal(packet.source_claim_context.status,"no_literal_claims");
+  const d=h.review.review(h.src.id,h.selection,packet,{...draft(),incoming_quote:h.src.text});
+  assert.equal(d.source_anchor.claim_alignment,"outside_literal_claim_inventory");
+  assert.equal(d.truth_verified,false);
+});
+
+test("malformed structural data fails closed without turning into approval",()=>{
+  const h=harness(),fake={buildShadowSemanticDocument:()=>({}),applyClaimsRelations:()=>({claims:[]}),
+    validateSemanticDocument:()=>({ok:false})};
+  const review=h.context.AHADialecticalReview.create({comparison:h.compare,getSemanticDocument:()=>fake});
+  const packet=review.prepare(h.src.id,h.selection).packets[0];
+  assert.equal(packet.source_claim_context.status,"structural_context_unavailable");
+  const r=review.review(h.src.id,h.selection,packet,draft());
+  assert.equal(r.source_anchor.claim_alignment,"structural_context_unavailable");
+  assert.equal(r.semantic_value_verified,false);
+});

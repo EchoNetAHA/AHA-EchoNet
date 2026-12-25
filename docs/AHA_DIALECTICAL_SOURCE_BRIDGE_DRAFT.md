@@ -99,3 +99,37 @@ Actual interaction run 48954847839: all three readouts 32/32 train; fresh 9/16 j
 
 ## Matched ranking and regularization (5.17)
 Actual diversity experiment 48956812828: 32/32 vs 80/80 train, previous 44 development 26 vs 22, fresh 16 test 9 vs 11; totals 35/60 vs 33/60. No fully correct fresh group. This is not an overall improvement. Node 516/516 (48956812670). Reference test-scope correction verified for nonthinking arm of 48956812747, eight protocol tests pass; thinking still running. Add fixed regularized pointwise and matched ranking readouts against exact original 80-example baseline, same frozen representation. Training-only normalization, row L2 norm and explicit .01 L2 weight penalty. Pointwise and ranking arms share learning rate and all other settings; only ranking weight differs. 80 within-group matched positive/negative edges, each shares a prior or source, used exclusively in fitting. Evaluate independent per-pair scores, not inference-time group label constraints. Previous 60 evaluation examples remain development-only; 16 new fresh examples in four separate domains, no fitting or tuning on them. All three arms same 76 held-out pairs. Three tests include actual tiny optimizer fit and held-out invariance. No model weight update, checkpoint, paid API, private records or production writes. Actual ranking experiment and tests pending.
+
+## 25 December 2026: conservative evidence identity and structural review context
+
+The V2 lexical relation classifier remains a **candidate retrieval signal**. Reversed
+roles, changed quantifiers and moved negations can receive high lexical scores.
+A review-ready or provenance-ready candidate does not thereby prove equivalence.
+Dedupe eligibility now requires exact recorded replay (same consistent source-event
+identity, recorded SHA-256, verbatim NFC statement and identical evidence
+inventory) plus the existing quality, provenance and causal checks. Independent
+sources and paraphrases remain separate until a future evidence-backed semantic
+review can establish equivalence. Exact replay is not fresh independent evidence;
+unverified lexical matches do not count toward verified saturation. Within a
+single inventory an ambiguous repeated insight ID is excluded explicitly from
+review readiness, Meta counts and projection; no arbitrary winner is chosen.
+
+The existing AHASemanticDocument shadow validator now checks literal spans against
+their declared anchors even when raw source text is not supplied, checks the
+claim's normalized key and exact within-claim mention inventory, and limits
+relation anchors to participating spans. Nothing in that structural layer
+interprets a proposition, establishes causality, or allows synthesis.
+
+The existing local dialectical review and opt-in synthetic pilot reuse that
+document to expose literal source claim IDs, hash, offsets and coverage. Exact
+quotes carry a structural alignment status (single claim, multiple claims,
+partial overlap or outside the literal inventory). A missing structural
+inventory is explicitly unavailable; a valid raw quote remains eligible for
+explicit manual review, never for automatic semantic approval. Revalidation
+rejects forged new structural metadata. The review does not replace the
+existing chat shadow document or write to any canonical store.
+
+The existing product projection and saturation tests must distinguish exact
+same-source replays from distinct-source equal wording. Historical production
+activation proof files and their controller/safety-module hashes are unchanged.
+A passing local test or CI is not a new live production proof.

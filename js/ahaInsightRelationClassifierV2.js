@@ -234,6 +234,23 @@
     return "neutral";
   }
 
+  // Exact replay identity is intentionally narrower than lexical equivalence.
+  // Preserve different sources and paraphrases for an independent semantic review.
+  // This is a shadow eligibility constraint, not a truth verification.
+  function replayIdentity(item, text) {
+    const c=unwrapCandidate(item),a=item?.activation_v2||{};
+    function consistent(field) {
+      const values=[item?.[field],c?.[field],a?.[field]].filter(v=>typeof v==="string"&&v.length>0);
+      return values.length&&new Set(values).size===1?values[0]:null;
+    }
+    const id=consistent("source_event_id"),hash=consistent("source_text_hash");
+    const evidence=[c?.evidence,item?.evidence,a?.evidence].filter(v=>Array.isArray(v)&&v.length);
+    if(!id||!hash||!/^[0-9a-f]{64}$/iu.test(hash)||!text||!evidence.length)return null;
+    const exact=evidence.map(rows=>JSON.stringify(rows));
+    if(new Set(exact).size!==1||evidence[0].some(e=>!e||typeof e.quote!=="string"||!e.quote.trim()))return null;
+    return JSON.stringify([id,hash,text.normalize("NFC"),exact[0]]);
+  }
+
   function descriptor(item) {
     const text = extractText(item);
     const concepts = extractConcepts(item);
@@ -253,6 +270,7 @@
       causal_status: extractCausalStatus(item),
       type: extractType(item),
       signature,
+      replay_identity: replayIdentity(item,text),
       negated: NEGATION.test(text),
       direction: directionOf(text)
     };
@@ -294,6 +312,7 @@
       provenance_overlap: round(Math.max(provenanceRefs, evidenceOverlap)),
       exact_text: exactText,
       same_candidate_signature: sameSignature,
+      same_source_exact_replay: Boolean(left.replay_identity&&left.replay_identity===right.replay_identity),
       type_match: typeMatch,
       causal_resolved: causalResolved,
       causal_conflict: causalConflict,
@@ -323,6 +342,7 @@
 
     const dedupeReasons = [];
     if (relation !== "equivalent") dedupeReasons.push("dedupe_requires_equivalence");
+    if (!features.same_source_exact_replay) dedupeReasons.push("dedupe_requires_exact_replay_or_semantic_review");
     if (!left.quality.ready) dedupeReasons.push("left_quality_not_ready");
     if (!right.quality.ready) dedupeReasons.push("right_quality_not_ready");
     if (!left.provenance.ready) dedupeReasons.push("left_provenance_not_ready");
@@ -386,10 +406,18 @@
   function classifySet(itemsInput, options = {}) {
     const items = safeArray(itemsInput);
     const nodes = items.map((item, index) => ({ index, descriptor: descriptor(item) }));
+    const counts=new Map();
+    nodes.forEach(n=>counts.set(n.descriptor.id,(counts.get(n.descriptor.id)||0)+1));
+    const ambiguous=new Set([...counts].filter(([,count])=>count>1).map(([id])=>id));
     const pairs = [];
     for (let leftIndex = 0; leftIndex < items.length; leftIndex += 1) {
       for (let rightIndex = leftIndex + 1; rightIndex < items.length; rightIndex += 1) {
-        pairs.push(classifyPair(items[leftIndex], items[rightIndex], options));
+        const pair=classifyPair(items[leftIndex], items[rightIndex], options);
+        if(ambiguous.has(pair.left_id)||ambiguous.has(pair.right_id)){
+          pair.dedupe_eligible=false;
+          pair.dedupe_blocking_reasons=[...new Set([...pair.dedupe_blocking_reasons,"ambiguous_insight_id"])].sort();
+        }
+        pairs.push(pair);
       }
     }
 

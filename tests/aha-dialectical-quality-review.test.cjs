@@ -55,3 +55,14 @@ test("reject tampered anchors, mismatched budget, stale worksheet and invalid ra
  (rated.ratings.A?.scores||rated.ratings.B.scores).novelty=3;
  assert.throws(()=>score(report,r),/Score must/);
 });
+
+test("replayed new review rejects forged structural claim anchors",async()=>{
+ const {makeDialecticalQualityWorksheet:make}=await api(),report=await fakeReport();
+ const source=report.rows.find(r=>r.draft?.source_anchor).draft.source_anchor;
+ assert.match(source.source_text_hash,/^[a-f0-9]{64}$/);
+ for(const [key,val] of [["source_text_hash","b".repeat(64)],["literal_claim_ids",["made-up"]],["claim_alignment","made-up"]]){
+  const bad=structuredClone(report),anchor=bad.rows.find(r=>r.draft?.source_anchor).draft.source_anchor;
+  anchor[key]=val;
+  assert.throws(()=>make(bad),/structural source anchor mismatch/);
+ }
+});

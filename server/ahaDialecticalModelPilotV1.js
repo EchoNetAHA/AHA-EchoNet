@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const MODULES = ["ahaInsightRelationClassifierV2", "ahaPersonalRetrieval",
-  "ahaDialecticalSourceBridge", "ahaDialecticalComparison", "ahaDialecticalReview"];
+  "ahaDialecticalSourceBridge", "ahaDialecticalComparison", "ahaChatIngestRuntime", "ahaDialecticalReview"];
 const RELATIONS = ["new_condition","counterexample","scope_extension","hidden_assumption",
   "new_mechanism","unresolved_tension","duplicate","unrelated","insufficient_evidence"];
 const FIELDS = ["relation","reason","incoming_quote","contribution","preserved","changed",
@@ -175,6 +175,10 @@ export function revalidateSyntheticBenchmarkDraft(caseId, draft){
     const a=validated.source_anchor,b=draft.source_anchor;
     if(!b||["source_event_id","corpus_id","quote","start_utf16","end_utf16"].some(k=>a[k]!==b[k]))
       throw Error("Draft source anchor mismatch");
+    for(const key of ["source_text_hash","literal_claim_ids","claim_alignment"]){
+      if(Object.hasOwn(b,key)&&JSON.stringify(a[key])!==JSON.stringify(b[key]))
+        throw Error("Draft structural source anchor mismatch");
+    }
   }else if(["contribution","preserved","changed","alternative","open_question","source_anchor"].some(k=>draft[k]!=null))
     throw Error("Suppression contains a contribution");
   return decision;

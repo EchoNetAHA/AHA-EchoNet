@@ -1,7 +1,7 @@
 const test=require("node:test"),assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm");
 function fixture(){
  const context={console};context.window=context;vm.createContext(context);
- for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaDialecticalReview","ahaDialecticalLocalPilot","ahaDialecticalReflectionSession"])vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
+ for(const name of ["ahaInsightRelationClassifierV2","ahaPersonalRetrieval","ahaDialecticalSourceBridge","ahaDialecticalComparison","ahaChatIngestRuntime","ahaDialecticalReview","ahaDialecticalLocalPilot","ahaDialecticalReflectionSession"])vm.runInContext(fs.readFileSync("js/"+name+".js","utf8"),context);
  const source={id:"s",source_type:"note",source_app:"aha",content_type:"text",text:"Faste rammer styrker kreativ utforskning.",user_created:true,meta:{semantic_insight_eligible:true,role:"user"}};
  const rows=[{id:"new",sourceId:"s",title:"Ny kilde",text:source.text,status:"approved",local_only:true,consent:{useForKnowledge:true}},{id:"old",sourceId:"old-insight",sourceType:"insight",title:"Tidligere",text:"Faste rammer svekker kreativ utforskning.",status:"approved",local_only:true,consent:{useForKnowledge:true}}];
  const notes=[],sources=[source];
@@ -16,6 +16,8 @@ test("explicit historical source inspection uses actual local comparison and rel
  assert.equal(h.handlers.size,0);
  const r=h.pilot.inspect("s",selection);
  assert.equal(r.status,"awaiting_explicit_review");assert.equal(r.packets[0].signals.direction_conflict,true);
+ assert.equal(r.packets[0].source_claim_context.status,"literal_claim_inventory");
+ assert.equal(r.packets[0].source_claim_context.semantic_identity_verified,false);
  assert.equal(r.truth_verified,false);assert.equal(r.model_called,false);
  h.pilot.stop();assert.equal(h.handlers.size,0);assert.equal(h.pilot.current().status,"not_active");
 });
@@ -35,6 +37,7 @@ test("pilot is explicitly linked from advanced Personal AI, not automatically st
  assert.ok(html.indexOf('href="dialectical-pilot.html"')>html.indexOf('id="personal-ai-advanced"'));
  assert.match(page,/id="pilot-selection" hidden/);
  assert.match(page,/js\/ahaDialecticalLocalPilotUi\.js/);
+ assert.ok(page.indexOf("js/ahaChatIngestRuntime.js")>=0&&page.indexOf("js/ahaChatIngestRuntime.js")<page.indexOf("js/ahaDialecticalReview.js"));
  assert.doesNotMatch(page,/https?:\/\//);
 });
 

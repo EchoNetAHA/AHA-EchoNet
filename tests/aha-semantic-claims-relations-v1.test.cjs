@@ -152,6 +152,48 @@ async function run() {
   assert.equal(candidateValidation.ok, false);
   assert.ok(candidateValidation.errors.includes("shadow_semantic_array_not_empty:candidate_insights"));
 
+  // All IDs exist in the document, but an ID alone is not evidence that
+  // the referenced entity occurs in a particular statement.
+  const misplacedMention = JSON.parse(JSON.stringify(enriched));
+  const otherClaim = misplacedMention.claims.find(c=>c.text.startsWith("Dette avsnittet"));
+  otherClaim.mentioned_entity_ids.push(misplacedMention.claims[0].mentioned_entity_ids[0]);
+  assert.equal(api.validateSemanticDocument(misplacedMention, sourceText).ok,false);
+
+  const changedKey=JSON.parse(JSON.stringify(enriched));
+  changedKey.claims[0].normalized_key="falsk normalisert påstand";
+  assert.equal(api.validateSemanticDocument(changedKey,sourceText).ok,false);
+
+  // The literal span is valid but refers to the wrong paragraph anchor.
+  assert.notEqual(enriched.claims[0].spans[0].anchor_id,enriched.claims.at(-1).spans[0].anchor_id);
+  // Use a claim with no structural relations so the relation validator
+  // cannot incidentally catch the wrong claim anchor.
+  const cleanWrong=JSON.parse(JSON.stringify(enriched));
+  const untouched=cleanWrong.claims.at(-1);
+  untouched.spans[0].anchor_id=cleanWrong.claims[0].spans[0].anchor_id;
+  untouched.evidence_anchor_ids=[untouched.spans[0].anchor_id];
+  assert.equal(api.validateSemanticDocument(cleanWrong,sourceText).ok,false);
+  assert.equal(api.validateSemanticDocument(cleanWrong).ok,false);
+
+  // A relation must not cite unrelated anchors just because they contain a
+  // separate mention of the same concept.
+  const changedRelation=JSON.parse(JSON.stringify(enriched));
+  changedRelation.relations[0].evidence_anchor_ids.push(enriched.claims.at(-1).spans[0].anchor_id);
+  assert.equal(api.validateSemanticDocument(changedRelation,sourceText).ok,false);
+
+  const repeatingText="Politisk økologi undersøker makt i samfunnet.\n\nPolitisk økologi undersøker miljø i samfunnet.";
+  const repeatingBase=api.buildShadowSemanticDocument({source_event_id:"two-paragraphs",source_text:repeatingText,
+    source_type:"chat",language:"no",generated_at:"2026-08-19T21:45:00.000Z"});
+  const repeated=api.applyClaimsRelations(api.applyEntitiesConcepts(repeatingBase,repeatingText,[subjectMatches[1]]),
+    repeatingText);
+  assert.equal(repeated.claims.length,2);
+  assert.equal(repeated.relations.length,2);
+  assert.equal(repeated.concepts[0].evidence_anchor_ids.length,2);
+  for(const relation of repeated.relations){
+    const claim=repeated.claims.find(c=>c.id===relation.from_id);
+    assert.deepEqual(Array.from(relation.evidence_anchor_ids),[claim.spans[0].anchor_id]);
+  }
+  assert.equal(api.validateSemanticDocument(repeated,repeatingText).ok,true);
+
   const viaEngine = await api.buildEnrichedShadowSemanticDocument({
     source_event_id: "src_claims_relations_engine",
     source_text: sourceText,

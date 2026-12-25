@@ -59,7 +59,8 @@ const resonanceC = makeInsight({
 {
   const relation = api.classifyPair(equivalentA, equivalentB);
   assert.equal(relation.relation, "equivalent", JSON.stringify(relation));
-  assert.equal(relation.dedupe_eligible, true, JSON.stringify(relation));
+  assert.equal(relation.dedupe_eligible, false, JSON.stringify(relation));
+  assert.ok(relation.dedupe_blocking_reasons.includes("dedupe_requires_exact_replay_or_semantic_review"));
   assert.ok(relation.features.semantic_score >= api.EQUIVALENCE_THRESHOLD);
   assert.equal(relation.features.causal_resolved, true);
   assert.equal(relation.policy.production_gate_authority, false);
@@ -150,9 +151,8 @@ const resonanceC = makeInsight({
   const result = api.classifySet([equivalentA, equivalentB, resonanceC]);
   assert.equal(result.item_count, 3);
   assert.equal(result.pair_count, 3);
-  assert.equal(result.dedupe_eligible_pair_count, 1, JSON.stringify(result));
-  assert.equal(result.equivalence_groups.length, 1, JSON.stringify(result));
-  assert.deepEqual(Array.from(result.equivalence_groups[0].member_ids), ["ins_a", "ins_b"]);
+  assert.equal(result.dedupe_eligible_pair_count, 0, JSON.stringify(result));
+  assert.equal(result.equivalence_groups.length, 0, JSON.stringify(result));
   assert.ok(result.resonance_edges.some((edge) => edge.left_id === "ins_a" && edge.right_id === "ins_c"));
   assert.ok(result.resonance_edges.every((edge) => edge.dedupe_eligible === false));
   assert.ok(result.equivalence_groups.every((group) => !group.member_ids.includes("ins_c")), "resonance must never enter an equivalence group");
@@ -171,4 +171,34 @@ const resonanceC = makeInsight({
   assert.equal(relation.dedupe_eligible, false);
 }
 
+{
+  const same=structuredClone(equivalentA);
+  same.id="replay";
+  const r=api.classifyPair(equivalentA,same);
+  assert.equal(r.features.same_source_exact_replay,true);
+  assert.equal(r.dedupe_eligible,true);
+  for(const mutate of [
+    x=>x.source_event_id="different",
+    x=>x.source_text_hash="b".repeat(64),
+    x=>x.candidate.evidence[0].quote+=" rettet",
+    x=>x.candidate.evidence[0].role="limits",
+    x=>x.candidate.insight=x.candidate.insight.replace(".","?"),
+    x=>x.candidate.source_event_id="inconsistent"
+  ]) {
+    const changed=structuredClone(same);mutate(changed);
+    const next=api.classifyPair(equivalentA,changed);
+    assert.equal(next.dedupe_eligible,false);
+    assert.equal(next.features.same_source_exact_replay,false);
+  }
+  assert.equal(api.classifySet([equivalentA,same]).dedupe_eligible_pair_count,1);
+}
+{
+  const duplicateId=structuredClone(equivalentA);
+  duplicateId.candidate.insight="En annen påstand med samme ID.";
+  const replay=structuredClone(equivalentA);replay.id="replay";
+  const result=api.classifySet([equivalentA,duplicateId,replay]);
+  assert.equal(result.dedupe_eligible_pair_count,0);
+  assert.equal(result.equivalence_groups.length,0);
+  assert.ok(result.pairs.every(p=>p.dedupe_blocking_reasons.includes("ambiguous_insight_id")));
+}
 console.log("aha-insight-relation-classifier-v2.test.cjs: OK");

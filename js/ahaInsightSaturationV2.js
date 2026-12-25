@@ -76,15 +76,28 @@
     }
     const self = classifier.classifyPair(item, item);
     const side = self.left || {};
+    // Review readiness is not proof that this candidate duplicates another.
+    // Keep the former quality/provenance/causal checks even when exact replay
+    // metadata is missing. Only pairwise duplicate counting needs replay proof.
+    const blockers=normalizeBlockingReasons(self.dedupe_blocking_reasons)
+      .filter(reason=>reason!=="dedupe_requires_exact_replay_or_semantic_review");
     return clone({
       id: self.left_id,
-      ready: self.dedupe_eligible === true,
+      ready: blockers.length===0,
       quality_ready: side.quality_ready === true,
       quality_score: side.quality_score == null ? null : Number(side.quality_score),
       provenance_ready: side.provenance_ready === true,
       causal_status: side.causal_status || "unknown",
-      blocking_reasons: normalizeBlockingReasons(self.dedupe_blocking_reasons)
+      blocking_reasons: blockers
     });
+  }
+
+  function describeInventoryReadiness(items){
+    const entries=safeArray(items).map(describeReadiness);
+    const counts=new Map();
+    entries.forEach(e=>counts.set(e.id,(counts.get(e.id)||0)+1));
+    return entries.map(e=>counts.get(e.id)>1?{...e,ready:false,
+      blocking_reasons:normalizeBlockingReasons([...e.blocking_reasons,"ambiguous_insight_id"])}:e);
   }
 
   function classifyAgainst(item, comparisonItems) {
@@ -173,8 +186,8 @@
       });
     }
 
-    const existingReadiness = existing.map(describeReadiness);
-    const incomingReadiness = incoming.map(describeReadiness);
+    const existingReadiness = describeInventoryReadiness(existing);
+    const incomingReadiness = describeInventoryReadiness(incoming);
     const existingReady = existing.filter((_, index) => existingReadiness[index].ready);
     const incomingReadyIndices = incomingReadiness
       .map((entry, index) => ({ entry, index }))
@@ -352,7 +365,8 @@
     SATURATION_SCHEMA,
     STATES,
     assess,
-    describeReadiness
+    describeReadiness,
+    describeInventoryReadiness
   });
   global.AHAInsightSaturationV2 = api;
   global.AHAModuleApi?.register?.("insightSaturationV2", api, {

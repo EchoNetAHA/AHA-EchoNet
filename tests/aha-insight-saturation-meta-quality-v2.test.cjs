@@ -29,7 +29,7 @@ function makeInsight({ id, insight, concepts, quality = 0.84, reviewed = true, c
   return {
     id,
     source_event_id: `source_${source}`,
-    source_text_hash: `${String(source).replace(/[^a-z0-9]/gi, "a")}aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa`.slice(0, 64),
+    source_text_hash: require("crypto").createHash("sha256").update(source).digest("hex"),
     semantic_concepts: concepts,
     candidate: {
       insight,
@@ -76,7 +76,7 @@ const baseline = [
     id: `dup_${number}`,
     insight: baseline[0].candidate.insight,
     concepts: baseline[0].semantic_concepts,
-    source: `dup${number}`
+    source: "base1"
   }));
   const beforeBaseline = JSON.stringify(baseline);
   const beforeIncoming = JSON.stringify(incoming);
@@ -95,6 +95,32 @@ const baseline = [
   assert.equal(result.policy.meta_write, false);
   assert.equal(JSON.stringify(baseline), beforeBaseline, "baseline må ikke muteres");
   assert.equal(JSON.stringify(incoming), beforeIncoming, "incoming må ikke muteres");
+}
+
+// 1b. Identical wording from distinct source identities is evidence to
+// review, not a verified replay or reason to declare saturation.
+{
+  const incoming = [1,2,3,4].map(number=>makeInsight({id:`fresh_${number}`,
+    insight:baseline[0].candidate.insight,concepts:baseline[0].semantic_concepts,source:`fresh${number}`}));
+  const r=saturationApi.assess({existing_insights:baseline,incoming_insights:incoming});
+  assert.equal(r.state,"growing");
+  assert.equal(r.metrics.verified_duplicate_existing_count,0);
+  assert.equal(r.metrics.unverified_equivalence_count,4);
+  assert.equal(r.metrics.incoming_ready_count,4);
+  const v=metaApi.build({meta_profile:{subject_id:"local"},v2_insights:incoming,saturation:r});
+  assert.equal(v.semantic_basis.equivalence_links.length,0);
+}
+
+// Duplicate IDs within an inventory are not independent insight signals.
+{
+ const a={...baseline[0],id:"ambiguous"},b={...baseline[1],id:"ambiguous"};
+ const incoming=[a,b,{...baseline[2],id:"unique"}];
+ const result=saturationApi.assess({existing_insights:baseline,incoming_insights:incoming});
+ assert.equal(result.metrics.incoming_ready_count,1);
+ assert.equal(result.candidate_roles.filter(x=>x.blocking_reasons.includes("ambiguous_insight_id")).length,2);
+ const meta=metaApi.build({v2_insights:incoming,saturation:result});
+ assert.equal(meta.quality.trusted_count,1);
+ assert.equal(meta.quality.blocked_count,2);
 }
 
 // 2. Resonance er fortsatt ny semantisk verdi og skal derfor ikke bidra til
@@ -133,8 +159,8 @@ const baseline = [
 //    ferdig mettet.
 {
   const incoming = [
-    makeInsight({ id: "half_dup_1", insight: baseline[0].candidate.insight, concepts: baseline[0].semantic_concepts, source: "halfdup1" }),
-    makeInsight({ id: "half_dup_2", insight: baseline[1].candidate.insight, concepts: baseline[1].semantic_concepts, source: "halfdup2" }),
+    makeInsight({ id: "half_dup_1", insight: baseline[0].candidate.insight, concepts: baseline[0].semantic_concepts, source: "base1" }),
+    makeInsight({ id: "half_dup_2", insight: baseline[1].candidate.insight, concepts: baseline[1].semantic_concepts, source: "base2" }),
     makeInsight({ id: "half_new_1", insight: "En eksplisitt usikkerhetsmarkør gjør en faglig påstand lettere å tolke korrekt.", concepts: ["usikkerhet", "påstand", "tolkning"], source: "halfnew1" }),
     makeInsight({ id: "half_new_2", insight: "Uavhengige kilder kan styrke robustheten når de peker mot samme dokumenterte mønster.", concepts: ["kilder", "robusthet", "mønster"], source: "halfnew2" })
   ];
@@ -184,7 +210,7 @@ const baseline = [
     id: `meta_dup_${number}`,
     insight: baseline[0].candidate.insight,
     concepts: baseline[0].semantic_concepts,
-    source: `metadup${number}`
+    source: "base1"
   }));
   const saturation = saturationApi.assess({ existing_insights: baseline, incoming_insights: incoming });
   const legacyProfile = {
