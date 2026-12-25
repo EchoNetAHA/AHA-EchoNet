@@ -3,16 +3,16 @@
   "version": "2.0.0",
   "lifecycle_stage": "observed_upstream_release",
   "source_repo": "Paradispartiet/History-Go",
-  "source_commit": "0e693a0c489580288446c00deb6a076b12c14eb5",
+  "source_commit": "69e9ffcb0531d2ce1074dbd45332e05855570674",
   "producer_release_schema": "history_go_fagverk_release_v2",
   "producer_release_version": "2.0.0",
-  "release_sha256": "27f59728ea7099dfaacadb9cdafad4c62103dd563d6bb2e0d0ac6ebf81aed7fb",
+  "release_sha256": "7903246f3db483b055bbc19f89b7c7c1fc9fcedcb79fac7a97ca46030dd87f76",
   "registry": {
     "path": "data/fagverk/fagverk_registry.json",
     "schema": "history_go_fagverk_registry_v1",
-    "version": "3.16.0",
-    "updated_at": "2026-09-16",
-    "content_sha256": "8a749c2fa0bdfc08ad3267613ab74445761df95b55b124613b1931fe621b626f"
+    "version": "3.17.15",
+    "updated_at": "2026-10-28",
+    "content_sha256": "7f84fd502705df2e41eb1a9252ba617d584ab4b21e3f9195e30e18fe8488a8b6"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -28,18 +28,18 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "c852e90f6b71c943e12082c6d780a96ff16d5adce9f72b8b5977ce715d3c8b58"
+    "content_sha256": "8b2fcde29d322411706c43fa54abac941075a7b65659fc87057de82446be7dd3"
   },
   "summary": {
     "subject_count": 20,
     "root_subject_count": 19,
     "specialization_count": 1,
     "chapter_subject_count": 18,
-    "chapter_count": 190,
+    "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 447,
-    "chapter_referenced_file_count": 934,
-    "referenced_file_count": 1310,
+    "package_file_count": 609,
+    "chapter_referenced_file_count": 935,
+    "referenced_file_count": 1473,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -53,9 +53,9 @@
       "pilot": true,
       "package_status": "complete",
       "chapter_status": "materialized",
-      "package_file_count": 99,
+      "package_file_count": 144,
       "required_package_file_count": 4,
-      "optional_package_file_count": 95,
+      "optional_package_file_count": 140,
       "optional_gap_count": 0,
       "missing_optional_files": [],
       "chapter_count": 17,
@@ -63,11 +63,11 @@
       "brief_file_count": 17,
       "claims_file_count": 17,
       "chapter_referenced_file_count": 102,
-      "referenced_file_count": 201,
-      "package_content_sha256": "1043050c8b2120a92657d02f9be69c0e47aed8803aabd1cebb36409ff789fe34",
+      "referenced_file_count": 246,
+      "package_content_sha256": "c341de12b7340c6532647b45baa2f488e4e3eb5f4ad838d81d2128935eac2bb7",
       "chapter_content_sha256": "38e5be5259e0aa3d733f4ddeeb46df87769c935ad9dd76cd175f8bb645ee79fa",
-      "structure_sha256": "bfd684b6573b59bac1cbdac5a8ffdccd04616db578068bc60c70da42fbed7e27",
-      "content_sha256": "6edd1b12741d8d1971d967b55886048fec13f73a3f1fe3ceade5a280291d740a"
+      "structure_sha256": "b4baf6845a655e4c561af7499cce594877471eba4256a76c34d52990f3642651",
+      "content_sha256": "dbed931897cd8ebe52023d28438f6c37d08cea8161b53b108a870dfee2e4bf88"
     },
     "film_tv": {
       "subject_id": "film_tv",
@@ -89,10 +89,10 @@
       "claims_file_count": 17,
       "chapter_referenced_file_count": 114,
       "referenced_file_count": 122,
-      "package_content_sha256": "74f3257f1879cbbf80e33e0c59c218a5285ed2468c3ac7e5e355f990d5b97830",
+      "package_content_sha256": "b9f130debd40f136727cf5af095a3550edeaae48963f6a511c02fe3f3d28713b",
       "chapter_content_sha256": "d1b08b927a2cbc33783c37dc8088a855c45410280da07a32c47de15e8012146a",
       "structure_sha256": "fa1aa9d206a68ce075117f929fd25bf8373123ca36246d8aae026e64e6052986",
-      "content_sha256": "cda4249563057e249210cbb051d089e726ced86827143e2d1a7d7ae67cf97634"
+      "content_sha256": "69199f839d4e4a360405a8a6c7c6b877a3bc33038d696e0f70e4bee345516b2b"
     },
     "filosofi": {
       "subject_id": "filosofi",
@@ -114,10 +114,10 @@
       "claims_file_count": 0,
       "chapter_referenced_file_count": 20,
       "referenced_file_count": 27,
-      "package_content_sha256": "2e65da033af61f3fb901514652ca6a7c339ed78eb3a93475b7d4c9493e659726",
+      "package_content_sha256": "801e9df74c642bcf5f5fae4b6e6485b858e60b8a3af3859c5b3fbf2e82350571",
       "chapter_content_sha256": "736c675449219e7ee7c872679b1f14845df5ecc6e018858978a7b95bfd7b5915",
       "structure_sha256": "1a691ced6090605a11520de4c6481cff82ef807e9bfe46dd76c1c387dddd2ca0",
-      "content_sha256": "732d2a8c0a331ca186c21bf71089820dbc854967e3b531044e160dc1732b1794"
+      "content_sha256": "8d38c4a0e6d023232392e83745a268f6d69fc66d0f1c9db96d19fe92921efffb"
     },
     "helse": {
       "subject_id": "helse",
@@ -139,10 +139,10 @@
       "claims_file_count": 12,
       "chapter_referenced_file_count": 84,
       "referenced_file_count": 104,
-      "package_content_sha256": "40997d55f75973a2695a811b1fef506dd5f0d059eefad6e92eb20a67ed49d8d7",
+      "package_content_sha256": "ea8daab4d317d6e844133edbb5b4bbe4d80956e763cb2ff7ab43cb125598602a",
       "chapter_content_sha256": "a2678ee4b38ebbdea2b334d8f21606c54e63a1a2e7d7906f3d00610bf718e12b",
       "structure_sha256": "e774632b327c48d02a928e1d77e968a6a41a75fcac4818d15c990ea1b2e24145",
-      "content_sha256": "fe3fdd991fa1742cd0444c4fdad165fb761db5039ecdd89a80a29fcc291390b9"
+      "content_sha256": "3abfcf729fff99475589f309d7e92168015bfe68f0f9791b710f98843cf06f01"
     },
     "historie": {
       "subject_id": "historie",
@@ -153,9 +153,9 @@
       "pilot": false,
       "package_status": "complete",
       "chapter_status": "materialized",
-      "package_file_count": 89,
+      "package_file_count": 185,
       "required_package_file_count": 4,
-      "optional_package_file_count": 85,
+      "optional_package_file_count": 181,
       "optional_gap_count": 0,
       "missing_optional_files": [],
       "chapter_count": 23,
@@ -163,11 +163,11 @@
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
-      "referenced_file_count": 181,
-      "package_content_sha256": "dd8616a5b9359b16a14ea5eaaf86f421fbe0ecd535c863e6ac4f654787ffcc59",
+      "referenced_file_count": 277,
+      "package_content_sha256": "32d6e5652342bfafbcba3d1ad6a3a0c65cf20a76240b90b64887f29d8b759153",
       "chapter_content_sha256": "bedfd019dc2fa60ba92a540bf6b9f2504e0f6b1680350762a5fe074e82153148",
-      "structure_sha256": "ca64d0e5926b537e2ea52fd362e3575621cccc4a9c4fe0d72bf8067c0c42c388",
-      "content_sha256": "85316e3aa55f22d72617262520be6c23c214b4da9881bab06b787394b6bf1148"
+      "structure_sha256": "9bc40698a1fbc61a748a51ee28e51ab52bd9798d6ac7084899060001aab7bb5f",
+      "content_sha256": "f42610a33f127a077f3f2b646ca6674a7b64a52f877e896d13cb9cd2300830c3"
     },
     "kunst": {
       "subject_id": "kunst",
@@ -189,10 +189,10 @@
       "claims_file_count": 6,
       "chapter_referenced_file_count": 36,
       "referenced_file_count": 44,
-      "package_content_sha256": "46e037264bc9a6911d5012ee72e65bbe7188638ed4e5bcf35249e84770989957",
+      "package_content_sha256": "1ecd6e893f232b6d5c5502b79aaf5b394f56a461cba0c77b69c86d0fa06c40bb",
       "chapter_content_sha256": "0ca295855548115bcd592b970c7827f19663a49dd7faca738f1a6c9a17937624",
       "structure_sha256": "a5177ca482e3f523073224eee8a5b40e26aef6639342b4a29da15cd8605e03e8",
-      "content_sha256": "cd1d699ca3b6c4ce0f84e812abd2333c0c507a1a9fdb68212aba6d795b4b88f0"
+      "content_sha256": "e318452e352f75135f8d26d0e426a89b488ba5b6f6fcfaa6fc1109f2531d14e6"
     },
     "litteratur": {
       "subject_id": "litteratur",
@@ -208,16 +208,16 @@
       "optional_package_file_count": 9,
       "optional_gap_count": 0,
       "missing_optional_files": [],
-      "chapter_count": 1,
+      "chapter_count": 2,
       "module_file_count": 0,
       "brief_file_count": 0,
       "claims_file_count": 0,
-      "chapter_referenced_file_count": 1,
-      "referenced_file_count": 14,
-      "package_content_sha256": "90eddb50f2fc511ffd43d588e7aa75c9f53f7c4cbf56df443774836b18c28284",
-      "chapter_content_sha256": "b07aa9c9f2974f2851eb04d8c81d25ceb6eeb27cbcf27530b0731cc7e535ebf2",
-      "structure_sha256": "ec24aaf3be5c1dc7c7d48c397759450338513624c105a3e1779c53c545d445e7",
-      "content_sha256": "6c9ef1b60848138fff08efc9fdc129aef54fa6dd7fb1d94c23ee7c3fd36e53c2"
+      "chapter_referenced_file_count": 2,
+      "referenced_file_count": 15,
+      "package_content_sha256": "ac8e198380833ff95b490186fa2abb3b091d506698f40f7f40a9f1ea0e9f8954",
+      "chapter_content_sha256": "39489b0a0fb90b9d9406030fe14a378ae7140a3273cbd80ee9d08d2c4fe4924e",
+      "structure_sha256": "a0a5be2d0e7ce6be8ae5110275cfd0d6d92112673f3d00a39d9ddd716694a506",
+      "content_sha256": "9ef180590a1e6b8d60c7f092fbbc8869853634980a295897f85ee8305ce2feb4"
     },
     "media": {
       "subject_id": "media",
@@ -239,10 +239,10 @@
       "claims_file_count": 6,
       "chapter_referenced_file_count": 36,
       "referenced_file_count": 44,
-      "package_content_sha256": "3827279c3c3d5d96869b01e6d7c934e36fdf40659c06635dc2ec6c3da795f785",
+      "package_content_sha256": "4bb1c55191323806335d646204416867c1b5a7cce36fae1a1007140820665d5f",
       "chapter_content_sha256": "7b8db693674dacf7b8e95d6987fc43ee86e516385b73aec789b35c37d395c082",
       "structure_sha256": "cf32792bd8f85884b7f8cf0306f15b62922f9a51ce3657a8f9651cf98d033d70",
-      "content_sha256": "cb20ce07a72f399729456bbff05262ef6ea2fc64e5335099b51976933b2176b3"
+      "content_sha256": "48529f467b370627111973670f34a2ccc9cd51f9c7ccf50c2f6c7af084b65425"
     },
     "musikk": {
       "subject_id": "musikk",
@@ -264,10 +264,10 @@
       "claims_file_count": 8,
       "chapter_referenced_file_count": 48,
       "referenced_file_count": 59,
-      "package_content_sha256": "58f4deea17960c9ad876d991424e5a1000c2546029d799f300acb5fdbfb0cffc",
+      "package_content_sha256": "7f456f41bd50f5f9766ad8671dc8e08c2812e54efb3cb06c9395391901f9a3a5",
       "chapter_content_sha256": "8f3c0a2e04511a06bd47e2a95dcf40af299167fd746d1b5c775e2bedd41c8d23",
       "structure_sha256": "ec5e0894be3726772d4783391bb94347518f74e20bfcfdedfcbc9c5b36377c7a",
-      "content_sha256": "e95e24dc56bfda6f2731c622a1b04be2fee44a8acbe1720cd862cfc6e717b9ba"
+      "content_sha256": "a7882cc7a77c0f583aba13f299efea21d8ad0963700d638b099892206fd66668"
     },
     "naeringsliv": {
       "subject_id": "naeringsliv",
@@ -278,9 +278,9 @@
       "pilot": false,
       "package_status": "complete",
       "chapter_status": "materialized",
-      "package_file_count": 58,
+      "package_file_count": 79,
       "required_package_file_count": 4,
-      "optional_package_file_count": 54,
+      "optional_package_file_count": 75,
       "optional_gap_count": 0,
       "missing_optional_files": [],
       "chapter_count": 12,
@@ -288,11 +288,11 @@
       "brief_file_count": 12,
       "claims_file_count": 12,
       "chapter_referenced_file_count": 72,
-      "referenced_file_count": 130,
-      "package_content_sha256": "cd8cae94d6234b483392893ef152c4391a0a6dab30d9400c5c192bcdcb5f3f07",
+      "referenced_file_count": 151,
+      "package_content_sha256": "6a9807885abb1ec83f2b5f3d2db0e107849ddc1f99ddbdce6ac449309a86e84c",
       "chapter_content_sha256": "06d3f52d2c3e2ff12545cbbc2fc0c1a783071c46a79f1e46ae368e44562143d1",
-      "structure_sha256": "f0d9430a6efa99990821377aab6cf36fbd3963c9fad0b76e59cc3782bc902342",
-      "content_sha256": "99570778b0ca9d92fb28bd1e68a39f88f01c5e4fca263b3648fc3ef5af4f7b4d"
+      "structure_sha256": "06a35fdc4dc2dded274bfe7870eb105e86699b25970c8e0d104e82a69b9b69bc",
+      "content_sha256": "b5738fb3f664cef1d8c45437dcb895a4a8d559a58ef3e70eab7ed1547a3bc167"
     },
     "natur": {
       "subject_id": "natur",
@@ -314,10 +314,10 @@
       "claims_file_count": 0,
       "chapter_referenced_file_count": 12,
       "referenced_file_count": 19,
-      "package_content_sha256": "6a58843d48906e2de0c8637a9803ad1c1a98c858e3531c07b1d37d98934bb9fb",
+      "package_content_sha256": "b038fc0df5a5fe03b2419d15d6fc8225eec5ac9779983343e42a438ad5b636b4",
       "chapter_content_sha256": "84abf7bc1fcd55ab9a32436b30618a0cca980cef35845e0dbb41e7824eab2aa2",
       "structure_sha256": "cd5dcaa333ccf3deecdd9dd3acd19415aad65ddac774b81a4506e7fc1f1e2ecf",
-      "content_sha256": "31f7cd29883faa3182914ab9da903de181d9334072e4bbc74f58f3b54d71f7ca"
+      "content_sha256": "97c3c06bf5cf1f04407c8716dd544cbcdafc1ec6879e8333ecd0f886c4227ee3"
     },
     "politikk": {
       "subject_id": "politikk",
@@ -339,10 +339,10 @@
       "claims_file_count": 13,
       "chapter_referenced_file_count": 78,
       "referenced_file_count": 88,
-      "package_content_sha256": "9dc5cd872d02f04a7b822fd3af5a2649b8dd501282260a729ef37fea66c5cdb1",
-      "chapter_content_sha256": "49a9ecd379041fe7827b0fd0386c66cf5f91e4fa547b8fbef04a07ae12ad582d",
+      "package_content_sha256": "98e111616e1946f6d936ee76c0d27cc312db080590d855461fa651deca22e628",
+      "chapter_content_sha256": "ffb59e6f42a97d9171fef2dc9d95a3a0d6ac8767a8a8d4935d44752f21e7f6a4",
       "structure_sha256": "d3e22b0239edea8db974c6f4bac304fbd47a9e63ba5c76a7bbfc5a63441f09c6",
-      "content_sha256": "beeed0ac57d2ecab595c747148dfe5d2bc860e20f91b8274134c9bf4421c8767"
+      "content_sha256": "111e1558f534c6a1423e8ec318d71cb46b4f8e5d1db9ea3c675aff4b23f18cad"
     },
     "psykologi": {
       "subject_id": "psykologi",
@@ -364,10 +364,10 @@
       "claims_file_count": 6,
       "chapter_referenced_file_count": 36,
       "referenced_file_count": 44,
-      "package_content_sha256": "1daa8178eccdc9d84eca1a94ff446ee8cbb586a99e3c01faa64b7e55e1b6f514",
-      "chapter_content_sha256": "c71c3758146f1f44551542663b723f4d0e50e621ad50b2f36a13dd6b04ca62cb",
+      "package_content_sha256": "d448ee84b64a27ff272a2d62b016fc84e6406e441c908472644b9ae247191b93",
+      "chapter_content_sha256": "afe25da2db648715d03e93e679f25e20aceae82cc8c8891319a1debdd0224622",
       "structure_sha256": "6ccae84d32a80d89d270408bb8ad10dd612ba7d9216d2651ed2a462a619288f7",
-      "content_sha256": "a8def4108450bd220c5cdfe852f7495af538fddb8d4da7a7230057f0f197eedc"
+      "content_sha256": "26c50771541589584b3aeca526887ba7766413b767dc26d9d67ad5e7592a15f6"
     },
     "religion": {
       "subject_id": "religion",
@@ -389,10 +389,10 @@
       "claims_file_count": 0,
       "chapter_referenced_file_count": 0,
       "referenced_file_count": 7,
-      "package_content_sha256": "7911db77427f9b9431477fe6dba11420fcc390748e032ed5e16126efa5f97dd1",
+      "package_content_sha256": "f3abbd7efc9ee2dc830e63a27212cda474924ec2b78769f81e9ca8d3cabedec3",
       "chapter_content_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "structure_sha256": "b0d15d6d852934f96b8703a62499287f09e96eb83b20fc32cad3e0f52e5b899b",
-      "content_sha256": "7911db77427f9b9431477fe6dba11420fcc390748e032ed5e16126efa5f97dd1"
+      "content_sha256": "f3abbd7efc9ee2dc830e63a27212cda474924ec2b78769f81e9ca8d3cabedec3"
     },
     "scenekunst": {
       "subject_id": "scenekunst",
@@ -414,10 +414,10 @@
       "claims_file_count": 4,
       "chapter_referenced_file_count": 16,
       "referenced_file_count": 23,
-      "package_content_sha256": "9a80bd137a0bf2c6a43157ae8d8e17ad4e1a6d7e332d5c8fa5a1a1ea8fdd855a",
+      "package_content_sha256": "103ccf5593feab5ef3cbeb7b1fff0b9ee435dfee0c22f30a26aaea9bf680142f",
       "chapter_content_sha256": "43f6d0b7330929e0c6c29c9c5cc5fa8f65f4aae8ae8b4b752e18e154d9f60554",
       "structure_sha256": "0c63d356d2f9bfa7def826d6e8c649974cb9fa8020b5335be50d221ac0ad917a",
-      "content_sha256": "de0e114acbb4be8bd89dc5bb2c43030c0c9ae4898be2ee523b6ef406bd3664ca"
+      "content_sha256": "cc4f516796e7bffededc926af0fe43f27c80e7d01a5b87a642da6da909b2c015"
     },
     "sport": {
       "subject_id": "sport",
@@ -441,10 +441,10 @@
       "claims_file_count": 6,
       "chapter_referenced_file_count": 21,
       "referenced_file_count": 32,
-      "package_content_sha256": "25c88e92cab4e54315925ca98d08bb4da65b3de46848c07b2cf01c6526506e4e",
+      "package_content_sha256": "4db253509b2f2d19beaa4ca267049739b962fdd317f53688748f85fbcb9727f6",
       "chapter_content_sha256": "cc1a83acd8bcb127efe5fac00c91358a20ab7bfe4bc17d025f8702330bbea288",
       "structure_sha256": "ad22de32eada16df16b6cb5b70b3e589fdbd3fdf2722139bf5937fb7f5227050",
-      "content_sha256": "51764ca1d393b07e6ec2f0632af9563a47b1d222520808ba948e219543b69280"
+      "content_sha256": "2a11667f95b399953ca41826923c592e8e31f83a253ea385585aa18b62e69a72"
     },
     "subkultur": {
       "subject_id": "subkultur",
@@ -466,10 +466,10 @@
       "claims_file_count": 0,
       "chapter_referenced_file_count": 32,
       "referenced_file_count": 43,
-      "package_content_sha256": "b607b61b08dd29ff306d847bcb0e4d3809f8b21864da608d8fbeb738bd928c11",
+      "package_content_sha256": "e1faf3f6eea29d688f0c5fc0402387aa3a58ad6783b557030e17c4afebb9174e",
       "chapter_content_sha256": "925a02abdc902dcfb15de23298518faea5036ccb450f07e18528d4aeef372bc4",
       "structure_sha256": "2ff5c4da930a4c39886d57a63cc6430e291978e5679f7f97811f5231f426e564",
-      "content_sha256": "ac4ea55c8f1a924d73355f4b246a7e0e1b59830559a77181a98e718da5cfc487"
+      "content_sha256": "209ca3c78531fec6275e41a6078733cebe31f14584a1d9ee045c0e3ec53f54e5"
     },
     "teknologi": {
       "subject_id": "teknologi",
@@ -491,10 +491,10 @@
       "claims_file_count": 0,
       "chapter_referenced_file_count": 0,
       "referenced_file_count": 11,
-      "package_content_sha256": "54aa74b714f744facf386e853fb55c3b6e7fbd12ffaac3d9ea17b0984e4affd5",
+      "package_content_sha256": "12f2eef28621e9667df4a1f2198a1d24bf80d158fb0e165bb0405c23a862fa17",
       "chapter_content_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "structure_sha256": "22dfbbe4ea926079ff5506593f43e3c5b7e8746f4603df845123da0e6e6272c5",
-      "content_sha256": "54aa74b714f744facf386e853fb55c3b6e7fbd12ffaac3d9ea17b0984e4affd5"
+      "content_sha256": "12f2eef28621e9667df4a1f2198a1d24bf80d158fb0e165bb0405c23a862fa17"
     },
     "utdanning": {
       "subject_id": "utdanning",
@@ -516,10 +516,10 @@
       "claims_file_count": 14,
       "chapter_referenced_file_count": 98,
       "referenced_file_count": 119,
-      "package_content_sha256": "a6a25cf69b5cc4e34b1e672e6d29a84e11708fe00aee3e330320ae99881afcaf",
+      "package_content_sha256": "dc8e9fbd57af5aa3b182ad1818786816377d3af36c5ae93ab7e367b31340e458",
       "chapter_content_sha256": "478a5dfbca697e5345ad77e307bd6abe4ff5272e2c976ffadef538be9f3bed7c",
       "structure_sha256": "1c8b4cacc236e0540ea536d09ea8b8bad016220515bddbada97d730f1220fbf6",
-      "content_sha256": "7be4e44655041e678c98d91c00e35f7a54dae796e29e631e178fce4135064c5a"
+      "content_sha256": "4924be6b7dfe4bea18273ac53e8dcf5c964cc788cd8a0c243c30ea8073565c43"
     },
     "vitenskap": {
       "subject_id": "vitenskap",
@@ -541,10 +541,10 @@
       "claims_file_count": 5,
       "chapter_referenced_file_count": 36,
       "referenced_file_count": 43,
-      "package_content_sha256": "c1a9045bde019baf9ddef7cb82e613c3226597aded64d36140ad0f3063da76c5",
+      "package_content_sha256": "3c80fd29eb3f85f4472eaf5ad319e0a0b8ef90b9390ef38b102e9812de026c9a",
       "chapter_content_sha256": "458e7f9fe9aed1e9750220c8b34fbe22468046ac34b4743c9fbb230f5c7b1891",
       "structure_sha256": "d408e1c91c599c0a1d0dc126aecebb1cc274ae91acb02ce9ca72810a15cc38f2",
-      "content_sha256": "14b42b2d73a4127baf0944dff12925c9136ad3d76d6e255b0e36d4572b5f869e"
+      "content_sha256": "8fe7bbb38ed9323a6faad05998b4053013351055d5683131297c2ad796ca0d03"
     }
   },
   "candidate_import_required": true,
