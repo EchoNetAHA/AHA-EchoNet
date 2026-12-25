@@ -251,6 +251,31 @@
     return JSON.stringify([id,hash,text.normalize("NFC"),exact[0]]);
   }
 
+  // Surface literal changes in source scope, time, quantities and status.
+  // These are deliberately conservative *review cues*, not a parser, a
+  // contradiction detector, normalized measurements, or a truth judgment.
+  // Preserve sequence/multiplicity of literal quantities (A=10,B=20 vs
+  // A=20,B=10), and preserve punctuation in decimals/dates.
+  function literalReviewMarkers(value) {
+    const raw=String(value||"").normalize("NFC").toLowerCase();
+    const words=raw.match(/[\p{L}]+/gu)||[];
+    const timeSet=new Set(["mandag","tirsdag","onsdag","torsdag","fredag","lørdag","søndag",
+      "januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember",
+      "morgen","formiddag","ettermiddag","kveld","natt","i dag","i går","før","etter","tidligere","senere"]);
+    const scopeSet=new Set(["alle","enhver","samtlige","noen","enkelte","bare","kun","utelukkende",
+      "flertallet","mindretallet","halvparten","ingen"]);
+    const goalSet=new Set(["mål","målet","målsetning","målsetting","plan","planen","planlagt","ønsket","forventet","anslått"]);
+    const observationSet=new Set(["telte","talt","opptelling","registrerte","registrert","observerte","observert","målte","målt","måling"]);
+    const marker=set=>[...new Set(words.filter(w=>set.has(w)))].sort();
+    // Use raw spellings as a caution: 1,5 vs 15 must not get conflated.
+    const quantities=raw.match(/[-−+]?\d+(?:[.,:/-]\d+)*(?:\s?%)?/gu)||[];
+    const time=marker(timeSet);
+    if(/\bi dag\b/u.test(raw))time.push("i dag");
+    if(/\bi går\b/u.test(raw))time.push("i går");
+    return {quantities,time:time.sort(),scope:marker(scopeSet),
+      goal:marker(goalSet).length>0,observation:marker(observationSet).length>0};
+  }
+
   function descriptor(item) {
     const text = extractText(item);
     const concepts = extractConcepts(item);
@@ -271,6 +296,7 @@
       type: extractType(item),
       signature,
       replay_identity: replayIdentity(item,text),
+      literal_review_markers: literalReviewMarkers(text),
       negated: NEGATION.test(text),
       direction: directionOf(text)
     };
@@ -293,6 +319,12 @@
     const directionConflict = (left.direction === "up" && right.direction === "down")
       || (left.direction === "down" && right.direction === "up");
     const typeMatch = Boolean(left.type && right.type && left.type === right.type);
+    const a=left.literal_review_markers,b=right.literal_review_markers;
+    const differs=(x,y)=>JSON.stringify(x)!==JSON.stringify(y);
+    const literalQuantityChange=differs(a.quantities,b.quantities);
+    const literalTimeChange=differs(a.time,b.time);
+    const literalScopeChange=differs(a.scope,b.scope);
+    const literalStatusChange=a.goal!==b.goal||a.observation!==b.observation;
 
     let semanticScore = Math.max(
       textJaccard,
@@ -317,7 +349,12 @@
       causal_resolved: causalResolved,
       causal_conflict: causalConflict,
       polarity_conflict: polarityConflict,
-      direction_conflict: directionConflict
+      direction_conflict: directionConflict,
+      literal_quantity_change: literalQuantityChange,
+      literal_time_change: literalTimeChange,
+      literal_scope_change: literalScopeChange,
+      literal_status_change: literalStatusChange,
+      literal_changes_are_verified_conflicts: false
     };
   }
 
@@ -334,7 +371,13 @@
     if (features.polarity_conflict) reasons.push("equivalence_blocked_polarity_conflict");
     if (features.direction_conflict) reasons.push("equivalence_blocked_direction_conflict");
 
-    const hardEquivalenceBlock = features.causal_conflict || features.polarity_conflict || features.direction_conflict;
+    const literalReviewRequired=features.literal_quantity_change||features.literal_time_change||
+      features.literal_scope_change||features.literal_status_change;
+    if(features.literal_quantity_change)reasons.push("equivalence_blocked_literal_quantity_change");
+    if(features.literal_time_change)reasons.push("equivalence_blocked_literal_time_change");
+    if(features.literal_scope_change)reasons.push("equivalence_blocked_literal_scope_change");
+    if(features.literal_status_change)reasons.push("equivalence_blocked_literal_status_change");
+    const hardEquivalenceBlock = features.causal_conflict || features.polarity_conflict || features.direction_conflict || literalReviewRequired;
     let relation = "distinct";
     if (!left.text || !right.text) relation = "uncertain";
     else if (features.semantic_score >= equivalenceThreshold && !hardEquivalenceBlock) relation = "equivalent";

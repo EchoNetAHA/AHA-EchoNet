@@ -85,7 +85,13 @@
            !Number.isFinite(relation.features?.semantic_score))throw new Error("Invalid relation result");
         const f=relation.features;
         const conflict=f.polarity_conflict===true||f.direction_conflict===true||f.causal_conflict===true;
-        const prompt=conflict?"Undersøk om påstandene faktisk gjelder samme fenomen og betingelser.":
+        const cues=[];
+        if(f.literal_quantity_change===true)cues.push("tall eller enheter");
+        if(f.literal_time_change===true)cues.push("tidspunkt eller periode");
+        if(f.literal_scope_change===true)cues.push("hvem eller hva påstanden gjelder");
+        if(f.literal_status_change===true)cues.push("mål, anslag eller observasjon");
+        const prompt=cues.length?"Sammenlign "+cues.join(", ")+" i originaltekstene. Ordtreff alene viser ikke om kildene motsier hverandre.":
+          conflict?"Undersøk om påstandene faktisk gjelder samme fenomen og betingelser.":
           relation.relation==="equivalent"?"Sammenlign hvem eller hva, handlingen, omfanget og betingelsene før du vurderer om påstandene er like.":
           "Undersøk om den nye kilden gir en ny betingelse, mekanisme eller et moteksempel.";
         out.packets.push({prior:{...prior,evidence_kind:"previous_statement_not_original_evidence"},
@@ -93,12 +99,12 @@
           source_claim_context:claimContext,
           signals:{relation:relation.relation,lexical_overlap:f.semantic_score,
             polarity_conflict:f.polarity_conflict===true,direction_conflict:f.direction_conflict===true,
-            causal_conflict:f.causal_conflict===true,conflict_verified:false,
+            causal_conflict:f.causal_conflict===true,literal_review_cues:cues,conflict_verified:false,
             equivalence_verified:false},question:prompt,review_required:true});
       }
       // Priority only. Even apparent equivalence may hide a scope change.
       out.packets.sort((a,b)=>{
-        const conflict=p=>p.signals.polarity_conflict||p.signals.direction_conflict||p.signals.causal_conflict;
+        const conflict=p=>p.signals.polarity_conflict||p.signals.direction_conflict||p.signals.causal_conflict||Boolean(p.signals.literal_review_cues?.length);
         return Number(conflict(b))-Number(conflict(a));
       });
       return {...out,status:"awaiting_explicit_review"};

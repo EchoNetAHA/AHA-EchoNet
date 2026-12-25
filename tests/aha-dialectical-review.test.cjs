@@ -186,3 +186,17 @@ test("a complete short statement can be selected but arbitrary short fragments c
   assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...decision,incoming_quote:"har lov"}),/stale source quote/);
   assert.throws(()=>h.review.review(h.src.id,h.selection,packet,{...decision,relation:"unrelated"}),/Suppressed review/);
 });
+
+test("literal differences guide the actual live review without claiming contradiction",()=>{
+  const h=harness();
+  h.src.text="Rapporten registrerte 42 besøk i den lokale gruppen torsdag.";
+  h.rows[0].text=h.src.text;
+  h.rows[1].text="Rapporten hadde planlagt 24 besøk i den lokale gruppen fredag.";
+  const p=h.review.prepare(h.src.id,h.selection).packets[0];
+  assert.ok(p);assert.ok(p.signals.literal_review_cues.includes("tall eller enheter"));
+  assert.ok(p.signals.literal_review_cues.includes("tidspunkt eller periode"));
+  assert.ok(p.signals.literal_review_cues.includes("mål, anslag eller observasjon"));
+  assert.equal(p.signals.conflict_verified,false);assert.equal(p.signals.equivalence_verified,false);
+  assert.match(p.question,/Ordtreff alene/);
+  assert.notEqual(p.signals.relation,"equivalent");
+});
