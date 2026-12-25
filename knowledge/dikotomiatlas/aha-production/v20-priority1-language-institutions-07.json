@@ -1,0 +1,423 @@
+{
+  "schema": "aha_atlas_v20_priority1_review_v1",
+  "batch": "language-institutions-07",
+  "date": "2026-12-22",
+  "status": "editorial_review_proposed_not_activated",
+  "baseline": {
+    "commit": "5eb982869ddfb70ca3ab04ae57d342d264cb3536",
+    "path": "knowledge/dikotomiatlas/updates/2026-12-20-v19/data/leksikon/sprak/dikotomiatlas/preview.json",
+    "blob": "68cdbfa8520d2c1d5b0ac945b77a35bce80b5c2d"
+  },
+  "queue": {
+    "path": "knowledge/dikotomiatlas/aha-production/v20-axis-quality-queue.json",
+    "blob": "559a535b22c922cda5d65f507cd9efcba60e939f",
+    "commit": "7f59754531d8d2fe6afba51806bcd3549a9c331e"
+  },
+  "counts": {
+    "reviewed": 12,
+    "priority1_total": 67,
+    "prior_batch_proposed_reviews": 49,
+    "combined_proposed_reviews": 61,
+    "remaining_after_all_proposed_batches": 6,
+    "distinct_source_pages": 8,
+    "quiz_items_modified": 0
+  },
+  "remaining_priority1_ids": [
+    "conflict:drift_vs_budsjett",
+    "conflict:historisk_arv_vs_ny_ekstraksjon",
+    "conflict:tempo_i_kapital_vs_tid_i_drift",
+    "conflict:vekst_vs_stabilitet",
+    "meta:ideal_vs_drift",
+    "meta:mening_vs_reproduksjon"
+  ],
+  "related_proposal": {
+    "canonical_id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+    "member_ids": [
+      "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "general:forsteordens_andreordens_konstruksjon"
+    ],
+    "kind": "canonical_alias",
+    "status": "proposed_not_activated"
+  },
+  "limitations": [
+    "Secondary philosophical references and institutional guidance; not full primary-text validation.",
+    "Historical batches counted by unique IDs, not independently source-verified here.",
+    "No quiz change, runtime change or activation."
+  ],
+  "reviews": [
+    {
+      "id": "conflict:sprak_vs_virkelighet",
+      "poles": [
+        "Språk",
+        "Virkelighet"
+      ],
+      "original_relation": "erkjennelsesskille",
+      "proposed_classification": "representation_and_social_constitution",
+      "existing_meaning": "Språklige beskrivelser og det de beskriver er ikke identiske, selv om språket kan påvirke sosial virkelighet.",
+      "existing_nuance": "En beskrivelse kan være presis, misvisende eller medvirke til å forme institusjonell praksis.",
+      "existing_sources": [],
+      "assessment": "Skill fysisk virkelighet, institusjonelle fakta og beskrivelser. Ingen nødvendig todeling mellom språk og virkelighet.",
+      "constructed_counterexample": "En gyldig vigsel kan endre sivilstatus; en beskrivelse av utetemperatur endrer derimot ikke temperaturen.",
+      "source": {
+        "title": "Stanford Encyclopedia of Philosophy – Social Ontology",
+        "url": "https://plato.stanford.edu/entries/social-ontology/",
+        "kind": "secondary_scholarly_reference",
+        "evidence": "retrieved_page_passage",
+        "locator": "§4.6.2 Social categories set up by speech acts, discourse, features of language",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Språk kan både beskrive forhold og inngå i handlinger som etablerer institusjonelle forhold.",
+        "limitation": "Sekundær filosofisk oversikt over omstridte teorier, ikke bevis for at all virkelighet er språkskapt."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:faglig_integritet_vs_politisk_press",
+      "poles": [
+        "Faglig integritet",
+        "Politisk press"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "normative_integrity_and_external_influence",
+      "existing_meaning": "Faglige vurderinger kan komme under press fra politiske prioriteringer eller interesser.",
+      "existing_nuance": "Folkevalgte kan legitimt velge mål uten å fordreie faglig dokumentasjon.",
+      "existing_sources": [],
+      "assessment": "Skill legitim politisk målsetting fra påvirkning som fordreier evidens. Beskriv hvilken faglig norm som er truet.",
+      "constructed_counterexample": "En rådgiver dokumenterer usikkerhet uendret selv om en politisk beslutningstaker foretrekker en annen konklusjon.",
+      "source": {
+        "title": "OECD, Mobilising Evidence for Good Governance – Principles for the good governance of evidence",
+        "url": "https://www.oecd.org/en/publications/mobilising-evidence-for-good-governance_3f6f736b-en/full-report/component-5.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Integrity of advice; passage on independence from political interference",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Faglige rådgivningsprosesser bør beskytte uavhengighet og håndtere interessekonflikter.",
+        "limitation": "Normativt rammeverk for evidens i politikk, ikke belegg for faktisk press i konkrete saker."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:faglig_integritet_vs_systempress",
+      "poles": [
+        "Faglig integritet",
+        "Systempress"
+      ],
+      "original_relation": "institusjonell_spenning",
+      "proposed_classification": "professional_norms_and_organizational_constraints",
+      "existing_meaning": "Faglig begrunnede valg møter organisatoriske krav, insentiver eller begrensninger.",
+      "existing_nuance": "Organisatoriske ordninger kan også beskytte faglig integritet.",
+      "existing_sources": [],
+      "assessment": "Systempress er en bred redaksjonell kategori. Angi den konkrete mekanismen før konflikt vurderes.",
+      "constructed_counterexample": "Et fagpanel har prosedyrer som verner metodevalg og åpen kritikk selv under tids- og budsjettpress.",
+      "source": {
+        "title": "OECD, Mobilising Evidence for Good Governance – Principles for the good governance of evidence",
+        "url": "https://www.oecd.org/en/publications/mobilising-evidence-for-good-governance_3f6f736b-en/full-report/component-5.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Integrity of advice; paragraphs on separation of roles and independence of advisory bodies",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Institusjonelle rolleavklaringer og håndtering av interesser kan beskytte uavhengig faglig rådgivning.",
+        "limitation": "Kilden gjelder offentlig evidensrådgivning, ikke alle former for organisasjonsstress."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:legitimitet_vs_dominans",
+      "poles": [
+        "Legitimitet",
+        "Dominans"
+      ],
+      "original_relation": "relasjonell_spenning",
+      "proposed_classification": "justification_acceptance_and_effective_power",
+      "existing_meaning": "Oppslutning om en autoritet eller ordning må skilles fra evnen til å påtvinge andre beslutninger.",
+      "existing_nuance": "Makt kan være legitimert, men maktutøvelse er ikke i seg selv bevis på legitimitet.",
+      "existing_sources": [],
+      "assessment": "Skill empirisk oppslutning, normativ legitimitet og faktisk makt. Dominans trenger egen presis definisjon.",
+      "constructed_counterexample": "Et regime kan håndheve vedtak uten at vedtakene er moralsk berettiget.",
+      "source": {
+        "title": "Stanford Encyclopedia of Philosophy – Political Legitimacy (Spring 2026)",
+        "url": "https://plato.stanford.edu/archives/spr2026/entries/legitimacy/",
+        "kind": "secondary_scholarly_reference",
+        "evidence": "retrieved_page_passage",
+        "locator": "§1 Descriptive and Normative Concepts; §2.1",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Faktisk effektiv myndighet må skilles fra deskriptiv aksept og normativ rettferdiggjøring.",
+        "limitation": "Sekundær oversikt, ikke en direkte primærtekst om Webers Herrschaft eller en full teori om dominans."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "general:foersteordens_andreordens_konstruksjoner_schutz",
+      "poles": [
+        "Førsteordenskonstruksjoner",
+        "Andreordenskonstruksjoner"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "nested_levels_of_interpretation",
+      "existing_meaning": "Hos Schütz er førsteordenskonstruksjoner aktørenes hverdagslige fortolkninger, mens andreordenskonstruksjoner er forskerens begreper om disse fortolkningene.",
+      "existing_nuance": "Forskerens begreper må ikke ukritisk likestilles med aktørenes egne.",
+      "existing_sources": [
+        {
+          "title": "Alfred Schutz – Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/schutz/",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "assessment": "Analytisk nivåforskjell, ikke motsetning. Foreslå alias til den andre Schütz-posten, med begge ID-er bevart.",
+      "constructed_counterexample": "En pendler fortolker reisen som en rutine; forskeren analyserer hvordan slike rutinefortolkninger organiserer hverdagen.",
+      "source": {
+        "title": "Internet Encyclopedia of Philosophy – Schutz, Alfred",
+        "url": "https://iep.utm.edu/schutz/",
+        "kind": "secondary_scholarly_reference",
+        "evidence": "retrieved_page_passage",
+        "locator": "Section on Schutz’s theory of cultural sciences, paragraph beginning In the second place",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Vitenskapelige konstruksjoner på andre nivå har hverdagslige konstruksjoner som gjenstand.",
+        "limitation": "Direkte lest sekundærkilde; originalteksten fra 1953 er ikke kontrollert i denne runden."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "general:forsteordens_andreordens_konstruksjon",
+      "poles": [
+        "Førsteordenskonstruksjon (Schütz)",
+        "Andreordenskonstruksjon (Schütz)"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "nested_levels_of_interpretation",
+      "existing_meaning": "Første orden betegner aktørenes egne hverdagsfortolkninger. Andre orden betegner forskerens analytiske konstruksjoner av denne meningsverdenen.",
+      "existing_nuance": "En vitenskapelig modell må ta aktørenes meningsdannelse på alvor uten å gjenta den ukritisk.",
+      "existing_sources": [
+        {
+          "title": "The Methodological Concept of Adequacy from a Historical Perspective",
+          "url": "https://link.springer.com/article/10.1007/s10746-025-09804-2",
+          "role": "conceptual_framework",
+          "evidence": "retrieved_search_excerpt"
+        }
+      ],
+      "assessment": "Behold historisk artikkel og foreslå felles faglig akse med førsteordens/andreordensposten. Ikke automatisk sammenslåing.",
+      "constructed_counterexample": "En butikkunde forstår handelen som et godt kjøp; forskeren utvikler en modell av hvordan kunder fortolker pris og verdi.",
+      "source": {
+        "title": "Stanford Encyclopedia of Philosophy – Alfred Schutz",
+        "url": "https://plato.stanford.edu/entries/schutz/",
+        "kind": "secondary_scholarly_reference",
+        "evidence": "retrieved_page_passage",
+        "locator": "§3.3 discussion of Concept and Theory Formation in the Social Sciences, passage on constructs of everyday actor’s constructs",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Forskerens begreper bygger på aktørers meningsdannelse og søker å skille deres perspektiv fra forskerens.",
+        "limitation": "Direkte lest sekundærkilde; ikke kontroll av hele originalverket eller quizfasit."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:selvfremstilling_vs_reell_drift",
+      "poles": [
+        "Selvfremstilling",
+        "Reell drift"
+      ],
+      "original_relation": "erkjennelsesskille",
+      "proposed_classification": "representation_and_verifiable_performance",
+      "existing_meaning": "Virksomhetens bilde av seg selv kan avvike fra dokumenterbare arbeidsprosesser og resultater.",
+      "existing_nuance": "En presis fremstilling kan også synliggjøre svakheter og forbedringer.",
+      "existing_sources": [],
+      "assessment": "Skill kommunikasjon, dokumentert praksis og uavhengig kontroll. Selvbeskrivelsen kan være korrekt eller feil.",
+      "constructed_counterexample": "En virksomhet oppgir at driften er stabil; driftsdata og regnskapsdokumentasjon brukes til å prøve påstanden.",
+      "source": {
+        "title": "OECD, G20/OECD Principles of Corporate Governance 2023 – Disclosure and transparency",
+        "url": "https://www.oecd.org/en/publications/2023/09/g20-oecd-principles-of-corporate-governance-2023_60836fcb/full-report/component-7.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "IV. Disclosure and transparency; IV.C external audit discussion",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Prinsippene krever relevant og nøyaktig virksomhetsinformasjon og beskriver revisjon av regnskapsinformasjon.",
+        "limitation": "Retningslinjer for rapportering og revisjon, ikke en empirisk diagnose av en konkret virksomhet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:profil_vs_reell_kontroll",
+      "poles": [
+        "Profil",
+        "Reell kontroll"
+      ],
+      "original_relation": "erkjennelsesskille",
+      "proposed_classification": "public_visibility_and_governance_rights",
+      "existing_meaning": "Synlig lederskap eller omdømme er ikke det samme som faktisk myndighet eller innsikt i driften.",
+      "existing_nuance": "En offentlig profil kan samsvare med reelt ansvar, men sammenhengen må dokumenteres.",
+      "existing_sources": [],
+      "assessment": "Operasjonaliser kontroll gjennom beslutningsrett, stemmerett og mandat; synlighet er ikke bevis på kontroll.",
+      "constructed_counterexample": "En synlig frontfigur kan ha færre stemmer enn en lite synlig eier med særskilte stemmerettigheter.",
+      "source": {
+        "title": "OECD, G20/OECD Principles of Corporate Governance 2023 – Disclosure and transparency",
+        "url": "https://www.oecd.org/en/publications/2023/09/g20-oecd-principles-of-corporate-governance-2023_60836fcb/full-report/component-7.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "IV.A.3–4, group structures, ownership and voting rights",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Eier- og stemmestrukturer kan gi kontroll som ikke følger direkte av synlig eierandel.",
+        "limitation": "Kilden gjelder selskapsstyring, ikke alle former for uformell organisatorisk innflytelse."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:spraklig_ledelse_vs_operativ_sannhet",
+      "poles": [
+        "Språklig ledelse",
+        "Operativ sannhet"
+      ],
+      "original_relation": "erkjennelsesskille",
+      "proposed_classification": "organizational_claims_and_observable_evidence",
+      "existing_meaning": "Ledelsens begreper, mål og fortellinger kan avvike fra observerbare forhold i arbeidsutførelsen.",
+      "existing_nuance": "Språk kan koordinere arbeid når det er presist og kan prøves mot faktiske forhold.",
+      "existing_sources": [],
+      "assessment": "Operativ sannhet er en redaksjonell formulering: definer påstand, observasjon, målemetode og usikkerhet.",
+      "constructed_counterexample": "Ledelsen beskriver en ny arbeidsflyt som raskere; måling av gjennomløpstid og feil brukes til å kontrollere dette.",
+      "source": {
+        "title": "OECD, Mobilising Evidence for Good Governance – Introduction",
+        "url": "https://www.oecd.org/en/publications/mobilising-evidence-for-good-governance_3f6f736b-en/full-report/component-4.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Transparency in the use of evidence",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Åpenhet om innsamling, analyse og bruk av evidens gjør begrunnelser etterprøvbare.",
+        "limitation": "Kilden gjelder offentlig evidensbruk; overføring til operativ ledelse er et redaksjonelt eksempel."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:synlighet_vs_substans",
+      "poles": [
+        "Synlighet",
+        "Substans"
+      ],
+      "original_relation": "analytisk_skille",
+      "proposed_classification": "communication_and_evidence_quality",
+      "existing_meaning": "Det som får oppmerksomhet, kan avvike fra innhold, kvalitet og faktisk virkning.",
+      "existing_nuance": "Synlighet kan gjøre substans tilgjengelig; den er ikke i seg selv overflatisk.",
+      "existing_sources": [],
+      "assessment": "Synlighet og substans kan støtte hverandre, men oppmerksomhet er ikke et kvalitetsmål.",
+      "constructed_counterexample": "En populær rapport har åpne data som lar andre kontrollere om konklusjonene faktisk holder.",
+      "source": {
+        "title": "OECD, Mobilising Evidence for Good Governance – Introduction",
+        "url": "https://www.oecd.org/en/publications/mobilising-evidence-for-good-governance_3f6f736b-en/full-report/component-4.html",
+        "kind": "institutional_guidance",
+        "evidence": "retrieved_page_passage",
+        "locator": "Transparency in the use of evidence; Contestability",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Offentlig tilgjengelig evidens bør kunne forstås, granskes og utfordres.",
+        "limitation": "Kilden gir kriterier for evidensbruk, ikke en generell teori om mediesynlighet."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "conflict:skaping_vs_konsolidering",
+      "poles": [
+        "Skaping",
+        "Konsolidering"
+      ],
+      "original_relation": "temporal_spenning",
+      "proposed_classification": "innovation_and_operational_implementation",
+      "existing_meaning": "Utvikling av nye aktiviteter kan konkurrere om ressurser med stabilisering og videreføring av eksisterende arbeid.",
+      "existing_nuance": "Konsolidering kan frigjøre kapasitet til ny utvikling.",
+      "existing_sources": [],
+      "assessment": "Nyutvikling og konsolidering er ulike aktiviteter som kan følge etter eller støtte hverandre. Ressurskonflikt må dokumenteres.",
+      "constructed_counterexample": "Et team innfører en ny løsning gradvis før det starter neste utviklingsprosjekt.",
+      "source": {
+        "title": "OECD/Eurostat, Oslo Manual 2018 – Concepts and definitions for measuring business innovation",
+        "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-9.html",
+        "kind": "official_statistical_methodology",
+        "evidence": "retrieved_page_passage",
+        "locator": "§§3.10–3.11, 3.37",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Innovasjon skiller utvikling fra faktisk innføring, som kan kreve pilotering og løpende bruk i drift.",
+        "limitation": "Statistisk innovasjonsdefinisjon, ikke empirisk dokumentasjon av optimal ressursfordeling."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    },
+    {
+      "id": "meta:utvikling_vs_stabilitet",
+      "poles": [
+        "Utvikling",
+        "Stabilitet"
+      ],
+      "original_relation": "temporal_spenning",
+      "proposed_classification": "change_and_operational_continuity",
+      "existing_meaning": "Endring i en praksis eller struktur vurderes mot kontinuitet og forutsigbarhet.",
+      "existing_nuance": "Stabilitet på ett nivå kan gjøre endring mulig på et annet.",
+      "existing_sources": [],
+      "assessment": "Skill endring i en prosess fra kontinuitet i tjenesteleveransen. Stabilitet kan være et krav under utvikling.",
+      "constructed_counterexample": "En tjeneste beholder en stabil produksjonsversjon mens en forbedring prøves separat.",
+      "source": {
+        "title": "OECD/Eurostat, Oslo Manual 2018 – Concepts and definitions for measuring business innovation",
+        "url": "https://www.oecd.org/en/publications/oslo-manual-2018_9789264304604-en/full-report/component-9.html",
+        "kind": "official_statistical_methodology",
+        "evidence": "retrieved_page_passage",
+        "locator": "§§3.9–3.11, 3.37",
+        "checked_on": "2026-12-22",
+        "supported_claim": "Innovasjonsaktivitet kan integreres i ordinær drift, og nye prosesser kan innføres trinnvis.",
+        "limitation": "Kilden gjelder virksomhetsinnovasjon; ingen generell samfunnsteori om stabilitet eller dokumentert årsakseffekt."
+      },
+      "review_scope": "bounded_concept_and_source_review",
+      "quiz": {
+        "status": "no_quiz_change",
+        "review": "Existing article meaning and nuance checked; no exhaustive quiz mapping."
+      },
+      "activation": "not_activated"
+    }
+  ]
+}
