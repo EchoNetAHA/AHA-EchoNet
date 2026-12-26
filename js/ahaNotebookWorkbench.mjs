@@ -66,11 +66,14 @@ function renderMove(d){
 function updateWords(blocks){
  try{const text=core.documentText({blocks});$('wordCount').textContent=(text.trim()?text.trim().split(/\s+/u).length:0)+' ord';}catch{}
 }
+function syncPrintTitle(){
+ $('printTitle').textContent=!disposed&&current()?($('documentTitle').value.trim()||'Uten tittel'):'';
+}
 function renderEditor(d){
  clearFind();clearVersions();editorDirty=false;
  $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;
- if(!d){$('documentTitle').value='';$('documentBody').replaceChildren();$('documentContext').textContent='';$('wordCount').textContent='';$('moveTo').replaceChildren();savedSelection=null;return;}
- $('documentTitle').value=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
+ if(!d){$('documentTitle').value='';$('printTitle').textContent='';$('documentBody').replaceChildren();$('documentContext').textContent='';$('wordCount').textContent='';$('moveTo').replaceChildren();savedSelection=null;return;}
+ $('documentTitle').value=d.title;$('printTitle').textContent=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
  $('documentContext').textContent=folderName(d)+contextDescription(d.provenance)+' · '+modeLabel;
  renderDocument($('documentBody'),d);renderMove(d);updateWords(d.blocks);
  $('trashDocument').hidden=!!d.deletedAt;$('restoreDocument').hidden=!d.deletedAt;$('moveButton').disabled=!!d.deletedAt;
@@ -229,7 +232,8 @@ listen($('versionRestore'),'click',()=>{
   push(undoStack,d.id,snapshot(d));redoStack.delete(d.id);state=next;savedSelection=null;persist();renderEditor(current());renderList();
  }catch(e){clearVersionPreview();$('versionStatus').textContent='Kunne ikke gjenopprette versjonen. Originalen er beholdt.';}
 });
-listen($('documentBody'),'input',schedule);listen($('documentTitle'),'input',schedule);
+listen($('documentBody'),'input',schedule);listen($('documentTitle'),'input',()=>{syncPrintTitle();schedule();});
+listen(window,'beforeprint',syncPrintTitle);
 listen($('documentBody'),'paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
 listen($('documentBody'),'drop',e=>e.preventDefault());
 listen($('searchNotes'),'input',renderList);
@@ -404,7 +408,7 @@ $('exportDocx').onclick=()=>{
  try{const bytes=exportNotebookDocx(state,{ownerId:OWNER,id:d.id});download(bytes,d.id+'.docx',DOCX_MIME);setStatus('Word-dokument eksportert');}
  catch(e){setStatus(e.message==='unsupported_attachment'?'Word-eksport støtter ikke vedlegg ennå. Originalen er beholdt.':'Kunne ikke eksportere Word-dokumentet: '+e.message);}
 };
-$('printDoc').onclick=()=>{if(flush())window.print();};
+$('printDoc').onclick=()=>{if(flush()&&current()){syncPrintTitle();window.print();}};
 listen(window,'pagehide',flush);
 function initializeView(preferred={}){
  const active=state.documents.filter(d=>!d.deletedAt);
@@ -435,7 +439,7 @@ function dispose(){
  for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=null;
  for(const id of ['booksTree','documentsList','documentBody','moveTo'])$(id).replaceChildren();
  for(const id of ['documentTitle','searchNotes','bookName','folderName','linkAddress'])$(id).value='';
- for(const id of ['documentContext','wordCount'])$(id).textContent='';
+ for(const id of ['documentContext','wordCount','printTitle'])$(id).textContent='';
  $('organizeSelection').disabled=true;$('documentBody').contentEditable='false';$('documentEditor').hidden=true;$('emptyEditor').hidden=false;
  undoStack.clear();redoStack.clear();savedSelection=null;state=null;bookId=null;folderId=null;selected=null;
 }
