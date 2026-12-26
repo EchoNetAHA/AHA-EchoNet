@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 const now=()=>new Date().toISOString();
 const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
 const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
-let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null,pendingContext=null;
+let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null,pendingContext=null,pendingVersion=null;
 try{if(historyGoContext)pendingContext=normalizeHistoryGoContext(historyGoContext);}catch{}
 const bindings=new AbortController();
 const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:bindings.signal});
@@ -26,7 +26,7 @@ function button(label,handler,current=false,sub=null){
  if(sub){let sm=document.createElement('small');sm.textContent=sub;b.append(sm);}return b;
 }
 function selectFolder(b,f=null){
- if(!flush())return false;if(bookId!==b||folderId!==f){clearImport();clearFind();}bookId=b;folderId=f;trashMode=false;renderTree();renderList();
+ if(!flush())return false;if(bookId!==b||folderId!==f){clearImport();clearFind();clearVersions();}bookId=b;folderId=f;trashMode=false;renderTree();renderList();
 }
 function renderTree(){
  const root=$('booksTree');root.replaceChildren();let ul=document.createElement('ul');
@@ -66,7 +66,7 @@ function updateWords(blocks){
  try{const text=core.documentText({blocks});$('wordCount').textContent=(text.trim()?text.trim().split(/\s+/u).length:0)+' ord';}catch{}
 }
 function renderEditor(d){
- clearFind();editorDirty=false;
+ clearFind();clearVersions();editorDirty=false;
  $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;
  if(!d){$('documentTitle').value='';$('documentBody').replaceChildren();$('documentContext').textContent='';$('wordCount').textContent='';$('moveTo').replaceChildren();savedSelection=null;return;}
  $('documentTitle').value=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
@@ -95,7 +95,7 @@ function flush(){
    $('undo').disabled=false;$('redo').disabled=true;return true;
  }catch(e){setStatus('Ikke lagret: '+e.message);return false;}
 }
-function schedule(){if(disposed)return;if(!$('findPanel').hidden)invalidateFind('Dokumentet ble endret. Finn treff på nytt.');editorDirty=true;if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
+function schedule(){if(disposed)return;if(!$('findPanel').hidden)invalidateFind('Dokumentet ble endret. Finn treff på nytt.');if(!$('versionPanel').hidden)clearVersions();editorDirty=true;if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
 function applyHistory(from,to){
  if(!flush())return;const d=current(),items=from.get(d?.id)||[];
  if(!d||!items.length)return;
@@ -130,7 +130,7 @@ function clearFind(){
 }
 function openFind(){
  const d=current();if(disposed||!d||d.deletedAt)return;
- $('findPanel').hidden=false;$('findToggle').setAttribute('aria-expanded','true');$('findQuery').focus();
+ clearVersions();$('findPanel').hidden=false;$('findToggle').setAttribute('aria-expanded','true');$('findQuery').focus();
 }
 function findFailure(error){
  const messages={invalid_query:'Skriv inntil 256 tegn å søke etter.',invalid_replacement:'Erstatningsteksten kan ha høyst 1000 tegn.',too_many_matches:'For mange treff (over 1000). Begrens søket.',replacement_size_limit:'Erstatningen ville gjøre dokumentet for stort.',invalid_match_selection:'Velg et gyldig treff.'};
@@ -177,6 +177,53 @@ listen($('findClose'),'click',()=>{clearFind();$('findToggle').focus();});
 listen($('findForm'),'submit',previewFind);
 for(const id of ['findQuery','findReplacement','findCase'])listen($(id),'input',()=>invalidateFind('Finn treff på nytt.'));
 listen($('findReplaceOne'),'click',()=>applyFind(false));listen($('findReplaceAll'),'click',()=>applyFind(true));
+function clearVersionPreview(){
+ pendingVersion=null;$('versionPreview').replaceChildren();$('versionTitle').textContent='';$('versionRestore').disabled=true;
+}
+function clearVersions(){
+ clearVersionPreview();$('versionSelect').replaceChildren();$('versionSelect').disabled=true;
+ $('versionStatus').textContent='';$('versionPanel').hidden=true;$('versionToggle').setAttribute('aria-expanded','false');
+}
+function previewVersion(){
+ clearVersionPreview();if(disposed)return;const d=current(),value=$('versionSelect').value;
+ if(!d||d.deletedAt||!value)return;
+ try{
+  const revision=Number(value),old=core.readDocumentRevision(state,{ownerId:OWNER,id:d.id,revision});
+  pendingVersion={id:d.id,expectedRevision:d.revision,revision};
+  $('versionTitle').textContent=old.title;
+  renderDocument($('versionPreview'),old);
+  $('versionRestore').disabled=false;
+ }catch(e){$('versionStatus').textContent='Kunne ikke vise denne versjonen.';}
+}
+function openVersions(){
+ if(disposed||!flush())return;const d=current();if(!d||d.deletedAt)return;
+ clearFind();clearVersions();$('versionPanel').hidden=false;$('versionToggle').setAttribute('aria-expanded','true');
+ try{
+  const rows=core.listDocumentRevisions(state,{ownerId:OWNER,id:d.id});
+  $('versionStatus').textContent=rows.length+' tidligere versjoner. Aktiv revisjon: '+d.revision+'.';
+  for(const version of rows){
+   const op=document.createElement('option');op.value=String(version.revision);
+   op.textContent='Revisjon '+version.revision+' · '+new Date(version.updatedAt).toLocaleString('nb-NO')+' · '+version.title;
+   $('versionSelect').append(op);
+  }
+  $('versionSelect').disabled=!rows.length;if(rows.length)previewVersion();
+ }catch(e){$('versionStatus').textContent='Versjonshistorikken kunne ikke bekreftes.';}
+}
+listen($('versionToggle'),'click',()=>{if($('versionPanel').hidden)openVersions();else clearVersions();});
+listen($('versionClose'),'click',()=>{clearVersions();$('versionToggle').focus();});
+listen($('versionSelect'),'change',previewVersion);
+listen($('versionPreview'),'click',event=>{if(event.target.closest?.('a'))event.preventDefault();});
+listen($('versionRestore'),'click',()=>{
+ if(disposed||!flush())return;const d=current(),pending=pendingVersion;
+ if(!d||d.deletedAt||!pending||d.id!==pending.id||d.revision!==pending.expectedRevision||String(pending.revision)!==$('versionSelect').value){
+  clearVersionPreview();$('versionStatus').textContent='Dokumentet er endret. Åpne versjonshistorikken på nytt.';return;
+ }
+ try{
+  const next=core.restoreDocumentRevision(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,revision:pending.revision,now:now()});
+  if(next===state){$('versionStatus').textContent='Denne versjonen har allerede samme tittel og innhold.';return;}
+  push(undoStack,d.id,snapshot(d));redoStack.delete(d.id);state=next;savedSelection=null;persist();renderEditor(current());renderList();
+ }catch(e){clearVersionPreview();$('versionStatus').textContent='Kunne ikke gjenopprette versjonen. Originalen er beholdt.';}
+});
 listen($('documentBody'),'input',schedule);listen($('documentTitle'),'input',schedule);
 listen($('documentBody'),'paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
 listen($('documentBody'),'drop',e=>e.preventDefault());
@@ -321,7 +368,7 @@ function replaceWorkspace(next,{status,preferredId}={}){
  const preferred={id:preferredId??selected,bookId,folderId};undoStack.clear();redoStack.clear();state=copy(next);initializeView(preferred);if(status)setStatus(status);
 }
 function dispose(){
- if(disposed)return;clearImport();clearFind();clearHistoryGoContext();disposed=true;if(timer){clearTimeout(timer);timer=null;}
+ if(disposed)return;clearImport();clearFind();clearVersions();clearHistoryGoContext();disposed=true;if(timer){clearTimeout(timer);timer=null;}
  bindings.abort();
  for(const id of ['bullets','numbers','table','rule','undo','redo','newBook','newFolder','newDocument','moveButton','trashView','trashDocument','restoreDocument','exportJson','exportText','exportDocx','printDoc'])$(id).onclick=null;
  for(const id of ['linkForm','bookForm','folderForm']){$(id).onsubmit=null;$(id).reset();$(id).hidden=id!=='linkForm';}

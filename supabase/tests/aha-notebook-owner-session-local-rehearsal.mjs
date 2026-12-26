@@ -89,6 +89,18 @@ try{
   const archived=(await db.query('select workspace from public.aha_notebook_workspace_revisions_v1 where profile_id=$1 and revision=4',[A])).rows[0].workspace;
   assert.equal(archived.documents.find(d=>d.id===doc.id).text,'');assert.deepEqual(s.view().workspace.documents.find(d=>d.id===doc.id).provenance,doc.provenance);
  });
+ await check('real historical content restore creates one new workspace CAS revision and retains archived history',async()=>{
+  const before=s.view().workspace,doc=before.documents.find(d=>d.id==='public-context-note');assert.equal(doc.revision,2);
+  assert.deepEqual(core.listDocumentRevisions(before,{ownerId:A,id:doc.id}).map(x=>x.revision),[1]);
+  assert.equal(core.readDocumentRevision(before,{ownerId:A,id:doc.id,revision:1}).text,'');
+  assert.equal(s.edit(w=>core.restoreDocumentRevision(w,{ownerId:A,id:doc.id,expectedRevision:2,revision:1,now})).ok,true);
+  assert.equal((await s.save()).revision,6);
+  const current=(await db.query('select workspace from public.aha_notebook_workspaces_v1 where profile_id=$1',[A])).rows[0].workspace;
+  const restored=current.documents.find(d=>d.id===doc.id);
+  assert.equal(restored.revision,3);assert.equal(restored.text,'');assert.deepEqual(restored.provenance,doc.provenance);assert.equal(restored.folderId,doc.folderId);
+  const history=(await db.query('select workspace from public.aha_notebook_workspace_revisions_v1 where profile_id=$1 and revision=5',[A])).rows[0].workspace;
+  assert.equal(history.documents.find(d=>d.id===doc.id).text,'Privat syntetisk tanke');
+ });
  await check('actual separate owner RLS and auth invalidation restrict notebook and legacy views',async()=>{
   await switchOwner(B);assert.equal(s.view().workspace,null);
   assert.equal((await db.query('select * from public.aha_notebook_workspaces_v1 where profile_id=$1',[A])).rows.length,0);

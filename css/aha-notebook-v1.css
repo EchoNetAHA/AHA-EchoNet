@@ -90,3 +90,15 @@ form input{min-width:0;max-width:100%;flex:1 1 120px}
 .historygo-context-actions{display:flex;flex-wrap:wrap;gap:8px}
 .historygo-context-actions button{white-space:normal;min-height:44px}
 #historyGoContextDestination{color:var(--accent)}
+
+/* Read-only historical snapshots; no edit/save until explicit restore. */
+.version-panel{border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.version-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.version-head h3,.version-title{margin:4px 0 8px;font-weight:700}
+.version-panel select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;margin:4px 0 12px}
+.version-panel button{min-height:44px;white-space:normal}
+.version-preview-body{background:var(--bg);border:1px solid var(--border);padding:12px;min-height:3rem;max-height:350px;overflow:auto;overflow-wrap:anywhere}
+.version-preview-body table{max-width:100%;border-collapse:collapse}
+.version-preview-body td,.version-preview-body th{border:1px solid var(--border);padding:5px}
+.version-preview-body a{color:var(--accent)}
+#versionStatus{color:var(--accent)}

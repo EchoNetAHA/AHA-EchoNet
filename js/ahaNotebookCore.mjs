@@ -210,6 +210,41 @@ export function moveDocument(s,p) {
 }
 export function trashDocument(s,p) {return applyExisting(s,p,old=>{if(old.deletedAt)fail('document_trashed');return{deletedAt:p.now};});}
 export function restoreDocument(s,p) {return applyExisting(s,p,old=>{if(!old.deletedAt)fail('document_not_trashed');assertLocation(s,old.notebookId,old.folderId);return{deletedAt:null};});}
+// Existing immutable document snapshots, never another owner's history.
+// Restore content only, as a new revision; location/provenance are separate.
+function documentHistory(s,ownerId,recordId){
+  assertOwner(s,ownerId);
+  const current=row(s,'documents',recordId,'document_missing');
+  if(current.ownerId!==ownerId)fail('owner_mismatch');
+  if(current.schema!==DOCUMENT_SCHEMA||current.version!==1||current.visibility!=='private'||!Number.isSafeInteger(current.revision)||current.revision<1)fail('invalid_document_history');
+  const seen=new Set(),revisions=[];
+  for(const prior of s.history){
+    if(prior?.id!==recordId)continue;
+    if(prior.ownerId!==ownerId)fail('owner_mismatch');
+    if(prior.schema!==DOCUMENT_SCHEMA||prior.version!==1||prior.visibility!=='private'||
+       !Number.isSafeInteger(prior.revision)||prior.revision<1||prior.revision>=current.revision||seen.has(prior.revision))fail('invalid_document_history');
+    when(prior.updatedAt);title(prior.title);
+    if(documentText(prior)!==prior.text)fail('invalid_document_history');
+    seen.add(prior.revision);revisions.push(prior);
+  }
+  return {current,revisions:revisions.sort((a,b)=>b.revision-a.revision)};
+}
+export function listDocumentRevisions(s,{ownerId,id:recordId}){
+  const {revisions}=documentHistory(s,ownerId,recordId);
+  return revisions.map(x=>({revision:x.revision,updatedAt:x.updatedAt,title:x.title,deletedAt:x.deletedAt}));
+}
+export function readDocumentRevision(s,{ownerId,id:recordId,revision}){
+  const {revisions}=documentHistory(s,ownerId,recordId);
+  const snapshot=revisions.find(x=>x.revision===revision);if(!snapshot)fail('revision_missing');
+  return copy(snapshot);
+}
+export function restoreDocumentRevision(s,{ownerId,id:recordId,expectedRevision,revision,now}){
+  const {current,revisions}=documentHistory(s,ownerId,recordId);checkRevision(current,expectedRevision);when(now);
+  if(current.deletedAt)fail('document_trashed');
+  const snapshot=revisions.find(x=>x.revision===revision);if(!snapshot)fail('revision_missing');
+  if(current.title===snapshot.title&&JSON.stringify(current.blocks)===JSON.stringify(snapshot.blocks))return s;
+  return saveDocument(s,{ownerId,expectedRevision,now,document:{...current,title:snapshot.title,blocks:snapshot.blocks}});
+}
 export function search(s,{ownerId,query='',notebookId=null,folderId=null,includeTrash=false}) {
   assertOwner(s,ownerId);const q=String(query).normalize('NFC').toLocaleLowerCase();
   return s.documents.filter(d=>d.ownerId===ownerId&&(includeTrash||!d.deletedAt)&&(!notebookId||d.notebookId===notebookId)&&(!folderId||d.folderId===folderId)&&
