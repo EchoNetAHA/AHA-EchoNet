@@ -13,7 +13,8 @@ const bridge = {
     subject_inventory_sha256: 'inventory-hash',
     fag_manifest_sha256: 'manifest-hash',
     root_subject_count: 2,
-    specialization_count: 0
+    specialization_count: 0,
+    chapter_count: 2
   }
 };
 const canonicalIndex = {
@@ -26,11 +27,11 @@ const canonicalIndex = {
     subject_inventory_content_sha256: 'inventory-hash',
     fag_manifest_content_sha256: 'manifest-hash'
   },
-  summary: { root_subject_count: 2, specialization_count: 0, subject_count: 2, missing_file_count: 0 },
+  summary: { root_subject_count: 2, specialization_count: 0, subject_count: 2, missing_file_count: 0, chapter_count: 2, emne_count: 2, method_count: 0, supplement_count: 0 },
   subjects: [
     {
       subject_id: 's1', subject_label: 'Biology', description: '', kind: 'subject', source_ref: ref,
-      package: { emner_path: 'data/fag/biology/emner.json', methods_path: '' }, methods: [], chapters: [],
+      package: { emner_path: 'data/fag/biology/emner.json', methods_path: '' }, methods: [], supplements: [], chapters: [],
       emner: [{
         emne_id: 'bio-main', title: 'Photosynthesis', definition: 'Plant energy systems', why_it_matters: 'Leaf process',
         core_concepts: ['chlorophyll'], keywords: ['sunlight'], thinkers: ['Darwin'], methods: [],
@@ -39,7 +40,7 @@ const canonicalIndex = {
     },
     {
       subject_id: 's2', subject_label: 'History', description: '', kind: 'subject', source_ref: ref,
-      package: { emner_path: 'data/fag/history/emner.json', methods_path: '' }, methods: [],
+      package: { emner_path: 'data/fag/history/emner.json', methods_path: '' }, methods: [], supplements: [],
       chapters: [
         {
           chapter_id: 'kilder_arkiv_spor',

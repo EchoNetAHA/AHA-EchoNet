@@ -44,7 +44,8 @@ def _validate(index: dict[str, Any], bridge: dict[str, Any]) -> None:
         raise ValueError("Canonical History-Go Fagverk bridge missing")
     expected = bridge.get("expected") or {}
     source = index.get("canonical_source") or {}
-    if source.get("source_ref") != (bridge.get("canonical_source") or {}).get("source_ref"):
+    bridge_source = bridge.get("canonical_source") or {}
+    if source.get("repository") != bridge_source.get("repository") or source.get("source_ref") != bridge_source.get("source_ref"):
         raise ValueError("Canonical Fagverk source ref mismatch")
     if source.get("registry_content_sha256") != expected.get("registry_sha256"):
         raise ValueError("Canonical Fagverk registry digest mismatch")
@@ -59,6 +60,28 @@ def _validate(index: dict[str, Any], bridge: dict[str, Any]) -> None:
         raise ValueError("Canonical Fagverk specialization count mismatch")
     if int(summary.get("missing_file_count", -1)) != 0:
         raise ValueError("Canonical Fagverk index is incomplete")
+    subjects = index.get("subjects")
+    if not isinstance(subjects, list) or any(not isinstance(subject, dict) for subject in subjects):
+        raise ValueError("Canonical Fagverk subject list missing")
+    ids = [subject.get("subject_id") for subject in subjects]
+    if (any(not isinstance(value, str) or not value for value in ids) or len(set(ids)) != len(ids)
+            or len(subjects) != summary.get("subject_count")
+            or sum(subject.get("kind") == "subject" for subject in subjects) != expected.get("root_subject_count")
+            or sum(subject.get("kind") == "specialization" for subject in subjects) != expected.get("specialization_count")
+            or len(subjects) != expected.get("root_subject_count", -1) + expected.get("specialization_count", -1)
+            or summary.get("chapter_count") != expected.get("chapter_count")):
+        raise ValueError("Canonical Fagverk index structure mismatch")
+    for subject in subjects:
+        if subject.get("source_ref") != bridge_source.get("source_ref"):
+            raise ValueError("Canonical Fagverk subject source mismatch")
+        for field in ("chapters", "emner", "methods", "supplements"):
+            rows = subject.get(field)
+            if not isinstance(rows, list) or any(not isinstance(row, dict) or row.get("source_ref") != bridge_source.get("source_ref") for row in rows):
+                raise ValueError("Canonical Fagverk entry source mismatch")
+    for field, count in (("chapters", "chapter_count"), ("emner", "emne_count"),
+                         ("methods", "method_count"), ("supplements", "supplement_count")):
+        if sum(len(subject[field]) for subject in subjects) != summary.get(count):
+            raise ValueError("Canonical Fagverk index entry count mismatch")
 
 
 def _emne_terms(emne: dict[str, Any]) -> tuple[list[str], list[str], list[str]]:

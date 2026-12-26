@@ -40,6 +40,23 @@
     if (index?.canonical_source?.registry_content_sha256 !== expected.registry_sha256 || index?.canonical_source?.subject_inventory_content_sha256 !== expected.subject_inventory_sha256 || index?.canonical_source?.fag_manifest_content_sha256 !== expected.fag_manifest_sha256) throw new Error("Canonical Fagverk deployment index digest mismatch.");
     if (Number(index?.summary?.root_subject_count) !== Number(expected.root_subject_count) || Number(index?.summary?.specialization_count) !== Number(expected.specialization_count) || Number(index?.summary?.missing_file_count) !== 0) throw new Error("Canonical Fagverk deployment index is incomplete.");
     if (!Array.isArray(index.subjects) || index.subjects.length !== Number(expected.root_subject_count) + Number(expected.specialization_count)) throw new Error("Canonical Fagverk deployment index subject count mismatch.");
+    const summary = index.summary;
+    const sourceRef = b.canonical_source.source_ref;
+    if (summary.chapter_count !== expected.chapter_count || summary.subject_count !== index.subjects.length ||
+        index.subjects.filter(subject => subject.kind === "subject").length !== expected.root_subject_count ||
+        index.subjects.filter(subject => subject.kind === "specialization").length !== expected.specialization_count)
+      throw new Error("Canonical Fagverk deployment index structure mismatch.");
+    for (const subject of index.subjects) {
+      if (subject.source_ref !== sourceRef) throw new Error("Canonical Fagverk subject source mismatch.");
+      for (const field of ["chapters", "emner", "methods", "supplements"]) {
+        if (!Array.isArray(subject[field]) || subject[field].some(row => row?.source_ref !== sourceRef))
+          throw new Error("Canonical Fagverk entry source mismatch.");
+      }
+    }
+    for (const [field, count] of [["chapters","chapter_count"],["emner","emne_count"],["methods","method_count"],["supplements","supplement_count"]]) {
+      if (index.subjects.reduce((total, subject) => total + subject[field].length, 0) !== summary[count])
+        throw new Error("Canonical Fagverk deployment index entry count mismatch.");
+    }
     const ids = index.subjects.map((subject) => String(subject?.subject_id || ""));
     if (new Set(ids).size !== ids.length || ids.some((id) => !id)) throw new Error("Canonical Fagverk deployment index contains invalid subject IDs.");
   }
