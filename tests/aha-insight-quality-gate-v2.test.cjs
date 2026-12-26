@@ -219,4 +219,28 @@ const goodCandidate = {
   assert.equal(result.gate.persistent_write, false);
 }
 
+
+{
+  const candidate = structuredClone(goodCandidate);
+  candidate.evidence.forEach(e => { e.role = "limits"; });
+  const decision = api.evaluateCandidate(candidate, source, 0);
+  assert.equal(decision.eligible_for_insight_review, false);
+  assert.ok(decision.blocking_reasons.includes("evidence_support_missing"));
+}
+{
+  const candidate = structuredClone(goodCandidate);
+  candidate.evidence[1].role = "limits";
+  const decision = api.evaluateCandidate(candidate, source, 0);
+  assert.equal(decision.eligible_for_insight_review, true, JSON.stringify(decision));
+}
+{
+  const causalSource = source + " En annen forklaring er at valgfrie felt fører til bedre samarbeid.";
+  const candidate = structuredClone(goodCandidate);
+  candidate.causal_status = "source_explicit";
+  candidate.evidence.push({ quote: "En annen forklaring er at valgfrie felt fører til bedre samarbeid.", role: "limits" });
+  const decision = api.evaluateCandidate(candidate, causalSource, 0);
+  assert.equal(decision.eligible_for_insight_review, false);
+  assert.ok(decision.blocking_reasons.includes("causality_not_source_explicit"));
+}
+
 console.log("aha-insight-quality-gate-v2 passed");
