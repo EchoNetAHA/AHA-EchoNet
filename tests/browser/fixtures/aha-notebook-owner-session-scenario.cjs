@@ -17,6 +17,12 @@ module.exports=async function exerciseOwnerWorkbench(page,base='',capture=null){
  await page.locator('#newDocument').click();await page.locator('#documentTitle').fill('Mitt notat A');await page.locator('#documentBody').click();await page.keyboard.insertText('Eier A dokumenttekst');
  await page.waitForFunction(()=>window.fixture.state?.workspace.documents.some(x=>x.title==='Mitt notat A'&&x.text.trimEnd()==='Eier A dokumenttekst'));
  await page.getByText('Lagret i privat eierøkt',{exact:true}).waitFor();
+ const exactBefore=await page.evaluate(()=>window.fixture.state.workspace.documents[0]);
+ await page.locator('#findToggle').click();await page.locator('#findQuery').fill('dokumenttekst');await page.locator('#findReplacement').fill('notattekst');await page.locator('#findPreview').click();
+ assert.equal(await page.locator('#findResults option').count(),1);assert.deepEqual(await page.evaluate(()=>window.fixture.state.workspace.documents[0]),exactBefore);
+ await page.locator('#findReplaceAll').click();await page.waitForFunction(()=>window.fixture.state.workspace.documents[0].text.trimEnd()==='Eier A notattekst');
+ assert.equal(await page.evaluate(()=>window.fixture.state.workspace.documents[0].revision),exactBefore.revision+1);
+ await page.locator('#undo').click();await page.waitForFunction(()=>window.fixture.state.workspace.documents[0].text.trimEnd()==='Eier A dokumenttekst');
  const beforeImportText=await page.evaluate(()=>window.fixture.state.workspace.documents[0].text);
  await page.locator('#ownerLegacyPreview').click();
  await page.getByLabel('Legacy A',{exact:true}).check();
@@ -44,11 +50,12 @@ module.exports=async function exerciseOwnerWorkbench(page,base='',capture=null){
  await page.getByText('Server newer',{exact:false}).first().waitFor();
  await page.locator('#documentsList button').filter({hasText:'Server newer'}).click();
  assert.match(await page.locator('#documentBody').innerText(),/Server text/);
+ await page.locator('#findToggle').click();await page.locator('#findQuery').fill('Server');await page.locator('#findReplacement').fill('Privat A endring');await page.locator('#findPreview').click();assert.equal(await page.locator('#findResults option').count(),1);
  await page.evaluate(()=>{const root=document.getElementById('documentBody'),r=document.createRange();r.selectNodeContents(root);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);});
  await page.locator('#docxImportInput').setInputFiles(path.join(__dirname,'aha-notebook-import-synthetic.docx'));
  await page.locator('#docxImportPreview').waitFor();assert.equal(await page.locator('#docxImportTitle').textContent(),'Documento de teste – São José');
  await page.evaluate(()=>window.fixture.switchToB());
- assert.equal(await page.locator('#docxImportPreview').isHidden(),true);assert.equal(await page.locator('#docxImportTitle').textContent(),'');assert.equal(await page.locator('#docxImportInput').evaluate(el=>el.files.length),0);
+ assert.equal(await page.locator('#docxImportPreview').isHidden(),true);assert.equal(await page.locator('#findPanel').isHidden(),true);assert.equal(await page.locator('#findQuery').inputValue(),'');assert.equal(await page.locator('#findReplacement').inputValue(),'');assert.equal(await page.locator('#findResults option').count(),0);assert.equal(await page.locator('#docxImportTitle').textContent(),'');assert.equal(await page.locator('#docxImportInput').evaluate(el=>el.files.length),0);
  await page.getByText('Kontoen ble endret. Åpne notatboken på nytt.',{exact:true}).waitFor();
  assert.equal(await page.locator('#documentTitle').inputValue(),'');
  assert.equal(await page.locator('#documentBody').textContent(),'');assert.equal(await page.evaluate(()=>getSelection().toString()),'');

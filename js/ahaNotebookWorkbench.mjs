@@ -1,6 +1,7 @@
 import * as core from './ahaNotebookCore.mjs';
 import {exportNotebookDocx,DOCX_MIME} from './ahaNotebookDocx.mjs';
 import {importNotebookDocx} from './ahaNotebookDocxImport.mjs';
+import {findNotebookText,replaceNotebookText} from './ahaNotebookFindReplace.mjs';
 import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
 import {validateNotebookWorkspace} from './ahaNotebookCloudStore.mjs';
 // Shared editor, no authentication or persistence mechanism implied by the UI.
@@ -11,7 +12,7 @@ const $=id=>document.getElementById(id);
 const now=()=>new Date().toISOString();
 const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
 const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
-let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null;
+let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null;
 const bindings=new AbortController();
 const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:bindings.signal});
 const undoStack=new Map(),redoStack=new Map();
@@ -23,7 +24,7 @@ function button(label,handler,current=false,sub=null){
  if(sub){let sm=document.createElement('small');sm.textContent=sub;b.append(sm);}return b;
 }
 function selectFolder(b,f=null){
- if(!flush())return false;if(bookId!==b||folderId!==f)clearImport();bookId=b;folderId=f;trashMode=false;renderTree();renderList();
+ if(!flush())return false;if(bookId!==b||folderId!==f){clearImport();clearFind();}bookId=b;folderId=f;trashMode=false;renderTree();renderList();
 }
 function renderTree(){
  const root=$('booksTree');root.replaceChildren();let ul=document.createElement('ul');
@@ -62,7 +63,7 @@ function updateWords(blocks){
  try{const text=core.documentText({blocks});$('wordCount').textContent=(text.trim()?text.trim().split(/\s+/u).length:0)+' ord';}catch{}
 }
 function renderEditor(d){
- editorDirty=false;
+ clearFind();editorDirty=false;
  $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;
  if(!d){$('documentTitle').value='';$('documentBody').replaceChildren();$('documentContext').textContent='';$('wordCount').textContent='';$('moveTo').replaceChildren();savedSelection=null;return;}
  $('documentTitle').value=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
@@ -91,7 +92,7 @@ function flush(){
    $('undo').disabled=false;$('redo').disabled=true;return true;
  }catch(e){setStatus('Ikke lagret: '+e.message);return false;}
 }
-function schedule(){if(disposed)return;editorDirty=true;if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
+function schedule(){if(disposed)return;if(!$('findPanel').hidden)invalidateFind('Dokumentet ble endret. Finn treff på nytt.');editorDirty=true;if(timer)clearTimeout(timer);timer=setTimeout(flush,300);setStatus('Lagrer …');}
 function applyHistory(from,to){
  if(!flush())return;const d=current(),items=from.get(d?.id)||[];
  if(!d||!items.length)return;
@@ -116,6 +117,63 @@ $('table').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'table',rows:[[ {
 $('rule').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'rule'},s));
 $('linkForm').onsubmit=e=>{e.preventDefault();const url=$('linkAddress').value;useSelection((r,s)=>linkSelection(r,url,s));};
 $('undo').onclick=()=>applyHistory(undoStack,redoStack);$('redo').onclick=()=>applyHistory(redoStack,undoStack);
+function invalidateFind(message=''){
+ pendingFind=null;$('findResults').replaceChildren();$('findResults').disabled=true;
+ $('findReplaceOne').disabled=true;$('findReplaceAll').disabled=true;$('findStatus').textContent=message;
+}
+function clearFind(){
+ invalidateFind();$('findPanel').hidden=true;$('findToggle').setAttribute('aria-expanded','false');
+ $('findForm').reset();
+}
+function openFind(){
+ const d=current();if(disposed||!d||d.deletedAt)return;
+ $('findPanel').hidden=false;$('findToggle').setAttribute('aria-expanded','true');$('findQuery').focus();
+}
+function findFailure(error){
+ const messages={invalid_query:'Skriv inntil 256 tegn å søke etter.',invalid_replacement:'Erstatningsteksten kan ha høyst 1000 tegn.',too_many_matches:'For mange treff (over 1000). Begrens søket.',replacement_size_limit:'Erstatningen ville gjøre dokumentet for stort.',invalid_match_selection:'Velg et gyldig treff.'};
+ return messages[error?.message]||'Kunne ikke fullføre søket eller erstatningen. Dokumentet er beholdt.';
+}
+function findOptions(){return {query:$('findQuery').value,replacement:$('findReplacement').value,caseSensitive:$('findCase').checked};}
+function previewFind(event){
+ event.preventDefault();if(disposed||!flush())return;const d=current();if(!d||d.deletedAt)return;
+ invalidateFind();
+ const options=findOptions();
+ try{
+  const hits=findNotebookText(d.blocks,options.query,{caseSensitive:options.caseSensitive});
+  pendingFind={...options,id:d.id,revision:d.revision,hits};
+  for(const [i,match] of hits.entries()){
+   const row=document.createElement('option');row.value=String(i);
+   row.textContent=(i+1)+'. '+(match.before+'«'+match.text+'»'+match.after).replace(/\s+/gu,' ');
+   $('findResults').append(row);
+  }
+  $('findStatus').textContent=hits.length+' treff. Endring skjer bare når du velger Erstatt.';
+  $('findResults').disabled=!hits.length;$('findReplaceOne').disabled=!hits.length;$('findReplaceAll').disabled=!hits.length;
+ }catch(error){invalidateFind(findFailure(error));}
+}
+function applyFind(all){
+ if(disposed||!flush())return;
+ const preview=pendingFind,d=current(),options=findOptions();
+ if(!preview||!d||d.deletedAt||d.id!==preview.id||d.revision!==preview.revision||Object.keys(options).some(k=>options[k]!==preview[k])){
+  invalidateFind('Dokument eller søk er endret. Finn treff på nytt.');return;
+ }
+ try{
+  const chosen=all?null:[$('findResults').selectedIndex];
+  const result=replaceNotebookText(d.blocks,preview.query,preview.replacement,{caseSensitive:preview.caseSensitive,indices:chosen});
+  if(result.count){
+   const next=core.saveDocument(state,{ownerId:OWNER,expectedRevision:d.revision,now:now(),document:{...d,blocks:result.blocks}});
+   push(undoStack,d.id,snapshot(d));redoStack.delete(d.id);state=next;savedSelection=null;persist();
+   renderEditor(current());renderList();
+  }
+  $('findQuery').value=options.query;$('findReplacement').value=options.replacement;$('findCase').checked=options.caseSensitive;
+  $('findPanel').hidden=false;$('findToggle').setAttribute('aria-expanded','true');
+  invalidateFind(result.count+' treff erstattet. Finn treff på nytt for å fortsette.');
+ }catch(error){invalidateFind(findFailure(error));}
+}
+listen($('findToggle'),'click',()=>{if($('findPanel').hidden)openFind();else clearFind();});
+listen($('findClose'),'click',()=>{clearFind();$('findToggle').focus();});
+listen($('findForm'),'submit',previewFind);
+for(const id of ['findQuery','findReplacement','findCase'])listen($(id),'input',()=>invalidateFind('Finn treff på nytt.'));
+listen($('findReplaceOne'),'click',()=>applyFind(false));listen($('findReplaceAll'),'click',()=>applyFind(true));
 listen($('documentBody'),'input',schedule);listen($('documentTitle'),'input',schedule);
 listen($('documentBody'),'paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
 listen($('documentBody'),'drop',e=>e.preventDefault());
@@ -225,7 +283,7 @@ function replaceWorkspace(next,{status,preferredId}={}){
  const preferred={id:preferredId??selected,bookId,folderId};undoStack.clear();redoStack.clear();state=copy(next);initializeView(preferred);if(status)setStatus(status);
 }
 function dispose(){
- if(disposed)return;clearImport();disposed=true;if(timer){clearTimeout(timer);timer=null;}
+ if(disposed)return;clearImport();clearFind();disposed=true;if(timer){clearTimeout(timer);timer=null;}
  bindings.abort();
  for(const id of ['bullets','numbers','table','rule','undo','redo','newBook','newFolder','newDocument','moveButton','trashView','trashDocument','restoreDocument','exportJson','exportText','exportDocx','printDoc'])$(id).onclick=null;
  for(const id of ['linkForm','bookForm','folderForm']){$(id).onsubmit=null;$(id).reset();$(id).hidden=id!=='linkForm';}

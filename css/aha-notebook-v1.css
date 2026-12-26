@@ -66,3 +66,16 @@ form input{min-width:0;max-width:100%;flex:1 1 120px}
 .docx-preview-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .docx-preview-actions button{min-height:44px}
 #docxImportWarnings:empty{display:none}
+
+/* Explicit document-local find/replace. No overlay or width expansion on iPad/phone. */
+.find-panel{border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.find-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.find-panel label:not(.find-case){display:grid;gap:4px;min-width:0;font-size:.9rem}
+.find-panel input:not([type=checkbox]),.find-panel select{width:100%;min-width:0;max-width:100%;min-height:44px}
+.find-case{display:flex;gap:8px;align-items:center;min-height:42px;font-size:.9rem}
+.find-case input{width:18px;height:18px;flex:none}
+.find-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.find-actions button{min-height:44px;white-space:normal}
+#findStatus{color:var(--accent);min-height:1.2em;margin:8px 0}
+#findResults:disabled{opacity:.6}
+@media(max-width:620px){.find-fields{grid-template-columns:minmax(0,1fr)}}

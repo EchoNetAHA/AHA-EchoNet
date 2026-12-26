@@ -43,8 +43,23 @@
         <div class="group"><button type="button" data-block="p">Normal</button><button type="button" data-block="h1">Tittel</button><button type="button" data-block="h2">H2</button><button type="button" data-block="blockquote">Sitat</button></div>
         <div class="group"><button id="bullets" type="button">• Liste</button><button id="numbers" type="button">1. Liste</button><button id="table" type="button">Tabell</button><button id="rule" type="button">Linje</button></div>
         <div class="group"><button id="undo" type="button">Angre</button><button id="redo" type="button">Gjør om</button></div>
+        <div class="group"><button id="findToggle" type="button" aria-controls="findPanel" aria-expanded="false">Finn / erstatt</button></div>
       </div>
       <form class="link-form" id="linkForm"><label for="linkAddress">Lenke</label><input type="url" id="linkAddress" placeholder="https://…" required><button type="submit">Sett inn lenke</button></form>
+      <section id="findPanel" class="find-panel" aria-label="Finn og erstatt i dokumentet" hidden>
+        <form id="findForm">
+          <div class="find-fields">
+            <label for="findQuery">Finn tekst<input id="findQuery" type="search" maxlength="256" required placeholder="Søk i dokumentinnhold"></label>
+            <label for="findReplacement">Erstatt med<input id="findReplacement" type="text" maxlength="1000" placeholder="Ny tekst (tom = slett)"></label>
+          </div>
+          <label class="find-case"><input id="findCase" type="checkbox"> Skill mellom store og små bokstaver</label>
+          <div class="find-actions"><button id="findPreview" type="submit">Finn treff</button><button id="findClose" type="button">Lukk</button></div>
+        </form>
+        <p id="findStatus" role="status" aria-live="polite"></p>
+        <label for="findResults">Velg treff</label><select id="findResults" disabled></select>
+        <div class="find-actions"><button id="findReplaceOne" type="button" disabled>Erstatt valgt</button><button id="findReplaceAll" type="button" disabled>Erstatt alle</button></div>
+        <p class="small">Søker i notatets avsnitt, lister og tabeller. Tittel, vedlegg og andre notater endres ikke.</p>
+      </section>
       <div id="documentBody" role="textbox" aria-label="Dokumentinnhold" aria-multiline="true" contenteditable="true" spellcheck="true" class="document-body" tabindex="0"></div>
       <footer class="editor-footer"><span id="wordCount"></span><div class="files"><label for="moveTo">Flytt:</label><select id="moveTo"></select><button id="moveButton" type="button">Flytt</button><button id="exportJson" type="button">JSON</button><button id="exportText" type="button">Tekst</button><button id="exportDocx" type="button">Word (.docx)</button><button id="printDoc" type="button">Skriv ut</button><button id="trashDocument" type="button" class="danger">Papirkurv</button><button id="restoreDocument" type="button" hidden>Gjenopprett</button></div></footer>
     </div>
