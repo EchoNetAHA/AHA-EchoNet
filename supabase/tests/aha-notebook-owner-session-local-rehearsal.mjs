@@ -1,6 +1,7 @@
 /* Runs against actual isolated PGlite PostgreSQL; never a live Supabase project.
  * Minimal synthetic PostgREST transport maps only the existing store queries to
- * parameterized RLS-protected SQL. */
+ * parameterized RLS-protected SQL. Legacy tags use canonical JSONB,
+ * not the earlier simplified text-array fixture. */
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import * as core from '../../js/ahaNotebookCore.mjs';
@@ -40,10 +41,10 @@ const client={auth:{getUser:async()=>({data:{user:owner?{id:owner}:null}})},from
 const store=createNotebookCloudStore({getClient:()=>client,getProfileId:async()=>owner});
 let passed=0;const check=async(label,fn)=>{await fn();passed++;console.log('PASS',label);};
 try{
- await db.exec("create role authenticated;create role anon;create schema auth;create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;grant usage on schema auth to authenticated,anon;create table public.aha_profiles(id uuid primary key);create table public.aha_notes(id text primary key,profile_id uuid references public.aha_profiles(id),title text,text text,tags text[],created_at timestamptz,updated_at timestamptz,deleted_at timestamptz,last_source_event_id text);alter table public.aha_notes enable row level security;grant select on public.aha_notes to authenticated;create policy legacy_own on public.aha_notes for select to authenticated using (profile_id=(select auth.uid()));");
+ await db.exec("create role authenticated;create role anon;create schema auth;create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;grant usage on schema auth to authenticated,anon;create table public.aha_profiles(id uuid primary key);create table public.aha_notes(id text primary key,profile_id uuid references public.aha_profiles(id),title text,text text,tags jsonb,created_at timestamptz,updated_at timestamptz,deleted_at timestamptz,last_source_event_id text);alter table public.aha_notes enable row level security;grant select on public.aha_notes to authenticated;create policy legacy_own on public.aha_notes for select to authenticated using (profile_id=(select auth.uid()));");
  await db.query('insert into public.aha_profiles values($1),($2)',[A,B]);
- await db.query('insert into public.aha_notes values($1,$2,$3,$4,$5,$6,$6,null,$7)',['old-a',A,'Legacy A','Original A\n\n  text  ',['tag A','Å'],now,'source-a']);
- await db.query('insert into public.aha_notes values($1,$2,$3,$4,$5,$6,$6,null,$7)',['old-b',B,'Legacy B','Other B',['tag B'],now,'source-b']);
+ await db.query('insert into public.aha_notes values($1,$2,$3,$4,$5::jsonb,$6,$6,null,$7)',['old-a',A,'Legacy A','Original A\n\n  text  ',JSON.stringify(['tag A','Å']),now,'source-a']);
+ await db.query('insert into public.aha_notes values($1,$2,$3,$4,$5::jsonb,$6,$6,null,$7)',['old-b',B,'Legacy B','Other B',JSON.stringify(['tag B']),now,'source-b']);
  await db.exec(fs.readFileSync(new URL('../aha-notebook-workspace-staging-v1.sql',import.meta.url),'utf8'));
  const s=createNotebookOwnerSession({store,authEvents:events});
  await switchOwner(A);
