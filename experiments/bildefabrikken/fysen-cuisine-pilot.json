@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "orderId": "fysen-cuisine-pilot",
+  "requestedImages": 3,
+  "motifs": [
+    {
+      "id": "fransk",
+      "filename": "fransk.png",
+      "category": "Fransk",
+      "brief": "Square realistic editorial food photograph of one golden laminated French croissant on a simple dark slate plate. The croissant is clearly recognizable at thumbnail size."
+    },
+    {
+      "id": "spansk",
+      "filename": "spansk.png",
+      "category": "Spansk",
+      "brief": "Square realistic editorial food photograph of Spanish paella valenciana, saffron rice with chicken and green beans in a black paella pan. Clearly recognizable at thumbnail size."
+    },
+    {
+      "id": "gresk",
+      "filename": "gresk.png",
+      "category": "Gresk",
+      "brief": "Square realistic editorial food photograph of Greek horiatiki salad, large feta slab, tomato, cucumber, red onion and Kalamata olives on a simple dark plate. Clearly recognizable at thumbnail size."
+    }
+  ],
+  "imageStyle": "Square, tight centered 3/4 view, natural side lighting, charcoal surroundings, clean crop with generous margins, no text, no logos. Conceptual illustration, no restaurant attribution.",
+  "target": {
+    "repository": "fysenApp/fysen",
+    "component": "apps/web/components/cuisine-explorer.tsx",
+    "previewFormat": "512×512 AVIF"
+  }
+}
