@@ -58,3 +58,11 @@ form input{min-width:0;max-width:100%;flex:1 1 120px}
 #ownerLegacyApply{margin-top:8px}
 
 .owner-warning:empty{display:none}.owner-warning{color:#ffc568;font-weight:600}
+
+#docxImportButton{width:100%;margin:8px 0;min-height:44px}
+.docx-preview{border:1px solid var(--line,#414348);border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
+.docx-preview h3{margin:0 0 6px}
+.docx-preview p{margin:6px 0}
+.docx-preview-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.docx-preview-actions button{min-height:44px}
+#docxImportWarnings:empty{display:none}

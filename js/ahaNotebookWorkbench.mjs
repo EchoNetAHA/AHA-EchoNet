@@ -1,5 +1,6 @@
 import * as core from './ahaNotebookCore.mjs';
 import {exportNotebookDocx,DOCX_MIME} from './ahaNotebookDocx.mjs';
+import {importNotebookDocx} from './ahaNotebookDocxImport.mjs';
 import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
 import {validateNotebookWorkspace} from './ahaNotebookCloudStore.mjs';
 // Shared editor, no authentication or persistence mechanism implied by the UI.
@@ -10,7 +11,7 @@ const $=id=>document.getElementById(id);
 const now=()=>new Date().toISOString();
 const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
 const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
-let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false;
+let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null;
 const bindings=new AbortController();
 const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:bindings.signal});
 const undoStack=new Map(),redoStack=new Map();
@@ -22,7 +23,7 @@ function button(label,handler,current=false,sub=null){
  if(sub){let sm=document.createElement('small');sm.textContent=sub;b.append(sm);}return b;
 }
 function selectFolder(b,f=null){
- if(!flush())return false;bookId=b;folderId=f;trashMode=false;renderTree();renderList();
+ if(!flush())return false;if(bookId!==b||folderId!==f)clearImport();bookId=b;folderId=f;trashMode=false;renderTree();renderList();
 }
 function renderTree(){
  const root=$('booksTree');root.replaceChildren();let ul=document.createElement('ul');
@@ -46,7 +47,7 @@ function renderList(){
  q?core.search(state,{ownerId:OWNER,query:q}):state.documents.filter(x=>!x.deletedAt&&x.notebookId===bookId&&x.folderId===folderId);
  rows.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
  $('documentsTitle').textContent=trashMode?'Papirkurv':q?'Søkeresultater':'Dokumenter';
- $('newDocument').disabled=trashMode||!bookId;$('newFolder').disabled=trashMode||!bookId;
+ $('newDocument').disabled=trashMode||!bookId;$('newFolder').disabled=trashMode||!bookId;$('docxImportButton').disabled=trashMode||!bookId;
  for(const n of rows)root.append(button(n.title,()=>openDocument(n.id),n.id===selected,folderName(n)+' · '+new Date(n.updatedAt).toLocaleDateString('nb-NO')));
  if(!rows.length){const p=document.createElement('p');p.className='small';p.textContent=trashMode?'Papirkurven er tom.':'Ingen dokumenter her ennå.';root.append(p);}
 }
@@ -125,8 +126,71 @@ for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=()=>$(el.d
 $('bookForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('book');state=core.createNotebook(state,{ownerId:OWNER,id,title:$('bookName').value});$('bookForm').reset();$('bookForm').hidden=true;persist();selectFolder(id);}catch(e){setStatus(e.message);}};
 $('folderForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('folder');state=core.createFolder(state,{ownerId:OWNER,id,notebookId:bookId,parentId:folderId,title:$('folderName').value});$('folderForm').reset();$('folderForm').hidden=true;persist();selectFolder(bookId,id);}catch(e){setStatus(e.message);}};
 $('newDocument').onclick=()=>{if(!flush())return;try{const id=makeId('note');state=core.saveDocument(state,{ownerId:OWNER,expectedRevision:0,now:now(),document:{id,notebookId:bookId,folderId,title:'Uten tittel',blocks:[paragraph()]}});persist();openDocument(id);$('documentTitle').focus();$('documentTitle').select();}catch(e){setStatus(e.message);}};
+const importWarningMessages={
+ page_layout_not_preserved:'Sideoppsett importeres ikke fullt ut. Notatboken bruker sitt eget dokumentoppsett.',
+ font_not_preserved:'Skrifttype kan avvike fra Word.',
+ font_size_not_preserved:'Enkelte skriftstørrelser støttes ikke ennå.',
+ color_not_preserved:'Enkelte temafarger støttes ikke ennå.',
+ character_style_not_preserved:'Egendefinerte tegnstiler importeres ikke fullt ut.',
+ advanced_run_format_not_preserved:'Avansert tegnformatering importeres ikke fullt ut.',
+ paragraph_style_not_preserved:'Egendefinerte avsnittsstiler importeres som vanlige avsnitt.',
+ advanced_paragraph_format_not_preserved:'Avansert avsnittsformatering importeres ikke fullt ut.',
+ paragraph_alignment_not_preserved:'Enkelte avsnittsjusteringer støttes ikke ennå.',
+ internal_bookmark_link_not_preserved:'Interne bokmerkelenker beholdes som tekst.',
+ bookmark_not_preserved:'Interne bokmerker importeres ikke ennå.',
+ list_start_reset:'Nummererte lister starter på nytt fra 1.'
+};
+function clearImport(){
+ importGeneration++;pendingImport=null;$('docxImportInput').value='';$('docxImportPreview').hidden=true;
+ for(const id of ['docxImportTitle','docxImportContext','docxImportWarnings'])$(id).textContent='';
+}
+function importError(reason){
+ const messages={
+  unsupported_docx_content:'Filen har innhold som ikke støttes ennå, for eksempel bilder, makroer, innebygde filer, kommentarer eller spor endringer.',
+  unsupported_merged_table_cells:'Sammenslåtte tabellceller støttes ikke ennå.',
+  unsupported_list_numbering:'Denne typen nummerert liste støttes ikke ennå.',
+  unsupported_orphan_list_level:'Dokumentets listenivå kan ikke importeres sikkert.',
+  unsupported_page_break:'Egne sideskift støttes ikke ennå.',
+  unsafe_xml:'Filen har utrygg XML-struktur.',
+  unsafe_external_relationship:'Filen har eksterne aktive dokumentkoblinger.',
+  unsafe_hyperlink:'Filen har en utrygg lenke.',
+  zip_size_limit:'Filen er for stor for sikker import.',
+  deflate_unavailable:'Denne nettleseren støtter ikke komprimeringen i Word-filen.'
+ };
+ return 'Kunne ikke importere Word-dokumentet. '+(messages[reason]||'Filen er ugyldig eller har et format som ikke støttes ennå.')+' Originalen er ikke endret.';
+}
+listen($('docxImportButton'),'click',()=>{
+ if(!disposed&&bookId&&!trashMode&&flush())$('docxImportInput').click();
+});
+listen($('docxImportInput'),'change',async()=>{
+ const file=$('docxImportInput').files?.[0];clearImport();
+ if(!file||disposed||!bookId||trashMode||!flush())return;
+ const token=importGeneration,targetBook=bookId,targetFolder=folderId;
+ try{
+  if(file.size>16*1024*1024)throw Error('zip_size_limit');
+  setStatus('Leser Word-dokument …');
+  const result=await importNotebookDocx(new Uint8Array(await file.arrayBuffer()),{fallbackTitle:file.name.replace(/\.docx$/i,'')});
+  if(disposed||token!==importGeneration)return;
+  if(targetBook!==bookId||targetFolder!==folderId||trashMode){clearImport();setStatus('Mappe endret. Velg Word-filen på nytt.');return;}
+  pendingImport={result,bookId:targetBook,folderId:targetFolder};
+  $('docxImportTitle').textContent=result.title;
+  $('docxImportContext').textContent='Importeres som et nytt notat i '+folderName({notebookId:targetBook,folderId:targetFolder})+'. Originalfilen endres ikke.';
+  $('docxImportWarnings').textContent=result.warnings.map(w=>importWarningMessages[w]||'Enkelte avanserte Word-funksjoner er ikke bevart.').join(' ');
+  $('docxImportPreview').hidden=false;setStatus('Word-dokument klart for import.');
+ }catch(e){if(!disposed&&token===importGeneration){clearImport();setStatus(importError(e?.message));}}
+});
+listen($('docxImportCancel'),'click',()=>{clearImport();setStatus('Import avbrutt. Ingen notater endret.');});
+listen($('docxImportConfirm'),'click',()=>{
+ if(!pendingImport||disposed||!flush())return;
+ const choice=pendingImport;
+ if(choice.bookId!==bookId||choice.folderId!==folderId||trashMode){clearImport();setStatus('Mappe endret. Velg Word-filen på nytt.');return;}
+ try{
+  const id=makeId('note');state=core.saveDocument(state,{ownerId:OWNER,expectedRevision:0,now:now(),document:{id,notebookId:bookId,folderId,title:choice.result.title,blocks:choice.result.blocks}});
+  clearImport();persist();openDocument(id);
+ }catch(e){setStatus(importError(e?.message));}
+});
 $('moveButton').onclick=()=>{if(!flush())return;try{const d=current(),[book,folder]=$('moveTo').value.split('|');state=core.moveDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,notebookId:book,folderId:folder||null,now:now()});persist();selectFolder(book,folder||null);renderEditor(current());}catch(e){setStatus(e.message);}};
-$('trashView').onclick=()=>{if(!flush())return;trashMode=true;selected=null;renderTree();renderList();renderEditor(null);};
+$('trashView').onclick=()=>{if(!flush())return;clearImport();trashMode=true;selected=null;renderTree();renderList();renderEditor(null);};
 $('trashDocument').onclick=()=>{if(!flush())return;const d=current();if(!d)return;state=core.trashDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selected=null;renderList();renderEditor(null);};
 $('restoreDocument').onclick=()=>{const d=current();if(!d)return;state=core.restoreDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selectFolder(d.notebookId,d.folderId);renderEditor(current());};
 function download(data,name,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
@@ -156,11 +220,12 @@ function initializeView(preferred={}){
 }
 function replaceWorkspace(next,{status,preferredId}={}){
  if(disposed||!validateNotebookWorkspace(next,OWNER))throw Error('invalid_workspace');
+ clearImport();
  if(timer){clearTimeout(timer);timer=null;}
  const preferred={id:preferredId??selected,bookId,folderId};undoStack.clear();redoStack.clear();state=copy(next);initializeView(preferred);if(status)setStatus(status);
 }
 function dispose(){
- if(disposed)return;disposed=true;if(timer){clearTimeout(timer);timer=null;}
+ if(disposed)return;clearImport();disposed=true;if(timer){clearTimeout(timer);timer=null;}
  bindings.abort();
  for(const id of ['bullets','numbers','table','rule','undo','redo','newBook','newFolder','newDocument','moveButton','trashView','trashDocument','restoreDocument','exportJson','exportText','exportDocx','printDoc'])$(id).onclick=null;
  for(const id of ['linkForm','bookForm','folderForm']){$(id).onsubmit=null;$(id).reset();$(id).hidden=id!=='linkForm';}

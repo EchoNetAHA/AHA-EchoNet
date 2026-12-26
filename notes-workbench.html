@@ -23,6 +23,13 @@
   </aside>
   <section class="documents-pane" aria-label="Dokumenter">
     <div class="pane-head"><h2 id="documentsTitle">Dokumenter</h2><button id="newDocument" type="button">+ Notat</button></div>
+    <button id="docxImportButton" type="button">Importer Word (.docx)</button>
+    <input id="docxImportInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Velg Word-dokument" hidden>
+    <div id="docxImportPreview" class="docx-preview" hidden>
+      <h3>Nytt dokument</h3><p id="docxImportTitle"></p><p id="docxImportContext"></p>
+      <p id="docxImportWarnings" role="status"></p>
+      <div class="docx-preview-actions"><button id="docxImportConfirm" type="button">Importer som nytt notat</button><button id="docxImportCancel" type="button">Avbryt</button></div>
+    </div>
     <label class="sr-only" for="searchNotes">Søk i notater</label><input type="search" id="searchNotes" placeholder="Søk i alle notater …">
     <div id="documentsList"></div>
   </section>

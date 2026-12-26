@@ -1,5 +1,6 @@
 const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
+const path=require('node:path');
 module.exports=async function exerciseOwnerWorkbench(page,base='',capture=null){
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.route('**/notes-workbench.html',async route=>{
@@ -44,7 +45,10 @@ module.exports=async function exerciseOwnerWorkbench(page,base='',capture=null){
  await page.locator('#documentsList button').filter({hasText:'Server newer'}).click();
  assert.match(await page.locator('#documentBody').innerText(),/Server text/);
  await page.evaluate(()=>{const root=document.getElementById('documentBody'),r=document.createRange();r.selectNodeContents(root);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);});
+ await page.locator('#docxImportInput').setInputFiles(path.join(__dirname,'aha-notebook-import-synthetic.docx'));
+ await page.locator('#docxImportPreview').waitFor();assert.equal(await page.locator('#docxImportTitle').textContent(),'Documento de teste – São José');
  await page.evaluate(()=>window.fixture.switchToB());
+ assert.equal(await page.locator('#docxImportPreview').isHidden(),true);assert.equal(await page.locator('#docxImportTitle').textContent(),'');assert.equal(await page.locator('#docxImportInput').evaluate(el=>el.files.length),0);
  await page.getByText('Kontoen ble endret. Åpne notatboken på nytt.',{exact:true}).waitFor();
  assert.equal(await page.locator('#documentTitle').inputValue(),'');
  assert.equal(await page.locator('#documentBody').textContent(),'');assert.equal(await page.evaluate(()=>getSelection().toString()),'');
