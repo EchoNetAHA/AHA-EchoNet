@@ -2,17 +2,19 @@ import * as core from './ahaNotebookCore.mjs';
 import {exportNotebookDocx,DOCX_MIME} from './ahaNotebookDocx.mjs';
 import {importNotebookDocx} from './ahaNotebookDocxImport.mjs';
 import {findNotebookText,replaceNotebookText} from './ahaNotebookFindReplace.mjs';
+import {normalizeHistoryGoContext} from './ahaNotebookContext.mjs';
 import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
 import {validateNotebookWorkspace} from './ahaNotebookCloudStore.mjs';
 // Shared editor, no authentication or persistence mechanism implied by the UI.
-export function mountNotebookWorkbench({ownerId,initialWorkspace,persistDraft,modeLabel='Privat prøve',initialStatus='Privat utviklingsprøve'}={}){
+export function mountNotebookWorkbench({ownerId,initialWorkspace,persistDraft,modeLabel='Privat prøve',initialStatus='Privat utviklingsprøve',historyGoContext=null}={}){
  const OWNER=ownerId,copy=value=>JSON.parse(JSON.stringify(value));
  if(typeof persistDraft!=='function'||!validateNotebookWorkspace(initialWorkspace,OWNER))throw Error('invalid_workspace');
 const $=id=>document.getElementById(id);
 const now=()=>new Date().toISOString();
 const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
 const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
-let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null;
+let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null,pendingContext=null;
+try{if(historyGoContext)pendingContext=normalizeHistoryGoContext(historyGoContext);}catch{}
 const bindings=new AbortController();
 const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:bindings.signal});
 const undoStack=new Map(),redoStack=new Map();
@@ -51,6 +53,7 @@ function renderList(){
  $('newDocument').disabled=trashMode||!bookId;$('newFolder').disabled=trashMode||!bookId;$('docxImportButton').disabled=trashMode||!bookId;
  for(const n of rows)root.append(button(n.title,()=>openDocument(n.id),n.id===selected,folderName(n)+' · '+new Date(n.updatedAt).toLocaleDateString('nb-NO')));
  if(!rows.length){const p=document.createElement('p');p.className='small';p.textContent=trashMode?'Papirkurven er tom.':'Ingen dokumenter her ennå.';root.append(p);}
+ renderHistoryGoContext();
 }
 function renderMove(d){
  const select=$('moveTo');select.replaceChildren();
@@ -67,7 +70,7 @@ function renderEditor(d){
  $('emptyEditor').hidden=!!d;$('documentEditor').hidden=!d;
  if(!d){$('documentTitle').value='';$('documentBody').replaceChildren();$('documentContext').textContent='';$('wordCount').textContent='';$('moveTo').replaceChildren();savedSelection=null;return;}
  $('documentTitle').value=d.title;$('documentTitle').readOnly=!!d.deletedAt;$('documentBody').contentEditable=String(!d.deletedAt);
- $('documentContext').textContent=folderName(d)+(d.provenance.placeId?' · Sted: '+d.provenance.placeId:'')+' · '+modeLabel;
+ $('documentContext').textContent=folderName(d)+contextDescription(d.provenance)+' · '+modeLabel;
  renderDocument($('documentBody'),d);renderMove(d);updateWords(d.blocks);
  $('trashDocument').hidden=!!d.deletedAt;$('restoreDocument').hidden=!d.deletedAt;$('moveButton').disabled=!!d.deletedAt;
  document.querySelectorAll('.ribbon button,#linkForm input,#linkForm button').forEach(el=>el.disabled=!!d.deletedAt);
@@ -184,6 +187,41 @@ for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=()=>$(el.d
 $('bookForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('book');state=core.createNotebook(state,{ownerId:OWNER,id,title:$('bookName').value});$('bookForm').reset();$('bookForm').hidden=true;persist();selectFolder(id);}catch(e){setStatus(e.message);}};
 $('folderForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('folder');state=core.createFolder(state,{ownerId:OWNER,id,notebookId:bookId,parentId:folderId,title:$('folderName').value});$('folderForm').reset();$('folderForm').hidden=true;persist();selectFolder(bookId,id);}catch(e){setStatus(e.message);}};
 $('newDocument').onclick=()=>{if(!flush())return;try{const id=makeId('note');state=core.saveDocument(state,{ownerId:OWNER,expectedRevision:0,now:now(),document:{id,notebookId:bookId,folderId,title:'Uten tittel',blocks:[paragraph()]}});persist();openDocument(id);$('documentTitle').focus();$('documentTitle').select();}catch(e){setStatus(e.message);}};
+const contextKinds={place:'Sted',person:'Person',fagverk:'Fagverk',knowledge:'Kunnskapsobjekt'};
+function contextDescription(provenance){
+ if(provenance?.origin==='public_context_v1'){
+  const label=contextKinds[provenance.contextKind]||'Emne';
+  return ' · History Go · '+label+': '+provenance.contextId+
+   (provenance.placeId&&provenance.placeId!==provenance.contextId?' · Sted: '+provenance.placeId:'');
+ }
+ return provenance?.placeId?' · Sted: '+provenance.placeId:'';
+}
+function renderHistoryGoContext(){
+ const panel=$('historyGoContextPreview'),button=$('historyGoContextCreate');
+ if(!pendingContext){panel.hidden=true;button.disabled=true;return;}
+ panel.hidden=false;
+ const c=pendingContext;
+ $('historyGoContextSubject').textContent=contextKinds[c.kind]+': '+c.id+(c.placeId?' · Sted: '+c.placeId:'');
+ const ready=!trashMode&&state.notebooks.some(b=>b.id===bookId)&&
+  (folderId===null||state.folders.some(f=>f.id===folderId&&f.notebookId===bookId));
+ $('historyGoContextDestination').textContent=ready?'Nytt privat notat i '+folderName({notebookId:bookId,folderId}):'Opprett eller velg en notatbok og eventuelt en mappe.';
+ button.disabled=!ready;
+}
+function clearHistoryGoContext(){
+ pendingContext=null;$('historyGoContextTitle').value='';
+ $('historyGoContextSubject').textContent='';$('historyGoContextDestination').textContent='';
+ $('historyGoContextPreview').hidden=true;$('historyGoContextCreate').disabled=true;
+}
+listen($('historyGoContextCancel'),'click',clearHistoryGoContext);
+listen($('historyGoContextCreate'),'click',()=>{
+ if(disposed||!pendingContext||trashMode||$('historyGoContextCreate').disabled||!flush())return;
+ try{
+  const noteId=makeId('note');
+  const next=core.createHistoryGoContextDocument(state,{ownerId:OWNER,id:noteId,notebookId:bookId,folderId,
+   title:$('historyGoContextTitle').value,context:pendingContext,now:now()});
+  state=next;clearHistoryGoContext();persist();openDocument(noteId);$('documentBody').focus();
+ }catch(error){setStatus('Kunne ikke opprette privat notat. Kontroller tittel og mappe.');}
+});
 const importWarningMessages={
  page_layout_not_preserved:'Sideoppsett importeres ikke fullt ut. Notatboken bruker sitt eget dokumentoppsett.',
  font_not_preserved:'Skrifttype kan avvike fra Word.',
@@ -278,12 +316,12 @@ function initializeView(preferred={}){
 }
 function replaceWorkspace(next,{status,preferredId}={}){
  if(disposed||!validateNotebookWorkspace(next,OWNER))throw Error('invalid_workspace');
- clearImport();
+ clearImport();clearHistoryGoContext();
  if(timer){clearTimeout(timer);timer=null;}
  const preferred={id:preferredId??selected,bookId,folderId};undoStack.clear();redoStack.clear();state=copy(next);initializeView(preferred);if(status)setStatus(status);
 }
 function dispose(){
- if(disposed)return;clearImport();clearFind();disposed=true;if(timer){clearTimeout(timer);timer=null;}
+ if(disposed)return;clearImport();clearFind();clearHistoryGoContext();disposed=true;if(timer){clearTimeout(timer);timer=null;}
  bindings.abort();
  for(const id of ['bullets','numbers','table','rule','undo','redo','newBook','newFolder','newDocument','moveButton','trashView','trashDocument','restoreDocument','exportJson','exportText','exportDocx','printDoc'])$(id).onclick=null;
  for(const id of ['linkForm','bookForm','folderForm']){$(id).onsubmit=null;$(id).reset();$(id).hidden=id!=='linkForm';}
@@ -294,6 +332,7 @@ function dispose(){
  $('documentBody').contentEditable='false';$('documentEditor').hidden=true;$('emptyEditor').hidden=false;
  undoStack.clear();redoStack.clear();savedSelection=null;state=null;bookId=null;folderId=null;selected=null;
 }
+if(pendingContext)$('historyGoContextTitle').value='Notat om '+pendingContext.id.replace(/_/g,' ');
 initializeView();setStatus(initialStatus);
 return Object.freeze({flush,replaceWorkspace,dispose,selection:()=>({bookId,folderId}),setStatus});
 

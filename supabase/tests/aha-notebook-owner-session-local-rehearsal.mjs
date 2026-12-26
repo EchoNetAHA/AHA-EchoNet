@@ -75,6 +75,20 @@ try{
   assert.equal((await s.reload()).reason,'unsaved_changes');assert.equal((await s.reload({discardConfirmed:true})).ok,true);assert.equal(s.view().workspace.documents[0].text,'Nyere server');
   second.dispose();
  });
+ await check('context-only private note, real JSONB CAS and immutable provenance',async()=>{
+  const ctx={kind:'person',id:'example_person',placeId:'criciuma_casa_da_cultura'};
+  assert.equal(s.edit(w=>core.createHistoryGoContextDocument(w,{ownerId:A,now,id:'public-context-note',notebookId:'book',folderId:'folder',title:'Kontekst',context:ctx})).ok,true);
+  assert.equal((await s.save()).revision,4);
+  const current=(await db.query('select workspace from public.aha_notebook_workspaces_v1 where profile_id=$1',[A])).rows[0].workspace;
+  const doc=current.documents.find(d=>d.id==='public-context-note');
+  assert.equal(doc.text,'');assert.equal(doc.visibility,'private');assert.equal(doc.ownerId,A);
+  assert.deepEqual(doc.provenance,{source:'historygo',origin:'public_context_v1',contextKind:'person',contextId:'example_person',personId:'example_person',placeId:'criciuma_casa_da_cultura'});
+  assert.equal(current.documents.find(d=>d.id==='old-a').text,'Nyere server');
+  assert.equal(s.edit(w=>core.saveDocument(w,{ownerId:A,expectedRevision:1,now,document:{...doc,provenance:{source:'bad'},blocks:[{type:'paragraph',runs:[{text:'Privat syntetisk tanke',marks:[]}]}]}})).ok,true);
+  assert.equal((await s.save()).revision,5);
+  const archived=(await db.query('select workspace from public.aha_notebook_workspace_revisions_v1 where profile_id=$1 and revision=4',[A])).rows[0].workspace;
+  assert.equal(archived.documents.find(d=>d.id===doc.id).text,'');assert.deepEqual(s.view().workspace.documents.find(d=>d.id===doc.id).provenance,doc.provenance);
+ });
  await check('actual separate owner RLS and auth invalidation restrict notebook and legacy views',async()=>{
   await switchOwner(B);assert.equal(s.view().workspace,null);
   assert.equal((await db.query('select * from public.aha_notebook_workspaces_v1 where profile_id=$1',[A])).rows.length,0);

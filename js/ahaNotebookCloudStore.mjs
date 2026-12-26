@@ -1,6 +1,7 @@
 /* Private authenticated AHA Notebook storage candidate.
  * Does not enable cloud sync, modify legacy notes or import them automatically. */
 import { createWorkspace, documentText, WORKSPACE_SCHEMA, DOCUMENT_SCHEMA } from './ahaNotebookCore.mjs';
+import {validHistoryGoContextProvenance} from './ahaNotebookContext.mjs';
 const TABLE='aha_notebook_workspaces_v1';
 const fail=reason=>({ok:false,reason});
 const validRevision=n=>Number.isSafeInteger(n)&&n>=0;
@@ -25,6 +26,8 @@ export function validateNotebookWorkspace(w,owner){
     if(d?.schema!==DOCUMENT_SCHEMA||d.version!==1||d.ownerId!==owner||d.visibility!=='private'||!validId(d.id)||!validTitle(d.title)||!validTime(d.createdAt)||!validTime(d.updatedAt)||(d.deletedAt!==null&&!validTime(d.deletedAt))||!d.provenance||typeof d.provenance.source!=='string'||
       !validRevision(d.revision)||d.revision<1||!books.has(d.notebookId)||
       (d.folderId!=null&&folders.get(d.folderId)?.notebookId!==d.notebookId))return false;
+    if((d.provenance.origin==='public_context_v1'||Object.hasOwn(d.provenance,'contextKind')||Object.hasOwn(d.provenance,'contextId'))&&
+       !validHistoryGoContextProvenance(d.provenance))return false;
     try{if(documentText(d)!==d.text)return false;}catch{return false;}
   }
   return true;

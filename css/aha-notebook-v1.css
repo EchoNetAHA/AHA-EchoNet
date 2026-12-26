@@ -79,3 +79,14 @@ form input{min-width:0;max-width:100%;flex:1 1 120px}
 #findStatus{color:var(--accent);min-height:1.2em;margin:8px 0}
 #findResults:disabled{opacity:.6}
 @media(max-width:620px){.find-fields{grid-template-columns:minmax(0,1fr)}}
+
+
+/* A verified owner may explicitly create a blank note from public context. */
+.historygo-context-preview{border:1px solid var(--border);border-radius:10px;margin:8px 0;padding:10px;overflow-wrap:anywhere;min-width:0}
+.historygo-context-preview h3{margin:0 0 8px;font-size:1rem}
+.historygo-context-preview p{margin:8px 0}
+.historygo-context-preview label{display:block;font-size:.9rem;margin:8px 0 4px}
+.historygo-context-preview input{min-width:0;width:100%;min-height:44px}
+.historygo-context-actions{display:flex;flex-wrap:wrap;gap:8px}
+.historygo-context-actions button{white-space:normal;min-height:44px}
+#historyGoContextDestination{color:var(--accent)}

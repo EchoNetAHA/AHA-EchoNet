@@ -3,6 +3,7 @@ import * as core from '../../../js/ahaNotebookCore.mjs';
 import {createNotebookCloudStore} from '../../../js/ahaNotebookCloudStore.mjs';
 import {createNotebookOwnerSession} from '../../../js/ahaNotebookOwnerSession.mjs';
 import {mountOwnerNotebookWorkbench} from '../../../js/ahaNotebookOwnerWorkbench.mjs';
+import {consumeHistoryGoContextFragment} from '../../../js/ahaNotebookContext.mjs';
 const A='synthetic-owner-A',B='synthetic-owner-B',now='2026-12-26T00:00:00Z';
 let owner=A,stored=new Map(),writes=0;
 const legacy=[
@@ -24,10 +25,11 @@ const client={auth:{getUser:async()=>({data:{user:owner?{id:owner}:null}})},from
  };return q;
 }};
 const store=createNotebookCloudStore({getClient:()=>client,getProfileId:async()=>owner});
-let session,view;
+let session,view,firstContext=consumeHistoryGoContextFragment(window.location,window.history);
 async function start(){
  session=createNotebookOwnerSession({store,authEvents:window});
- view=await mountOwnerNotebookWorkbench({session,ownerId:owner,authEvents:window});
+ const context=firstContext;firstContext=null;
+ view=await mountOwnerNotebookWorkbench({session,ownerId:owner,authEvents:window,historyGoContext:context});
  return view;
 }
 window.fixture={

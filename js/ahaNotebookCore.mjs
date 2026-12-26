@@ -1,6 +1,7 @@
 /* AHA Notebook document engine V1: pure, versioned content and workspace operations.
  * No DOM, network, localStorage, global account state or HTML persistence.
  * AHA Notes / History Go adapters must authenticate owner before hydration. */
+import {historyGoContextProvenance} from './ahaNotebookContext.mjs';
 export const DOCUMENT_SCHEMA = 'aha-notebook-document-v1';
 export const WORKSPACE_SCHEMA = 'aha-notebook-workspace-v1';
 const MARKS = new Set(['bold','italic','underline','strike','superscript','subscript','code']);
@@ -148,6 +149,17 @@ export function saveDocument(s,{ownerId,expectedRevision,document:input,now}) {
     text:textForBlocks(blocks),provenance,visibility:'private',createdAt:old?.createdAt??when(input.createdAt??now),
     updatedAt:now,revision:(old?.revision??0)+1,deletedAt:null};
   return changed(s,old,out);
+}
+// Explicit new private note from a public History Go context. Generic save
+// never trusts a caller-supplied provenance, and this cannot import/overwrite
+// any prior note. Context identifies a documentary subject, not an auth grant.
+export function createHistoryGoContextDocument(s,{ownerId,id:recordId,notebookId,folderId=null,title:name,context,now}) {
+  assertOwner(s,ownerId);
+  const provenance=historyGoContextProvenance(context);
+  const next=saveDocument(s,{ownerId,expectedRevision:0,now,document:{
+    id:recordId,notebookId,folderId,title:name,blocks:[{type:'paragraph',runs:[{text:'',marks:[]}]}]
+  }});
+  return {...next,documents:next.documents.map(d=>d.id===recordId?{...d,provenance}:d)};
 }
 export function importLegacyNote(s,legacy,{ownerId,source,notebookId,folderId=null}) {
   assertOwner(s,ownerId);assertLocation(s,notebookId,folderId);

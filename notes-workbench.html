@@ -23,6 +23,13 @@
   </aside>
   <section class="documents-pane" aria-label="Dokumenter">
     <div class="pane-head"><h2 id="documentsTitle">Dokumenter</h2><button id="newDocument" type="button">+ Notat</button></div>
+    <section id="historyGoContextPreview" class="historygo-context-preview" aria-label="Nytt notat fra History Go" hidden>
+      <h3>Nytt notat fra History Go</h3>
+      <p id="historyGoContextSubject"></p><p id="historyGoContextDestination" role="status"></p>
+      <label for="historyGoContextTitle">Tittel på privat notat</label><input id="historyGoContextTitle" type="text" maxlength="500" autocomplete="off">
+      <p class="small">Lenken gir bare en referanse til emnet. Ingen tidligere notater eller tekst importeres.</p>
+      <div class="historygo-context-actions"><button id="historyGoContextCreate" type="button" disabled>Opprett privat notat</button><button id="historyGoContextCancel" type="button">Avbryt</button></div>
+    </section>
     <button id="docxImportButton" type="button">Importer Word (.docx)</button>
     <input id="docxImportInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Velg Word-dokument" hidden>
     <div id="docxImportPreview" class="docx-preview" hidden>

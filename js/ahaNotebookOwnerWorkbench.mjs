@@ -3,7 +3,7 @@
  * ahaNotebookSyntheticWorkbench and never invokes this module. */
 import {mountNotebookWorkbench} from './ahaNotebookWorkbench.mjs';
 const failure=reason=>({ok:false,reason});
-export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=window}={}){
+export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=window,historyGoContext=null}={}){
  const $=id=>document.getElementById(id),layout=document.querySelector('.notebook-layout');
  if(!session||typeof ownerId!=='string'||!ownerId||!layout)throw Error('invalid_owner_workbench');
  const bindings=new AbortController(),listen=(node,type,handler)=>node.addEventListener(type,handler,{signal:bindings.signal});
@@ -52,7 +52,7 @@ export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=wi
   })();
   try{return await draining;}finally{draining=null;}
  }
- mounted=mountNotebookWorkbench({ownerId,initialWorkspace:session.view().workspace,modeLabel:'Privat eierøkt',initialStatus:'Privat eierøkt',
+ mounted=mountNotebookWorkbench({ownerId,initialWorkspace:session.view().workspace,historyGoContext,modeLabel:'Privat eierøkt',initialStatus:'Privat eierøkt',
   persistDraft(next){
    if(disposed)return;
    const result=session.edit(()=>next);
