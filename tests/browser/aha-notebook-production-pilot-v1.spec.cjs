@@ -1,0 +1,21 @@
+const {test,expect}=require('@playwright/test'),fs=require('node:fs/promises'),path=require('node:path');
+const origin='https://aha-echo-net.vercel.app',root=path.resolve(__dirname,'../..');
+const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json'};
+async function localPilot(page){
+ const external=[],errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.origin==='https://cdn.jsdelivr.net'&&u.pathname==='/npm/@supabase/supabase-js@2')return route.fulfill({status:200,contentType:'text/javascript',body:await fs.readFile(path.join(root,'tests/browser/fixtures/aha-notebook-pilot-supabase.js'))});if(u.origin!==origin){external.push(u.origin);return route.abort()};const f=path.resolve(root,'.'+u.pathname);if(!f.startsWith(root+path.sep))return route.abort();try{return route.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body:await fs.readFile(f)})}catch{return route.fulfill({status:404,body:'not found'})}});return {external,errors};
+}
+test('production pilot real page: existing AHA auth, explicit save, no legacy import, account switch and revocation',async({page})=>{
+ const {external,errors}=await localPilot(page);await page.goto(origin+'/notes-pilot.html#hgNote=1&kind=place&id=criciuma_casa_da_cultura');
+ await expect(page.locator('.notebook-layout')).toBeVisible();await expect(page.locator('#ownerLegacyPreview')).toBeHidden();await expect(page.locator('#historyGoContextPreview')).toBeVisible();
+ expect(await page.evaluate(()=>window.pilotFixture.writes)).toBe(0);
+ await page.locator('#newBook').click();await page.locator('#bookName').fill('Pilotbok A');await page.locator('#bookForm button[type=submit]').click();await page.waitForFunction(()=>window.pilotFixture.state?.workspace.notebooks.length===1);
+ await page.locator('#historyGoContextCreate').click();await page.waitForFunction(()=>window.pilotFixture.state?.workspace.documents.length===1);
+ await page.locator('#documentTitle').fill('Pilotnotat A');await page.locator('#documentBody').click();await page.keyboard.insertText('Syntetisk pilottekst');
+ await page.waitForFunction(()=>window.pilotFixture.state.workspace.documents[0].text.trimEnd()==='Syntetisk pilottekst');
+ await expect(page.locator('#saveStatus')).toHaveText('Lagret i privat eierøkt');expect(await page.evaluate(()=>window.pilotFixture.state.workspace.documents[0].provenance.placeId)).toBe('criciuma_casa_da_cultura');
+ await page.evaluate(()=>window.pilotFixture.switchUser(window.pilotFixture.B));await expect(page.locator('.notebook-layout')).toBeHidden();await expect(page.locator('#documentTitle')).toHaveValue('');expect(await page.evaluate(()=>window.pilotFixture.state)).toBeNull();
+ expect(await page.evaluate(()=>window.pilotFixture.restart())).toBe(true);await expect(page.locator('.notebook-layout')).toBeVisible();await expect(page.locator('#historyGoContextPreview')).toBeHidden();await page.locator('#newBook').click();await page.locator('#bookName').fill('Pilotbok B');await page.locator('#bookForm button[type=submit]').click();await page.waitForFunction(()=>window.pilotFixture.state?.workspace.notebooks.length===1);await expect(page.locator('#saveStatus')).toHaveText('Lagret i privat eierøkt');
+ const writes=await page.evaluate(()=>window.pilotFixture.writes);await page.evaluate(()=>window.pilotFixture.revoke());await page.locator('#newDocument').click();await expect(page.locator('.notebook-layout')).toBeHidden();expect(await page.evaluate(()=>window.pilotFixture.writes)).toBe(writes);expect(await page.evaluate(()=>window.pilotFixture.legacyCalls)).toBe(0);expect(external).toEqual([]);expect(errors).toEqual([]);
+});
+test('unadmitted account sees no editor and cannot access workspace',async({page})=>{const {external,errors}=await localPilot(page);await page.goto(origin+'/notes-pilot.html?denied=1');await expect(page.locator('#saveStatus')).toContainText('ikke tilgjengelig');await expect(page.locator('.notebook-layout')).toBeHidden();expect(await page.evaluate(()=>window.pilotFixture.writes)).toBe(0);expect(external).toEqual([]);expect(errors).toEqual([])});

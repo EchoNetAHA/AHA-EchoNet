@@ -1,0 +1,113 @@
+name: AHA notebook isolated staging preview (manual only)
+on:
+  workflow_dispatch:
+    inputs:
+      stage_config:
+        description: "Test-only JSON: publishableKey, ownerIds (two UUIDs), emailHashes (two SHA-256 digests). Never a password or secret key."
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: aha-cloudflare-preview
+    steps:
+      - name: Verify exact reviewed draft and all CI workflows
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE: 1e39477629ba1fcf83c8a871d2b16f0ff8615e85
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/pulls/1699" |
+            jq -e --arg sha "$CANDIDATE" '.state=="open" and .draft==true and .head.sha==$sha and .base.ref=="main"' >/dev/null
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$CANDIDATE&event=pull_request&per_page=100" |
+            jq -e '
+              .workflow_runs as $runs |
+              ["AHA syntax check","AHA Node tests","AHA launch gate v1",
+               "AHA Engine tests","AHA projection product browser evaluation v2"] as $required |
+              all($required[]; . as $name | ($runs | map(select(.name==$name)) |
+                   sort_by(.created_at,.run_attempt) | last |
+                   .status=="completed" and .conclusion=="success"))
+              and all(($runs | group_by(.name)[] | sort_by(.created_at,.run_attempt) | last);
+                      .status=="completed" and .conclusion=="success")' >/dev/null
+      - name: Checkout immutable reviewed notebook candidate
+        uses: actions/checkout@v6
+        with:
+          ref: 1e39477629ba1fcf83c8a871d2b16f0ff8615e85
+          persist-credentials: false
+      - name: Verify checkout head and tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 1e39477629ba1fcf83c8a871d2b16f0ff8615e85
+          test "$(git rev-parse HEAD^{tree})" = 239b69f27b16b1c269ddbe78f55b4a0145807aa3
+          test -z "$(git status --porcelain)"
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify unauthenticated preview is Access-protected
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$(mktemp)"
+          code="$(curl -sS --max-time 30 -D "$file" -o /dev/null -w '%{http_code}' 'https://aha-preview.aha-echonet-preview.pages.dev/notes-workbench.html')"
+          test "$code" = 302
+          grep -Eiq '^location: https://aha-echonet-preview-pages\.cloudflareaccess\.com/cdn-cgi/access/login/aha-preview\.aha-echonet-preview\.pages\.dev([/?]|$)' "$file"
+          rm -f "$file"
+      - name: Build and verify exact isolated stage overlay (no Cloudflare credentials)
+        shell: bash
+        env:
+          STAGE_CONFIG: ${{ inputs.stage_config }}
+          AHA_BUILD_SHA: 1e39477629ba1fcf83c8a871d2b16f0ff8615e85
+        run: |
+          set -euo pipefail
+          temp="$(mktemp -d)"
+          cd "$temp"
+          npm pack @supabase/supabase-js@2.121.0 --ignore-scripts --silent
+          tar -xzf supabase-supabase-js-2.121.0.tgz package/dist/umd/supabase.js
+          cd "$GITHUB_WORKSPACE"
+          AHA_NOTEBOOK_TEST_SDK_PATH="$temp/package/dist/umd/supabase.js" node --test tests/staging-preview/*.test.mjs
+          node scripts/build-cloudflare-preview.mjs
+          node scripts/check-cloudflare-preview.mjs
+          export AHA_NOTEBOOK_STAGE_TEST_ENABLED=1
+          export AHA_NOTEBOOK_STAGING_PROJECT_URL=https://sstuzwppsheivczyqrim.supabase.co
+          # Input comes from the workflow environment, not from shell interpolation.
+          export AHA_NOTEBOOK_STAGING_PUBLISHABLE_KEY="$(node -e 'const x=JSON.parse(process.env.STAGE_CONFIG);if(typeof x.publishableKey!=="string"||!/^sb_publishable_[A-Za-z0-9_-]{24,200}$/.test(x.publishableKey))process.exit(1);process.stdout.write(x.publishableKey)')"
+          export AHA_NOTEBOOK_STAGING_OWNER_IDS="$(node -e 'const x=JSON.parse(process.env.STAGE_CONFIG);const a=x.ownerIds;if(!Array.isArray(a)||a.length!==2||new Set(a).size!==2||!a.every(v=>typeof v==="string"&&/^[0-9a-f-]{36}$/i.test(v)))process.exit(1);process.stdout.write(a.join(","))')"
+          export AHA_NOTEBOOK_STAGING_EMAIL_HASHES="$(node -e 'const x=JSON.parse(process.env.STAGE_CONFIG);const a=x.emailHashes;if(!Array.isArray(a)||a.length!==2||new Set(a).size!==2||!a.every(v=>typeof v==="string"&&/^[0-9a-f]{64}$/.test(v)))process.exit(1);process.stdout.write(a.join(","))')"
+          echo "::add-mask::$AHA_NOTEBOOK_STAGING_PUBLISHABLE_KEY"
+          echo "::add-mask::$AHA_NOTEBOOK_STAGING_OWNER_IDS"
+          echo "::add-mask::$AHA_NOTEBOOK_STAGING_EMAIL_HASHES"
+          find .cloudflare-preview-dist -type f ! -path '*/notes-workbench.html' -print0 | sort -z | xargs -0 sha256sum > "$temp/before"
+          node scripts/prepare-notebook-stage-preview.mjs .cloudflare-preview-dist "$temp/package/dist/umd/supabase.js"
+          node scripts/check-cloudflare-preview.mjs
+          sha256sum -c --quiet "$temp/before"
+          find .cloudflare-preview-dist -type f ! -path '*/notes-workbench.html' ! -path '*/js/ahaNotebookStageDeploymentConfig.js' ! -path '*/js/ahaNotebookStageSupabaseSdk.js' -print0 | sort -z | xargs -0 sha256sum > "$temp/after"
+          cmp "$temp/before" "$temp/after"
+          grep -q 'ahaNotebookSyntheticWorkbench' notes-workbench.html
+          grep -q 'AHA_CLOUDFLARE_PREVIEW_DATA_API_READ_ONLY' .cloudflare-preview-dist/js/ahaDb.js
+      - name: Deploy ONLY to existing protected preview branch
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          npx --yes wrangler@4.177.0 pages deploy .cloudflare-preview-dist --project-name=aha-echonet-preview --branch=aha-preview
+      - name: Verify unauthenticated preview still redirects to Access
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$(mktemp)"
+          code="$(curl -sS --max-time 30 -D "$file" -o /dev/null -w '%{http_code}' 'https://aha-preview.aha-echonet-preview.pages.dev/notes-workbench.html')"
+          test "$code" = 302
+          grep -Eiq '^location: https://aha-echonet-preview-pages\.cloudflareaccess\.com/cdn-cgi/access/login/aha-preview\.aha-echonet-preview\.pages\.dev([/?]|$)' "$file"
+          rm -f "$file"

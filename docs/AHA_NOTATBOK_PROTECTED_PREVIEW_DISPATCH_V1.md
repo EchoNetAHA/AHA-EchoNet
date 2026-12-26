@@ -1,0 +1,14 @@
+# Avgrenset manuell AHA-notatboktest i Cloudflare (forslag)
+
+Denne arbeidsflyten er separat fra eksisterende AHA Cloudflare preview (manual only). Den endrer ikke nåværende read-only-sperre, GitHub Pages, produksjonsgren, Cloudflare-prosjekt eller DNS. Ingen automatisk trigger. Utkast: ikke kjørt eller publisert.
+
+- Workflowen må først godkjennes som en avgrenset endring i testpubliseringsreglene. Den kjøres bare fra main, med eksisterende GitHub Environment aha-cloudflare-preview og eventuelle godkjenninger. **Den sjekker ut den eksakte V946-draftversjonen i testjobben**, ikke en vilkårlig gren eller brukerinput. Det betyr ingen merge av selve notatboken til produksjon for å få teste den. Verifiser eksakt head, Git tree, at PR #1699 er åpen/draft og alle fem kjente CI-workflows pluss eventuelle andre er fullført med success.
+- Før deploy krever jobben 302 fra eksakt preview-URL til eksisterende Cloudflare Access-login. Den kontrollerer standard statisk pakke, isolert overlay, byteparitet for alle andre frontendfiler, eksisterende read-only-markør og uendret syntetisk produksjonsentry. Supabase SDK 2.121.0 er byteverifisert og Wrangler 4.177.0 er pinnet.
+- Deploy er begrenset til eksisterende prosjekt aha-echonet-preview, gren aha-preview. Ingen opprettelse av prosjekt, ingen produksjonsdeploy; det erstatter den eksisterende beskyttede preview-versjonen med eksakt V946 testpakke. Access kontrolleres på nytt etterpå. Om Access-kontroll eller CI er rød, stopp.
+- Én manuell workflow-input stage_config inneholder kun offentlig staging publishableKey, to syntetiske eier-UUID-er og deres to e-post SHA-256-hasher. Ingen passord, personlige e-postadresser, JWT eller service_role. Verdier injiseres ved build; aldri lagret i Git-repoet. Bruk bare AHA Staging sstuzwppsheivczyqrim. Selve notatbokens autentiserte testinnlogging bruker to allerede bekreftede syntetiske kontoer, og krever ikke ny personlig GitHub/Google-innlogging fra brukeren.
+
+## Verifisert før review
+
+V946 eksakt Git tree: 2 830/2 830 Git-blobs fra full archive matchet. Full standard preview build + check; overlay check med 545 standardfiler, 547 overlay-filer, 544 uendrede, én HTML endret, to dedikerte assets lagt til, ingen slettet. 8/8 isolerte Node-tester, 6/6 faktiske mobile nettlesertester mot ekte staging via TLS-verifisert lokal relay, 21/21 faktiske Auth/REST, 7/7 editor. 26.12 kl. 10:31 Oslo var den nåværende eksakte preview-URL-ens anonyme respons 302 til aha-echonet-preview-pages.cloudflareaccess.com login. Dette verifiserer login-gaten for denne URL-en, ikke hele Access-policyen eller fremtidig deploy.
+
+Workflowen er lokalt kontrollert som YAML og fem CI-gate cases (grønn, manglende, pending, nyeste feil og ekstra feil), men ikke kjørt. Full fersk V946 CI må bestå før testpublisering. Rollback er en separat manuell standard-previewdeploy fra dagens main hvis nødvendig. Ingen produksjonsaktivering eller merge av #1699 følger av godkjent testdeploy.

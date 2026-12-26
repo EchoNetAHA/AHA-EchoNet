@@ -3,7 +3,7 @@
  * ahaNotebookSyntheticWorkbench and never invokes this module. */
 import {mountNotebookWorkbench} from './ahaNotebookWorkbench.mjs';
 const failure=reason=>({ok:false,reason});
-export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=window,historyGoContext=null}={}){
+export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=window,historyGoContext=null,allowLegacyImport=true}={}){
  const $=id=>document.getElementById(id),layout=document.querySelector('.notebook-layout');
  if(!session||typeof ownerId!=='string'||!ownerId||!layout)throw Error('invalid_owner_workbench');
  const bindings=new AbortController(),listen=(node,type,handler)=>node.addEventListener(type,handler,{signal:bindings.signal});
@@ -60,7 +60,7 @@ export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=wi
    if(!result.unchanged)void drain();
   }
  });
- layout.hidden=false;$('ownerControls').hidden=false;clearLegacy();$('ownerSyncStatus').textContent='';
+ layout.hidden=false;$('ownerControls').hidden=false;$('ownerLegacyPreview').hidden=!allowLegacyImport;clearLegacy();$('ownerSyncStatus').textContent='';
  listen($('ownerRetrySave'),'click',()=>{if(mounted.flush())void drain();});
  listen($('ownerReload'),'click',async()=>{
   if(!mounted.flush()||disposed)return;
@@ -73,7 +73,7 @@ export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=wi
   else if(session.view().workspace===null)stop('Kunne ikke bekrefte eier. Åpne notatboken på nytt.');
   else status(resultMessage(result.reason));
  });
- listen($('ownerLegacyPreview'),'click',async()=>{
+ if(allowLegacyImport)listen($('ownerLegacyPreview'),'click',async()=>{
   if(!mounted.flush()||disposed)return;clearLegacy();showLegacy('Henter dine tidligere notater …');
   const result=await session.previewLegacyImport();
   if(disposed)return;
@@ -86,7 +86,7 @@ export async function mountOwnerNotebookWorkbench({session,ownerId,authEvents=wi
   }
   $('ownerLegacyApply').hidden=!rows.length;
  });
- listen($('ownerLegacyApply'),'click',()=>{
+ if(allowLegacyImport)listen($('ownerLegacyApply'),'click',()=>{
   if(!mounted.flush()||disposed)return;const {bookId,folderId}=mounted.selection();
   if(!bookId){showLegacy('Opprett eller velg en notatbok først.');return;}
   const selectedIds=Array.from($('ownerLegacyList').querySelectorAll('input[type="checkbox"]:checked'),el=>el.value);
