@@ -9,5 +9,5 @@
  }};
  window.supabase={createClient(url){if(url!==client.supabaseUrl)throw Error('wrong actual AHA URL');return client}};
  function switchUser(id){owner=id;inside=true;try{for(const cb of [...subscriptions])cb(id?'SIGNED_IN':'SIGNED_OUT',id?{user:user()}:null)}finally{inside=false}}
- window.pilotFixture={A,B,C,get writes(){return writes},get legacyCalls(){return legacyCalls},get state(){return clone(stored.get(owner)||null)},get stateA(){return clone(stored.get(A)||null)},switchUser,revoke(){admitted.delete(owner)},restart:async()=>{const m=await import('/js/ahaNotebookProductionPilot.mjs');return (await m.startNotebookProductionPilot()).ok;}};
+ window.pilotFixture={A,B,C,get writes(){return writes},get legacyCalls(){return legacyCalls},get state(){return clone(stored.get(owner)||null)},get stateA(){return clone(stored.get(A)||null)},switchUser,revoke(){admitted.delete(owner)},restart:async()=>{const m=await import(location.origin+'/js/ahaNotebookProductionPilot.mjs');return (await m.startNotebookProductionPilot()).ok;}};
 })();
