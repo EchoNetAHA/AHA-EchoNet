@@ -1,0 +1,16 @@
+# AHA Notes V927 – privat notat fra History Go-kontekst
+**Privat utviklingskandidat. Ingen live-aktivering, staging-migrering eller endring av eksisterende History Go-notater.**
+
+## Håndtrykk
+Versjonert fragment, for eksempel `#hgNote=1&kind=place&id=criciuma_casa_da_cultura`. Tillatte typer: `place`, `person`, `fagverk` (id til stedet) og `knowledge` (id til kunnskapsobjektet). Bare person og knowledge kan ha et separat, offentlig `place`-ID. Identifikatorer tillater kanonisk NFC Unicode bokstaver/tall, bindestrek og understrek (maks 120 tegn). Maks fragment 2048 tegn, unike og eksakte nøkler. Ingen notattekst, tittel, owner, token, URL, koordinat, destination eller legacy-notat-ID. Ingen privat tekst i selve fragmentet. Et ID er bare en dokumentarisk referanse; det verifiserer ikke at et sted er tilgjengelig, at en besøkshandling har skjedd, eller at noen har tilgang til andre brukeres data.
+
+Den fremtidige eksplisitt autoriserte eier-bootstrapen kan lese en gyldig kontekst én gang og fjerne fragmentet fra adresselinjen før editoren monteres. Hvis fjerning mislykkes, brukes ingen kontekst. Urelaterte URL-fragmenter (inkl. autentisering) beholdes. Default syntetisk workbench og notes.html leser ikke fragmentet. History Go sine eksisterende hurtignotater er helt uendret. En aktiv History Go-lenke til den nye editoren må først ha verifisert staging/innlogging.
+
+## Brukerhandling
+Eieradapteren viser en kontekstforhåndsvisning etter bekreftet eierøkt, med tydelig offentlig subject-ID, valgt notatbok/mappe og en redigerbar privat tittel. Det opprettes ikke et dokument bare fordi lenken ble åpnet. Velg bok/mappe og trykk **Opprett privat notat**; det opprettes et nytt tomt dokument med ny stabil ID, private `visibility`, og strukturert provenance `source:historygo`, `origin:public_context_v1`, `contextKind`, `contextId`, relevant `placeId/personId/knowledgeId`. En eksisterende ID avvises. Vanlig dokumentredigering, flytting, papirkurv, gjenoppretting og historikk beholder opprinnelig provenance. Den forrige kontekstforhåndsvisningen fjernes ved avbryt, opprettelse, konto/bytte eller eksplisitt workspace-reload; ingen automatisk import eller ny lagringsvei.
+
+## Kontroll
+- RED manglende ren kontekstmodul og faktisk Chromium 390 manglende kontekstpanel. GREEN 37/37 notebook Node tester; 5 nye protokoll/eier/provenance/konfliktgrupper.
+- Faktisk Chromium149 390/820/1440: uttrykkelig fragment-håndtering gjennom syntetisk owner harness; normal synthetic entrypoint urørt, bekreftet owner, valg av mappe, ingen writes ved preview/avbryt; eksplisitt nytt blankt notat, etterfølgende rik redigering med uendret provenance, owner A til B tømmer tittel, emne og preview, ingen overføring. 3/3 kontekst og 9/9 gamle owner/find/DOCX browser regresjoner.
+- Faktisk isolert PGlite PostgreSQL med nøyaktig uendret staging-SQL: 6/6 grupper, inkl. ny JSONB/CAS/private kontekst, historisk snapshot, uendret legacy, RLS fremmed eier. Ingen faktisk Supabase-tilkobling eller SQL-kjøring mot staging/produksjon.
+- Full GitHub CI og faktisk staging, autentisering, eksisterende History Go notatflyt og browser på ekte konto følger separat. Dette leverer den verifiserte, inaktive kontekstgrensen – ikke en aktiv produksjonslenke.

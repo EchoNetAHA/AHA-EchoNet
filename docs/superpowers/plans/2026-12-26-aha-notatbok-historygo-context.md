@@ -1,0 +1,11 @@
+# AHA Notes – History Go public-context ingress (private candidate)
+**Goal:** Provide the already-approved context-only handoff from History Go to the authenticated notebook without copying private note text, changing legacy note behavior or activating any real service.
+
+**Architecture:** A pure, strict round-trip fragment protocol carries only a version, public context kind and canonical content ID; optional related place ID only for person/knowledge. No name, text, owner, token, destination, URL redirect, coordinates, or note ID accepted. Valid fragments may be consumed once by an explicitly opted-in, authenticated bootstrap; clear the fragment from the current URL before mounting. Existing synthetic/default entrypoint remains unaware, original History Go handlers and notes.html remain untouched. Public IDs are documentary attribution, not a validated public-place admission or privilege. New document creation requires confirmed owner plus explicit selected notebook/folder and user action; stable new document ID, blank content, private provenance separate from legacy import; subsequent edit/move/history cannot rewrite provenance. Existing owner/CAS store remains authoritative; no new DB fields, grants or migration.
+
+**Spec:** docs/superpowers/specs/2026-12-25-aha-notatbok-design.md, step V3 context ingress.
+
+## Steps and controls
+1. RED pure Node tests: strict public fragment schema, Unicode identifiers, malformed/duplicate/unknown fields, private text/token/redirect/coordinates, one-time consume, provenance and explicit new-document semantics including ID collision/foreign owner. GREEN pure module + core + workspace validation.
+2. RED browser test on synthetic owner fixture: no pending context or read on default entry, preview only on explicit owner path, choose destination, explicit submit, no silent save/cancel, exact linked provenance, blank doc body, no legacy writes, account switch clears UI and one-time fragment, no cross-owner copy. GREEN bind UI without modifying real entry.
+3. Run all notebook Node tests; actual Chromium mobile/tablet/desktop synthetic owner context and existing find/import/owner lifecycle. Whole exact draft CI will follow on next authorized candidate. Staging auth, actual History Go link and backend integration remain separately gated and unactivated.
