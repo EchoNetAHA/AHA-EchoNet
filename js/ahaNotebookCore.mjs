@@ -112,11 +112,42 @@ export function createFolder(s,{ownerId,id:recordId,notebookId,parentId=null,tit
   if(s.folders.some(x=>x.id===recordId))fail('folder_id_collision');
   return {...s,folders:[...s.folders,{id:recordId,notebookId,parentId,title:title(name)}]};
 }
+export function renameNotebook(s,{ownerId,id:recordId,title:name}) {
+  assertOwner(s,ownerId);const book=row(s,'notebooks',recordId,'notebook_missing'),next=title(name);
+  if(book.title===next)return s;
+  return {...s,notebooks:s.notebooks.map(b=>b.id===book.id?{...b,title:next}:b)};
+}
+export function renameFolder(s,{ownerId,id:recordId,title:name}) {
+  assertOwner(s,ownerId);const folder=row(s,'folders',recordId,'folder_missing'),next=title(name);
+  if(folder.title===next)return s;
+  return {...s,folders:s.folders.map(f=>f.id===folder.id?{...f,title:next}:f)};
+}
+// Return only same-notebook destination IDs, including the notebook root.
+// Descendants are not legal parents of their own ancestor.
+export function listFolderMoveTargets(s,{ownerId,id:recordId}) {
+  assertOwner(s,ownerId);const folder=row(s,'folders',recordId,'folder_missing');
+  assertLocation(s,folder.notebookId,folder.parentId);
+  const rows=new Map(s.folders.map(f=>[f.id,f])),targets=[null];
+  for(const candidate of s.folders){
+    if(candidate.notebookId!==folder.notebookId)continue;
+    const seen=new Set();let next=candidate.id,descendant=false;
+    while(next!=null){
+      if(next===folder.id){descendant=true;break;}
+      if(seen.has(next))fail('folder_cycle');
+      seen.add(next);const f=rows.get(next);
+      if(!f||f.notebookId!==folder.notebookId)fail('folder_notebook_mismatch');
+      next=f.parentId;
+    }
+    if(!descendant)targets.push(candidate.id);
+  }
+  return targets;
+}
 export function moveFolder(s,{ownerId,id:recordId,parentId=null}) {
   assertOwner(s,ownerId);const f=row(s,'folders',recordId,'folder_missing');
   assertLocation(s,f.notebookId,parentId);
   const seen=new Set([f.id]);let next=parentId;
   while(next!=null){if(seen.has(next))fail('folder_cycle');seen.add(next);next=row(s,'folders',next,'folder_missing').parentId;}
+  if(f.parentId===parentId)return s;
   return {...s,folders:s.folders.map(x=>x.id===f.id?{...x,parentId}:x)};
 }
 function provenanceFromLegacy(note,source) {

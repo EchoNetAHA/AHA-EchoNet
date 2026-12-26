@@ -18,6 +18,19 @@
     <form id="bookForm" hidden><label for="bookName">Navn på notatbok</label><input id="bookName" required maxlength="120"><button type="submit">Opprett</button><button type="button" data-cancel="book">Avbryt</button></form>
     <button id="newFolder" type="button">+ Mappe</button>
     <form id="folderForm" hidden><label for="folderName">Navn på mappe</label><input id="folderName" required maxlength="120"><button type="submit">Opprett</button><button type="button" data-cancel="folder">Avbryt</button></form>
+    <button id="organizeSelection" type="button" aria-controls="organizationPanel" aria-expanded="false" disabled>Organiser valgt bok/mappe</button>
+    <section id="organizationPanel" class="organization-panel" aria-label="Organiser valgt bok eller mappe" hidden>
+      <p id="organizationCurrent" class="organization-context"></p>
+      <form id="organizationRenameForm">
+        <label for="organizationName">Nytt navn</label><input id="organizationName" required maxlength="500" autocomplete="off">
+        <button id="organizationRename" type="submit">Lagre navn</button>
+      </form>
+      <form id="organizationMoveForm" hidden>
+        <label for="organizationParent">Flytt mappe til</label><select id="organizationParent"></select>
+        <button id="organizationMove" type="submit">Flytt mappe</button>
+      </form>
+      <button id="organizationCancel" type="button">Lukk</button>
+    </section>
     <button id="trashView" type="button">Papirkurv</button>
     <p class="small">Notatbøker og undermapper. Klikk en mappe for å vise dokumentene.</p>
   </aside>

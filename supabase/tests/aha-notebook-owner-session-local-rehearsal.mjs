@@ -101,6 +101,23 @@ try{
   const history=(await db.query('select workspace from public.aha_notebook_workspace_revisions_v1 where profile_id=$1 and revision=5',[A])).rows[0].workspace;
   assert.equal(history.documents.find(d=>d.id===doc.id).text,'Privat syntetisk tanke');
  });
+ await check('real hierarchy rename and move use owner CAS without changing document snapshots',async()=>{
+  const original=s.view().workspace;
+  assert.equal(s.edit(w=>core.createFolder(w,{ownerId:A,id:'archive',notebookId:'book',title:'Arkiv'})).ok,true);
+  assert.equal((await s.save()).revision,7);
+  assert.equal(s.edit(w=>core.renameNotebook(core.renameFolder(w,{ownerId:A,id:'folder',title:'Ny mappe'}),{ownerId:A,id:'book',title:'Ny bok'})).ok,true);
+  assert.equal((await s.save()).revision,8);
+  assert.deepEqual(core.listFolderMoveTargets(s.view().workspace,{ownerId:A,id:'folder'}),[null,'archive']);
+  assert.equal(s.edit(w=>core.moveFolder(w,{ownerId:A,id:'folder',parentId:'archive'})).ok,true);
+  assert.equal((await s.save()).revision,9);
+  const current=(await db.query('select workspace from public.aha_notebook_workspaces_v1 where profile_id=$1',[A])).rows[0].workspace;
+  assert.equal(current.notebooks[0].title,'Ny bok');assert.equal(current.folders.find(f=>f.id==='folder').title,'Ny mappe');
+  assert.equal(current.folders.find(f=>f.id==='folder').parentId,'archive');
+  assert.deepEqual(current.documents,original.documents);assert.deepEqual(current.history,original.history);
+  const archived=(await db.query('select workspace from public.aha_notebook_workspace_revisions_v1 where profile_id=$1 and revision=8',[A])).rows[0].workspace;
+  assert.equal(archived.folders.find(f=>f.id==='folder').parentId,null);
+  assert.deepEqual(archived.documents,original.documents);assert.deepEqual(archived.history,original.history);
+ });
  await check('actual separate owner RLS and auth invalidation restrict notebook and legacy views',async()=>{
   await switchOwner(B);assert.equal(s.view().workspace,null);
   assert.equal((await db.query('select * from public.aha_notebook_workspaces_v1 where profile_id=$1',[A])).rows.length,0);

@@ -109,3 +109,10 @@ form input{min-width:0;max-width:100%;flex:1 1 120px}
 .typography select,.typography input{min-height:38px;max-width:100%}
 .typography input[type=color]{width:48px;padding:.2rem}
 @media(max-width:620px){.typography select,.typography input{min-height:44px}}
+
+/* Explicit, owner-local notebook and folder organization. */
+#organizeSelection{width:100%;margin:.65rem 0 .2rem;text-align:left;white-space:normal;min-height:44px}
+.organization-panel{min-width:0;border:1px solid var(--border);border-radius:9px;padding:9px;margin:6px 0;overflow-wrap:anywhere}
+.organization-panel form{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:.6rem 0}
+.organization-panel input,.organization-panel select,.organization-panel button{min-width:0;max-width:100%;width:100%;min-height:44px;white-space:normal}
+.organization-context{font-size:.85rem;color:var(--accent);margin:.2rem 0}

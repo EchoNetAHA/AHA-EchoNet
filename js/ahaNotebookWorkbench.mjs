@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id);
 const now=()=>new Date().toISOString();
 const makeId=prefix=>prefix+'_'+(crypto.randomUUID?.()||Date.now()+'_'+Math.random().toString(36).slice(2));
 const paragraph=(text='')=>({type:'paragraph',runs:[{text,marks:[]}]});
-let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null,pendingContext=null,pendingVersion=null;
+let state=copy(initialWorkspace),bookId=null,folderId=null,selected=null,trashMode=false,timer=null,savedSelection=null,disposed=false,editorDirty=false,importGeneration=0,pendingImport=null,pendingFind=null,pendingContext=null,pendingVersion=null,pendingOrganization=null;
 try{if(historyGoContext)pendingContext=normalizeHistoryGoContext(historyGoContext);}catch{}
 const bindings=new AbortController();
 const listen=(target,name,handler)=>target.addEventListener(name,handler,{signal:bindings.signal});
@@ -26,7 +26,7 @@ function button(label,handler,current=false,sub=null){
  if(sub){let sm=document.createElement('small');sm.textContent=sub;b.append(sm);}return b;
 }
 function selectFolder(b,f=null){
- if(!flush())return false;if(bookId!==b||folderId!==f){clearImport();clearFind();clearVersions();}bookId=b;folderId=f;trashMode=false;renderTree();renderList();
+ if(!flush())return false;clearOrganization();if(bookId!==b||folderId!==f){clearImport();clearFind();clearVersions();}bookId=b;folderId=f;trashMode=false;renderTree();renderList();
 }
 function renderTree(){
  const root=$('booksTree');root.replaceChildren();let ul=document.createElement('ul');
@@ -51,6 +51,7 @@ function renderList(){
  rows.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));
  $('documentsTitle').textContent=trashMode?'Papirkurv':q?'Søkeresultater':'Dokumenter';
  $('newDocument').disabled=trashMode||!bookId;$('newFolder').disabled=trashMode||!bookId;$('docxImportButton').disabled=trashMode||!bookId;
+ $('organizeSelection').disabled=trashMode||!bookId;
  for(const n of rows)root.append(button(n.title,()=>openDocument(n.id),n.id===selected,folderName(n)+' · '+new Date(n.updatedAt).toLocaleDateString('nb-NO')));
  if(!rows.length){const p=document.createElement('p');p.className='small';p.textContent=trashMode?'Papirkurven er tom.':'Ingen dokumenter her ennå.';root.append(p);}
  renderHistoryGoContext();
@@ -232,8 +233,63 @@ listen($('documentBody'),'input',schedule);listen($('documentTitle'),'input',sch
 listen($('documentBody'),'paste',e=>{e.preventDefault();const text=e.clipboardData?.getData('text/plain')||'';insertText($('documentBody'),text);schedule();});
 listen($('documentBody'),'drop',e=>e.preventDefault());
 listen($('searchNotes'),'input',renderList);
-$('newBook').onclick=()=>{$('bookForm').hidden=false;$('bookName').focus();};
-$('newFolder').onclick=()=>{$('folderForm').hidden=false;$('folderName').focus();};
+function clearOrganization(){
+ pendingOrganization=null;
+ $('organizationPanel').hidden=true;$('organizeSelection').setAttribute('aria-expanded','false');
+ $('organizationRenameForm').reset();$('organizationMoveForm').reset();$('organizationMoveForm').hidden=true;
+ $('organizationName').value='';$('organizationParent').replaceChildren();$('organizationCurrent').textContent='';
+}
+function openOrganization(){
+ if(disposed||trashMode||!bookId||!flush())return;
+ const book=state.notebooks.find(x=>x.id===bookId),folder=folderId==null?null:state.folders.find(x=>x.id===folderId&&x.notebookId===bookId);
+ if(!book||(folderId!=null&&!folder))return;
+ clearOrganization();pendingOrganization={bookId,folderId};
+ $('organizationCurrent').textContent=folderName({notebookId:bookId,folderId});
+ $('organizationName').value=(folder||book).title;
+ if(folder){
+  try{
+   for(const id of core.listFolderMoveTargets(state,{ownerId:OWNER,id:folder.id})){
+    const option=document.createElement('option');option.value=id??'';
+    option.textContent=id==null?book.title+' (øverst)':folderName({notebookId:bookId,folderId:id});
+    $('organizationParent').append(option);
+   }
+   $('organizationParent').value=folder.parentId??'';$('organizationMoveForm').hidden=false;
+  }catch{clearOrganization();setStatus('Kan ikke kontrollere mappehierarkiet.');return;}
+ }
+ $('organizationPanel').hidden=false;$('organizeSelection').setAttribute('aria-expanded','true');$('organizationName').focus();
+}
+function validOrganization(){
+ return !disposed&&!trashMode&&pendingOrganization&&pendingOrganization.bookId===bookId&&pendingOrganization.folderId===folderId;
+}
+function applyOrganization(action){
+ if(!validOrganization()||!flush())return;
+ try{
+  let next;
+  if(action==='rename'){
+   const title=$('organizationName').value;
+   next=folderId==null?core.renameNotebook(state,{ownerId:OWNER,id:bookId,title}):core.renameFolder(state,{ownerId:OWNER,id:folderId,title});
+  }else{
+   if(folderId==null)return;
+   const parentId=$('organizationParent').value||null;
+   if(!core.listFolderMoveTargets(state,{ownerId:OWNER,id:folderId}).includes(parentId))throw Error('folder_invalid_destination');
+   next=core.moveFolder(state,{ownerId:OWNER,id:folderId,parentId});
+  }
+  clearOrganization();
+  if(next===state)return;
+  // Flush edits before any hierarchy change. A changed path is not a
+  // document revision, and a preview of Word import cannot go stale.
+  clearImport();state=next;persist();renderTree();renderList();renderEditor(current());
+ }catch(e){
+  setStatus(e.message==='invalid_title'?'Skriv et gyldig navn.':'Kan ikke organisere denne mappen.');
+ }
+}
+listen($('organizeSelection'),'click',()=>{$('organizationPanel').hidden?openOrganization():clearOrganization();});
+listen($('organizationCancel'),'click',()=>{clearOrganization();$('organizeSelection').focus();});
+listen($('organizationRenameForm'),'submit',e=>{e.preventDefault();applyOrganization('rename');});
+listen($('organizationMoveForm'),'submit',e=>{e.preventDefault();applyOrganization('move');});
+
+$('newBook').onclick=()=>{clearOrganization();$('bookForm').hidden=false;$('bookName').focus();};
+$('newFolder').onclick=()=>{clearOrganization();$('folderForm').hidden=false;$('folderName').focus();};
 for(const el of document.querySelectorAll('[data-cancel]'))el.onclick=()=>$(el.dataset.cancel+'Form').hidden=true;
 $('bookForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('book');state=core.createNotebook(state,{ownerId:OWNER,id,title:$('bookName').value});$('bookForm').reset();$('bookForm').hidden=true;persist();selectFolder(id);}catch(e){setStatus(e.message);}};
 $('folderForm').onsubmit=e=>{e.preventDefault();if(!flush())return;try{const id=makeId('folder');state=core.createFolder(state,{ownerId:OWNER,id,notebookId:bookId,parentId:folderId,title:$('folderName').value});$('folderForm').reset();$('folderForm').hidden=true;persist();selectFolder(bookId,id);}catch(e){setStatus(e.message);}};
@@ -337,8 +393,8 @@ listen($('docxImportConfirm'),'click',()=>{
  }catch(e){setStatus(importError(e?.message));}
 });
 $('moveButton').onclick=()=>{if(!flush())return;try{const d=current(),[book,folder]=$('moveTo').value.split('|');state=core.moveDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,notebookId:book,folderId:folder||null,now:now()});persist();selectFolder(book,folder||null);renderEditor(current());}catch(e){setStatus(e.message);}};
-$('trashView').onclick=()=>{if(!flush())return;clearImport();trashMode=true;selected=null;renderTree();renderList();renderEditor(null);};
-$('trashDocument').onclick=()=>{if(!flush())return;const d=current();if(!d)return;state=core.trashDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selected=null;renderList();renderEditor(null);};
+$('trashView').onclick=()=>{if(!flush())return;clearOrganization();clearImport();trashMode=true;selected=null;renderTree();renderList();renderEditor(null);};
+$('trashDocument').onclick=()=>{if(!flush())return;const d=current();if(!d)return;clearOrganization();state=core.trashDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selected=null;renderList();renderEditor(null);};
 $('restoreDocument').onclick=()=>{const d=current();if(!d)return;state=core.restoreDocument(state,{ownerId:OWNER,id:d.id,expectedRevision:d.revision,now:now()});persist();selectFolder(d.notebookId,d.folderId);renderEditor(current());};
 function download(data,name,mime){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:mime}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('exportJson').onclick=()=>{if(!flush())return;const d=current();download(core.exportDocument(state,{ownerId:OWNER,id:d.id}),d.id+'.json','application/json');};
@@ -367,12 +423,12 @@ function initializeView(preferred={}){
 }
 function replaceWorkspace(next,{status,preferredId}={}){
  if(disposed||!validateNotebookWorkspace(next,OWNER))throw Error('invalid_workspace');
- clearImport();clearHistoryGoContext();
+ clearOrganization();clearImport();clearHistoryGoContext();
  if(timer){clearTimeout(timer);timer=null;}
  const preferred={id:preferredId??selected,bookId,folderId};undoStack.clear();redoStack.clear();state=copy(next);initializeView(preferred);if(status)setStatus(status);
 }
 function dispose(){
- if(disposed)return;clearImport();clearFind();clearVersions();clearHistoryGoContext();disposed=true;if(timer){clearTimeout(timer);timer=null;}
+ if(disposed)return;clearOrganization();clearImport();clearFind();clearVersions();clearHistoryGoContext();disposed=true;if(timer){clearTimeout(timer);timer=null;}
  bindings.abort();
  for(const id of ['bullets','numbers','table','rule','undo','redo','newBook','newFolder','newDocument','moveButton','trashView','trashDocument','restoreDocument','exportJson','exportText','exportDocx','printDoc'])$(id).onclick=null;
  for(const id of ['linkForm','bookForm','folderForm']){$(id).onsubmit=null;$(id).reset();$(id).hidden=id!=='linkForm';}
@@ -380,7 +436,7 @@ function dispose(){
  for(const id of ['booksTree','documentsList','documentBody','moveTo'])$(id).replaceChildren();
  for(const id of ['documentTitle','searchNotes','bookName','folderName','linkAddress'])$(id).value='';
  for(const id of ['documentContext','wordCount'])$(id).textContent='';
- $('documentBody').contentEditable='false';$('documentEditor').hidden=true;$('emptyEditor').hidden=false;
+ $('organizeSelection').disabled=true;$('documentBody').contentEditable='false';$('documentEditor').hidden=true;$('emptyEditor').hidden=false;
  undoStack.clear();redoStack.clear();savedSelection=null;state=null;bookId=null;folderId=null;selected=null;
 }
 if(pendingContext)$('historyGoContextTitle').value='Notat om '+pendingContext.id.replace(/_/g,' ');
