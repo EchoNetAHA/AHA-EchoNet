@@ -20,7 +20,7 @@ on:
       revision:
         description: Eksakt Fysen-kilderevisjon fra kontrollpanelet
         required: true
-        default: ee7e134dfd71b9e7fa4c4d0e5d27f0eddcdd0ccb
+        default: 2db5a0ff248576c0f2708955a665db931ac29fe3
         type: string
 permissions:
   contents: read

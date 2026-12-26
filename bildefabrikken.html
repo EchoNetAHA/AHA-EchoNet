@@ -45,7 +45,8 @@
 <div><span>Til gjennomgang</span><strong id="bf-review">—</strong></div>
 <div><span>Beskyttet</span><strong id="bf-held">—</strong></div>
 <div><span>Valgte motiver</span><strong id="bf-package">—</strong></div>
-<div><span>Produksjonsomganger</span><strong id="bf-rounds">—</strong></div>
+<div><span>Gjenstående omganger</span><strong id="bf-rounds">—</strong></div>
+<div><span>Originaler registrert lokalt</span><strong id="bf-received">—</strong></div>
 </div>
 <p class="bf-muted" id="bf-revision">Ingen kildeversjon importert.</p>
 <div class="bf-queue" id="bf-queue"><p>Importer et register for å se faktiske motiver. Ingen oppdiktet fremdrift.</p></div>
@@ -72,7 +73,17 @@
 <progress id="bf-sim-progress" aria-label="Avsluttede prøveoppgaver" max="1" value="0"></progress>
 <div class="bf-sim-metrics"><span>Venter <strong id="bf-sim-queued">0</strong></span><span>Pågår <strong id="bf-sim-running">0</strong></span><span>Simulert ferdig <strong id="bf-sim-ready">0</strong></span><span>Uavklart <strong id="bf-sim-uncertain">0</strong></span><span>Avbrutt <strong id="bf-sim-cancelled">0</strong></span></div>
 </section>
-<section class="aha-panel bf-panel bf-archive"><h2>Bildearkiv</h2><p>Behold hvert originalbilde fra ChatGPT med motivets ID. Bildene må overføres og kontrolleres før publisering. Ingen bilder er generert eller godkjent i denne planleggingsøkten.</p></section>
+<section class="aha-panel bf-panel bf-archive" aria-labelledby="bf-receipt-title">
+<h2 id="bf-receipt-title">Mottak av ChatGPT-bilder</h2>
+<p>Velg motiv-ID og originalfil fra iPaden. Bildet kontrolleres lokalt, og fingeravtrykk, filstørrelse og dimensjoner registreres. Samme fil kan ikke registreres på nytt. Registrerte motiver utelates fra neste ChatGPT-pakke.</p>
+<div class="bf-fields">
+<label>Motiv<select id="bf-receipt-id" disabled></select></label>
+<label>Originalfil<input id="bf-receipt-file" type="file" accept="image/png,image/jpeg,image/webp" disabled></label>
+</div>
+<div class="bf-actions"><button type="button" id="bf-receipt-add" disabled>Registrer original</button><button type="button" id="bf-receipt-export" disabled>Eksporter mottaksregister</button></div>
+<p id="bf-receipt-status" role="status" aria-live="polite"></p>
+<p class="bf-muted">Bare kvitteringsdata lagres i denne nettleseren. Behold selve originalfilen. Lokal registrering er ikke bevis på at bildet er arkivert, visuelt godkjent eller publisert i prosjektet. Kvitteringene synkroniseres ikke mellom enheter.</p>
+</section>
 </div>
 </main>
 <script type="module" src="js/ahaBildefabrikken.mjs"></script>

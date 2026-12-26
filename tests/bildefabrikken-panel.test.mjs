@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {readInventory,createLocalPlan,loadProjectInventory,selectReviewPackage,buildChatGPTBrief} from '../js/ahaBildefabrikken.mjs';
+import {readInventory,createLocalPlan,loadProjectInventory,selectReviewPackage,buildChatGPTBrief,readOriginalReceipts,addOriginalReceipt,excludeLocalOriginals} from '../js/ahaBildefabrikken.mjs';
 const data=()=>({project:'fysen',revision:'a'.repeat(40),productionEnabled:false,rows:[
  {project:'fysen',id:'a',name:'Existing',action:'preserve'},
  {project:'fysen',id:'b',name:'Recover',action:'recover'},
@@ -52,7 +52,7 @@ test('published Fysen inventory loads from fixed relative path and is planning o
  const snapshot=JSON.parse(await readFile(new URL('../data/bildefabrikken/fysen.json',import.meta.url),'utf8'));
  const calls=[];
  const inv=await loadProjectInventory('fysen',{fetchImpl:async(path,opts)=>{calls.push({path,opts});return new Response(JSON.stringify(snapshot));}});
- assert.equal(inv.revision,'ee7e134dfd71b9e7fa4c4d0e5d27f0eddcdd0ccb');
+ assert.equal(inv.revision,'2db5a0ff248576c0f2708955a665db931ac29fe3');
  assert.equal(inv.rows.length,301);assert.equal(inv.rows.filter(r=>r.action==='review-new').length,197);
  assert.equal(inv.rows.filter(r=>r.action==='recover').length,60);assert.equal(inv.rows.filter(r=>r.action==='preserve').length,44);
  assert.equal(snapshot.candidates.length,0);assert.equal(snapshot.productionEnabled,false);
@@ -80,4 +80,22 @@ test('second package keeps only its selected IDs and exact style instructions',(
  const p=createLocalPlan({...settings,count:1,packageNumber:2},inv);
  assert.deepEqual(p.selectedIds,['d']);assert.equal(p.productionEnabled,false);
  assert.match(buildChatGPTBrief(p),/"id": "d"/);assert.equal(p.packageNumber,2);
+});
+
+test('local original receipts exclude exact IDs across revisions without claiming publication',()=>{
+ const inv=readInventory(data(),'fysen');
+ const meta={sha256:'a'.repeat(64),bytes:1000,width:1254,height:1254,mime:'image/png'};
+ const rows=addOriginalReceipt([],inv,'c',meta);
+ assert.equal(rows[0].status,'local-original-seen');assert.equal(rows[0].revision,inv.revision);
+ assert.deepEqual(readOriginalReceipts(JSON.stringify(rows)),rows);
+ const plan=createLocalPlan(settings,{...inv,revision:'b'.repeat(40)});
+ const resumed=excludeLocalOriginals(plan,rows);
+ assert.deepEqual(resumed.selectedIds,['d']);
+ assert.equal(resumed.productionEnabled,false);
+ assert.ok(!buildChatGPTBrief(resumed).includes('"id": "c"'));
+ assert.throws(()=>addOriginalReceipt(rows,inv,'d',meta),/duplisert/);
+ assert.throws(()=>addOriginalReceipt(rows,inv,'c',{...meta,sha256:'b'.repeat(64)}),/duplisert/);
+ assert.throws(()=>addOriginalReceipt([],inv,'a',meta),/gjennomgangskø/);
+ assert.throws(()=>addOriginalReceipt([],inv,'d',{...meta,width:0}),/Ugyldig/);
+ assert.throws(()=>readOriginalReceipts('{"bad":true}'));
 });
