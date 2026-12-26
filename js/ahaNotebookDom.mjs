@@ -137,6 +137,36 @@ export function formatSelection(root,mark,selection=root.ownerDocument.getSelect
  const node=root.ownerDocument.createElement(tag);node.append(r.extractContents());r.insertNode(node);
  const next=root.ownerDocument.createRange();next.selectNodeContents(node);selection.removeAllRanges();selection.addRange(next);return true;
 }
+// Bounded typography support for the existing model, not arbitrary CSS.
+export function formatTextStyle(root,property,value,selection=root.ownerDocument.getSelection()){
+ const r=rangeIn(root,selection);if(!r)return false;
+ const leaf=leafBlock(root,r.startContainer);
+ if(!leaf||leaf!==leafBlock(root,r.endContainer)||!['P','DIV','H1','H2','H3','H4','H5','H6','BLOCKQUOTE'].includes(leaf.tagName))return false;
+ let key,css,display;
+ if(property==='fontSize'){
+  if(!Number.isInteger(value)||value<8||value>72)fail('invalid_font_size');
+  key='noteFontSize';css='fontSize';display=value+'pt';
+ }else if(property==='color'){
+  if(typeof value!=='string'||!/^#[0-9a-fA-F]{6}$/.test(value))fail('invalid_color');
+  value=value.toUpperCase();key='noteColor';css='color';display=value;
+ }else fail('invalid_text_style');
+ const check=r.cloneContents();
+ if(Array.from(check.querySelectorAll?.('*')||[]).some(n=>blockTags.has(n.tagName)||forbidden.has(n.tagName)||n.tagName==='FIGURE'))return false;
+ const fragment=r.extractContents();
+ // Only the selected copy loses its old property; other styles and surrounding
+ // text stay intact. A new inner span also overrides a containing old span.
+ for(const span of fragment.querySelectorAll('span')){delete span.dataset[key];span.style[css]='';}
+ const node=root.ownerDocument.createElement('span');node.dataset[key]=String(value);node.style[css]=display;
+ node.append(fragment);r.insertNode(node);
+ const next=root.ownerDocument.createRange();next.selectNodeContents(node);selection.removeAllRanges();selection.addRange(next);return true;
+}
+export function setParagraphAlignment(root,align,selection=root.ownerDocument.getSelection()){
+ if(!['left','center','right','justify'].includes(align))fail('invalid_alignment');
+ const r=rangeIn(root,selection,true);if(!r)return false;
+ const el=leafBlock(root,r.startContainer);
+ if(!el||el!==leafBlock(root,r.endContainer)||!['P','DIV','H1','H2','H3','H4','H5','H6','BLOCKQUOTE'].includes(el.tagName))return false;
+ el.dataset.noteAlign=align;el.style.textAlign=align;return true;
+}
 export function linkSelection(root,href,selection=root.ownerDocument.getSelection()){
  const r=rangeIn(root,selection);if(!r)return false;
  if(leafBlock(root,r.startContainer)!==leafBlock(root,r.endContainer))return false;
@@ -147,7 +177,7 @@ export function setBlockType(root,type,selection=root.ownerDocument.getSelection
  const r=rangeIn(root,selection,true);if(!r||!['p','h1','h2','h3','blockquote'].includes(type))return false;
  const old=leafBlock(root,r.startContainer);
  if(!old||old!==leafBlock(root,r.endContainer)||['LI','TD','TH'].includes(old.tagName))return false;
- const el=root.ownerDocument.createElement(type);while(old.firstChild)el.append(old.firstChild);old.replaceWith(el);
+ const el=root.ownerDocument.createElement(type);if(['left','center','right','justify'].includes(old.dataset.noteAlign)){el.dataset.noteAlign=old.dataset.noteAlign;el.style.textAlign=old.dataset.noteAlign;}while(old.firstChild)el.append(old.firstChild);old.replaceWith(el);
  const next=root.ownerDocument.createRange();next.selectNodeContents(el);next.collapse(false);selection.removeAllRanges();selection.addRange(next);return true;
 }
 export function insertText(root,text,selection=root.ownerDocument.getSelection()){

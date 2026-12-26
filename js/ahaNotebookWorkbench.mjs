@@ -3,7 +3,7 @@ import {exportNotebookDocx,DOCX_MIME} from './ahaNotebookDocx.mjs';
 import {importNotebookDocx} from './ahaNotebookDocxImport.mjs';
 import {findNotebookText,replaceNotebookText} from './ahaNotebookFindReplace.mjs';
 import {normalizeHistoryGoContext} from './ahaNotebookContext.mjs';
-import {renderDocument,readDocumentBlocks,formatSelection,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
+import {renderDocument,readDocumentBlocks,formatSelection,formatTextStyle,setParagraphAlignment,linkSelection,setBlockType,insertText,insertBlock} from './ahaNotebookDom.mjs';
 import {validateNotebookWorkspace} from './ahaNotebookCloudStore.mjs';
 // Shared editor, no authentication or persistence mechanism implied by the UI.
 export function mountNotebookWorkbench({ownerId,initialWorkspace,persistDraft,modeLabel='Privat prøve',initialStatus='Privat utviklingsprøve',historyGoContext=null}={}){
@@ -73,7 +73,7 @@ function renderEditor(d){
  $('documentContext').textContent=folderName(d)+contextDescription(d.provenance)+' · '+modeLabel;
  renderDocument($('documentBody'),d);renderMove(d);updateWords(d.blocks);
  $('trashDocument').hidden=!!d.deletedAt;$('restoreDocument').hidden=!d.deletedAt;$('moveButton').disabled=!!d.deletedAt;
- document.querySelectorAll('.ribbon button,#linkForm input,#linkForm button').forEach(el=>el.disabled=!!d.deletedAt);
+ document.querySelectorAll('.ribbon button,.ribbon select,.ribbon input,#linkForm input,#linkForm button').forEach(el=>el.disabled=!!d.deletedAt);
  $('undo').disabled=!!d.deletedAt||!(undoStack.get(d.id)||[]).length;$('redo').disabled=!!d.deletedAt||!(redoStack.get(d.id)||[]).length;
 }
 function openDocument(id){
@@ -114,6 +114,10 @@ listen(document,'selectionchange',()=>{const s=document.getSelection();if(s?.ran
 for(const b of document.querySelectorAll('.ribbon button'))listen(b,'mousedown',e=>e.preventDefault());
 for(const b of document.querySelectorAll('[data-mark]'))listen(b,'click',()=>useSelection((root,s)=>formatSelection(root,b.dataset.mark,s)));
 for(const b of document.querySelectorAll('[data-block]'))listen(b,'click',()=>useSelection((root,s)=>setBlockType(root,b.dataset.block,s)));
+listen($('applyFontSize'),'click',()=>useSelection((root,s)=>formatTextStyle(root,'fontSize',Number($('ribbonFontSize').value),s)));
+listen($('applyTextColor'),'click',()=>useSelection((root,s)=>formatTextStyle(root,'color',$('ribbonTextColor').value,s)));
+for(const b of document.querySelectorAll('[data-align]'))listen(b,'click',()=>useSelection((root,s)=>setParagraphAlignment(root,b.dataset.align,s)));
+
 $('bullets').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'list',ordered:false,items:[{blocks:[paragraph('Punkt')]}]},s));
 $('numbers').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'list',ordered:true,items:[{blocks:[paragraph('Punkt')]}]},s));
 $('table').onclick=()=>useSelection((r,s)=>insertBlock(r,{type:'table',rows:[[ {blocks:[paragraph('Overskrift 1')]},{blocks:[paragraph('Overskrift 2')]}],[{blocks:[paragraph('')]},{blocks:[paragraph('')]}]]},s));

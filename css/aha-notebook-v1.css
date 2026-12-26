@@ -102,3 +102,10 @@ form input{min-width:0;max-width:100%;flex:1 1 120px}
 .version-preview-body td,.version-preview-body th{border:1px solid var(--border);padding:5px}
 .version-preview-body a{color:var(--accent)}
 #versionStatus{color:var(--accent)}
+
+/* Existing model typography controls remain usable on compact screens. */
+.typography{align-items:center;min-width:0}
+.typography label{font-size:.85rem;color:var(--muted)}
+.typography select,.typography input{min-height:38px;max-width:100%}
+.typography input[type=color]{width:48px;padding:.2rem}
+@media(max-width:620px){.typography select,.typography input{min-height:44px}}
