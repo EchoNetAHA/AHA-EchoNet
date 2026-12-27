@@ -1,0 +1,3 @@
+# V73 – dokumentert faglig vurdering
+
+En eksplisitt faglig vurdering bindes til aktuell kunnskapsversjon, arkivert kilde og tekstankere. Vurdereren oppgir metode, styrke, omfang, begrensninger og alternativ forklaring. Vurderingen er ikke en automatisk vitenskapelig konklusjon; delvis omfang og usikkerhet holdes åpne. En separat godkjent digest kan registrere vurderingen uforanderlig i den private budsjettjournalen. Identisk gjentakelse er idempotent. Ingen kanonisk endring, ingen publisering og ingen automatisk lukking av kunnskapshull. Krever senere uavhengig beslutning, identitetskontroll og driftsmiljø.
