@@ -91,11 +91,39 @@ if (panel) {
   const task = panel.querySelector("p");
   const revision = panel.querySelector("p:last-of-type");
   task.before(select,info);
+  const box = document.createElement("details");
+  const summary = document.createElement("summary");
+  const list = document.createElement("ul");
+  box.append(summary, list);
+  task.after(box);
+  let current;
+  async function showMethods(id) {
+    current = id;
+    list.replaceChildren();
+    summary.textContent = "Skrivegrep for " + id;
+    if (!box.open) return;
+    try {
+      const { methods } = await import("./ahaWorkshopMethods.mjs");
+      if (current !== id || !box.open) return;
+      list.replaceChildren(...methods[id].map(([key, name, example]) => {
+        const li = document.createElement("li");
+        const title = document.createElement("strong");
+        title.textContent = name;
+        li.append(title, " · " + key);
+        if (example) li.append(document.createElement("br"), example);
+        return li;
+      }));
+    } catch {
+      summary.textContent = "Kunne ikke hente skrivegrep. Lukk og åpne for å prøve igjen.";
+    }
+  }
+  box.addEventListener("toggle", () => showMethods(select.value));
   panel.querySelector("summary").textContent = "39 skriveøvelser med tre språkregistre";
   select.value = "V038";
   function render() {
     if (!panel.open) return;
     const [id,,prompt,why,...ids] = exercises[select.selectedIndex];
+    showMethods(id);
     task.textContent = prompt;
     revision.textContent = why;
     info.open = ["V007","V008","V009","V010","V011","V012"].includes(id);
