@@ -1,20 +1,20 @@
-// Skrivekunstakademiet 1.9.1d. ID, navn og eventuelt undervisningseksempel.
+// Skrivekunstakademiet 1.9.1f. Konstruerte undervisningseksempler. ¶ markerer avsnittsskifte.
 export const methods = {
  "V001": [
   [
    "A190",
    "Forestillingenes fossilisering",
-   ""
+   "La et gammelt råd møte en situasjon som har endret seg. Før «Han stolte på gamle råd.» Etter ««Skriv pent», sa far da jeg skulle sende min første e-post.»"
   ],
   [
    "A202",
    "Det ubevisst innøvde",
-   ""
+   "La kroppen gjenta en arbeidsrutine i en ny sammenheng. Før «Han hadde jobbet lenge på buss.» Etter «På vei ut av egen garasje kikket han i speilet etter etternølere.»"
   ],
   [
    "A218",
    "De uskrevne avtalene",
-   ""
+   "Bryt en rutine så leseren oppdager avtalen. Før «De delte på oppgavene.» Etter «Først da begge ble sittende, oppdaget vi at det var min tur til å hente ved.»"
   ],
   [
    "AS013",
@@ -56,7 +56,7 @@ export const methods = {
   [
    "A207",
    "Akkumulasjonsfortellingen",
-   ""
+   "Gjenta en liten forskyvning til rommet eller forholdet er endret. Før «Han flyttet gradvis inn.» Etter «Først en tannbørste, så en sykkel. En dag måtte jeg spørre hvor vi hadde saltet.»"
   ],
   [
    "AS003",
@@ -83,7 +83,7 @@ export const methods = {
   [
    "A238",
    "Kontrastiv tekstkomposisjon",
-   ""
+   "Gjør to setninger parallelle og varier ett vilkår. Før «De hadde ulike arbeidsvilkår.» Etter «Hun fikk lønn fra hun kom til butikken. Han fikk lønn fra den første kunden kom.»"
   ],
   [
    "AS024",
@@ -105,7 +105,7 @@ export const methods = {
   [
    "A234",
    "Semantisk kerning",
-   ""
+   "Sett to opplysninger tett og prøv deretter større avstand mellom dem. Før «Han mislikte møtene.» Etter «Han kjøpte årskort. På tredje møte lærte han å strikke.»"
   ],
   [
    "AS064",
@@ -137,7 +137,7 @@ export const methods = {
   [
    "A254",
    "Den skiftende målestokken",
-   ""
+   "Gå fra samlet tall til én persons mål. Før «Reisen var lang.» Etter «Kartet viste ni kilometer. Hun regnet det i fire benker og en kirkegårdsmur.»"
   ],
   [
    "AS047",
@@ -181,7 +181,7 @@ export const methods = {
   [
    "A236",
    "Betydningshierarki",
-   ""
+   "Plasser opplysningen med størst praktisk betydning først. Før «Styret har sendt ut informasjon om vedlikehold.» Etter «Vaskeriet stenger onsdag fra ni til tolv, ifølge styret.»"
   ],
   [
    "O072",
@@ -193,12 +193,12 @@ export const methods = {
   [
    "A193",
    "Oppmerksomhetens dramaturgi",
-   ""
+   "Flytt blikket fra forgrunn til bakgrunn når noe endrer seg. Før «Hun ble distrahert.» Etter «Jeg fulgte fingeren hennes på kartet til jeg så hvem som sto i døra.»"
   ],
   [
    "A239",
    "Litterære marger",
-   ""
+   "Flytt oppmerksomheten til en som vanligvis blir stående i utkanten. Før «Foredraget var slutt.» Etter «Fra bakerste rad begynte tolken å pakke ned den siste stemmen i en grå koffert.»"
   ],
   [
    "O009",
@@ -225,7 +225,7 @@ export const methods = {
   [
    "A256",
    "Den litterære trianguleringen",
-   ""
+   "La tre uavhengige spor belyse én hendelse. Marker det som fortsatt er usikkert. Før «Det var uklart når hun kom.» Etter «Billetten var stemplet åtte. Naboen hørte skritt halv ni. På bildet fra ni satt hun ved bordet.»"
   ],
   [
    "AS009",
@@ -242,29 +242,29 @@ export const methods = {
   [
    "A233",
    "Det betydningsfulle mellomrommet",
-   ""
+   "Hopp over et tidsrom. La endringen etterpå vise hvor mye som hendte. Før «Årene gikk.» Etter «Jeg løftet henne opp på toget. Neste gang jeg husker den trappa, støttet hun meg.»"
   ]
  ],
  "V011": [
   [
    "A201",
    "Fortolkningspluralitet",
-   ""
+   "Gi to lesere samme bevis og hver sin rimelige slutning. Før «De tolket brevet ulikt.» Etter «Mor så at han skrev «kjære». Jeg så at han hadde brukt et ferdigtrykt kort.»"
   ],
   [
    "A219",
    "Interessene bak standpunktene",
-   ""
+   "Spør hva hver part vil oppnå med samme krav. Før «Begge ville ha lys i gata.» Etter «Hun ville se hvem som kom. Han ville at folk skulle se butikken.»"
   ],
   [
    "A251",
    "Perspektivets ommøblering",
-   ""
+   "Bytt observasjonsplass og undersøk hva som forsvinner. Før «Vi så retten fra salen.» Etter «Fra vitneboksen så jeg bare bakhodet til den eneste jeg kjente.»"
   ],
   [
    "A255",
    "Fortellingens kartprojeksjon",
-   ""
+   "Fortell samme sted etter to ulike utvalgsprinsipper. Før «Vi så byen forskjellig.» Etter «På hans kart sto alle spisestedene. På mitt sto de med trinnfri inngang.»"
   ],
   [
    "AS045",
@@ -291,7 +291,7 @@ export const methods = {
   [
    "A258",
    "Det tilbakevendende landemerket",
-   ""
+   "Vis samme sted før og etter en endring hos personen. Før «Han hadde vokst.» Etter «På vei til skolen pleide han å gå under bommen. I august måtte han bøye seg.»"
   ],
   [
    "AS011",
@@ -318,17 +318,17 @@ export const methods = {
   [
    "A196",
    "Den kroppslige underteksten",
-   ""
+   "Sett en bevegelse ved siden av en replikk som peker en annen vei. Før «Han var nervøs.» Etter ««God tid», sa han og dro opp glidelåsen på kåpa mi.»"
   ],
   [
    "A223",
    "Hverdagens usynlige koreografi",
-   ""
+   "Følg flere kropper gjennom en gjentatt rutine. Før «Kjøkkenet var trangt.» Etter «Far trakk inn magen, mor åpnet ovnen, jeg dukket med brødfatet.»"
   ],
   [
    "A224",
    "Kroppslig personkarakteristikk",
-   ""
+   "Gi personen et gjenkjennelig bevegelsesmønster. Før «Hun var forsiktig.» Etter «Hun prøvesatt alltid en stol med hånden først.»"
   ],
   [
    "AS006",
@@ -360,17 +360,17 @@ export const methods = {
   [
    "A197",
    "Konkurrerende impulser",
-   ""
+   "La to ønsker styre hver sin hånd. Før «Hun var i tvil.» Etter «Hun holdt døra åpen med venstre hånd og vred nøkkelen med høyre.»"
   ],
   [
    "A213",
    "Den diplomatiske underteksten",
-   ""
+   "La høfligheten gi en praktisk beskjed. Før «De ville bli kvitt oss.» Etter ««Går det fremdeles buss så sent?» spurte verten og hentet kåpene.»"
   ],
   [
    "A228",
    "Relasjonenes romlige komposisjon",
-   ""
+   "Flytt en person i rommet og følg endringen i samtalen. Før «Han kom på hennes side.» Etter «Midt i diskusjonen bar han stolen sin rundt bordet og satte seg ved siden av henne.»"
   ],
   [
    "AS010",
@@ -397,12 +397,12 @@ export const methods = {
   [
    "A226",
    "Dialogisk kontrapunkt",
-   ""
+   "La to replikker følge hver sin tanke samtidig. Før «De snakket forbi hverandre.» Etter ««Vi trenger større plass.» «Jeg kan være ute på fredag.»»"
   ],
   [
    "A242",
    "Den variable litterære stemmen",
-   ""
+   "La ordvalget skifte med den fortelleren henvender seg til. Før «Hun forklarte forsinkelsen ulikt.» Etter «Til kontoret skrev jeg «uforutsett opphold». Til mor skrev jeg «jeg sovna».»"
   ],
   [
    "O045",
@@ -414,17 +414,17 @@ export const methods = {
   [
    "A200",
    "Sanselig samordning",
-   ""
+   "La lyd og berøring komme fra samme hendelse. Før «Trikken kom.» Etter «Det klirret i rutene. Under sokkene kjente jeg trikken svinge.»"
   ],
   [
    "A232",
    "Koreografisk miljøskildring",
-   ""
+   "Beskriv et sted gjennom bevegelsene det krever. Før «Torget var glatt.» Etter «Alle som krysset torget den morgenen, gikk langs veggene.»"
   ],
   [
    "A248",
    "Miljøets dramaturgi",
-   ""
+   "Gjør en fysisk hindring avgjørende for hva som kan skje. Før «De måtte snakke sammen.» Etter «Heisen stoppet mellom etasjene. Etter en stund spurte jeg hva han skulle ha for pianoet.»"
   ],
   [
    "O015",
@@ -441,22 +441,22 @@ export const methods = {
   [
    "A184",
    "Indirekte personskildring gjennom spor",
-   ""
+   "Fjern personen fra rommet og finn spor etter en handling. Før «Han ventet besøk.» Etter «I gangen sto en skohylle med alle skoene presset sammen på øverste rad.»"
   ],
   [
    "A194",
    "Forventningsbruddet",
-   ""
+   "Bygg en forventning og la siste detalj endre den. Før «Han var en uvanlig frier.» Etter «Han knelte, tok fram målebåndet og spurte om jeg ville ha oppvaskmaskin.»"
   ],
   [
    "A245",
    "Litterær lyssetting",
-   ""
+   "La en lyskilde bestemme hva som blir synlig først. Før «Hun kjente ham igjen.» Etter «Da han åpnet kjøleskapet, så jeg arret over øyet.»"
   ],
   [
    "A247",
    "Den gradvise avdekkingen",
-   ""
+   "Gi leseren ett kjennetegn av gangen fram til gjenkjennelsen. Før «Det var bilen vår.» Etter «Først så jeg det grønne taket. Så bulken. Så navnet mitt i duggen på bakruta.»"
   ],
   [
    "AS057",
@@ -473,17 +473,17 @@ export const methods = {
   [
    "A220",
    "Taushetens funksjoner",
-   ""
+   "La en pause gi en annen person anledning til å handle. Før «Han ventet på svar.» Etter «Han lot spørsmålet stå til bakerste rad rakk å få opp en hånd.»"
   ],
   [
    "A235",
    "Litterært negativt rom",
-   ""
+   "Vis det som er ordnet rundt et fravær. Før «De savnet lillebror.» Etter «På feriebildet holdt begge søstrene en hånd ut i lufta mellom seg.»"
   ],
   [
    "A246",
    "Atmosfærisk kontrast",
-   ""
+   "La omgivelsene fortsette i en annen stemning enn personen. Før «Jeg fikk en trist beskjed.» Etter «Da de ringte fra sykehuset, øvde naboen fremdeles på å le som julenissen.»"
   ],
   [
    "AS023",
@@ -500,7 +500,7 @@ export const methods = {
   [
    "A221",
    "Formens og innholdets motsetning",
-   ""
+   "La språkformen motsi løftet i teksten. Før «Brevet var tunglest.» Etter «Orienteringen om forenklet saksgang fortsatte i vedlegg fire.»"
   ],
   [
    "AS054",
@@ -544,7 +544,7 @@ export const methods = {
   [
    "A222",
    "Den åpne fortolkningen",
-   ""
+   "Stans ved et spor som tillater to utfall. Før «Jeg visste ikke om hun ble.» Etter «Om morgenen var kofferten borte. Nøkkelen hang der ennå.»"
   ],
   [
    "O024",
@@ -566,17 +566,17 @@ export const methods = {
   [
    "A195",
    "Rekonstruktiv erindring",
-   ""
+   "La en annen kilde korrigere ett trekk i minnet. Før «Jeg husket feil.» Etter «I alle år har jeg husket den røde kåpa mi. På bildet er det søsteren min som har den.»"
   ],
   [
    "A210",
    "Inflasjonsmetoden",
-   ""
+   "Gjenta et sterkt ord til det mister verdi. Vis hva som da skjer. Før «Alt hastet.» Etter «Etter den femte e-posten merket HASTER ringte hun for å si hvilken det gjaldt.»"
   ],
   [
    "A237",
    "Typografisk karakteroverføring",
-   ""
+   "La skriftens utseende prege fortellerens oppfatning av avsenderen. Før «Hun virket sint.» Etter «Hun hadde skrevet «hilsen mamma» med de samme store bokstavene som «SISTE FRIST».»"
   ],
   [
    "AS019",
@@ -603,12 +603,12 @@ export const methods = {
   [
    "A231",
    "Den improviserte strukturen",
-   ""
+   "La en tilfeldig detalj i hver scene bestemme neste sted. Før «Jeg gikk rundt i byen.» Etter «På benken lå en kinobillett. Utenfor kinoen spilte en gutt trekkspill. Jeg fulgte ham til ferga.»"
   ],
   [
    "A240",
    "Tekstens kongenialitet",
-   ""
+   "La setningsformen følge det personen gjør. Før «Han nølte.» Etter «Han skulle si det da hun kom. Eller etter maten. Kanskje på vei hjem.»"
   ],
   [
    "O008",
@@ -625,7 +625,7 @@ export const methods = {
   [
    "A187",
    "Mosaikkmetoden",
-   ""
+   "La tre personer huske hver sin side av den samme. Før «Alle kjente henne.» Etter «Postbudet husket hunden. Presten husket latteren. Jeg husket hvor hardt hun kastet.»"
   ],
   [
    "AS007",
@@ -642,22 +642,22 @@ export const methods = {
   [
    "A185",
    "Bevaringsskjevhet som fortellergrep",
-   ""
+   "Spør hvem som fikk bevare sin versjon. La utvalget begrense konklusjonen. Før «Bestefar skrev mest.» Etter «Vi har seksti brev fra bestefar. Han brukte hennes til å fyre opp med.»"
   ],
   [
    "A188",
    "Det dokumentariske tomrommet",
-   ""
+   "Angi nøyaktig hvor kilden slutter. La spørsmålet stå. Før «De må ha blitt uvenner.» Etter «Brevene slutter i mai. I juni ber begge om hvert sitt rom.»"
   ],
   [
    "A229",
    "Litterær suspensjon",
-   ""
+   "Utsett svaret med en nødvendig handling. Før «Hun åpnet brevet spent.» Etter «Hun fant brillene. Den ene stanga måtte skrus fast før hun kunne lese.»"
   ],
   [
    "A257",
    "De ukjente territoriene",
-   ""
+   "Marker grensen for det fortelleren vet. Stans før gjetningen. Før «Far snakket lite om ungdommen.» Etter «Jeg vet hvor han bodde til han var sytten. Neste adresse jeg har, er min egen.»"
   ],
   [
    "AS002",
@@ -684,22 +684,22 @@ export const methods = {
   [
    "A198",
    "Kognitiv beskjæring",
-   ""
+   "Fjern leddene som gjentar leserens slutning. Før «Han innså at det nok var for sent da han så baklysene.» Etter «Han så baklysene.»"
   ],
   [
    "A241",
    "Optisk redigering",
-   ""
+   "Se på avsnittets form. Skill ut den setningen leseren ellers kan overse. Før «Vi var enige om alt bortsett fra prisen.» Etter «Vi var enige om huset, hagen og datoen for overtakelsen. ¶ Prisen sto igjen.»"
   ],
   [
    "A250",
    "Scenografisk minimalisme",
-   ""
+   "Behold bare det som trengs for å forstå scenen. Før «Det var et stusslig venterom.» Etter «Tre plaststoler. En kølappautomat uten papir.»"
   ],
   [
    "A261",
    "Den kartografiske redigeringen",
-   ""
+   "Tegn ruten. Fjern en etappe og kontroller at leseren fortsatt finner fram. Før «Vi gikk gjennom mange gater til havna.» Etter «Ved enden av Storgata så vi masta. Den holdt vi øye med resten av veien.»"
   ],
   [
    "O071",
@@ -711,17 +711,17 @@ export const methods = {
   [
    "A192",
    "Emosjonell rekonstruksjon",
-   ""
+   "Gjenskap følelsen gjennom en sanseopplevelse i nåtid. Marker usikkert minne. Før «Jeg var redd hos tannlegen.» Etter «Jeg husker lite av stolen. Lukta av varm gummi får meg ennå til å gape.»"
   ],
   [
    "A199",
    "Den kontrafaktiske biografien",
-   ""
+   "Gi et ulevd liv én konkret vane i det levde livet. Før «Hun ville blitt sjømann.» Etter «Hadde jeg tatt hyre, tenkte hun og førte dagens vindstyrke inn i kjøkkenkalenderen.»"
   ],
   [
    "A259",
    "Fortellingens vannskille",
-   ""
+   "Finn handlingen som gjør at neste scene må få et annet forløp. Før «De bestemte seg for å selge.» Etter «Hun slo skiltet ned i plenen. Før hun fikk lagt fra seg hammeren, stanset den første bilen.»"
   ],
   [
    "AS061",
@@ -738,17 +738,17 @@ export const methods = {
   [
    "A189",
    "Overgangsformen",
-   ""
+   "Vis et gammelt og et nytt handlingsmønster i samme øyeblikk. Før «Hun var nesten voksen.» Etter «Hun bestilte timen selv og ga meg røret da de spurte hva det gjaldt.»"
   ],
   [
    "A211",
    "Den irreversibelt investerte karakteren",
-   ""
+   "La tidligere innsats påvirke neste valg selv om utsiktene er dårlige. Før «Han nektet å gi opp.» Etter ««Nå har jeg brukt ni år på den båten. Da får jeg vel bruke en sommer til.»»"
   ],
   [
    "A216",
    "Forsoningens mikrobevegelser",
-   ""
+   "Vis første lille endring i en fast vane etter en konflikt. Før «De ble venner igjen.» Etter «Denne gangen satte han fram to kopper før han spurte om jeg ville ha kaffe.»"
   ],
   [
    "AS017",
@@ -785,22 +785,22 @@ export const methods = {
   [
    "A206",
    "Den asymmetriske relasjonen",
-   ""
+   "Undersøk hvem som må innrette seg etter hvem. Før «Sjefen bestemte.» Etter «Når han kom sent, ventet vi. Når vi kom sent, skrev han det opp.»"
   ],
   [
    "A215",
    "Den verdighetsbevarende handlingen",
-   ""
+   "Gi hjelperen en grunn til å be om en tjeneste tilbake. Før «Han ga henne mat.» Etter ««Kan du ta halve suppa? Jeg trenger kjelen i morgen.»»"
   ],
   [
    "A217",
    "Makt uten erklæring",
-   ""
+   "Vis hvem som kan avslutte en handling uten å spørre. Før «Hun ledet møtet.» Etter «Da hun lukket permen, begynte alle å lete etter vottene.»"
   ],
   [
    "A227",
    "Den tilbakevendende gesten",
-   ""
+   "Gjenta en gest etter at forholdet har endret seg. Før «De var blitt fremmede.» Etter «Før børstet hun lo av frakken min. Nå viste hun meg hvor det satt.»"
   ],
   [
    "AS040",
@@ -842,17 +842,17 @@ export const methods = {
   [
    "A203",
    "Alternativkostnadens dramaturgi",
-   ""
+   "Vis hva valget stenger ute i samme øyeblikk. Før «Hun tok ekstravakta.» Etter «Da hun stemplet inn, begynte datterens første solokonsert.»"
   ],
   [
    "A208",
    "Den menneskelige gjeldsboken",
-   ""
+   "La en gammel tjeneste dukke opp i en ny forespørsel. Før «Hun følte seg forpliktet.» Etter ««Har du fortsatt den hengeren jeg hjalp deg å flytte med?»»"
   ],
   [
    "A209",
    "Knapphetens konkretisering",
-   ""
+   "Vis hvilken hverdagslig handling som må velges bort. Før «De hadde lite penger.» Etter «De vekslet på å ha månedskort.»"
   ],
   [
    "AS033",
@@ -899,12 +899,12 @@ export const methods = {
   [
    "A214",
    "Hverdagslivets utenrikspolitikk",
-   ""
+   "Bruk en forhandling om en liten ting til å vise en større allianse. Før «Søstrene holdt sammen.» Etter «Før noen fikk flytte på julemiddagen, måtte begge søstrene ha snakket med hverandre.»"
   ],
   [
    "A230",
    "Motbevegelsens metode",
-   ""
+   "La én bevegelse gå mot strømmen og følg den. Før «Alle dro unntatt én.» Etter «Mens vi bar pultene ut, kom læreren inn med en potteplante.»"
   ],
   [
    "AS014",
@@ -926,7 +926,7 @@ export const methods = {
   [
    "A252",
    "Den materielle samfunnsanalysen",
-   ""
+   "Sammenlign hvordan en konkret ressurs fordeles. Før «Det var forskjell på blokkene.» Etter «I vår blokk måtte vi ha mynter til tørketrommelen. I naboblokka hadde hver leilighet sin egen.»"
   ],
   [
    "AS056",
@@ -958,7 +958,7 @@ export const methods = {
   [
    "A260",
    "Den sosiale geografien",
-   ""
+   "Undersøk hvem som har adgang til samme sted på ulike vilkår. Før «Hotellet var delt etter rang.» Etter «Jeg måtte gå rundt kvartalet for å komme inn på kjøkkenet. Mor gikk rett inn fra gata med gjestene.»"
   ],
   [
    "AS005",
@@ -990,7 +990,7 @@ export const methods = {
   [
    "A243",
    "Rommet som personportrett",
-   ""
+   "Velg en romdetalj som røper en vane hos beboeren. Før «Han leste mye.» Etter «Det var leselampe på begge sider av badekaret.»"
   ],
   [
    "AS026",
@@ -1002,22 +1002,22 @@ export const methods = {
   [
    "A204",
    "Det usynlige regnskapet",
-   ""
+   "Tell arbeidet som faller utenfor den synlige prisen. Før «Det ble en billig fest.» Etter «Lokalet var gratis. Søndag brukte seks av oss på å vaske det.»"
   ],
   [
    "A205",
    "Verdienes dobbelthet",
-   ""
+   "La én egenskap gi både gevinst og tap. Før «Hun var grundig.» Etter «Hun fant en feil på tre kroner og rakk ikke siste ferge.»"
   ],
   [
    "A212",
    "De umålbare verdienes metode",
-   ""
+   "Prøv å prise noe og finn hvor sammenligningen bryter sammen. Før «Klokka var uerstattelig.» Etter «Forsikringen dekket klokka. Jeg ville ha den med fars innstilling, sju minutter for fort.»"
   ],
   [
    "A244",
    "Gjenstandens biografi",
-   ""
+   "Følg en ting gjennom flere eiere og bruksmåter. Før «Bordet var gammelt.» Etter «Bestemor bakte på det. Mor skar mønstre på det. Jeg legger papir under når ungene tegner.»"
   ],
   [
    "AS012",
@@ -1069,12 +1069,12 @@ export const methods = {
   [
    "A225",
    "Språklig akselerasjon",
-   ""
+   "Fjern bindeord og la verbene følge tett. Før «Han skyndte seg.» Etter «Han grep jakka, hoppet over grinda, rakk trikken.»"
   ],
   [
    "A262",
    "Vandringen som komposisjonsprinsipp",
-   ""
+   "Velg tre stopp og la hvert sted utløse et nytt minne. Før «Jeg fortalte om oppveksten på veien.» Etter «Ved meieriet fortalte jeg om første sommerjobb. Ved banken om første lønn. Ved kiosken om hvor den ble av.»"
   ],
   [
    "AS030",
@@ -1106,12 +1106,12 @@ export const methods = {
   [
    "A183",
    "Stratigrafisk personskildring",
-   ""
+   "Legg to aldre oppå hverandre gjennom én vane. Før «Hun var blitt direktør.» Etter «Før styremøtet skrev hun navnet sitt på matpakka, slik hun hadde gjort siden første klasse.»"
   ],
   [
    "A186",
    "Den kulturelle relikten",
-   ""
+   "La en gammel skikk fortsette etter at begrunnelsen er borte. Før «De holdt på tradisjonene.» Etter «Ingen hadde hatt ku på gården på førti år. Vi kalte fremdeles seks for melketid.»"
   ],
   [
    "AS001",
@@ -1153,12 +1153,12 @@ export const methods = {
   [
    "A191",
    "Perspektivforskyvning gjennom dyp tid",
-   ""
+   "Sett menneskets tidsmål ved siden av landskapets. Før «Hytta var gammel.» Etter «Vi feiret hyttas hundreår på et svaberg med striper etter isen.»"
   ],
   [
    "A249",
    "Den symbolske rekvisitten",
-   ""
+   "La en bruksting få endret betydning gjennom handling. Før «Hun hadde bestemt seg for å bli.» Etter «Hun tok tannbørsten ut av reiseetuiet og satte den i glasset.»"
   ],
   [
    "AS041",
@@ -1180,7 +1180,7 @@ export const methods = {
   [
    "A253",
    "Menneskets indre kart",
-   ""
+   "La en person gi veien etter private minner. Før «Hun kjente byen godt.» Etter «Ta til venstre der vi kysset første gang. Derfra ser du skolen.»"
   ],
   [
    "AS029",
