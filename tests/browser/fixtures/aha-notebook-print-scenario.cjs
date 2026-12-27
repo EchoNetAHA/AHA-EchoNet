@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+const longTitle='Dette er en lang utskriftstittel med flere ord som må få bryte naturlig over papirbredden. '.repeat(2)+'TITLE_END_MARKER';
+module.exports=async function exercisePrint(page,base='',capture=null){
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/notes-workbench.html');await page.locator('#documentTitle').waitFor();
+ const body=page.locator('#documentBody'),status=page.getByText('Lagret i utviklingsprøven',{exact:true});
+ const snap=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('aha_notebook_synthetic_preview_v1')));
+ await body.fill('OLD_HISTORY_ONLY_MARKER');await status.waitFor();
+ await page.locator('#documentTitle').fill(longTitle);await body.fill('CURRENT_OUTPUT_ONLY_MARKER\nAndre linje i dokumentet.');await status.waitFor();
+ const before=await snap();
+ await page.locator('#versionToggle').click();await page.locator('#versionPanel').waitFor();
+ assert.match(await page.locator('#versionPreview').innerText(),/OLD_HISTORY_ONLY_MARKER/);
+ // Reproduce the actual medium as used for browser printing, not screen CSS.
+ await page.emulateMedia({media:'print'});
+ if(capture)await capture('history-print');
+ assert.equal(await page.locator('#versionPanel').isHidden(),true,'old private version preview must not print');
+ assert.equal(await page.locator('#documentTitle').isHidden(),true);
+ assert.equal(await page.locator('#printTitle').isVisible(),true);
+ assert.equal(await page.locator('#printTitle').textContent(),longTitle);
+ assert.equal(await body.isVisible(),true);
+ assert.match(await body.innerText(),/CURRENT_OUTPUT_ONLY_MARKER/);
+ assert.deepEqual(await snap(),before);
+ await page.emulateMedia({media:'screen'});assert.equal(await page.locator('#printTitle').isHidden(),true);assert.equal(await page.locator('#documentTitle').isVisible(),true);assert.equal(await page.locator('#versionPanel').isVisible(),true);
+ await page.locator('#findToggle').click();await page.locator('#findQuery').fill('CURRENT_OUTPUT_ONLY_MARKER');await page.locator('#findReplacement').fill('PRIVATE_REPLACEMENT_MUST_NOT_PRINT');await page.locator('#findPreview').click();assert.equal(await page.locator('#findPanel').isVisible(),true);
+ await page.evaluate(()=>{window.__printCount=0;window.print=()=>{window.__printCount++;window.dispatchEvent(new Event('beforeprint'));};});
+ await page.locator('#printDoc').click();assert.equal(await page.evaluate(()=>window.__printCount),1);
+ await page.emulateMedia({media:'print'});if(capture)await capture('find-print');
+ assert.equal(await page.locator('#findPanel').isHidden(),true);assert.equal(await page.locator('.ribbon').isHidden(),true);assert.equal(await page.locator('#documentContext').isHidden(),true);
+ assert.equal(await page.locator('#printTitle').textContent(),longTitle);assert.deepEqual(await snap(),before);
+ await page.emulateMedia({media:'screen'});assert.equal(await page.locator('#findPanel').isVisible(),true);
+ assert.deepEqual(errors,[]);
+};

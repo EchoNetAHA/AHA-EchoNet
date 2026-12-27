@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notatbok · AHA Notes | utviklingsprøve</title>
+<link rel="stylesheet" href="css/aha-notebook-v1.css">
+</head>
+<body>
+<header class="topbar"><a href="notes.html" class="brand">AHA Notes</a><span class="pilot">Utviklingsprøve · syntetiske notater</span><span id="saveStatus" role="status" aria-live="polite">Klargjør …</span></header>
+<section id="ownerControls" class="owner-controls" aria-label="Privat eierøkt" hidden>
+ <div class="owner-actions"><button id="ownerRetrySave" type="button">Lagre på nytt</button><button id="ownerReload" type="button">Last inn serverversjon</button><button id="ownerLegacyPreview" type="button">Hent tidligere notater</button></div>
+ <p id="ownerSyncStatus" role="status" class="owner-warning"></p><p id="ownerLegacyStatus" role="status"></p><div id="ownerLegacyList"></div><button id="ownerLegacyApply" type="button" hidden>Kopier valgte notater og lagre</button>
+</section>
+<main class="notebook-layout">
+  <aside class="books-pane" aria-label="Notatbøker og mapper">
+    <div class="pane-head"><h2>Notatbøker</h2><button id="newBook" type="button">+ Bok</button></div>
+    <div id="booksTree"></div>
+    <form id="bookForm" hidden><label for="bookName">Navn på notatbok</label><input id="bookName" required maxlength="120"><button type="submit">Opprett</button><button type="button" data-cancel="book">Avbryt</button></form>
+    <button id="newFolder" type="button">+ Mappe</button>
+    <form id="folderForm" hidden><label for="folderName">Navn på mappe</label><input id="folderName" required maxlength="120"><button type="submit">Opprett</button><button type="button" data-cancel="folder">Avbryt</button></form>
+    <button id="organizeSelection" type="button" aria-controls="organizationPanel" aria-expanded="false" disabled>Organiser valgt bok/mappe</button>
+    <section id="organizationPanel" class="organization-panel" aria-label="Organiser valgt bok eller mappe" hidden>
+      <p id="organizationCurrent" class="organization-context"></p>
+      <form id="organizationRenameForm">
+        <label for="organizationName">Nytt navn</label><input id="organizationName" required maxlength="500" autocomplete="off">
+        <button id="organizationRename" type="submit">Lagre navn</button>
+      </form>
+      <form id="organizationMoveForm" hidden>
+        <label for="organizationParent">Flytt mappe til</label><select id="organizationParent"></select>
+        <button id="organizationMove" type="submit">Flytt mappe</button>
+      </form>
+      <button id="organizationCancel" type="button">Lukk</button>
+    </section>
+    <button id="trashView" type="button">Papirkurv</button>
+    <p class="small">Notatbøker og undermapper. Klikk en mappe for å vise dokumentene.</p>
+  </aside>
+  <section class="documents-pane" aria-label="Dokumenter">
+    <div class="pane-head"><h2 id="documentsTitle">Dokumenter</h2><button id="newDocument" type="button">+ Notat</button></div>
+    <section id="historyGoContextPreview" class="historygo-context-preview" aria-label="Nytt notat fra History Go" hidden>
+      <h3>Nytt notat fra History Go</h3>
+      <p id="historyGoContextSubject"></p><p id="historyGoContextDestination" role="status"></p>
+      <label for="historyGoContextTitle">Tittel på privat notat</label><input id="historyGoContextTitle" type="text" maxlength="500" autocomplete="off">
+      <p class="small">Lenken gir bare en referanse til emnet. Ingen tidligere notater eller tekst importeres.</p>
+      <div class="historygo-context-actions"><button id="historyGoContextCreate" type="button" disabled>Opprett privat notat</button><button id="historyGoContextCancel" type="button">Avbryt</button></div>
+    </section>
+    <button id="docxImportButton" type="button">Importer Word (.docx)</button>
+    <input id="docxImportInput" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-label="Velg Word-dokument" hidden>
+    <div id="docxImportPreview" class="docx-preview" hidden>
+      <h3>Nytt dokument</h3><p id="docxImportTitle"></p><p id="docxImportContext"></p>
+      <p id="docxImportWarnings" role="status"></p>
+      <div class="docx-preview-actions"><button id="docxImportConfirm" type="button">Importer som nytt notat</button><button id="docxImportCancel" type="button">Avbryt</button></div>
+    </div>
+    <label class="sr-only" for="searchNotes">Søk i notater</label><input type="search" id="searchNotes" placeholder="Søk i alle notater …">
+    <div id="documentsList"></div>
+  </section>
+  <section class="editor-pane" aria-label="Dokumentmotor">
+    <div id="emptyEditor" hidden><h2>Velg et notat</h2><p>Åpne eller opprett et dokument fra notatboken.</p></div>
+    <div id="documentEditor">
+      <p id="documentContext" class="context"></p>
+      <label class="sr-only" for="documentTitle">Dokumenttittel</label><input id="documentTitle" class="document-title" maxlength="500" placeholder="Uten tittel">
+      <h1 id="printTitle" class="print-title"></h1>
+      <div class="ribbon" role="toolbar" aria-label="Dokumentformatering">
+        <div class="group"><button type="button" data-mark="bold" aria-label="Fet"><b>F</b></button><button type="button" data-mark="italic" aria-label="Kursiv"><i>K</i></button><button type="button" data-mark="underline" aria-label="Understrek"><u>U</u></button><button type="button" data-mark="strike" aria-label="Gjennomstreking"><s>G</s></button></div>
+        <div class="group typography" role="group" aria-label="Typografi"><label for="ribbonFontSize">Skriftstørrelse</label><select id="ribbonFontSize" aria-label="Skriftstørrelse"><option>8</option><option>9</option><option>10</option><option>11</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>32</option><option>36</option><option>48</option><option>60</option><option>72</option></select><button id="applyFontSize" type="button">Bruk størrelse</button><label for="ribbonTextColor">Tekstfarge</label><input id="ribbonTextColor" type="color" value="#e9c66b"><button id="applyTextColor" type="button">Bruk farge</button></div>
+        <div class="group" role="group" aria-label="Avsnittsjustering"><button type="button" data-align="left">Venstre</button><button type="button" data-align="center">Midtstill</button><button type="button" data-align="right">Høyre</button><button type="button" data-align="justify">Jevn kant</button></div>
+        <div class="group"><button type="button" data-block="p">Normal</button><button type="button" data-block="h1">Tittel</button><button type="button" data-block="h2">H2</button><button type="button" data-block="blockquote">Sitat</button></div>
+        <div class="group"><button id="bullets" type="button">• Liste</button><button id="numbers" type="button">1. Liste</button><button id="table" type="button">Tabell</button><button id="rule" type="button">Linje</button></div>
+        <div class="group"><button id="undo" type="button">Angre</button><button id="redo" type="button">Gjør om</button></div>
+        <div class="group"><button id="findToggle" type="button" aria-controls="findPanel" aria-expanded="false">Finn / erstatt</button></div>
+        <div class="group"><button id="versionToggle" type="button" aria-controls="versionPanel" aria-expanded="false">Versjoner</button></div>
+      </div>
+      <form class="link-form" id="linkForm"><label for="linkAddress">Lenke</label><input type="url" id="linkAddress" placeholder="https://…" required><button type="submit">Sett inn lenke</button></form>
+      <section id="findPanel" class="find-panel" aria-label="Finn og erstatt i dokumentet" hidden>
+        <form id="findForm">
+          <div class="find-fields">
+            <label for="findQuery">Finn tekst<input id="findQuery" type="search" maxlength="256" required placeholder="Søk i dokumentinnhold"></label>
+            <label for="findReplacement">Erstatt med<input id="findReplacement" type="text" maxlength="1000" placeholder="Ny tekst (tom = slett)"></label>
+          </div>
+          <label class="find-case"><input id="findCase" type="checkbox"> Skill mellom store og små bokstaver</label>
+          <div class="find-actions"><button id="findPreview" type="submit">Finn treff</button><button id="findClose" type="button">Lukk</button></div>
+        </form>
+        <p id="findStatus" role="status" aria-live="polite"></p>
+        <label for="findResults">Velg treff</label><select id="findResults" disabled></select>
+        <div class="find-actions"><button id="findReplaceOne" type="button" disabled>Erstatt valgt</button><button id="findReplaceAll" type="button" disabled>Erstatt alle</button></div>
+        <p class="small">Søker i notatets avsnitt, lister og tabeller. Tittel, vedlegg og andre notater endres ikke.</p>
+      </section>
+      <section id="versionPanel" class="version-panel" aria-label="Versjonshistorikk" hidden>
+        <div class="version-head"><h3>Versjonshistorikk</h3><button id="versionClose" type="button">Lukk</button></div>
+        <p id="versionStatus" role="status" aria-live="polite"></p>
+        <label for="versionSelect">Tidligere versjon</label>
+        <select id="versionSelect" disabled></select>
+        <p id="versionTitle" class="version-title"></p>
+        <div id="versionPreview" class="version-preview-body" contenteditable="false" aria-label="Skrivebeskyttet forhåndsvisning"></div>
+        <p class="small">Gjenoppretting oppretter en ny revisjon av tittel og tekst. Nåværende mappe, kildekontekst og tidligere versjoner beholdes.</p>
+        <button id="versionRestore" type="button" disabled>Gjenopprett innhold som ny revisjon</button>
+      </section>
+      <div id="documentBody" role="textbox" aria-label="Dokumentinnhold" aria-multiline="true" contenteditable="true" spellcheck="true" class="document-body" tabindex="0"></div>
+      <footer class="editor-footer"><span id="wordCount"></span><div class="files"><label for="moveTo">Flytt:</label><select id="moveTo"></select><button id="moveButton" type="button">Flytt</button><button id="exportJson" type="button">JSON</button><button id="exportText" type="button">Tekst</button><button id="exportDocx" type="button">Word (.docx)</button><button id="printDoc" type="button">Skriv ut</button><button id="trashDocument" type="button" class="danger">Papirkurv</button><button id="restoreDocument" type="button" hidden>Gjenopprett</button></div></footer>
+    </div>
+  </section>
+</main>
+<script type="module" src="js/ahaNotebookSyntheticWorkbench.mjs"></script>
+</body>
+</html>

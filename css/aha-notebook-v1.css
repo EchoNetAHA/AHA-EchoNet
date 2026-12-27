@@ -1,0 +1,133 @@
+:root{color-scheme:dark;--bg:#111214;--panel:#1b1d21;--border:#34373d;--text:#f6f5f2;--muted:#aaaeb5;--accent:#e9c66b;--soft:#28251d;font:16px system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit;color:inherit;background:#23262a;border:1px solid var(--border);border-radius:7px;padding:.55rem .7rem}
+button{cursor:pointer;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:hover{border-color:var(--accent)}
+button:disabled{color:var(--muted);opacity:.55;cursor:default}
+[hidden]{display:none!important}
+.topbar{display:flex;align-items:center;gap:.75rem;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid var(--border);background:#151617;flex-wrap:wrap}
+.brand{color:var(--accent);font-size:1.35rem;font-weight:750;letter-spacing:.02em;text-decoration:none}
+.pilot,.small,.context,#saveStatus,#wordCount{color:var(--muted);font-size:.84rem}
+.pilot{padding:.35rem .6rem;background:var(--soft);border-radius:5px}
+.notebook-layout{min-height:calc(100vh - 75px);display:grid;grid-template-columns:minmax(180px,225px) minmax(190px,260px) minmax(0,1fr)}
+.books-pane,.documents-pane{min-width:0;background:var(--panel);padding:1rem;overflow-wrap:anywhere;border-right:1px solid var(--border)}
+.editor-pane{min-width:0;padding:1rem 1.8rem 2rem}
+.pane-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.pane-head h2{font-size:1rem;margin:.3rem 0 1rem}
+.pane-head button{background:var(--soft);border-color:#77663c;color:var(--accent)}
+#booksTree button,#documentsList button{width:100%;text-align:left;white-space:normal;border:0;border-radius:5px;margin:.15rem 0;background:transparent}
+#booksTree button[aria-current=true],#documentsList button[aria-current=true]{background:var(--soft);box-shadow:inset 2px 0 var(--accent);color:var(--accent)}
+#booksTree ul{list-style:none;padding:0 0 0 .8rem;margin:.15rem 0}
+#booksTree>ul{padding:0}
+#booksTree>ul>li>button{font-weight:700}
+#searchNotes{width:100%;margin:.3rem 0 1rem}
+#newFolder,#trashView{margin:.65rem 0 .2rem;width:100%;text-align:left}
+form{display:flex;gap:.5rem;margin:.8rem 0;flex-wrap:wrap;align-items:center}
+form input{min-width:0;max-width:100%;flex:1 1 120px}
+#documentsList button small{display:block;color:var(--muted);font-size:.77rem}
+.document-title{display:block;border:0;background:none;margin:.25rem 0 .8rem;font-size:clamp(1.5rem,3vw,2.25rem);font-weight:700;padding:.35rem 0;width:100%;overflow-wrap:anywhere}
+.context{margin:.25rem 0 .5rem}
+.ribbon{display:flex;flex-wrap:wrap;gap:.4rem;border:1px solid var(--border);border-radius:9px;padding:.4rem;background:var(--panel)}
+.group{display:flex;gap:.2rem;flex-wrap:wrap;border-right:1px solid var(--border);padding-right:.35rem}
+.group:last-child{border-right:0}
+.group button,.link-form button{min-height:38px}
+.link-form{margin:.55rem 0;display:flex;align-items:center}
+.link-form input{flex:1}
+.document-body{width:100%;min-height:390px;max-width:960px;padding:1.3rem 1.7rem;border:1px solid #44474c;border-radius:9px;background:#090a0b;color:#f7f4ed;outline:none;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-family:Georgia,serif}
+.document-body h1,.document-body h2,.document-body h3{line-height:1.2}
+.document-body h1{font-size:2rem}.document-body h2{font-size:1.55rem}
+.document-body p{margin:.5rem 0}.document-body blockquote{border-left:3px solid var(--accent);padding-left:1rem;margin-left:0;color:#e2d6bd}
+.document-body a{color:#9bcfff}
+.document-body table{border-collapse:collapse;width:100%;table-layout:fixed;margin:.8rem 0}.document-body td{border:1px solid #6a6a6a;padding:.4rem;min-width:35px;height:2.4rem}
+.editor-footer{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;margin:1rem 0;align-items:center}
+.files{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.danger{color:#ffb5a9}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:1000px){.notebook-layout{grid-template-columns:200px minmax(0,1fr)}.documents-pane{grid-column:1;grid-row:2;border-top:1px solid var(--border)}.editor-pane{grid-column:2;grid-row:1/3;padding:1rem}.books-pane{grid-column:1;grid-row:1}}
+@media(max-width:620px){.notebook-layout{display:flex;flex-direction:column}.books-pane,.documents-pane{border:0;border-bottom:1px solid var(--border);padding:.75rem 1rem}.editor-pane{padding:.75rem}.document-body{padding:.9rem;min-height:320px}.topbar{padding:.65rem .75rem}.group{padding-right:.1rem}.group button{min-height:44px}.document-title{font-size:1.45rem}.pilot{font-size:.7rem}}
+.print-title{display:none}
+@media print{
+ @page{size:A4;margin:20mm}
+ :root{color-scheme:light}
+ body{background:#fff;color:#000;margin:0}
+ /* Print allowlist: do not print historical versions, search values,
+    owner/legacy controls, context or any future editor toolbar. */
+ body>:not(.notebook-layout),.notebook-layout>:not(.editor-pane),#emptyEditor,#documentEditor>:not(#printTitle):not(#documentBody){display:none!important}
+ .notebook-layout{display:block;min-height:0;height:auto}
+ .editor-pane{padding:0;min-width:0}
+ .print-title{display:block;color:#000;margin:0 0 12pt;font-size:20pt;line-height:1.25;white-space:pre-wrap;overflow-wrap:anywhere}
+ .document-body{color:#000;background:#fff;border:0;outline:none!important;box-shadow:none;min-height:0;max-width:none;width:auto;white-space:pre-wrap;padding:0;overflow:visible}
+ .document-body table{break-inside:auto}
+ .document-body tr{break-inside:avoid}
+}
+
+
+
+.owner-controls{margin:12px;padding:10px;border:1px solid var(--line,#383a3d);border-radius:10px;min-width:0}
+.owner-actions{display:flex;gap:8px;flex-wrap:wrap}
+.owner-controls p{margin:8px 0;overflow-wrap:anywhere}
+#ownerLegacyList{display:flex;flex-direction:column;gap:6px;max-height:280px;overflow:auto}
+#ownerLegacyList label{display:flex;gap:8px;align-items:center;min-height:44px;overflow-wrap:anywhere}
+#ownerLegacyList input{flex:0 0 auto;width:20px;height:20px}
+#ownerLegacyApply{margin-top:8px}
+
+.owner-warning:empty{display:none}.owner-warning{color:#ffc568;font-weight:600}
+
+#docxImportButton{width:100%;margin:8px 0;min-height:44px}
+.docx-preview{border:1px solid var(--line,#414348);border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
+.docx-preview h3{margin:0 0 6px}
+.docx-preview p{margin:6px 0}
+.docx-preview-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.docx-preview-actions button{min-height:44px}
+#docxImportWarnings:empty{display:none}
+
+/* Explicit document-local find/replace. No overlay or width expansion on iPad/phone. */
+.find-panel{border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.find-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.find-panel label:not(.find-case){display:grid;gap:4px;min-width:0;font-size:.9rem}
+.find-panel input:not([type=checkbox]),.find-panel select{width:100%;min-width:0;max-width:100%;min-height:44px}
+.find-case{display:flex;gap:8px;align-items:center;min-height:42px;font-size:.9rem}
+.find-case input{width:18px;height:18px;flex:none}
+.find-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.find-actions button{min-height:44px;white-space:normal}
+#findStatus{color:var(--accent);min-height:1.2em;margin:8px 0}
+#findResults:disabled{opacity:.6}
+@media(max-width:620px){.find-fields{grid-template-columns:minmax(0,1fr)}}
+
+
+/* A verified owner may explicitly create a blank note from public context. */
+.historygo-context-preview{border:1px solid var(--border);border-radius:10px;margin:8px 0;padding:10px;overflow-wrap:anywhere;min-width:0}
+.historygo-context-preview h3{margin:0 0 8px;font-size:1rem}
+.historygo-context-preview p{margin:8px 0}
+.historygo-context-preview label{display:block;font-size:.9rem;margin:8px 0 4px}
+.historygo-context-preview input{min-width:0;width:100%;min-height:44px}
+.historygo-context-actions{display:flex;flex-wrap:wrap;gap:8px}
+.historygo-context-actions button{white-space:normal;min-height:44px}
+#historyGoContextDestination{color:var(--accent)}
+
+/* Read-only historical snapshots; no edit/save until explicit restore. */
+.version-panel{border:1px solid var(--border);border-radius:10px;padding:12px;margin:10px 0;background:var(--panel);min-width:0;overflow-wrap:anywhere}
+.version-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.version-head h3,.version-title{margin:4px 0 8px;font-weight:700}
+.version-panel select{display:block;width:100%;min-width:0;max-width:100%;min-height:44px;margin:4px 0 12px}
+.version-panel button{min-height:44px;white-space:normal}
+.version-preview-body{background:var(--bg);border:1px solid var(--border);padding:12px;min-height:3rem;max-height:350px;overflow:auto;overflow-wrap:anywhere}
+.version-preview-body table{max-width:100%;border-collapse:collapse}
+.version-preview-body td,.version-preview-body th{border:1px solid var(--border);padding:5px}
+.version-preview-body a{color:var(--accent)}
+#versionStatus{color:var(--accent)}
+
+/* Existing model typography controls remain usable on compact screens. */
+.typography{align-items:center;min-width:0}
+.typography label{font-size:.85rem;color:var(--muted)}
+.typography select,.typography input{min-height:38px;max-width:100%}
+.typography input[type=color]{width:48px;padding:.2rem}
+@media(max-width:620px){.typography select,.typography input{min-height:44px}}
+
+/* Explicit, owner-local notebook and folder organization. */
+#organizeSelection{width:100%;margin:.65rem 0 .2rem;text-align:left;white-space:normal;min-height:44px}
+.organization-panel{min-width:0;border:1px solid var(--border);border-radius:9px;padding:9px;margin:6px 0;overflow-wrap:anywhere}
+.organization-panel form{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:.6rem 0}
+.organization-panel input,.organization-panel select,.organization-panel button{min-width:0;max-width:100%;width:100%;min-height:44px;white-space:normal}
+.organization-context{font-size:.85rem;color:var(--accent);margin:.2rem 0}

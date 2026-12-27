@@ -1,0 +1,17 @@
+# AHA Notes – eierbundet dokumentsesjon V1
+26.12.2026. **Privat utviklingskandidat. Ingen reelle brukernotater, databaseendringer eller produksjonsaktivering.**
+
+Dette er neste del av den vedtatte AHA Notes-motoren, mellom den syntetiske editoren og den eksisterende private staging-lagringen. Controlleren åpner kun arbeidsområdet til serverbekreftet AHA/Supabase-eier. Editorintegrasjon og aktiv staging gjenstår; dagens notes.html og syntetiske notes-workbench.html er ikke endret.
+
+- Session: open(expectedOwnerId), view(), edit(transform), save(), reload({discardConfirmed}), close()/dispose(). Ingen automatisk lagring før editoren bevisst kaller save. Snapshot og endringer er private i minnet, ingen lokal konto-overgripende cache.
+- Eierskap sjekkes før databaseforespørsel og etter svar. Auth-ready med annet eier-ID eller logout ugyldiggjør hele sesjonen og forsinkede svar; samme bruker ved tokenfornyelse beholdes. Ved faktisk kobling skal både appens auth-ready og direkte autentiseringens kontoendringer videresendes, og bruker skal varsles om ulagrede endringer før normal utlogging. Ingen claims om offline eier-cache ennå.
+- CAS: én lagring om gangen, nye endringer under lagring beholdes som egen dirty kladd. Faktisk konflikt eller manglende identitetsbekreftelse etter et mulig commit stanser ny lagring; uttrykkelig omlasting kreves. Midlertidig auth-/nettverksfeil før skriving beholder samme-eiers ulagrede kladd og forsøker ikke å skrive. JSONB-key-rekkefølge er ikke en konflikt.
+- Legacy-skyggeimport: eksplisitt preview, paginering med stabil id, kontroll av eier for hver side, ingen stille avkorting selv med lavere API-cap, maksimum 5000 notater/32 MiB per preview med tydelig feilkode ved overgrense. Bruker velger notat-ID-er og mappe; originalt ID, tekst, dato, tags og kilde-ID beholdes i dokument/provenance. Hele valggruppen kontrolleres atomisk i minnet, duplikat overskriver aldri videre redigering, originalrader skrives aldri. Preview leser kildeinnhold kun på eksplisitt forespørsel; et fremtidig stort bibliotek bør bruke en metadataførst/selektiv lesing og avgrenset import.
+- Automatisk migrering, avhengighet til produksjonsnotater, History Go-ingress, reell editorbinding og cloud-aktivering er ikke del av denne kandidaten.
+
+## Evidens
+- RED: manglende session; 80/1005 avkortede syntetiske noter; JSONB nøkkelrekkefølge; misvisende logout ved HTTP 503 og tapt kladd ved ukjent skrivekvittering.
+- GREEN: 23/23 Node-tester (kjerne, cloud store, DOCX, owner-session). 1005/1005 eiernotater hentet på 80-raders servercap; 5000-grense fail-closed.
+- Faktisk isolert PGlite 0.6.4 PostgreSQL: 5/5 integrasjonsgrupper med faktisk JSONB, owner-RLS, CAS, revisjonsarkiv og ekte DOCX-eksport fra lagret dokument; to separate eiere, legacy rows og tags uendret. Tidligere staging-repetisjon 7/7 fortsatt grønn.
+- SQL staging-fil uendret, eksakt blob ad3b5910fec9bf28d3208549b4e06f560996b17c. Ingen Supabase staging/produksjonsoperasjon. Staging administrasjonsstatus ACTIVE_HEALTHY, men metadata/connectors kunne ikke verifisere faktisk database i tidligere forsøk.
+- Reproduksjon: node --test tests/aha-notebook-{core,cloud-store,docx,owner-session}-v1.test.mjs; npm install --prefix /tmp/aha-pglite --ignore-scripts @electric-sql/pglite@0.6.4; AHA_PGLITE_MODULE=file:///tmp/aha-pglite/node_modules/@electric-sql/pglite/dist/index.js node supabase/tests/aha-notebook-owner-session-local-rehearsal.mjs.
