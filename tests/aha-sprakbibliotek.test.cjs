@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,2522);
+assert.equal(api.stats(entries).checked,2536);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,1741);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,2522);
+assert.equal(api.stats(entries).checked,2536);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1986,7 +1986,7 @@ for(const [word,urls,limitation] of [
  assert.equal(added.length,20);
  assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.sources.some(s=>s.url.startsWith("https://naob.no/ordbok/"))&&e.lexical.etymology&&e.lexical.etymology_sources.length));
  assert.ok(added.every(e=>entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
- assert.equal(entries.filter(e=>e.status==="kandidat").length,150);
+ assert.equal(entries.filter(e=>e.status==="kandidat").length,136);
  assert.ok(api.search(entries,{batch:"ordskatt_01",query:"hugnad"}).some(e=>e.headword==="hugnad"));
 }
 
@@ -2642,8 +2642,8 @@ assert.ok(api.search(entries,{query:"kuli",collection:sensitive}).some(e=>e.id==
  const psych=data.collections.items.find(c=>c.id==="psykisk_helse_sprak");
  const all=api.search(entries,{collection:psych});
  assert.equal(all.length,137);
- assert.equal(all.filter(e=>e.status==="kandidat").length,120);
- assert.equal(all.filter(e=>e.status==="kildekontrollert").length,17);
+ assert.equal(all.filter(e=>e.status==="kandidat").length,106);
+ assert.equal(all.filter(e=>e.status==="kildekontrollert").length,31);
  assert.ok(all.filter(e=>e.status==="kandidat").every(e=>e.meaning===null&&e.sources.length===0));
  assert.ok(all.find(e=>e.headword==="åndssvak").batches.includes("sensitive_ord_1"));
  assert.ok(all.find(e=>e.headword==="sinnssyk").batches.includes("sensitive_ord_1"));
@@ -2660,4 +2660,15 @@ assert.ok(api.search(entries,{query:"kuli",collection:sensitive}).some(e=>e.id==
  assert.equal(byWord("sprøing").status,"kandidat");
  assert.match(byWord("tosk").meaning,/Ikke en betegnelse på psykisk lidelse/);
  assert.match(byWord("dårekiste").meaning,/Foreldet/);
+}
+
+// V168 – uttrykksbelegg, ikke medisinsk karakteristikk.
+{
+ const updated=["sp-02569","sp-02568","sp-02571","sp-02572","sp-02573","sp-02581","sp-02582","sp-02583","sp-02584","sp-02585","sp-02586","sp-02587","sp-02589","sp-02593"].map(id=>entries.find(e=>e.id===id));
+ assert.equal(updated.length,14);
+ assert.ok(updated.every(e=>e.status==="kildekontrollert"&&e.lexical.word_classes.includes("uttrykk")&&e.lexical.etymology===null));
+ assert.equal(byWord("ha en skrue løs").sources[0].url,"https://naob.no/ordbok/skrue");
+ assert.equal(byWord("gå fra konseptene").sources[0].url,"https://naob.no/ordbok/konsept");
+ assert.match(byWord("miste grepet").meaning,/ikke i seg selv/);
+ assert.equal(byWord("ikke helt i vater").status,"kandidat");
 }
