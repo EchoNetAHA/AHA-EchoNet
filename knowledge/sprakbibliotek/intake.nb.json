@@ -106023,13 +106023,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Adjektiv om noe uriktig eller uhensiktsmessig, eller om atferd preget av forvirring, uvørenhet, sinne eller stor iver. Brukt om en persons mentale tilstand kan ordet være nedsettende; det er ikke en diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – gal",
+          "url": "https://naob.no/ordbok/gal_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Forkortet form av galen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gal",
+            "url": "https://naob.no/ordbok/gal_1",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02551",
@@ -106040,13 +106069,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig, dialektpreget variant av gal, brukt blant annet om forvirring, vilt pågangsmot, sinne eller noe som er feil. Personkarakteristikken kan være nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – gæren",
+          "url": "https://naob.no/ordbok/g%C3%A6ren",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dialektal uttale av galen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gæren",
+            "url": "https://naob.no/ordbok/g%C3%A6ren",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02552",
@@ -106057,13 +106115,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Om materiale eller mat: som lett knekkes. Om lyd: sped eller sart. I muntlig overført bruk om noe absurd, vilt eller uventet; en personkarakteristikk kan være nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – sprø",
+          "url": "https://naob.no/ordbok/spr%C3%B8_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eldre tysk spröd (moderne spröde).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sprø",
+            "url": "https://naob.no/ordbok/spr%C3%B8_1",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02553",
@@ -106255,13 +106342,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Sterkt forsterkende, muntlig karakteristikk av noen som oppfattes som helt fra sans og samling. Kan brukes nedsettende; uttrykket er ikke en klinisk beskrivelse.",
+      "sources": [
+        {
+          "title": "NAOB – gal",
+          "url": "https://naob.no/ordbok/gal_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, documented_usage"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02560",
@@ -106437,13 +106545,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Uttrykk som brukes når noens opptreden eller vurdering oppfattes som uforstandig eller underlig. Kan være en fornærmelse; innebærer ikke en medisinsk vurdering.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for ikke riktig klok",
+          "url": "https://naob.no/ordbok/riktig",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02569",
@@ -106454,13 +106583,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Idiom om å fremstå som om sanser eller dømmekraft ikke fungerer normalt. Kan brukes spøkefullt eller som nedsettende personkarakteristikk.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for ikke ved sine fulle fem",
+          "url": "https://naob.no/ordbok/f%C3%A9m",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02570",
@@ -106488,13 +106638,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Om å være ute av stand til å beherske seg. Uttrykket kan også brukes som en sterkt negativ karakteristikk.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for fra vettet",
+          "url": "https://naob.no/ordbok/fra",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02572",
@@ -106505,13 +106676,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Tilstand der en person har mistet sin vanlige ro og fatning, for eksempel på grunn av sterk uro eller sinne.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for fra sans og samling",
+          "url": "https://naob.no/ordbok/fra",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02573",
@@ -106522,13 +106714,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Billedlig uttrykk for å bli oppfattet som underlig eller ha påfallende ideer. Når det brukes om en person, kan det virke nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for ha en skrue løs",
+          "url": "https://naob.no/ordbok/skrue",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02574",
@@ -106658,13 +106871,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Ikke lenger mestre en oppgave eller ha kontroll over en situasjon. Kan handle om mange typer vansker og er ikke i seg selv en henvisning til psykisk sykdom.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for miste grepet",
+          "url": "https://naob.no/ordbok/grepp",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02582",
@@ -106675,13 +106909,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Billedlig uttrykk for å tape fornuften, slik taleren oppfatter det. Kan være overdrivelse eller uttrykke sterk bekymring.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for miste vettet",
+          "url": "https://naob.no/ordbok/vett_2",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02583",
@@ -106692,13 +106947,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Uttrykk om å miste sin mentale fatning eller bli oppfattet som gal. Ikke en presis klinisk beskrivelse.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for miste forstanden",
+          "url": "https://naob.no/ordbok/forstand",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02584",
@@ -106709,13 +106985,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Idiom om å komme ut av seg selv eller opptre som om fornuften er borte. Brukes også som overdrivelse.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for gå fra vettet",
+          "url": "https://naob.no/ordbok/vett_2",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02585",
@@ -106726,13 +107023,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Om å bli oppfattet som uten sin vanlige fornuft eller mentale fatning. Brukes også om egen opplevelse av å bli overveldet.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for gå fra forstanden",
+          "url": "https://naob.no/ordbok/forstand",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02586",
@@ -106743,13 +107061,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Bli så oppskaket at man mister selvbeherskelsen. Uttrykket beskriver en reaksjon, ikke en diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for gå fra konseptene",
+          "url": "https://naob.no/ordbok/konsept",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02587",
@@ -106760,13 +107099,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig, billedlig uttrykk om at atferd eller et hendelsesforløp kommer ut av kontroll. Kan også brukes om forhold utenfor menneskelig atferd.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for gå av skaftet",
+          "url": "https://naob.no/ordbok/skaft",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02588",
@@ -106794,13 +107154,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Bli svært frustrert eller mentalt utslitt av noe belastende eller monotont. Brukes også som en hverdagslig overdrivelse.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for gå på veggen",
+          "url": "https://naob.no/ordbok/vegg",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02590",
@@ -106862,13 +107243,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig uttrykk for å ha havnet i en vanskelig eller utsatt situasjon; kan gjelde både personer og andre forhold.",
+      "sources": [
+        {
+          "title": "NAOB – uttrykks- eller bruksbelegg for ute å kjøre",
+          "url": "https://naob.no/ordbok/kj%C3%B8re",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02594",
@@ -107027,13 +107429,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som gjelder psykose, eller om en person som opplever psykose. Et medisinsk adjektiv, ikke i seg selv et skjellsord; brukt som løs karakteristikk kan det virke stigmatiserende.",
+      "sources": [
+        {
+          "title": "NAOB – psykotisk",
+          "url": "https://naob.no/ordbok/psykotisk",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av psykose med endelsen -isk; sammenlign tysk psychotisch.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – psykotisk",
+            "url": "https://naob.no/ordbok/psykotisk",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02602",
@@ -107044,13 +107475,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som er forbundet med paranoia, blant annet forestillinger om forfølgelse eller ubegrunnet sterk mistenksomhet. Medisinsk språkbruk må skilles fra dagligdagse merkelapper om mennesker.",
+      "sources": [
+        {
+          "title": "NAOB – paranoid",
+          "url": "https://naob.no/ordbok/paranoid",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av paranoia med endelsen -id.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – paranoid",
+            "url": "https://naob.no/ordbok/paranoid",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02603",
@@ -107061,13 +107521,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som har to poler eller gjelder to motstående poler, blant annet i naturvitenskap og teknikk. I medisinsk sammenheng knyttet til bipolar lidelse. En medisinsk betegnelse, ikke i seg selv et skjellsord.",
+      "sources": [
+        {
+          "title": "NAOB – bipolar",
+          "url": "https://naob.no/ordbok/bipolar",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av bi- og polar.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bipolar",
+            "url": "https://naob.no/ordbok/bipolar",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02604",
@@ -107078,13 +107567,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som gjelder schizofreni, eller om en person med schizofreni. Har også en overført bruk om motstridende holdninger eller splittelse; denne språkbruken må ikke forveksles med sykdommens betydning.",
+      "sources": [
+        {
+          "title": "NAOB – schizofren",
+          "url": "https://naob.no/ordbok/schizofren",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet bygger på gresk skhizein (spalte), andreleddet på phren (mellomgulv, sinn).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – schizofren",
+            "url": "https://naob.no/ordbok/schizofren",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02605",
@@ -107112,13 +107630,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Betegnelse brukt synonymt med paranoia, med vekt på forestillinger om å bli forfulgt. Ordet kan virke belastende som karakteristikk av en person.",
+      "sources": [
+        {
+          "title": "NAOB – forfølgelsesvanvidd",
+          "url": "https://naob.no/ordbok/forf%C3%B8lgelsesvanvidd",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02607",
@@ -107129,13 +107668,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Sjeldnere, litterær betegnelse for overdrevne forestillinger om egen storhet eller betydning; beslektet i bruk med stormannsgalskap. Ikke nødvendigvis en medisinsk betegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – storhetsvanvidd",
+          "url": "https://naob.no/ordbok/storhetsvanvidd",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av storhet og vanvidd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – storhetsvanvidd",
+            "url": "https://naob.no/ordbok/storhetsvanvidd",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02608",
@@ -108353,14 +108921,43 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler",
+        "kontekstavhengig_bruk",
         "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som ikke holder seg på samme nivå eller i samme tilstand; kan gjelde blant annet vær, samfunnsforhold eller personer. Ordet alene sier ikke noe om en bestemt psykisk lidelse.",
+      "sources": [
+        {
+          "title": "NAOB – ustabil",
+          "url": "https://naob.no/ordbok/ustabil",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av nektelsesprefikset u- og stabil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ustabil",
+            "url": "https://naob.no/ordbok/ustabil",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02673",
@@ -108371,14 +108968,43 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler",
+        "kontekstavhengig_bruk",
         "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Brudd, kollaps eller opphør av normal funksjon, for eksempel i et system, en prosess eller hos et menneske. Om fysisk eller psykisk belastning er ordet bredt og angir ikke i seg selv en bestemt diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – sammenbrudd",
+          "url": "https://naob.no/ordbok/sammenbrudd",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Zusammenbruch.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sammenbrudd",
+            "url": "https://naob.no/ordbok/sammenbrudd",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {
