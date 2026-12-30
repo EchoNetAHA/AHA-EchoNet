@@ -58,7 +58,9 @@
     "ordskatt_46",
     "ordskatt_47",
     "ordskatt_48",
-    "ordskatt_49"
+    "ordskatt_49",
+    "sensitive_ord_1",
+    "psykisk_helse_sprak_01"
   ],
   "entries": [
     {
@@ -8274,7 +8276,8 @@
         "Evneveik"
       ],
       "batches": [
-        "ordliste_2"
+        "ordliste_2",
+        "sensitive_ord_1"
       ],
       "status": "kildekontrollert",
       "review_flags": [
@@ -40832,7 +40835,8 @@
         "tater"
       ],
       "batches": [
-        "lesenotater_3"
+        "lesenotater_3",
+        "sensitive_ord_1"
       ],
       "status": "kildekontrollert",
       "review_flags": [
@@ -104447,6 +104451,3509 @@
         "etymology": null,
         "etymology_sources": []
       }
+    },
+    {
+      "id": "sp-02509",
+      "headword": "neger",
+      "original_forms": [
+        "neger"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på personer med svart eller mørkebrun hudfarge. Ordet var tidligere vanlig også i nøytral bruk, men oppfattes i dag av mange som nedsettende; hudfarge bør bare nevnes når den er relevant.",
+      "sources": [
+        {
+          "title": "Språkrådet – Bruk av ordet «neger»",
+          "url": "https://sprakradet.no/spraksporsmal-og-svar/bruk-av-ordet-neger/",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02510",
+      "headword": "lapp",
+      "original_forms": [
+        "lapp"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på en samisk person, tidligere også brukt i offentlig forvaltning. Same er betegnelsen i dag; lapp har også andre betydninger i norsk.",
+      "sources": [
+        {
+          "title": "Språkrådet – Sensitive ords liv og død",
+          "url": "https://sprakradet.no/arkiv/finn-lapp-og-neger-litt-om-sensitive-ords-liv-og-dod/",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02511",
+      "headword": "sigøyner",
+      "original_forms": [
+        "sigøyner"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre og fortsatt brukt betegnelse på en rom. Mange oppfatter den som belastende, mens noen norske rom bruker og foretrekker den som selvbetegnelse. Rom er offisiell betegnelse.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – sigøynere",
+          "url": "https://snl.no/sig%C3%B8ynere",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02512",
+      "headword": "eskimo",
+      "original_forms": [
+        "eskimo"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Tidligere samlebetegnelse for flere arktiske urfolk, blant annet inuitter og yupiker. Navnet på den aktuelle gruppen er mer presist; inuitter omfatter ikke alle gruppene.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – eskimo",
+          "url": "https://snl.no/eskimo",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02513",
+      "headword": "mulatt",
+      "original_forms": [
+        "mulatt"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på en person med blandet svart og hvit bakgrunn. Ordet kan oppfattes som nedsettende; beskriv bakgrunn konkret dersom den er relevant.",
+      "sources": [
+        {
+          "title": "NAOB – mulatt",
+          "url": "https://naob.no/ordbok/mulatt",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02514",
+      "headword": "hottentott",
+      "original_forms": [
+        "hottentott"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse på en person fra folkegruppen khoi-khoi i det sørlige Afrika. Betegnelsen regnes nå som nedsettende.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – khoi-khoi",
+          "url": "https://snl.no/khoi-khoi",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02515",
+      "headword": "mongoloid",
+      "original_forms": [
+        "mongoloid"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Historisk betegnelse som blant annet ble brukt om personer med Downs syndrom, og som nå oppfattes som støtende. Person med Downs syndrom er en mer presis omtale.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – mongoloid",
+          "url": "https://snl.no/mongoloid",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02516",
+      "headword": "mongolisme",
+      "original_forms": [
+        "mongolisme"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Tidligere medisinsk navn på Downs syndrom, knyttet til en foreldet inndeling etter forestilte menneskeraser.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – John Langdon Down",
+          "url": "https://snl.no/John_Langdon_Down",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02517",
+      "headword": "åndssvak",
+      "original_forms": [
+        "åndssvak"
+      ],
+      "batches": [
+        "sensitive_ord_1",
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Tidligere betegnelse på personer med ulike former for kognitiv funksjonsnedsettelse, blant annet utviklingshemming. Begrepet oppfattes i dag som nedsettende.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – åndssvak",
+          "url": "https://snl.no/%C3%A5ndssvak",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02518",
+      "headword": "buskmann",
+      "original_forms": [
+        "buskmann"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse brukt om sanfolk i det sørlige Afrika. Betegnelsen oppfattes i dag som nedlatende; san er en samlebetegnelse for flere grupper.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – san",
+          "url": "https://snl.no/san_-_folkegruppe",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02519",
+      "headword": "finn",
+      "original_forms": [
+        "finn"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Historisk brukt om en same; i dag kan slik bruk være et skjellsord. Ordet brukes også om en person fra Finland, og finnes i navn og stedsnavn.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – finner (samer)",
+          "url": "https://snl.no/finner_-_samer",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02520",
+      "headword": "mor",
+      "original_forms": [
+        "mor"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Foreldet betegnelse brukt om blant andre maurere, marokkanere og andre muslimske befolkninger. Den kan i dag oppfattes som nedsettende. Ordet har også en annen, vanlig betydning: mamma.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – mor (folk)",
+          "url": "https://snl.no/mor_-_folk",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02521",
+      "headword": "innfødt",
+      "original_forms": [
+        "innfødt"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Betyr blant annet en person som er født og oppvokst på et sted. Som kollektiv betegnelse på koloniserte folkeslag kan ordet ha nedsettende koloniale undertoner; i noen tilfeller er urfolk en mer presis betegnelse.",
+      "sources": [
+        {
+          "title": "Store norske leksikon – innfødt",
+          "url": "https://snl.no/innf%C3%B8dt",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02522",
+      "headword": "orientaler",
+      "original_forms": [
+        "orientaler"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Betegnelse for en person fra det som er blitt kalt Orienten; brukes særlig om eldre forhold. Betegnelsen er bred, og det kan være mer presist å navngi personen eller den aktuelle gruppen.",
+      "sources": [
+        {
+          "title": "NAOB – orientaler",
+          "url": "https://naob.no/ordbok/orientaler",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02523",
+      "headword": "haleneger",
+      "original_forms": [
+        "haleneger"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Foreldet og nedsettende betegnelse som bygde på rasistiske forestillinger om mørkhudede mennesker; har også vært brukt som skjellsord.",
+      "sources": [
+        {
+          "title": "NAOB – haleneger",
+          "url": "https://naob.no/ordbok/haleneger",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02524",
+      "headword": "bladneger",
+      "original_forms": [
+        "bladneger"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre, nedsettende betegnelse for en journalist; uttrykket viser hvordan rasistisk språk også er brukt i yrkesbetegnelser.",
+      "sources": [
+        {
+          "title": "NAOB – bladneger",
+          "url": "https://naob.no/ordbok/bladneger",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02525",
+      "headword": "negerarbeid",
+      "original_forms": [
+        "negerarbeid"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Nedsettende og støtende eldre betegnelse på slitsomt, lite ansett eller rutinepreget arbeid. Ordet knytter forestillinger om arbeid til en rasistisk personbetegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – negerarbeid",
+          "url": "https://naob.no/ordbok/negerarbeid",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02526",
+      "headword": "negresse",
+      "original_forms": [
+        "negresse"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre betegnelse brukt om en kvinne med mørk hud og bakgrunn i Afrika sør for Sahara. Ordet kan oppfattes som støtende.",
+      "sources": [
+        {
+          "title": "NAOB – negresse",
+          "url": "https://naob.no/ordbok/negresse",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02527",
+      "headword": "negerinne",
+      "original_forms": [
+        "negerinne"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Foreldet betegnelse brukt om en kvinne med mørk hud og bakgrunn i Afrika sør for Sahara. Ordet oppfattes nå som støtende.",
+      "sources": [
+        {
+          "title": "NAOB – negerinne",
+          "url": "https://naob.no/ordbok/negerinne",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02528",
+      "headword": "negroid",
+      "original_forms": [
+        "negroid"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre adjektiv brukt i raseklassifisering og om antatte trekk hos mennesker med afrikansk bakgrunn. Ordet kan nå oppfattes som støtende.",
+      "sources": [
+        {
+          "title": "NAOB – negroid",
+          "url": "https://naob.no/ordbok/negroid",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02529",
+      "headword": "sinnssyk",
+      "original_forms": [
+        "sinnssyk"
+      ],
+      "batches": [
+        "sensitive_ord_1",
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Eldre fagterm brukt om personer med psykose eller alvorlig psykisk lidelse. Som personbeskrivelse kan ordet oppfattes som støtende. Det brukes også i overført betydning, for eksempel om noe ekstremt.",
+      "sources": [
+        {
+          "title": "NAOB – sinnssyk",
+          "url": "https://naob.no/ordbok/sinnssyk",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02530",
+      "headword": "ching chong",
+      "original_forms": [
+        "ching chong",
+        "ching-chong",
+        "ching chang chong"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Nedsettende uttrykk som etterligner eller gjør narr av språk man forbinder med Øst-Asia. Dokumentert brukt som rasistisk tilrop mot personer med asiatisk bakgrunn i Norge.",
+      "sources": [
+        {
+          "title": "Strukturell rasisme i Kristiansand kommune, s. 38",
+          "url": "https://www.kristiansand.kommune.no/contentassets/8a4d633ff1564f8d9fe3120fc77ccabf/13098---rapport---strukturell-rasisme-i-kristiansand-kommune-06.05.24.pdf",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        },
+        {
+          "title": "Høgskolen i Innlandet – studie av elevers erfaringer med rasisme",
+          "url": "https://brage.inn.no/inn-xmlui/bitstream/handle/11250/3019376/no.inn%3Ainspera%3A111369988%3A30848621.pdf?isAllowed=y&sequence=1",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "variant"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02531",
+      "headword": "riskoker",
+      "original_forms": [
+        "riskoker"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Gjenstand til å koke ris i. Når ordet brukes som skjellsord om en person med asiatisk bakgrunn, spiller det på en stereotypi om mat og etnisitet.",
+      "sources": [
+        {
+          "title": "Strukturell rasisme i Kristiansand kommune, s. 38",
+          "url": "https://www.kristiansand.kommune.no/contentassets/8a4d633ff1564f8d9fe3120fc77ccabf/13098---rapport---strukturell-rasisme-i-kristiansand-kommune-06.05.24.pdf",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02532",
+      "headword": "hundespiser",
+      "original_forms": [
+        "hundespiser"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Ord om en som spiser hundekjøtt. Brukt som skjellsord mot personer med asiatisk bakgrunn bygger det på en generaliserende forestilling om kosthold.",
+      "sources": [
+        {
+          "title": "Strukturell rasisme i Kristiansand kommune, s. 38",
+          "url": "https://www.kristiansand.kommune.no/contentassets/8a4d633ff1564f8d9fe3120fc77ccabf/13098---rapport---strukturell-rasisme-i-kristiansand-kommune-06.05.24.pdf",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02533",
+      "headword": "guling",
+      "original_forms": [
+        "guling"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Nedsettende betegnelse brukt om en asiat, knyttet til en fargebasert inndeling av mennesker. Ordet har også andre betydninger, blant annet om en person fra Gulen.",
+      "sources": [
+        {
+          "title": "NAOB – guling",
+          "url": "https://naob.no/ordbok/guling_1",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02534",
+      "headword": "japs",
+      "original_forms": [
+        "japs",
+        "japse"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Nedsettende betegnelse på en japaner, innlånt fra engelsk. Ordet har også blitt brukt om et japanskprodusert kjøretøy.",
+      "sources": [
+        {
+          "title": "NAOB – japs",
+          "url": "https://naob.no/ordbok/japs",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02535",
+      "headword": "kinamann",
+      "original_forms": [
+        "kinamann"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Betegnelse for en kinesisk mann. Brukt som tilrop mot personer som antas å være asiatiske, inngår ordet i dokumenterte erfaringer med rasistisk mobbing.",
+      "sources": [
+        {
+          "title": "Dagsavisen – Brynjulf Jung Tjønn om erfaringer som adoptert",
+          "url": "https://www.dagsavisen.no/kultur/skriver-om-a-vaere-adoptert-jeg-har-vaert-redd-for-a-bruke-rasisme-begrepet/7348501",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02536",
+      "headword": "risknasker",
+      "original_forms": [
+        "risknasker"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk",
+        "kilde_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02537",
+      "headword": "chip chop",
+      "original_forms": [
+        "chip chop"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Rasialisert utrop nevnt i en svensk forskningsartikkel om stereotyp etterligning av minoriteter. Kilden angir ikke hvilken folkegruppe dette konkrete utropet var rettet mot, eller om det er brukt i Norge.",
+      "sources": [
+        {
+          "title": "Hübinette og Räterlinck – Race and performativity in contemporary Sweden, note 1",
+          "url": "https://www.tobiashubinette.se/race_performativity.pdf",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02538",
+      "headword": "kuli",
+      "original_forms": [
+        "kuli"
+      ],
+      "batches": [
+        "sensitive_ord_1"
+      ],
+      "status": "kildekontrollert",
+      "review_flags": [
+        "historisk_eller_sensitiv_bruk"
+      ],
+      "meaning": "Utdatert og nedsettende betegnelse på en indisk eller kinesisk kroppsarbeider. Uttrykket «ta det kuli» har et annet opphav og betyr å ta det rolig.",
+      "sources": [
+        {
+          "title": "Bokmålsordboka – kuli",
+          "url": "https://ordbokene.no/bm/32631",
+          "verification": "verified",
+          "checked_on": "2026-12-23",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
+    },
+    {
+      "id": "sp-02539",
+      "headword": "galning",
+      "original_forms": [
+        "galning"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02540",
+      "headword": "gærning",
+      "original_forms": [
+        "gærning"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02541",
+      "headword": "sprøing",
+      "original_forms": [
+        "sprøing"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02542",
+      "headword": "psyko",
+      "original_forms": [
+        "psyko"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02543",
+      "headword": "dåre",
+      "original_forms": [
+        "dåre"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02544",
+      "headword": "vettvilling",
+      "original_forms": [
+        "vettvilling"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02545",
+      "headword": "nervevrak",
+      "original_forms": [
+        "nervevrak"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02546",
+      "headword": "hypokonder",
+      "original_forms": [
+        "hypokonder"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02547",
+      "headword": "hysterika",
+      "original_forms": [
+        "hysterika"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02548",
+      "headword": "psykopat",
+      "original_forms": [
+        "psykopat"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02549",
+      "headword": "mentalpasient",
+      "original_forms": [
+        "mentalpasient"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02550",
+      "headword": "gal",
+      "original_forms": [
+        "gal"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02551",
+      "headword": "gæren",
+      "original_forms": [
+        "gæren"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02552",
+      "headword": "sprø",
+      "original_forms": [
+        "sprø"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02553",
+      "headword": "sinnssvak",
+      "original_forms": [
+        "sinnssvak"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02554",
+      "headword": "sinnsforvirret",
+      "original_forms": [
+        "sinnsforvirret"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02555",
+      "headword": "koko",
+      "original_forms": [
+        "koko"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02556",
+      "headword": "klin kokos",
+      "original_forms": [
+        "klin kokos"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02557",
+      "headword": "bindegal",
+      "original_forms": [
+        "bindegal"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02558",
+      "headword": "rablende gal",
+      "original_forms": [
+        "rablende gal"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02559",
+      "headword": "splitter pine gal",
+      "original_forms": [
+        "splitter pine gal"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02560",
+      "headword": "riv ruskende gal",
+      "original_forms": [
+        "riv ruskende gal"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02561",
+      "headword": "spik spenna gæren",
+      "original_forms": [
+        "spik spenna gæren"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02562",
+      "headword": "pæregal",
+      "original_forms": [
+        "pæregal"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02563",
+      "headword": "hysterisk",
+      "original_forms": [
+        "hysterisk"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02564",
+      "headword": "innbilningssyk",
+      "original_forms": [
+        "innbilningssyk"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02565",
+      "headword": "ikke riktig vel bevart",
+      "original_forms": [
+        "ikke riktig vel bevart"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02566",
+      "headword": "ikke helt riktig skrudd sammen",
+      "original_forms": [
+        "ikke helt riktig skrudd sammen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02567",
+      "headword": "ikke helt god",
+      "original_forms": [
+        "ikke helt god"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02568",
+      "headword": "ikke riktig klok",
+      "original_forms": [
+        "ikke riktig klok"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02569",
+      "headword": "ikke ved sine fulle fem",
+      "original_forms": [
+        "ikke ved sine fulle fem"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02570",
+      "headword": "ikke helt i vater",
+      "original_forms": [
+        "ikke helt i vater"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02571",
+      "headword": "fra vettet",
+      "original_forms": [
+        "fra vettet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02572",
+      "headword": "fra sans og samling",
+      "original_forms": [
+        "fra sans og samling"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02573",
+      "headword": "ha en skrue løs",
+      "original_forms": [
+        "ha en skrue løs"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02574",
+      "headword": "ha en løs ledning",
+      "original_forms": [
+        "ha en løs ledning"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02575",
+      "headword": "ikke ha alle koppene i skapet",
+      "original_forms": [
+        "ikke ha alle koppene i skapet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02576",
+      "headword": "ikke ha alle hestene på stallen",
+      "original_forms": [
+        "ikke ha alle hestene på stallen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02577",
+      "headword": "være en brikke kort",
+      "original_forms": [
+        "være en brikke kort"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02578",
+      "headword": "det har rablet for noen",
+      "original_forms": [
+        "det har rablet for noen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02579",
+      "headword": "det har klikket for noen",
+      "original_forms": [
+        "det har klikket for noen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02580",
+      "headword": "klikke i vinkel",
+      "original_forms": [
+        "klikke i vinkel"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02581",
+      "headword": "miste grepet",
+      "original_forms": [
+        "miste grepet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02582",
+      "headword": "miste vettet",
+      "original_forms": [
+        "miste vettet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02583",
+      "headword": "miste forstanden",
+      "original_forms": [
+        "miste forstanden"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02584",
+      "headword": "gå fra vettet",
+      "original_forms": [
+        "gå fra vettet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02585",
+      "headword": "gå fra forstanden",
+      "original_forms": [
+        "gå fra forstanden"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02586",
+      "headword": "gå fra konseptene",
+      "original_forms": [
+        "gå fra konseptene"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02587",
+      "headword": "gå av skaftet",
+      "original_forms": [
+        "gå av skaftet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02588",
+      "headword": "få et sammenbrudd",
+      "original_forms": [
+        "få et sammenbrudd"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02589",
+      "headword": "gå på veggen",
+      "original_forms": [
+        "gå på veggen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02590",
+      "headword": "helt på jordet",
+      "original_forms": [
+        "helt på jordet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02591",
+      "headword": "helt på bærtur",
+      "original_forms": [
+        "helt på bærtur"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02592",
+      "headword": "helt på viddene",
+      "original_forms": [
+        "helt på viddene"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02593",
+      "headword": "ute å kjøre",
+      "original_forms": [
+        "ute å kjøre"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02594",
+      "headword": "dårekiste",
+      "original_forms": [
+        "dårekiste"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02595",
+      "headword": "moden for dårekisten",
+      "original_forms": [
+        "moden for dårekisten"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02596",
+      "headword": "hører hjemme på lukket avdeling",
+      "original_forms": [
+        "hører hjemme på lukket avdeling"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02597",
+      "headword": "har du glemt medisinene dine",
+      "original_forms": [
+        "har du glemt medisinene dine"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02598",
+      "headword": "ta pillene dine",
+      "original_forms": [
+        "ta pillene dine"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02599",
+      "headword": "du trenger profesjonell hjelp",
+      "original_forms": [
+        "du trenger profesjonell hjelp"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02600",
+      "headword": "har du en diagnose",
+      "original_forms": [
+        "har du en diagnose"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02601",
+      "headword": "psykotisk",
+      "original_forms": [
+        "psykotisk"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02602",
+      "headword": "paranoid",
+      "original_forms": [
+        "paranoid"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02603",
+      "headword": "bipolar",
+      "original_forms": [
+        "bipolar"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02604",
+      "headword": "schizofren",
+      "original_forms": [
+        "schizofren"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02605",
+      "headword": "vrangforestilt",
+      "original_forms": [
+        "vrangforestilt"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02606",
+      "headword": "forfølgelsesvanvidd",
+      "original_forms": [
+        "forfølgelsesvanvidd"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02607",
+      "headword": "storhetsvanvidd",
+      "original_forms": [
+        "storhetsvanvidd"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02608",
+      "headword": "høre stemmer",
+      "original_forms": [
+        "høre stemmer"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02609",
+      "headword": "tulling",
+      "original_forms": [
+        "tulling"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02610",
+      "headword": "tosk",
+      "original_forms": [
+        "tosk"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02611",
+      "headword": "tullete i hodet",
+      "original_forms": [
+        "tullete i hodet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02612",
+      "headword": "fjollete i hodet",
+      "original_forms": [
+        "fjollete i hodet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02613",
+      "headword": "ikke helt i balanse",
+      "original_forms": [
+        "ikke helt i balanse"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02614",
+      "headword": "kortslutning i hjernen",
+      "original_forms": [
+        "kortslutning i hjernen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02615",
+      "headword": "helt borte",
+      "original_forms": [
+        "helt borte"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02616",
+      "headword": "ikke helt med",
+      "original_forms": [
+        "ikke helt med"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02617",
+      "headword": "det har tørnet for noen",
+      "original_forms": [
+        "det har tørnet for noen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02618",
+      "headword": "det svartnet for noen",
+      "original_forms": [
+        "det svartnet for noen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02619",
+      "headword": "helt på tur",
+      "original_forms": [
+        "helt på tur"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02620",
+      "headword": "ha falt ned fra månen",
+      "original_forms": [
+        "ha falt ned fra månen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02621",
+      "headword": "det mangler en skrue",
+      "original_forms": [
+        "det mangler en skrue"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02622",
+      "headword": "galehuslem",
+      "original_forms": [
+        "galehuslem"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02623",
+      "headword": "de gale",
+      "original_forms": [
+        "de gale"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02624",
+      "headword": "moden for galehus",
+      "original_forms": [
+        "moden for galehus"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02625",
+      "headword": "moden for sinnssykehus",
+      "original_forms": [
+        "moden for sinnssykehus"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02626",
+      "headword": "burde vært på galehus",
+      "original_forms": [
+        "burde vært på galehus"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02627",
+      "headword": "hele gjengen burde vært innlagt",
+      "original_forms": [
+        "hele gjengen burde vært innlagt"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02628",
+      "headword": "neste stopp er lukket avdeling",
+      "original_forms": [
+        "neste stopp er lukket avdeling"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02629",
+      "headword": "har rømt fra galehuset",
+      "original_forms": [
+        "har rømt fra galehuset"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02630",
+      "headword": "har rømt fra psykiatrisk",
+      "original_forms": [
+        "har rømt fra psykiatrisk"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02631",
+      "headword": "burde sperres inne",
+      "original_forms": [
+        "burde sperres inne"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02632",
+      "headword": "de skulle låst deg inne",
+      "original_forms": [
+        "de skulle låst deg inne"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02633",
+      "headword": "trenger tvangstrøye",
+      "original_forms": [
+        "trenger tvangstrøye"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02634",
+      "headword": "hent tvangstrøya",
+      "original_forms": [
+        "hent tvangstrøya"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02635",
+      "headword": "hvor er tvangstrøya",
+      "original_forms": [
+        "hvor er tvangstrøya"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02636",
+      "headword": "ring psykiatrisk",
+      "original_forms": [
+        "ring psykiatrisk"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02637",
+      "headword": "hvor er de hvitkledde",
+      "original_forms": [
+        "hvor er de hvitkledde"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02638",
+      "headword": "noen må hente ham eller henne",
+      "original_forms": [
+        "noen må hente ham eller henne"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02639",
+      "headword": "du slipper visst ut i helgene",
+      "original_forms": [
+        "du slipper visst ut i helgene"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02640",
+      "headword": "har de glemt å låse døra på avdelingen",
+      "original_forms": [
+        "har de glemt å låse døra på avdelingen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02641",
+      "headword": "buret står klart",
+      "original_forms": [
+        "buret står klart"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02642",
+      "headword": "et psykiatrisk tilfelle",
+      "original_forms": [
+        "et psykiatrisk tilfelle"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02643",
+      "headword": "dette er noe for psykiatrien",
+      "original_forms": [
+        "dette er noe for psykiatrien"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02644",
+      "headword": "her trengs psykiatrisk ekspertise",
+      "original_forms": [
+        "her trengs psykiatrisk ekspertise"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02645",
+      "headword": "dette burde vært et tilfelle for helsevesenet",
+      "original_forms": [
+        "dette burde vært et tilfelle for helsevesenet"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02646",
+      "headword": "har du tatt pillene dine",
+      "original_forms": [
+        "har du tatt pillene dine"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02647",
+      "headword": "har du sluttet på medisinene",
+      "original_forms": [
+        "har du sluttet på medisinene"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02648",
+      "headword": "noen trenger medisinene sine",
+      "original_forms": [
+        "noen trenger medisinene sine"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02649",
+      "headword": "på tide å justere dosen",
+      "original_forms": [
+        "på tide å justere dosen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02650",
+      "headword": "tok du dobbel dose i dag",
+      "original_forms": [
+        "tok du dobbel dose i dag"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02651",
+      "headword": "du trenger sterkere medisiner",
+      "original_forms": [
+        "du trenger sterkere medisiner"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02652",
+      "headword": "noen har fått feil medisiner",
+      "original_forms": [
+        "noen har fått feil medisiner"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02653",
+      "headword": "hva slags piller går du på",
+      "original_forms": [
+        "hva slags piller går du på"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02654",
+      "headword": "du trenger hjelp",
+      "original_forms": [
+        "du trenger hjelp"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02655",
+      "headword": "du burde snakke med noen",
+      "original_forms": [
+        "du burde snakke med noen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02656",
+      "headword": "trenger du en time hos psykologen",
+      "original_forms": [
+        "trenger du en time hos psykologen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02657",
+      "headword": "bestill deg en psykologtime",
+      "original_forms": [
+        "bestill deg en psykologtime"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02658",
+      "headword": "få deg en terapeut",
+      "original_forms": [
+        "få deg en terapeut"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02659",
+      "headword": "snakk med psykiateren din",
+      "original_forms": [
+        "snakk med psykiateren din"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02660",
+      "headword": "det der får du ta opp med psykologen din",
+      "original_forms": [
+        "det der får du ta opp med psykologen din"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02661",
+      "headword": "har terapeuten din hørt om dette",
+      "original_forms": [
+        "har terapeuten din hørt om dette"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02662",
+      "headword": "dette må være en diagnose",
+      "original_forms": [
+        "dette må være en diagnose"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02663",
+      "headword": "han eller hun må ha en eller annen diagnose",
+      "original_forms": [
+        "han eller hun må ha en eller annen diagnose"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02664",
+      "headword": "diagnosen din snakker",
+      "original_forms": [
+        "diagnosen din snakker"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02665",
+      "headword": "det forklarer diagnosen",
+      "original_forms": [
+        "det forklarer diagnosen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02666",
+      "headword": "er dette et terapimøte",
+      "original_forms": [
+        "er dette et terapimøte"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02667",
+      "headword": "legg deg på sofaen hos psykologen",
+      "original_forms": [
+        "legg deg på sofaen hos psykologen"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02668",
+      "headword": "har du papirer på det",
+      "original_forms": [
+        "har du papirer på det"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02669",
+      "headword": "bør undersøkes av psykiater",
+      "original_forms": [
+        "bør undersøkes av psykiater"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02670",
+      "headword": "send ham eller henne på behandling",
+      "original_forms": [
+        "send ham eller henne på behandling"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02671",
+      "headword": "har diagnoser",
+      "original_forms": [
+        "har diagnoser"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "brukseksempel_ikke_verifisert_fast_uttrykk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02672",
+      "headword": "ustabil",
+      "original_forms": [
+        "ustabil"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
+    },
+    {
+      "id": "sp-02673",
+      "headword": "sammenbrudd",
+      "original_forms": [
+        "sammenbrudd"
+      ],
+      "batches": [
+        "psykisk_helse_sprak_01"
+      ],
+      "status": "kandidat",
+      "review_flags": [
+        "kildekontroll_mangler",
+        "kontekstavhengig_bruk"
+      ],
+      "meaning": null,
+      "sources": [],
+      "related_cliche_ids": []
     }
   ],
   "taxonomy": {
@@ -104537,7 +108044,9 @@
     "ordskatt_46": "Ordskatten – kurvfletting, neverarbeid, treskjæring og tradisjonell husflid",
     "ordskatt_47": "Ordskatten – lærarbeid, garving, skomaker- og salmakerhåndverk",
     "ordskatt_48": "Ordskatten – pottemakerhåndverk, keramikk, glasering og leirkar",
-    "ordskatt_49": "Ordskatten – glassblåsing, glassverk, krystall og glasshåndverk"
+    "ordskatt_49": "Ordskatten – glassblåsing, glassverk, krystall og glasshåndverk",
+    "sensitive_ord_1": "Sensitive ord – språkhistorie og betegnelser",
+    "psykisk_helse_sprak_01": "Psykisk helse – språk og redaksjonelle kandidater"
   },
   "collections": {
     "status": "redaksjonelt_utkast",
@@ -104656,6 +108165,22 @@
         "field": "domains",
         "values": [
           "natur_og_geografi"
+        ]
+      },
+      {
+        "id": "sensitive_ord",
+        "label": "Sensitive ord og språkhistorie",
+        "field": "batch",
+        "values": [
+          "sensitive_ord_1"
+        ]
+      },
+      {
+        "id": "psykisk_helse_sprak",
+        "label": "Psykisk helse og språk",
+        "field": "batch",
+        "values": [
+          "psykisk_helse_sprak_01"
         ]
       }
     ]
