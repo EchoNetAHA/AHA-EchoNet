@@ -105604,13 +105604,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Substantiv om en person som betegnes som ute av seg, eller som oppfører seg hemningsløst eller tankeløst. Kan være spøkefullt, men som karakteristikk av psykisk helse kan det virke stigmatiserende.",
+      "sources": [
+        {
+          "title": "NAOB – galning",
+          "url": "https://naob.no/ordbok/galning",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av gal og endelsen -ning; jamfør gærning.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – galning",
+            "url": "https://naob.no/ordbok/galning",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02540",
@@ -105621,13 +105650,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig benevnelse på en person som oppfattes som gal; brukt også spøkefullt. Ikke en medisinsk betegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – gærning",
+          "url": "https://naob.no/ordbok/g%C3%A6rning",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Uttalevariant av galning, dannet av gæren og -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gærning",
+            "url": "https://naob.no/ordbok/g%C3%A6rning",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02541",
@@ -105655,13 +105713,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig og gjerne nedsettende karakteristikk av en person som fremstilles som psykisk forstyrret. Ikke en diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – psyko",
+          "url": "https://naob.no/ordbok/psyko",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra engelsk psycho, kortform av psychopath.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – psyko",
+            "url": "https://naob.no/ordbok/psyko",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02543",
@@ -105672,13 +105759,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Arkaisk personbetegnelse som tidligere ble brukt om psykisk syke eller personer med alvorlig utviklingshemming; i litterært språk også om en som tenker eller opptrer uforstandig. Den historiske bruken bør ikke brukes som moderne fagterm.",
+      "sources": [
+        {
+          "title": "NAOB – dåre",
+          "url": "https://naob.no/ordbok/d%C3%A5re_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt dári, trolig lånt fra middelnedertysk dōre; av en germansk form knyttet til omtåkethet.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dåre",
+            "url": "https://naob.no/ordbok/d%C3%A5re_1",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02544",
@@ -105689,13 +105805,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Hovedsakelig dialektal personbetegnelse for en som fremstilles som forstyrret eller gal; kan oppfattes nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – vettvilling",
+          "url": "https://naob.no/ordbok/vettvilling",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Vett sammen med en avledning av vill med -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – vettvilling",
+            "url": "https://naob.no/ordbok/vettvilling",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02545",
@@ -105706,13 +105851,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig, billedlig betegnelse på en person som er svært nervøs eller har fått nervene på høykant. Kan uttrykke egen belastning eller brukes nedsettende om andre.",
+      "sources": [
+        {
+          "title": "NAOB – nervevrak",
+          "url": "https://naob.no/ordbok/nervevrak",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensetning av nerve og vrak.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – nervevrak",
+            "url": "https://naob.no/ordbok/nervevrak",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02546",
@@ -105723,13 +105897,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Betegnelse på en person med hypokondri eller vedvarende forestillinger om å være alvorligere syk enn situasjonen tilsier. Kan brukes nedsettende i dagligtale; ikke grunnlag for å diagnostisere andre.",
+      "sources": [
+        {
+          "title": "NAOB – hypokonder",
+          "url": "https://naob.no/ordbok/hypokondere",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Tilknyttet hypokondri og hypokondrisk; jamfør tysk Hypochonder.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hypokonder",
+            "url": "https://naob.no/ordbok/hypokondere",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02547",
@@ -105757,13 +105960,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Historisk fagord, nå særlig brukt i dagligtale om en person som tilskrives psykopatiske personlighetstrekk. Bruk som skjellsord gir ikke grunnlag for klinisk vurdering.",
+      "sources": [
+        {
+          "title": "NAOB – psykopat",
+          "url": "https://naob.no/ordbok/psykopat",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av psyko- og -pat.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – psykopat",
+            "url": "https://naob.no/ordbok/psykopat",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02549",
@@ -105842,13 +106074,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Foreldet betegnelse knyttet til psykiske lidelser. Overført også om noe ustyrlig, absurd eller som muntlig gradforsterker. Kan virke krenkende når det brukes om mennesker.",
+      "sources": [
+        {
+          "title": "NAOB – sinnssvak",
+          "url": "https://naob.no/ordbok/sinnssvak",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02554",
@@ -105859,13 +106112,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Om en person eller et levende vesen som fremstilles som ute av kontroll eller utilregnelig; også om handlinger som anses som uttrykk for det. Ikke en presis klinisk diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – sinnsforvirret",
+          "url": "https://naob.no/ordbok/sinnsforvirret",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sisteleddet er partisipp av forvirre.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sinnsforvirret",
+            "url": "https://naob.no/ordbok/sinnsforvirret",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02555",
@@ -105910,13 +106192,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Sterkt gradert karakteristikk av noen som fremstilles som gal eller svært sint. Kan virke nedsettende om personer.",
+      "sources": [
+        {
+          "title": "NAOB – bindegal",
+          "url": "https://naob.no/ordbok/bindegal",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Historisk forestilling om at en person er så gal at vedkommende må bindes; jamfør dansk bindegal.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bindegal",
+            "url": "https://naob.no/ordbok/bindegal",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02558",
@@ -106012,13 +106323,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Historisk knyttet til betegnelsen hysteri, og i dagligtale om en reaksjon eller person som fremstilles som svært oppjaget, engstelig eller ute av proporsjon. Bruk som personangrep kan være nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – hysterisk",
+          "url": "https://naob.no/ordbok/hysterisk",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "følelser_og_stemning",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter latin hystericus fra gresk hysterikos, av hystera (livmor); jamfør tysk hysterisch.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – hysterisk",
+            "url": "https://naob.no/ordbok/hysterisk",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02564",
@@ -106539,13 +106879,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Foreldet, delvis nedsettende navn på tidligere institusjoner eller avdelinger for mennesker med alvorlige psykiske lidelser, blant annet i sykehus og fengselslignende institusjoner.",
+      "sources": [
+        {
+          "title": "NAOB – dårekiste",
+          "url": "https://naob.no/ordbok/d%C3%A5rekiste",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "historie_og_samfunn",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter middelnedertysk dorenkiste, betegnelse for en institusjon for psykisk syke.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – dårekiste",
+            "url": "https://naob.no/ordbok/d%C3%A5rekiste",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02595",
@@ -106794,14 +107163,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler",
         "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Person som karakteriseres som tåpelig eller forvirret. Den siste bruken kan oppfattes som støtende; ordet betegner ikke nødvendigvis psykisk sykdom.",
+      "sources": [
+        {
+          "title": "NAOB – tulling",
+          "url": "https://naob.no/ordbok/tulling",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av tulle med endelsen -ing.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tulling",
+            "url": "https://naob.no/ordbok/tulling",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02610",
@@ -106812,14 +107209,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler",
         "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Skjellsord om en person som anses som dum eller uforstandig; ordet er også et dialektalt navn på fisken torsk. Ikke en betegnelse på psykisk lidelse i seg selv.",
+      "sources": [
+        {
+          "title": "NAOB – tosk",
+          "url": "https://naob.no/ordbok/tosk",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra norrønt þoskr, samme ordhistorie som torsk.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – tosk",
+            "url": "https://naob.no/ordbok/tosk",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02611",
