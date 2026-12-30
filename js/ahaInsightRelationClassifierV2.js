@@ -234,6 +234,48 @@
     return "neutral";
   }
 
+  // Exact replay identity is intentionally narrower than lexical equivalence.
+  // Preserve different sources and paraphrases for an independent semantic review.
+  // This is a shadow eligibility constraint, not a truth verification.
+  function replayIdentity(item, text) {
+    const c=unwrapCandidate(item),a=item?.activation_v2||{};
+    function consistent(field) {
+      const values=[item?.[field],c?.[field],a?.[field]].filter(v=>typeof v==="string"&&v.length>0);
+      return values.length&&new Set(values).size===1?values[0]:null;
+    }
+    const id=consistent("source_event_id"),hash=consistent("source_text_hash");
+    const evidence=[c?.evidence,item?.evidence,a?.evidence].filter(v=>Array.isArray(v)&&v.length);
+    if(!id||!hash||!/^[0-9a-f]{64}$/iu.test(hash)||!text||!evidence.length)return null;
+    const exact=evidence.map(rows=>JSON.stringify(rows));
+    if(new Set(exact).size!==1||evidence[0].some(e=>!e||typeof e.quote!=="string"||!e.quote.trim()))return null;
+    return JSON.stringify([id,hash,text.normalize("NFC"),exact[0]]);
+  }
+
+  // Surface literal changes in source scope, time, quantities and status.
+  // These are deliberately conservative *review cues*, not a parser, a
+  // contradiction detector, normalized measurements, or a truth judgment.
+  // Preserve sequence/multiplicity of literal quantities (A=10,B=20 vs
+  // A=20,B=10), and preserve punctuation in decimals/dates.
+  function literalReviewMarkers(value) {
+    const raw=String(value||"").normalize("NFC").toLowerCase();
+    const words=raw.match(/[\p{L}]+/gu)||[];
+    const timeSet=new Set(["mandag","tirsdag","onsdag","torsdag","fredag","lørdag","søndag",
+      "januar","februar","mars","april","mai","juni","juli","august","september","oktober","november","desember",
+      "morgen","formiddag","ettermiddag","kveld","natt","i dag","i går","før","etter","tidligere","senere"]);
+    const scopeSet=new Set(["alle","enhver","samtlige","noen","enkelte","bare","kun","utelukkende",
+      "flertallet","mindretallet","halvparten","ingen"]);
+    const goalSet=new Set(["mål","målet","målsetning","målsetting","plan","planen","planlagt","ønsket","forventet","anslått"]);
+    const observationSet=new Set(["telte","talt","opptelling","registrerte","registrert","observerte","observert","målte","målt","måling"]);
+    const marker=set=>[...new Set(words.filter(w=>set.has(w)))].sort();
+    // Use raw spellings as a caution: 1,5 vs 15 must not get conflated.
+    const quantities=raw.match(/[-−+]?\d+(?:[.,:/-]\d+)*(?:\s?%)?/gu)||[];
+    const time=marker(timeSet);
+    if(/\bi dag\b/u.test(raw))time.push("i dag");
+    if(/\bi går\b/u.test(raw))time.push("i går");
+    return {quantities,time:time.sort(),scope:marker(scopeSet),
+      goal:marker(goalSet).length>0,observation:marker(observationSet).length>0};
+  }
+
   function descriptor(item) {
     const text = extractText(item);
     const concepts = extractConcepts(item);
@@ -253,6 +295,8 @@
       causal_status: extractCausalStatus(item),
       type: extractType(item),
       signature,
+      replay_identity: replayIdentity(item,text),
+      literal_review_markers: literalReviewMarkers(text),
       negated: NEGATION.test(text),
       direction: directionOf(text)
     };
@@ -275,6 +319,12 @@
     const directionConflict = (left.direction === "up" && right.direction === "down")
       || (left.direction === "down" && right.direction === "up");
     const typeMatch = Boolean(left.type && right.type && left.type === right.type);
+    const a=left.literal_review_markers,b=right.literal_review_markers;
+    const differs=(x,y)=>JSON.stringify(x)!==JSON.stringify(y);
+    const literalQuantityChange=differs(a.quantities,b.quantities);
+    const literalTimeChange=differs(a.time,b.time);
+    const literalScopeChange=differs(a.scope,b.scope);
+    const literalStatusChange=a.goal!==b.goal||a.observation!==b.observation;
 
     let semanticScore = Math.max(
       textJaccard,
@@ -294,11 +344,17 @@
       provenance_overlap: round(Math.max(provenanceRefs, evidenceOverlap)),
       exact_text: exactText,
       same_candidate_signature: sameSignature,
+      same_source_exact_replay: Boolean(left.replay_identity&&left.replay_identity===right.replay_identity),
       type_match: typeMatch,
       causal_resolved: causalResolved,
       causal_conflict: causalConflict,
       polarity_conflict: polarityConflict,
-      direction_conflict: directionConflict
+      direction_conflict: directionConflict,
+      literal_quantity_change: literalQuantityChange,
+      literal_time_change: literalTimeChange,
+      literal_scope_change: literalScopeChange,
+      literal_status_change: literalStatusChange,
+      literal_changes_are_verified_conflicts: false
     };
   }
 
@@ -315,7 +371,13 @@
     if (features.polarity_conflict) reasons.push("equivalence_blocked_polarity_conflict");
     if (features.direction_conflict) reasons.push("equivalence_blocked_direction_conflict");
 
-    const hardEquivalenceBlock = features.causal_conflict || features.polarity_conflict || features.direction_conflict;
+    const literalReviewRequired=features.literal_quantity_change||features.literal_time_change||
+      features.literal_scope_change||features.literal_status_change;
+    if(features.literal_quantity_change)reasons.push("equivalence_blocked_literal_quantity_change");
+    if(features.literal_time_change)reasons.push("equivalence_blocked_literal_time_change");
+    if(features.literal_scope_change)reasons.push("equivalence_blocked_literal_scope_change");
+    if(features.literal_status_change)reasons.push("equivalence_blocked_literal_status_change");
+    const hardEquivalenceBlock = features.causal_conflict || features.polarity_conflict || features.direction_conflict || literalReviewRequired;
     let relation = "distinct";
     if (!left.text || !right.text) relation = "uncertain";
     else if (features.semantic_score >= equivalenceThreshold && !hardEquivalenceBlock) relation = "equivalent";
@@ -323,6 +385,7 @@
 
     const dedupeReasons = [];
     if (relation !== "equivalent") dedupeReasons.push("dedupe_requires_equivalence");
+    if (!features.same_source_exact_replay) dedupeReasons.push("dedupe_requires_exact_replay_or_semantic_review");
     if (!left.quality.ready) dedupeReasons.push("left_quality_not_ready");
     if (!right.quality.ready) dedupeReasons.push("right_quality_not_ready");
     if (!left.provenance.ready) dedupeReasons.push("left_provenance_not_ready");
@@ -386,10 +449,18 @@
   function classifySet(itemsInput, options = {}) {
     const items = safeArray(itemsInput);
     const nodes = items.map((item, index) => ({ index, descriptor: descriptor(item) }));
+    const counts=new Map();
+    nodes.forEach(n=>counts.set(n.descriptor.id,(counts.get(n.descriptor.id)||0)+1));
+    const ambiguous=new Set([...counts].filter(([,count])=>count>1).map(([id])=>id));
     const pairs = [];
     for (let leftIndex = 0; leftIndex < items.length; leftIndex += 1) {
       for (let rightIndex = leftIndex + 1; rightIndex < items.length; rightIndex += 1) {
-        pairs.push(classifyPair(items[leftIndex], items[rightIndex], options));
+        const pair=classifyPair(items[leftIndex], items[rightIndex], options);
+        if(ambiguous.has(pair.left_id)||ambiguous.has(pair.right_id)){
+          pair.dedupe_eligible=false;
+          pair.dedupe_blocking_reasons=[...new Set([...pair.dedupe_blocking_reasons,"ambiguous_insight_id"])].sort();
+        }
+        pairs.push(pair);
       }
     }
 

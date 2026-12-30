@@ -1,0 +1,56 @@
+name: AHA dialectical self critique
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/self_critique.py'
+      - '.github/workflows/aha-dialectical-self-critique.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  critique:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify selective abstention and fail-closed stage controls
+        run: python experiments/dialectical-qwen3-reference/self_critique.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen3-competing-explanations-v1
+          run-id: 48961002007
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/competing
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen3-evidence-causality-v1
+          run-id: 48959182005
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/causal
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen3-evidence-ranking-v1
+          run-id: 48957921159
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/ranking
+      - name: Compare fixed abstention thresholds on archived scores
+        run: |
+          python experiments/dialectical-qwen3-reference/self_critique.py \
+            "$RUNNER_TEMP/competing/competing-explanations.json" \
+            "$RUNNER_TEMP/causal/evidence-causality.json" \
+            "$RUNNER_TEMP/ranking/evidence-ranking.json" \
+            "$RUNNER_TEMP/self-critique.json" --posthoc-synthetic-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qwen3-self-critique-v1
+          path: ${{ runner.temp }}/self-critique.json
+          if-no-files-found: error
+          retention-days: 14

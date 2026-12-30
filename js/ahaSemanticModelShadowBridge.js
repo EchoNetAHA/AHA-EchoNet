@@ -56,6 +56,7 @@
     let bound = false;
     let requestSequence = 0;
     let lastModelShadow = null;
+    let lastModelContextKey = null;
 
     function isEnabled() {
       if (typeof isEnabledOverride === "function") return isEnabledOverride() === true;
@@ -301,7 +302,41 @@
       const api = typeof getSourcesApi === "function" ? getSourcesApi() : null;
       const events = api?.loadSourceEvents?.();
       if (!Array.isArray(events)) return null;
-      return events.find((event) => String(event?.id || "") === String(sourceEventId || "")) || null;
+      const matches=events.filter(event=>String(event?.id||"")===sourceEventId);
+      return matches.length===1?matches[0]:null;
+    }
+
+    // The opt-in remote shadow route may not analyze local-only or source-only
+    // material. Legacy absence of a user_created flag is not approval of any
+    // explicitly disallowed role or source classification.
+    function allowedRemoteShadowSource(event){
+      const m=event?.meta||{},roles=[event?.role,m.role].map(v=>String(v||"").toLowerCase());
+      return Boolean(event)&&!event.deleted_at&&!event.deletedAt&&event.archived!==true&&
+        !["archived","rejected"].includes(event.status)&&event.user_created!==false&&
+        event.local_only!==true&&m.local_only!==true&&event.skip_insight!==true&&m.skip_insight!==true&&
+        m.source_event_only!==true&&m.semantic_insight_eligible!==false&&
+        !roles.some(r=>["assistant","system","tool","ai"].includes(r))&&
+        !/(?:assistant|ai_reply|model_output|metadata|reference|note_edit)/i.test(String(event.source_type)+" "+String(event.content_type))&&
+        [event.access_status,m.access_status].every(v=>!v||v==="full");
+    }
+
+    function liveContext(sourceEventId,sourceTextHash){
+      if(!isEnabled())return null;
+      try{
+        const api=getSemanticDocumentApi?.();
+        const document=api?.getLastShadowSemanticDocument?.();
+        const event=findSourceEvent(sourceEventId);
+        const sourceText=String(event?.text||"");
+        if(!document||!allowedRemoteShadowSource(event)||!sourceText||typeof api?.sha256Hex!=="function"||
+          String(document.source_event_id||"")!==sourceEventId||
+          String(document.source_text_hash||"")!==sourceTextHash||
+          api.sha256Hex(sourceText)!==sourceTextHash)return null;
+        // Exact current semantic document and source provenance, not only its ID.
+        const key=api.sha256Hex(JSON.stringify({document,
+          source_type:event.source_type??null,source_app:event.source_app??null,
+          content_type:event.content_type??null,created_at:event.created_at??null}));
+        return {document,sourceText,event,key};
+      }catch{return null;}
     }
 
     function dispatchModelShadowSummary(shadow) {
@@ -337,24 +372,15 @@
       const sourceTextHash = String(detail.source_text_hash || "").trim();
       if (!sourceEventId || !sourceTextHash) return null;
 
-      const semanticApi = typeof getSemanticDocumentApi === "function" ? getSemanticDocumentApi() : null;
-      const deterministicDocument = semanticApi?.getLastShadowSemanticDocument?.();
-      if (!deterministicDocument) return null;
-      if (String(deterministicDocument.source_event_id || "") !== sourceEventId) return null;
-      if (String(deterministicDocument.source_text_hash || "") !== sourceTextHash) return null;
-
-      const sourceEvent = findSourceEvent(sourceEventId);
-      const sourceText = String(sourceEvent?.text || "");
-      if (!sourceText) return null;
-      if (typeof semanticApi?.sha256Hex !== "function") return null;
-      if (semanticApi.sha256Hex(sourceText) !== sourceTextHash) return null;
-
-      const envelope = await requestSemanticModelAnalysis(sourceText, {
-        source_event_id: sourceEventId,
-        source_type: deterministicDocument.source_type || sourceEvent?.source_type || "unknown",
-        language: deterministicDocument.language || "und"
+      const context=liveContext(sourceEventId,sourceTextHash);
+      if(!context)return null;
+      const {document:deterministicDocument,sourceText,event:sourceEvent}=context;
+      const envelope=await requestSemanticModelAnalysis(sourceText,{
+        source_event_id:sourceEventId,
+        source_type:deterministicDocument.source_type||sourceEvent.source_type||"unknown",
+        language:deterministicDocument.language||"und"
       });
-      if (!envelope || sequence !== requestSequence) return null;
+      if(!envelope||sequence!==requestSequence||liveContext(sourceEventId,sourceTextHash)?.key!==context.key)return null;
 
       let shadow;
       try {
@@ -365,16 +391,21 @@
       }
       if (sequence !== requestSequence) return null;
       lastModelShadow = clone(shadow);
+      lastModelContextKey=context.key;
       dispatchModelShadowSummary(lastModelShadow);
-      return clone(lastModelShadow);
+      return getLastModelShadow();
     }
 
     function getLastModelShadow() {
+      if(lastModelShadow&&liveContext(lastModelShadow.source_event_id,lastModelShadow.source_text_hash)?.key!==lastModelContextKey){
+        lastModelShadow=null;lastModelContextKey=null;
+      }
       return clone(lastModelShadow);
     }
 
     function clearLastModelShadow() {
-      lastModelShadow = null;
+      ++requestSequence;
+      lastModelShadow=null;lastModelContextKey=null;
     }
 
     const listener = (event) => { void handleSemanticDocumentShadow(event); };
@@ -390,10 +421,12 @@
       if (!bound) return false;
       if (typeof removeEventListener === "function") removeEventListener(SOURCE_EVENT_NAME, listener);
       bound = false;
+      clearLastModelShadow();
       return true;
     }
 
     function getStatus() {
+      getLastModelShadow();  // drop stale evidence before advertising availability
       return {
         version: BRIDGE_SCHEMA,
         enabled: isEnabled(),

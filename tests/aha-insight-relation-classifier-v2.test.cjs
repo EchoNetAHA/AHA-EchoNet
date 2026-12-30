@@ -59,7 +59,8 @@ const resonanceC = makeInsight({
 {
   const relation = api.classifyPair(equivalentA, equivalentB);
   assert.equal(relation.relation, "equivalent", JSON.stringify(relation));
-  assert.equal(relation.dedupe_eligible, true, JSON.stringify(relation));
+  assert.equal(relation.dedupe_eligible, false, JSON.stringify(relation));
+  assert.ok(relation.dedupe_blocking_reasons.includes("dedupe_requires_exact_replay_or_semantic_review"));
   assert.ok(relation.features.semantic_score >= api.EQUIVALENCE_THRESHOLD);
   assert.equal(relation.features.causal_resolved, true);
   assert.equal(relation.policy.production_gate_authority, false);
@@ -150,9 +151,8 @@ const resonanceC = makeInsight({
   const result = api.classifySet([equivalentA, equivalentB, resonanceC]);
   assert.equal(result.item_count, 3);
   assert.equal(result.pair_count, 3);
-  assert.equal(result.dedupe_eligible_pair_count, 1, JSON.stringify(result));
-  assert.equal(result.equivalence_groups.length, 1, JSON.stringify(result));
-  assert.deepEqual(Array.from(result.equivalence_groups[0].member_ids), ["ins_a", "ins_b"]);
+  assert.equal(result.dedupe_eligible_pair_count, 0, JSON.stringify(result));
+  assert.equal(result.equivalence_groups.length, 0, JSON.stringify(result));
   assert.ok(result.resonance_edges.some((edge) => edge.left_id === "ins_a" && edge.right_id === "ins_c"));
   assert.ok(result.resonance_edges.every((edge) => edge.dedupe_eligible === false));
   assert.ok(result.equivalence_groups.every((group) => !group.member_ids.includes("ins_c")), "resonance must never enter an equivalence group");
@@ -171,4 +171,66 @@ const resonanceC = makeInsight({
   assert.equal(relation.dedupe_eligible, false);
 }
 
+{
+  const same=structuredClone(equivalentA);
+  same.id="replay";
+  const r=api.classifyPair(equivalentA,same);
+  assert.equal(r.features.same_source_exact_replay,true);
+  assert.equal(r.dedupe_eligible,true);
+  for(const mutate of [
+    x=>x.source_event_id="different",
+    x=>x.source_text_hash="b".repeat(64),
+    x=>x.candidate.evidence[0].quote+=" rettet",
+    x=>x.candidate.evidence[0].role="limits",
+    x=>x.candidate.insight=x.candidate.insight.replace(".","?"),
+    x=>x.candidate.source_event_id="inconsistent"
+  ]) {
+    const changed=structuredClone(same);mutate(changed);
+    const next=api.classifyPair(equivalentA,changed);
+    assert.equal(next.dedupe_eligible,false);
+    assert.equal(next.features.same_source_exact_replay,false);
+  }
+  assert.equal(api.classifySet([equivalentA,same]).dedupe_eligible_pair_count,1);
+}
+{
+  const duplicateId=structuredClone(equivalentA);
+  duplicateId.candidate.insight="En annen påstand med samme ID.";
+  const replay=structuredClone(equivalentA);replay.id="replay";
+  const result=api.classifySet([equivalentA,duplicateId,replay]);
+  assert.equal(result.dedupe_eligible_pair_count,0);
+  assert.equal(result.equivalence_groups.length,0);
+  assert.ok(result.pairs.every(p=>p.dedupe_blocking_reasons.includes("ambiguous_insight_id")));
+}
+const literalPairs=[
+["quantity","I samme lokale avdeling telte rapporten 25 registrerte besøk torsdag.","I samme lokale avdeling telte rapporten 35 registrerte besøk torsdag.","literal_quantity_change"],
+["date","Undersøkelsen registrerte akkurat 25 besøk i samme lokale avdeling torsdag.","Undersøkelsen registrerte akkurat 25 besøk i samme lokale avdeling fredag.","literal_time_change"],
+["scope","Undersøkelsen registrerte samme resultat for alle deltakere i den avgrensede gruppen.","Undersøkelsen registrerte samme resultat for noen deltakere i den avgrensede gruppen.","literal_scope_change"],
+["status","Rapporten hadde planlagt 30 besøk for samme lokale gruppe torsdag.","Rapporten hadde registrert 30 besøk for samme lokale gruppe torsdag.","literal_status_change"],
+["decimal","Gjennomsnittet var 1,5 enheter i samme lokale måling.","Gjennomsnittet var 15 enheter i samme lokale måling.","literal_quantity_change"],
+["assignment","Rapporten registrerte 20 besøk i A og 32 besøk i B.","Rapporten registrerte 32 besøk i A og 20 besøk i B.","literal_quantity_change"],
+["year","Rapporten viser aktiviteten ved det samme lokale kulturhuset i 2025.","Rapporten viser aktiviteten ved det samme lokale kulturhuset i 2026.","literal_quantity_change"],
+["subset","Rapporten beskriver bare den lokale undersøkelsens første deltakere.","Rapporten beskriver den lokale undersøkelsens første deltakere.","literal_scope_change"],
+["earlier","Rapporten beskriver registrerte besøk før tiltaket ved den lokale arenaen.","Rapporten beskriver registrerte besøk etter tiltaket ved den lokale arenaen.","literal_time_change"],
+["added","Kilden oppgir registrerte besøk for den lokale gruppen torsdag.","Kilden oppgir 25 registrerte besøk for den lokale gruppen torsdag.","literal_quantity_change"],
+["percent","Kilden registrerte endring i antall besøk på 25% i den lokale gruppen.","Kilden registrerte endring i antall besøk på 25 i den lokale gruppen.","literal_quantity_change"],
+["status2","Det lokale prosjektet hadde mål om en forbedring av deltakelsen i gruppen.","Det lokale prosjektet hadde målt en forbedring av deltakelsen i gruppen.","literal_status_change"]]
+
+for(const [name,x,y,flag] of literalPairs){
+  const a=makeInsight({id:"literal_a",insight:x,concepts:[]});
+  const b=makeInsight({id:"literal_b",insight:y,concepts:[]});
+  const r=api.classifyPair(a,b);
+  assert.equal(r.features[flag],true,name);
+  assert.notEqual(r.relation,"equivalent",name);
+  assert.equal(r.features.literal_changes_are_verified_conflicts,false);
+  assert.equal(r.dedupe_eligible,false);
+  assert.deepEqual(r,api.classifyPair(b,a));
+}
+for(const text of [literalPairs[0][1],literalPairs[1][1],literalPairs[3][1]]){
+  const a=makeInsight({id:"literal_replay",insight:text,concepts:[]});
+  const b=structuredClone(a);b.id="literal_replay2";
+  const r=api.classifyPair(a,b);
+  assert.equal(r.relation,"equivalent");assert.equal(r.dedupe_eligible,true);
+  for(const key of ["literal_quantity_change","literal_time_change","literal_scope_change","literal_status_change"])
+    assert.equal(r.features[key],false);
+}
 console.log("aha-insight-relation-classifier-v2.test.cjs: OK");

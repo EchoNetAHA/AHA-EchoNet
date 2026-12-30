@@ -1,0 +1,52 @@
+{
+  "format": "aha-evidence-interaction-evaluation-v1",
+  "mode": "synthetic",
+  "training_approved": false,
+  "author": "ChatGPT development fixture; not independent",
+  "groups": [
+    {
+      "id": "greenhouse",
+      "priors": [
+        "En automatisk åpning i et drivhus kan redusere temperaturen.",
+        "En automatisk åpning i et drivhus kan redusere vannforbruket."
+      ],
+      "sources": [
+        "I et fiktivt drivhus ble temperaturen registrert ved automatisk åpning. Den sank mest når vinden kom mot åpningen, men lite i vindstille vær. Vannforbruket ble ikke registrert.",
+        "I et fiktivt drivhus ble vannforbruket registrert ved automatisk åpning. Det sank når luftfuktigheten ute var høy, men ikke i tørr luft. Temperaturen ble ikke registrert."
+      ]
+    },
+    {
+      "id": "theatreseats",
+      "priors": [
+        "En annen plassering av publikumsseter kan gjøre ansiktsuttrykk lettere å se.",
+        "En annen plassering av publikumsseter kan gjøre replikker lettere å høre."
+      ],
+      "sources": [
+        "I et fiktivt teater ble synlighet av ansiktsuttrykk vurdert fra ulike seter. En brattere radinndeling hjalp når publikum satt tett, men ikke når setene sto spredt. Lydoppfattelse ble ikke undersøkt.",
+        "I et fiktivt teater ble gjenkjente replikker registrert fra ulike seter. En brattere radinndeling hjalp bare når talerne vendte seg mot salen. Synlighet av ansiktsuttrykk ble ikke undersøkt."
+      ]
+    },
+    {
+      "id": "icepack",
+      "priors": [
+        "Et isolerende trekk kan holde en kjølepakke kald lenger.",
+        "Et isolerende trekk kan redusere kondens rundt en kjølepakke."
+      ],
+      "sources": [
+        "I et fiktivt forsøk ble kjølepakkens temperatur fulgt over tid. Trekket forlenget kjølingen i varm luft, men hadde liten effekt i et kaldt rom. Kondens ble ikke målt.",
+        "I et fiktivt forsøk ble kondens rundt kjølepakkene målt. Trekket begrenset kondens når ytterstoffet var vanntett, men ikke når stoffet trakk til seg vann. Kjøletid ble ikke registrert."
+      ]
+    },
+    {
+      "id": "letterpress",
+      "priors": [
+        "Et høyere trykk i en trykkpresse kan gi tydeligere bokstaver.",
+        "Et høyere trykk i en trykkpresse kan øke slitasjen på typene."
+      ],
+      "sources": [
+        "I et fiktivt trykkeri ble bokstavkonturene undersøkt ved ulikt trykk. Høyere trykk gjorde konturene tydeligere på tykt papir, men utydeligere på tynt papir. Typeslitasje ble ikke registrert.",
+        "I et fiktivt trykkeri ble slitasjen på typene målt. Høyere trykk økte slitasjen ved harde typer av trykkpapir, men ga liten forskjell ved mykt papir. Bokstavkonturene ble ikke vurdert."
+      ]
+    }
+  ]
+}

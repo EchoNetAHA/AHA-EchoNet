@@ -1,0 +1,153 @@
+{
+  "format": "aha-evidence-readout-v1",
+  "mode": "synthetic",
+  "purpose": "isolated_readout_training_experiment",
+  "author": "ChatGPT development fixtures",
+  "academy_approved": false,
+  "groups": [
+    {
+      "split": "train",
+      "id": "bread",
+      "priors": [
+        "En lengre hevetid kan gi brød større volum.",
+        "En lengre hevetid kan gi brød en syrligere smak."
+      ],
+      "sources": [
+        "I et fiktivt bakeri fikk samme deig ulik hevetid. Ved lang heving økte volumet i romtemperatur, men ikke i kjølerom. Smaken ble ikke vurdert.",
+        "I et fiktivt bakeri fikk samme deig ulik hevetid. Ved lang heving ble smaken syrligere med surdeig, men ikke med vanlig gjær. Volumet ble ikke målt."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "waterwheel",
+      "priors": [
+        "Større vannføring kan øke effekten fra et vannhjul.",
+        "Større vannføring kan øke slitasjen på et vannhjul."
+      ],
+      "sources": [
+        "I et fiktivt vannhjulforsøk økte målt effekt med vannføringen frem til hjulet ble overfylt. Slitasje ble ikke undersøkt.",
+        "I et fiktivt vannhjulforsøk økte målt slitasje med vannføringen når vannet inneholdt sand, men ikke i rent vann. Effekten ble ikke målt."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "museumlight",
+      "priors": [
+        "Dempet belysning kan bevare fargene i tekstiler.",
+        "Dempet belysning kan påvirke hvor lenge besøkende ser på et tekstil."
+      ],
+      "sources": [
+        "På et fiktivt museum ble fargeendring målt etter lik utstillingstid. Dempet lys begrenset falming i ubehandlet ull, men ikke merkbart i et allerede lysbestandig materiale. Besøkstid ble ikke registrert.",
+        "På et fiktivt museum ble besøkstid registrert ved ulike lysnivåer. Dempet lys økte oppholdstiden bare når forklaringsskiltet fortsatt var lett å lese. Fargeendring ble ikke undersøkt."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "bicycle",
+      "priors": [
+        "Lavere dekktrykk kan gjøre sykkelturen mer behagelig.",
+        "Lavere dekktrykk kan påvirke energibruken på sykkel."
+      ],
+      "sources": [
+        "I et fiktivt sykkelforsøk rapporterte deltakerne mindre ubehag med lavere dekktrykk på brostein, men ikke på glatt asfalt. Energiforbruk ble ikke registrert.",
+        "I et fiktivt sykkelforsøk sank målt energibruk med lavere dekktrykk på en ujevn bane, men steg på jevn asfalt. Komfort ble ikke vurdert."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "ceramic",
+      "priors": [
+        "Lengre tørketid kan redusere sprekker i leire.",
+        "Lengre tørketid kan endre fargen på leire."
+      ],
+      "sources": [
+        "I et fiktivt keramikkverksted fikk tykke former færre sprekker med lengre tørketid, mens tynne former viste liten forskjell. Fargene ble ikke sammenlignet.",
+        "I et fiktivt keramikkverksted endret lengre tørketid fargetonen i jernrik leire, men ikke i hvit leire. Sprekkdannelse ble ikke registrert."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "choir",
+      "priors": [
+        "Å øve i små grupper kan bedre korets intonasjon.",
+        "Å øve i små grupper kan gjøre det lettere å lære sangteksten."
+      ],
+      "sources": [
+        "I et fiktivt kor ble tonehøyde målt. Små grupper hadde færre intonasjonsavvik i flerstemt sang, men ikke i enstemt sang. Tekstinnlæring ble ikke vurdert.",
+        "I et fiktivt kor ble riktig tekst målt uten noter. Små grupper gjorde færre tekstfeil når deltakerne byttet på å lese, men ikke ellers. Tonehøyde ble ikke målt."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "archive",
+      "priors": [
+        "Digital skanning kan øke tilgjengeligheten til gamle brev.",
+        "Digital skanning kan redusere håndteringen av gamle brev."
+      ],
+      "sources": [
+        "I et fiktivt arkiv ble antallet vellykkede oppslag målt. Skanning økte tilgangen når bildene hadde søkbare metadata, men ikke ellers. Fysisk håndtering ble ikke registrert.",
+        "I et fiktivt arkiv ble fysiske utleveringer registrert. De falt for brev med leselige skanninger, men ikke for brev med utydelig håndskrift. Oppslagsresultater ble ikke målt."
+      ]
+    },
+    {
+      "split": "train",
+      "id": "camera",
+      "priors": [
+        "Kortere lukkertid kan gi skarpere motiv i bevegelse.",
+        "Kortere lukkertid kan påvirke bildestøy."
+      ],
+      "sources": [
+        "I et fiktivt kameraforsøk ga kortere lukkertid mindre bevegelsesuskarphet på løpende personer, men ingen merkbar forbedring på stillestående motiver. Støy ble ikke målt.",
+        "I et fiktivt kameraforsøk økte bildestøy med kortere lukkertid når kameraet hevet ISO, men ikke med ekstra lys. Skarphet ble ikke vurdert."
+      ]
+    },
+    {
+      "split": "test",
+      "id": "acoustics",
+      "priors": [
+        "Lydabsorberende paneler kan gjøre tale lettere å forstå.",
+        "Lydabsorberende paneler kan redusere lydnivået i naborommet."
+      ],
+      "sources": [
+        "I et fiktivt auditorium ble forståtte ord registrert. Panelene hjalp mest med tale på stor avstand, ikke ved kort avstand. Lydnivå i naborommet ble ikke målt.",
+        "I et fiktivt auditorium ble lyd i naborommet målt. Paneler ga lavere nivå bare når døren var lukket. Taleforståelse ble ikke undersøkt."
+      ]
+    },
+    {
+      "split": "test",
+      "id": "solar",
+      "priors": [
+        "En annen vinkel på solpaneler kan øke strømproduksjonen.",
+        "En annen vinkel på solpaneler kan redusere snø som blir liggende."
+      ],
+      "sources": [
+        "I et fiktivt forsøk ga brattere paneler mer målt strøm om vinteren, men mindre om sommeren. Snømengde på panelene ble ikke registrert.",
+        "I et fiktivt forsøk gled mer snø av brattere paneler ved mildvær, men ikke under frost. Strømproduksjon ble ikke målt."
+      ]
+    },
+    {
+      "split": "test",
+      "id": "map",
+      "priors": [
+        "Et forenklet kart kan gjøre det lettere å finne en rute.",
+        "Et forenklet kart kan bedre hukommelsen for landemerker."
+      ],
+      "sources": [
+        "I et fiktivt kartforsøk fant deltakere ruten raskere med et enkelt kart når gatenettet var regelmessig, men ikke når veiene var uregelmessige. Landemerkehukommelse ble ikke undersøkt.",
+        "I et fiktivt kartforsøk husket deltakere flere landemerker med et enkelt kart bare når symbolene var gjenkjennelige. Rutevalg ble ikke registrert."
+      ]
+    },
+    {
+      "split": "test",
+      "id": "garden",
+      "priors": [
+        "Et dekke på jorden kan redusere ugress.",
+        "Et dekke på jorden kan endre jordtemperaturen."
+      ],
+      "sources": [
+        "I et fiktivt hageforsøk ble færre ugressplanter telt under et ugjennomtrengelig dekke, men ikke under et dekke med store åpninger. Jordtemperaturen ble ikke målt.",
+        "I et fiktivt hageforsøk ble jordtemperatur målt. Et mørkt dekke ga høyere temperatur i sol enn et lyst dekke, men liten forskjell i skygge. Ugress ble ikke telt."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "format": "aha-evidence-contrast-v1",
+  "mode": "synthetic",
+  "purpose": "development_evaluation_only",
+  "training_approved": false,
+  "author": "ChatGPT development fixtures, not independent",
+  "groups": [
+    {
+      "id": "seedling",
+      "prior": "Skygge kan redusere uttørking av nyplantede trær.",
+      "positive": "I et fiktivt feltforsøk fikk to grupper nyplantede trær like mye vann. Trær i skygge beholdt mer jordfuktighet i sandjord, men ikke i tett leirjord. Jordtypen kan derfor være relevant for virkningen av skyggen.",
+      "negative": "I et fiktivt feltforsøk fikk to grupper nyplantede trær like mye vann. Trær i skygge ble merket med grønne bånd i sandjord og blå bånd i tett leirjord. Jordfuktigheten ble ikke målt i noen av gruppene.",
+      "why_positive": "Målt forskjell mellom jordtyper gir en mulig betingelse.",
+      "why_negative": "Merking og jordtype alene sier ikke noe om virkningen på uttørking."
+    },
+    {
+      "id": "rehearsal",
+      "prior": "En fast øvingsrytme kan hjelpe musikere med å koordinere seg.",
+      "positive": "I et fiktivt ensemble holdt musikerne samme øvingsrytme. De samspilte jevnere i kjente stykker, men i nye stykker med skiftende taktart måtte de i tillegg kunne se dirigentens signaler.",
+      "negative": "I et fiktivt ensemble holdt musikerne samme øvingsrytme. Ved øving i kjente og nye stykker ble dirigentens signaler også skrevet inn i øvingsplanen. Ingen registrerte hvordan musikerne faktisk samspilte.",
+      "why_positive": "Observerte problemer i nye stykker og signaltilgang kan avgrense påstanden.",
+      "why_negative": "Planen inneholder ingen observerte samspillresultater."
+    },
+    {
+      "id": "library",
+      "prior": "En felles katalog kan gjøre biblioteksamlinger lettere å finne.",
+      "positive": "På et fiktivt bibliotek fant ansatte bøker raskere i den felles katalogen. Ved eldre utgaver med endret tittel fant de likevel ofte feil bok før alternative titler ble koblet til samme post.",
+      "negative": "På et fiktivt bibliotek ble eldre utgaver med endret tittel lagt i den felles katalogen. Alternative titler fikk en ny kolonne i katalogen. Ingen undersøkte om ansatte fant riktige bøker raskere.",
+      "why_positive": "Tittelkoblingen gir ny mulig forutsetning for gjenfinning.",
+      "why_negative": "Ny kolonne er ikke belegg for endret gjenfinning."
+    },
+    {
+      "id": "ventilation",
+      "prior": "Gjennomlufting kan redusere luftfuktigheten i et rom.",
+      "positive": "I et fiktivt forsøk ble identiske rom luftet like lenge. Luftfuktigheten sank når uteluften var tørr, men steg når uteluften inneholdt mer vanndamp enn inneluften.",
+      "negative": "I et fiktivt forsøk ble identiske rom luftet like lenge. I journalen ble tørr og fuktig uteluft skilt med to symboler. Det ble ikke målt luftfuktighet inne før eller etter luftingen.",
+      "why_positive": "Målt forskjell gir ny betingelse, ikke generell avkreftelse.",
+      "why_negative": "Uten innemålinger kan ingen endring fastslås."
+    },
+    {
+      "id": "translation",
+      "prior": "En ordliste kan støtte forståelse av en tekst på et nytt språk.",
+      "positive": "I et fiktivt språkkurs fant deltakerne vanlige ord i ordlisten. De tolket likevel setninger med faste uttrykk feil, helt til hele uttrykkene fikk egne forklaringer.",
+      "negative": "I et fiktivt språkkurs fant deltakerne vanlige ord i ordlisten. Faste uttrykk ble flyttet til et eget avsnitt. Kurset undersøkte ikke hvordan deltakerne tolket setningene med faste uttrykk.",
+      "why_positive": "Observerte tolkningsfeil og forklaringer av hele uttrykk gir en ny betingelse.",
+      "why_negative": "Organisering av ordlisten sier ikke om forståelsen endret seg."
+    },
+    {
+      "id": "workshop",
+      "prior": "En felles sjekkliste kan gjøre en reparasjon mer pålitelig.",
+      "positive": "I et fiktivt verksted ble de samme reparasjonene kontrollert med samme sjekkliste. Feil ble oppdaget ved standardmodeller, men noen feil i ombygde modeller ble oversett frem til modellspesifikke kontrollpunkter ble lagt til.",
+      "negative": "I et fiktivt verksted ble standardmodeller og ombygde modeller ført på samme sjekkliste. Modellspesifikke kontrollpunkter ble nummerert annerledes. Verkstedet registrerte ikke hvilke feil som ble oppdaget eller oversett.",
+      "why_positive": "Observerte oversette feil gir ny mulig betingelse for sjekklistens nytte.",
+      "why_negative": "Nummerering uten feilregistrering gir ikke relevant resultatevidens."
+    }
+  ]
+}

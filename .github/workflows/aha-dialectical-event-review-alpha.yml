@@ -1,0 +1,38 @@
+name: AHA dialectical event review alpha
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'js/ahaDialecticalEventReviewAlpha.js'
+      - 'tests/aha-dialectical-event-review-alpha.test.cjs'
+      - 'experiments/dialectical-qwen3-reference/generation_diagnostics.py'
+      - '.github/workflows/aha-dialectical-event-review-alpha.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  review-alpha:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test real source and comparison modules with synthetic browser events
+        run: node --test tests/aha-dialectical-event-review-alpha.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen3-insight-generation-v1
+          run-id: 48964308715
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/generation
+      - name: Diagnose original generation failures without changing validation
+        run: python experiments/dialectical-qwen3-reference/generation_diagnostics.py "$RUNNER_TEMP/generation/insight-generation.json"

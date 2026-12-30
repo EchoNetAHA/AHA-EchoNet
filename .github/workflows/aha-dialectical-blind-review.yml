@@ -1,0 +1,25 @@
+name: AHA dialectical blind review
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/blind_insight_review.py'
+      - '.github/workflows/aha-dialectical-blind-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  review-contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test blind review contract on mock receipts only
+        working-directory: experiments/dialectical-qwen3-reference
+        run: python -m unittest blind_insight_review insight_generation

@@ -427,6 +427,55 @@ async function run() {
     assert.equal(runtime.getLastModelShadow().source_event_id, "src_bridge_b", "eldre completion skal ikke overskrive nyere shadow");
   }
 
+  // New source lifecycle regressions; all endpoint responses are local test doubles.
+  for(const [name,mutate] of [
+    ["source removed",(f,set)=>set([])],
+    ["source edited",(f,set)=>set([{...f.sourceEvent,text:f.sourceText+" Ny tekst."}])],
+    ["source marked only",(f,set)=>set([{...f.sourceEvent,meta:{source_event_only:true}}])],
+    ["duplicate source",(f,set)=>set([f.sourceEvent,{...f.sourceEvent}])],
+    ["source becomes local only",(f,set)=>set([{...f.sourceEvent,local_only:true}])],
+    ["source role changes",(f,set)=>set([{...f.sourceEvent,meta:{role:"assistant"}}])]
+  ]){
+    const f=makeFixture("a");let live=[f.sourceEvent],resolve;
+    const response=new Promise(r=>{resolve=r;});
+    const {runtime,events}=createRuntime(f,{getSourceEvents:()=>live,fetchImpl:()=>response});
+    const pending=runtime.handleSemanticDocumentShadow({source_event_id:f.doc.source_event_id,source_text_hash:f.sourceHash});
+    mutate(f,v=>live=v);
+    resolve({ok:true,json:async()=>structuredClone(f.envelope)});
+    assert.equal(await pending,null,name);
+    assert.equal(runtime.getLastModelShadow(),null,name);
+    assert.equal(events.length,0,name);
+  }
+  for(const operation of ["clear","unbind","disabled","new_document"]){
+    const f=makeFixture("a");let resolve,enabled=true,doc=f.doc;
+    const response=new Promise(r=>{resolve=r;});
+    const {runtime,events}=createRuntime(f,{getCurrentDoc:()=>doc,isEnabled:()=>enabled,fetchImpl:()=>response});
+    runtime.bind();
+    const pending=runtime.handleSemanticDocumentShadow({source_event_id:f.doc.source_event_id,source_text_hash:f.sourceHash});
+    if(operation==="clear")runtime.clearLastModelShadow();
+    if(operation==="unbind")runtime.unbind();
+    if(operation==="disabled")enabled=false;
+    if(operation==="new_document")doc=makeFixture("b").doc;
+    resolve({ok:true,json:async()=>structuredClone(f.envelope)});
+    assert.equal(await pending,null,operation);assert.equal(runtime.getLastModelShadow(),null,operation);assert.equal(events.length,0,operation);
+  }
+  for(const marker of [{local_only:true},{meta:{local_only:true}},{meta:{skip_insight:true}},{meta:{semantic_insight_eligible:false}},
+      {meta:{source_event_only:true}},{meta:{role:"assistant"}},{deleted_at:"today"},{access_status:"metadata"},{archived:true},{user_created:false}]){
+    const f=makeFixture("a"),{runtime,fetchCalls}=createRuntime(f,{getSourceEvents:()=>[{...f.sourceEvent,...marker}]});
+    assert.equal(await runtime.handleSemanticDocumentShadow({source_event_id:f.doc.source_event_id,source_text_hash:f.sourceHash}),null,JSON.stringify(marker));
+    assert.equal(fetchCalls.length,0);
+  }
+  {
+    const f=makeFixture("a");let live=[f.sourceEvent];
+    const {runtime}=createRuntime(f,{getSourceEvents:()=>live});
+    const r=await runtime.handleSemanticDocumentShadow({source_event_id:f.doc.source_event_id,source_text_hash:f.sourceHash});
+    assert.ok(r);assert.ok(runtime.getLastModelShadow());
+    live=[{...f.sourceEvent,meta:{source_event_only:true}}];
+    assert.equal(runtime.getLastModelShadow(),null);
+    live=[f.sourceEvent];
+    assert.equal(runtime.getLastModelShadow(),null,"revoked shadow must not revive");
+  }
+
   console.log("aha-semantic-model-shadow-bridge-v1 passed");
 }
 

@@ -1,0 +1,6 @@
+# Dialectical insight engine 6.0 Alpha (research orchestration)
+The new Python alpha links the 5.27 review gate, 5.28 question planner and 5.29 inquiry lineage to exact source-text anchors and SHA-256-bound receipts. It is synthetic-only, memory-only, opt-in and requires an injected resolver. Source removal, changed content or revoked session approval invalidate all dependent rounds. Raw source text and quotes are not retained in returned receipts. The stage assessments are provided externally; exact anchors prove textual correspondence, not support for a conclusion.
+
+This is NOT the unified trained inference engine: the relevance, causality, hypothesis and synthesis readouts remain separate experiments. It does not generate an insight, connect to live AHA events, authorize training, calibrate probabilities or change production gates. All-supported receipts are review candidates only. The integrated scenario checks three rounds, a new approved synthetic source per continuation, exact anchors and revocation. The CI suite includes prior structural regression tests.
+
+Release blockers: actual model inference adapters evaluated on the same held-out cases; robust generalization beyond known synthetic templates; authorized authentic sources; independent blinded evaluation against the agreed rubric; explicit product integration review and production approval.

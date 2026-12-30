@@ -1,0 +1,39 @@
+name: AHA dialectical productive questions
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'experiments/dialectical-qwen3-reference/productive_questions.py'
+      - '.github/workflows/aha-dialectical-productive-questions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  questions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Test question routing and all 3125 stage combinations
+        run: python experiments/dialectical-qwen3-reference/productive_questions.py --self-test
+      - uses: actions/download-artifact@v4
+        with:
+          name: qwen3-self-critique-v1
+          run-id: 48962395064
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/critique
+      - name: Audit question opportunities from actual archived abstentions
+        run: python experiments/dialectical-qwen3-reference/productive_questions.py "$RUNNER_TEMP/critique/self-critique.json" "$RUNNER_TEMP/productive-questions.json" --posthoc-synthetic-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aha-productive-questions-v1
+          path: ${{ runner.temp }}/productive-questions.json
+          if-no-files-found: error
+          retention-days: 14

@@ -99,11 +99,11 @@
     const saturationModule = saturationApi();
     const blockingReasons = [];
 
-    if (!saturationModule?.describeReadiness) blockingReasons.push("insight_saturation_v2_unavailable");
+    if (!saturationModule?.describeInventoryReadiness) blockingReasons.push("insight_saturation_v2_unavailable");
     if (!saturation || saturation.schema !== "aha_insight_saturation_v2") blockingReasons.push("valid_saturation_v2_required");
 
-    const readiness = saturationModule?.describeReadiness
-      ? v2Insights.map((item) => saturationModule.describeReadiness(item))
+    const readiness = saturationModule?.describeInventoryReadiness
+      ? saturationModule.describeInventoryReadiness(v2Insights)
       : v2Insights.map((item) => ({ id: itemId(item), ready: false, quality_score: null, blocking_reasons: ["insight_saturation_v2_unavailable"] }));
     const trusted = v2Insights.filter((_, index) => readiness[index]?.ready === true);
     const blocked = v2Insights
