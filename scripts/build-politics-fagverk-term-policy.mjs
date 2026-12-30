@@ -23,6 +23,10 @@ const GENERIC_LANGUAGE_TERMS = new Set([
 ]);
 
 const GLOBAL_NON_SCORING_EXTRAS = new Set(["norsk", "over", "saken", "tiltak", "var"]);
+// Previously reviewed ambiguous concepts do not become decisive merely because
+// a new source projection happens to drop one chapter's support term.
+// Preserve existing high-risk classification byte-for-byte where it still applies.
+const REVIEWED_AMBIGUITY_TERMS = new Set(["valg", "hjemmel", "analyseenhet"]);
 
 const CHAPTER_RULES = Object.freeze({
   parlamentarisme: {
@@ -103,6 +107,7 @@ function classifyCollision(collision) {
   const term = normalize(collision.term);
   if (GENERIC_LANGUAGE_TERMS.has(term)) return { category: "generic_language", action: "non_scoring", multiplier: 0 };
   if (collision.risk === "high") return { category: "subject_wide_or_multi_chapter", action: "non_scoring", multiplier: 0 };
+  if (REVIEWED_AMBIGUITY_TERMS.has(term)) return { category: "subject_wide_or_multi_chapter", action: "non_scoring", multiplier: 0 };
   if (collision.risk === "medium") return { category: "cross_chapter", action: "down_weight", multiplier: 0.35 };
   return { category: "shared_phrase", action: "context_only", multiplier: 0 };
 }
@@ -124,6 +129,11 @@ function buildPolicy(corpus, audit) {
   const collisions = audit.term_collisions || [];
   const collisionSet = new Set(collisions.map((item) => normalize(item.term)));
   const globalNonScoring = new Set([...GENERIC_LANGUAGE_TERMS, ...GLOBAL_NON_SCORING_EXTRAS]);
+  // Keep the same explicit boundary even if a reviewed common term is no longer
+  // classified as a collision by the new projection.
+  for (const term of REVIEWED_AMBIGUITY_TERMS) {
+    if (!collisionSet.has(term)) globalNonScoring.add(term);
+  }
   const terms = collisions.map((collision) => ({
     term: normalize(collision.term),
     risk: collision.risk,
