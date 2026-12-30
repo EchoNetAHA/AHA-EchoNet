@@ -19,7 +19,7 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,2478);
+assert.equal(api.stats(entries).checked,2507);
 assert.ok(api.stats(entries).classified>250);
 assert.equal(api.stats(entries).etymologies,1727);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
@@ -28,9 +28,9 @@ assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrol
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,2507);
+assert.equal(entries.length,2672);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
-assert.equal(data.collections.items.length,14);
+assert.equal(data.collections.items.length,16);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
 assert.equal(api.search(entries,{query:"halsstarrig"})[0].id,"sp-00361");
 assert.ok(api.search(entries,{collection:data.collections.items.find(c=>c.id==="farger")}).some(e=>e.headword==="korngul"));
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,2478);
+assert.equal(api.stats(entries).checked,2507);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -1986,7 +1986,7 @@ for(const [word,urls,limitation] of [
  assert.equal(added.length,20);
  assert.ok(added.every(e=>e.status==="kildekontrollert"&&e.sources.some(s=>s.url.startsWith("https://naob.no/ordbok/"))&&e.lexical.etymology&&e.lexical.etymology_sources.length));
  assert.ok(added.every(e=>entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
- assert.equal(entries.filter(e=>e.status==="kandidat").length,29);
+ assert.equal(entries.filter(e=>e.status==="kandidat").length,165);
  assert.ok(api.search(entries,{batch:"ordskatt_01",query:"hugnad"}).some(e=>e.headword==="hugnad"));
 }
 
@@ -2616,4 +2616,36 @@ for(const [word,urls,limitation] of [
  assert.equal(api.search(entries,{query:"glassliperi"})[0].id,"sp-02484");
  assert.equal(api.search(entries,{query:"rømer"})[0].id,"sp-02487");
  assert.equal(api.search(entries,{query:"orv"})[0].id,"sp-01428");
+}
+
+// Sensitive ord: historisk kontekst og søkbar samling.
+const sensitive=data.collections.items.find(c=>c.id==="sensitive_ord");
+assert.equal(api.search(entries,{collection:sensitive}).length,32);
+assert.ok(api.search(entries,{query:"sigøyner",collection:sensitive})[0].meaning.includes("selvbetegnelse"));
+assert.ok(api.search(entries,{query:"åndssvak",collection:sensitive})[0].review_flags.includes("historisk_eller_sensitiv_bruk"));
+
+assert.ok(api.search(entries,{query:"finn",collection:sensitive}).find(e=>e.headword==="finn").meaning.includes("Finland"));
+assert.ok(api.search(entries,{query:"innfødt",collection:sensitive})[0].meaning.includes("noen tilfeller"));
+assert.ok(api.search(entries,{query:"evneveik",collection:sensitive}).some(e=>e.id==="sp-00198"));
+
+assert.ok(api.search(entries,{query:"ching-chong",collection:sensitive}).some(e=>e.headword==="ching chong"));
+assert.equal(api.search(entries,{query:"risknasker",collection:sensitive})[0].status,"kandidat");
+assert.equal(api.search(entries,{query:"chip chop",collection:sensitive})[0].status,"kildekontrollert");
+
+assert.ok(api.search(entries,{query:"ching chang chong",collection:sensitive}).some(e=>e.headword==="ching chong"));
+assert.ok(api.search(entries,{query:"chip chop",collection:sensitive})[0].meaning.includes("ikke hvilken folkegruppe"));
+
+assert.ok(api.search(entries,{query:"kuli",collection:sensitive}).some(e=>e.id==="sp-02538"&&e.meaning.includes("annet opphav")));
+
+// V166 – de to redaksjonelle puljene bevares uten dupliserte oppslagsord.
+{
+ const psych=data.collections.items.find(c=>c.id==="psykisk_helse_sprak");
+ const all=api.search(entries,{collection:psych});
+ assert.equal(all.length,137);
+ assert.equal(all.filter(e=>e.status==="kandidat").length,135);
+ assert.equal(all.filter(e=>e.status==="kildekontrollert").length,2);
+ assert.ok(all.filter(e=>e.status==="kandidat").every(e=>e.meaning===null&&e.sources.length===0));
+ assert.ok(all.find(e=>e.headword==="åndssvak").batches.includes("sensitive_ord_1"));
+ assert.ok(all.find(e=>e.headword==="sinnssyk").batches.includes("sensitive_ord_1"));
+ assert.equal(new Set(entries.map(e=>e.id)).size,entries.length);
 }
