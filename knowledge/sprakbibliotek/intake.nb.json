@@ -106023,13 +106023,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Adjektiv om noe uriktig eller uhensiktsmessig, eller om atferd preget av forvirring, uvørenhet, sinne eller stor iver. Brukt om en persons mentale tilstand kan ordet være nedsettende; det er ikke en diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – gal",
+          "url": "https://naob.no/ordbok/gal_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Forkortet form av galen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gal",
+            "url": "https://naob.no/ordbok/gal_1",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02551",
@@ -106040,13 +106069,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Muntlig, dialektpreget variant av gal, brukt blant annet om forvirring, vilt pågangsmot, sinne eller noe som er feil. Personkarakteristikken kan være nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – gæren",
+          "url": "https://naob.no/ordbok/g%C3%A6ren",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dialektal uttale av galen.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – gæren",
+            "url": "https://naob.no/ordbok/g%C3%A6ren",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02552",
@@ -106057,13 +106115,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Om materiale eller mat: som lett knekkes. Om lyd: sped eller sart. I muntlig overført bruk om noe absurd, vilt eller uventet; en personkarakteristikk kan være nedsettende.",
+      "sources": [
+        {
+          "title": "NAOB – sprø",
+          "url": "https://naob.no/ordbok/spr%C3%B8_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Fra eldre tysk spröd (moderne spröde).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sprø",
+            "url": "https://naob.no/ordbok/spr%C3%B8_1",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02553",
@@ -106255,13 +106342,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Sterkt forsterkende, muntlig karakteristikk av noen som oppfattes som helt fra sans og samling. Kan brukes nedsettende; uttrykket er ikke en klinisk beskrivelse.",
+      "sources": [
+        {
+          "title": "NAOB – gal",
+          "url": "https://naob.no/ordbok/gal_1",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, documented_usage"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "talemåter",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "uttrykk"
+        ],
+        "register": [],
+        "classification_status": "redaksjonelt_utkast",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02560",
@@ -107321,13 +107429,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som gjelder psykose, eller om en person som opplever psykose. Et medisinsk adjektiv, ikke i seg selv et skjellsord; brukt som løs karakteristikk kan det virke stigmatiserende.",
+      "sources": [
+        {
+          "title": "NAOB – psykotisk",
+          "url": "https://naob.no/ordbok/psykotisk",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av psykose med endelsen -isk; sammenlign tysk psychotisch.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – psykotisk",
+            "url": "https://naob.no/ordbok/psykotisk",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02602",
@@ -107338,13 +107475,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som er forbundet med paranoia, blant annet forestillinger om forfølgelse eller ubegrunnet sterk mistenksomhet. Medisinsk språkbruk må skilles fra dagligdagse merkelapper om mennesker.",
+      "sources": [
+        {
+          "title": "NAOB – paranoid",
+          "url": "https://naob.no/ordbok/paranoid",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av paranoia med endelsen -id.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – paranoid",
+            "url": "https://naob.no/ordbok/paranoid",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02603",
@@ -107355,13 +107521,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som har to poler eller gjelder to motstående poler, blant annet i naturvitenskap og teknikk. I medisinsk sammenheng knyttet til bipolar lidelse. En medisinsk betegnelse, ikke i seg selv et skjellsord.",
+      "sources": [
+        {
+          "title": "NAOB – bipolar",
+          "url": "https://naob.no/ordbok/bipolar",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av bi- og polar.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – bipolar",
+            "url": "https://naob.no/ordbok/bipolar",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02604",
@@ -107372,13 +107567,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som gjelder schizofreni, eller om en person med schizofreni. Har også en overført bruk om motstridende holdninger eller splittelse; denne språkbruken må ikke forveksles med sykdommens betydning.",
+      "sources": [
+        {
+          "title": "NAOB – schizofren",
+          "url": "https://naob.no/ordbok/schizofren",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Førsteleddet bygger på gresk skhizein (spalte), andreleddet på phren (mellomgulv, sinn).",
+        "etymology_sources": [
+          {
+            "title": "NAOB – schizofren",
+            "url": "https://naob.no/ordbok/schizofren",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02605",
@@ -107406,13 +107630,34 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Betegnelse brukt synonymt med paranoia, med vekt på forestillinger om å bli forfulgt. Ordet kan virke belastende som karakteristikk av en person.",
+      "sources": [
+        {
+          "title": "NAOB – forfølgelsesvanvidd",
+          "url": "https://naob.no/ordbok/forf%C3%B8lgelsesvanvidd",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": null,
+        "etymology_sources": []
+      }
     },
     {
       "id": "sp-02607",
@@ -107423,13 +107668,42 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler"
+        "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Sjeldnere, litterær betegnelse for overdrevne forestillinger om egen storhet eller betydning; beslektet i bruk med stormannsgalskap. Ikke nødvendigvis en medisinsk betegnelse.",
+      "sources": [
+        {
+          "title": "NAOB – storhetsvanvidd",
+          "url": "https://naob.no/ordbok/storhetsvanvidd",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Sammensatt av storhet og vanvidd.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – storhetsvanvidd",
+            "url": "https://naob.no/ordbok/storhetsvanvidd",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02608",
@@ -108647,14 +108921,43 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler",
+        "kontekstavhengig_bruk",
         "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Som ikke holder seg på samme nivå eller i samme tilstand; kan gjelde blant annet vær, samfunnsforhold eller personer. Ordet alene sier ikke noe om en bestemt psykisk lidelse.",
+      "sources": [
+        {
+          "title": "NAOB – ustabil",
+          "url": "https://naob.no/ordbok/ustabil",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "personkarakteristikk",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "adjektiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Dannet av nektelsesprefikset u- og stabil.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – ustabil",
+            "url": "https://naob.no/ordbok/ustabil",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     },
     {
       "id": "sp-02673",
@@ -108665,14 +108968,43 @@
       "batches": [
         "psykisk_helse_sprak_01"
       ],
-      "status": "kandidat",
+      "status": "kildekontrollert",
       "review_flags": [
-        "kildekontroll_mangler",
+        "kontekstavhengig_bruk",
         "kontekstavhengig_bruk"
       ],
-      "meaning": null,
-      "sources": [],
-      "related_cliche_ids": []
+      "meaning": "Brudd, kollaps eller opphør av normal funksjon, for eksempel i et system, en prosess eller hos et menneske. Om fysisk eller psykisk belastning er ordet bredt og angir ikke i seg selv en bestemt diagnose.",
+      "sources": [
+        {
+          "title": "NAOB – sammenbrudd",
+          "url": "https://naob.no/ordbok/sammenbrudd",
+          "verification": "verified",
+          "checked_on": "2026-12-30",
+          "supports": "meaning, word_class"
+        }
+      ],
+      "related_cliche_ids": [],
+      "lexical": {
+        "domains": [
+          "medisin",
+          "språk_og_litteratur"
+        ],
+        "word_classes": [
+          "substantiv"
+        ],
+        "register": [],
+        "classification_status": "ordklasse_kildekontrollert",
+        "etymology": "Etter tysk Zusammenbruch.",
+        "etymology_sources": [
+          {
+            "title": "NAOB – sammenbrudd",
+            "url": "https://naob.no/ordbok/sammenbrudd",
+            "verification": "verified",
+            "checked_on": "2026-12-30",
+            "supports": "etymology"
+          }
+        ]
+      }
     }
   ],
   "taxonomy": {

@@ -568,48 +568,6 @@
       "decision": "behold_kandidat"
     },
     {
-      "id": "sp-02550",
-      "headword": "gal",
-      "original_forms": [
-        "gal"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02551",
-      "headword": "gæren",
-      "original_forms": [
-        "gæren"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02552",
-      "headword": "sprø",
-      "original_forms": [
-        "sprø"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
       "id": "sp-02555",
       "headword": "koko",
       "original_forms": [
@@ -642,20 +600,6 @@
       "headword": "rablende gal",
       "original_forms": [
         "rablende gal"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02559",
-      "headword": "splitter pine gal",
-      "original_forms": [
-        "splitter pine gal"
       ],
       "batches": [
         "psykisk_helse_sprak_01"
@@ -1016,94 +960,10 @@
       "decision": "behold_kandidat"
     },
     {
-      "id": "sp-02601",
-      "headword": "psykotisk",
-      "original_forms": [
-        "psykotisk"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02602",
-      "headword": "paranoid",
-      "original_forms": [
-        "paranoid"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02603",
-      "headword": "bipolar",
-      "original_forms": [
-        "bipolar"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02604",
-      "headword": "schizofren",
-      "original_forms": [
-        "schizofren"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
       "id": "sp-02605",
       "headword": "vrangforestilt",
       "original_forms": [
         "vrangforestilt"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02606",
-      "headword": "forfølgelsesvanvidd",
-      "original_forms": [
-        "forfølgelsesvanvidd"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02607",
-      "headword": "storhetsvanvidd",
-      "original_forms": [
-        "storhetsvanvidd"
       ],
       "batches": [
         "psykisk_helse_sprak_01"
@@ -1978,34 +1838,6 @@
       ],
       "review_status": "kontekst_mangler",
       "reason": "Redaksjonelt formulert brukseksempel; må dokumenteres i kontekst før det kan regnes som et fast uttrykk.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02672",
-      "headword": "ustabil",
-      "original_forms": [
-        "ustabil"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
-      "evidence_urls": [],
-      "decision": "behold_kandidat"
-    },
-    {
-      "id": "sp-02673",
-      "headword": "sammenbrudd",
-      "original_forms": [
-        "sammenbrudd"
-      ],
-      "batches": [
-        "psykisk_helse_sprak_01"
-      ],
-      "review_status": "kontekst_mangler",
-      "reason": "Redaksjonell kandidat uten kildekontroll. Avklar ordets betydning, bruksområde og eventuell nedsettende kontekst før godkjenning.",
       "evidence_urls": [],
       "decision": "behold_kandidat"
     }
