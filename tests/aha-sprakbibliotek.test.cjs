@@ -19,16 +19,16 @@ assert.match(read("search.html"),/href="sprakbibliotek.html"/);
 assert.match(read("klisjebibliotek.html"),/href="sprakbibliotek.html"/);
 console.log("Språkbibliotek: data, status, alfabet, søk og lenker OK");
 
-assert.equal(api.stats(entries).checked,2439);
+assert.equal(api.stats(entries).checked,2478);
 assert.ok(api.stats(entries).classified>250);
-assert.equal(api.stats(entries).etymologies,1711);
+assert.equal(api.stats(entries).etymologies,1727);
 assert.ok(api.search(entries,{domain:"kunst_og_musikk",wordClass:"substantiv"}).some(e=>e.headword==="serenade"));
 assert.ok(api.search(entries,{wordClass:"adverb",query:"malapropos"}).some(e=>e.headword==="malapropos"));
 assert.ok(api.search(entries,{domain:"personkarakteristikk",status:"kildekontrollert"}).some(e=>e.headword==="fusentast"));
 assert.ok(api.search(entries,{domain:"unknown"}).length===0);
 assert.throws(()=>api.validate({...data,entries:[{...entries[0],lexical:{...entries[0].lexical,domains:["invented"]}}]}));
 
-assert.equal(entries.length,2468);
+assert.equal(entries.length,2507);
 assert.ok(!entries.some(e=>e.id==="sp-00467"));
 assert.equal(data.collections.items.length,14);
 assert.equal(api.search(entries,{query:"halstarrig"})[0].id,"sp-00361");
@@ -81,7 +81,7 @@ assert.ok(data.meaning_groups.find(g=>g.id==="ros").members.find(m=>m.entry_id==
 assert.ok(data.meaning_groups.slice(8,12).every(g=>g.members.every(m=>m.example&&m.example_basis==="redaksjonelt_eksempel")));
 assert.ok(byWord("fortryllende").sources[0].url.endsWith("/fortrylle"));
 
-assert.equal(api.stats(entries).checked,2439);
+assert.equal(api.stats(entries).checked,2478);
 assert.equal(api.meaningGroups(data,byWord("epigram").id)[0].id,"kortformer");
 assert.equal(api.meaningGroups(data,byWord("metonymi").id)[0].id,"sprakfigurer");
 assert.equal(api.meaningGroups(data,byWord("travesti").id)[0].id,"sjangre");
@@ -2602,5 +2602,18 @@ for(const [word,urls,limitation] of [
  assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
  assert.equal(api.search(entries,{query:"begitting"})[0].id,"sp-02458");
  assert.equal(api.search(entries,{query:"stengods"})[0].id,"sp-02461");
+ assert.equal(api.search(entries,{query:"orv"})[0].id,"sp-01428");
+}
+
+// V165 – glassmaking and historical glassware.
+{
+ const added=entries.filter(e=>e.batches.includes("ordskatt_49"));
+ assert.equal(added.length,39);
+ assert.equal(added.filter(e=>e.lexical.etymology).length,16);
+ assert.ok(added.every(e=>e.status==="kildekontrollert"&&entries.filter(x=>x.headword.toLowerCase()===e.headword.toLowerCase()).length===1));
+ assert.ok(added.every(e=>Boolean(e.lexical.etymology)===Boolean(e.lexical.etymology_sources.length)));
+ assert.equal(api.search(entries,{query:"beinglass"})[0].id,"sp-02477");
+ assert.equal(api.search(entries,{query:"glassliperi"})[0].id,"sp-02484");
+ assert.equal(api.search(entries,{query:"rømer"})[0].id,"sp-02487");
  assert.equal(api.search(entries,{query:"orv"})[0].id,"sp-01428");
 }
