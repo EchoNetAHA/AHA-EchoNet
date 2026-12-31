@@ -1,0 +1,871 @@
+{
+  "schema": "aha.journalistlinje.v1",
+  "version": 1,
+  "scope": "Akademiets egen, utvidbare arbeidsinndeling. Et første bredt kart; ikke en påstand om at alle mulige emner og sakstyper er uttømt.",
+  "fields": [
+    {
+      "id": "politikk",
+      "title": "Politikk og styring",
+      "topics": "Valg, partier, regjering, forvaltning",
+      "question": "Hvem beslutter, og hvilken myndighet har de?",
+      "sources": "Saksframlegg, vedtak, møteprotokoll og berørte parter",
+      "followUp": "Følg beslutningen fram til gjennomføring og målbar virkning."
+    },
+    {
+      "id": "lokalsamfunn",
+      "title": "Lokalsamfunn og nærmiljø",
+      "topics": "Bydeler, tettsteder, møteplasser, naboskap",
+      "question": "Hvem får bruke tilbudene, og hvem faller utenfor?",
+      "sources": "Lokale planer, observasjon, organisasjoner og innbyggere",
+      "followUp": "Undersøk om løfter om tilgjengelighet blir oppfylt."
+    },
+    {
+      "id": "rettsvesen",
+      "title": "Kriminalitet og rettsvesen",
+      "topics": "Lovbrudd, etterforskning, domstoler, soning",
+      "question": "Hva er dokumentert, hva er anført, og hva er sakens status?",
+      "sources": "Kontrollerte saksdokumenter, politi, forsvar og berørte parter",
+      "followUp": "Følg statusendringer og utfallet; korriger tidligere avledede visninger."
+    },
+    {
+      "id": "beredskap",
+      "title": "Ulykker, sikkerhet og beredskap",
+      "topics": "Hendelser, varsling, redning, forebygging",
+      "question": "Hva er bekreftet om hendelsen og håndteringen?",
+      "sources": "Nødetater, hendelseslogger og uavhengige observasjoner",
+      "followUp": "Følg undersøkelser, tiltak og gjenoppretting."
+    },
+    {
+      "id": "utenriks",
+      "title": "Utenriks og internasjonale forhold",
+      "topics": "Diplomati, internasjonale organisasjoner, sanksjoner",
+      "question": "Hvilke interesser og aktører former utviklingen?",
+      "sources": "Originaldokumenter, lokale kilder og flere uavhengige miljøer",
+      "followUp": "Undersøk om avtaler og varslede tiltak får virkning."
+    },
+    {
+      "id": "krig",
+      "title": "Krig og konflikt",
+      "topics": "Væpnet konflikt, sivile følger, fredsprosesser",
+      "question": "Hva kan etterprøves, og hva vet vi ikke?",
+      "sources": "Kontrollert dokumentasjon, humanitære rapporter og tydelig kildeopphav",
+      "followUp": "Følg sivile konsekvenser og endringer uten å videreføre ubekreftede påstander."
+    },
+    {
+      "id": "okonomi",
+      "title": "Økonomi og finans",
+      "topics": "Konjunkturer, renter, priser, offentlige finanser",
+      "question": "Hvilken periode, enhet og definisjon gjelder tallene?",
+      "sources": "Originalstatistikk, budsjetter og metodebeskrivelser",
+      "followUp": "Følg reviderte tall og forskjeller mellom prognose og utfall."
+    },
+    {
+      "id": "naeringsliv",
+      "title": "Næringsliv og eierskap",
+      "topics": "Selskaper, drift, konkurranse, eiere",
+      "question": "Hvem eier, tjener på og bærer risikoen?",
+      "sources": "Regnskap, registre, avtaler og berørte ansatte/kunder",
+      "followUp": "Følg faktisk drift, arbeidsplasser og avtalte leveranser."
+    },
+    {
+      "id": "arbeidsliv",
+      "title": "Arbeidsliv og organisering",
+      "topics": "Lønn, arbeidstid, fagorganisering, arbeidsmiljø",
+      "question": "Hvordan påvirkes arbeidstakernes hverdag?",
+      "sources": "Avtaler, arbeidstidsdata, tilsyn og partenes dokumentasjon",
+      "followUp": "Undersøk om avtalte forbedringer gjennomføres."
+    },
+    {
+      "id": "forbruker",
+      "title": "Forbruker og personlig økonomi",
+      "topics": "Priser, avtaler, varer, kundebehandling",
+      "question": "Hva koster tilbudet samlet, og hva får kunden?",
+      "sources": "Vilkår, kvitteringer, sammenlignbare priser og uavhengig kontroll",
+      "followUp": "Følg klager, produktendringer og faktisk tilbakebetaling."
+    },
+    {
+      "id": "bolig",
+      "title": "Bolig og eiendom",
+      "topics": "Leie, eie, bygging, boforhold",
+      "question": "Hvem har tilgang, til hvilken pris og på hvilke vilkår?",
+      "sources": "Kontrakter, statistikk, planer og beboernes erfaringer",
+      "followUp": "Følg ferdigstilling, bosituasjon og prisutvikling."
+    },
+    {
+      "id": "byutvikling",
+      "title": "Byutvikling og arkitektur",
+      "topics": "Arealbruk, regulering, offentlige rom",
+      "question": "Hva endres i bruken av stedet, og for hvem?",
+      "sources": "Reguleringsplan, kart, befaring og berørte brukere",
+      "followUp": "Sammenlign planlagt og faktisk bruk etter gjennomføring."
+    },
+    {
+      "id": "samferdsel",
+      "title": "Samferdsel og infrastruktur",
+      "topics": "Kollektivtrafikk, veier, jernbane, mobilitet",
+      "question": "Hvordan endres reisetid, tilgang og kostnad?",
+      "sources": "Rutedata, prosjektvedtak, trafikkmålinger og reisende",
+      "followUp": "Følg regularitet, ferdigstilling og faktiske kostnader."
+    },
+    {
+      "id": "helse",
+      "title": "Helse og helsetjenester",
+      "topics": "Behandling, forebygging, pasienter, kapasitet",
+      "question": "Hva viser grunnlaget, og hvem gjelder funnet for?",
+      "sources": "Originalstudier, metode, tjenestedata og relevante fagmiljøer",
+      "followUp": "Følg dokumenterte pasient- og tjenestefølger; skill ny forskning fra etablert praksis."
+    },
+    {
+      "id": "omsorg",
+      "title": "Omsorg, funksjonsevne og tilgjengelighet",
+      "topics": "Hjemmetjenester, omsorg, deltakelse",
+      "question": "Hvilken hjelp og faktisk tilgang får brukeren?",
+      "sources": "Tjenestebeskrivelser, tilsyn, observasjon og brukererfaringer",
+      "followUp": "Følg om vedtatte tilbud faktisk leveres."
+    },
+    {
+      "id": "oppvekst",
+      "title": "Barn, familie og oppvekst",
+      "topics": "Familieliv, fritid, barns levekår",
+      "question": "Hvordan berøres barnas hverdag og handlingsrom?",
+      "sources": "Alderstilpassede samtaler, relevante data og tjenestedokumenter",
+      "followUp": "Følg konsekvenser med særskilt omtanke for identifisering."
+    },
+    {
+      "id": "utdanning",
+      "title": "Utdanning og læring",
+      "topics": "Barnehage, skole, høyere utdanning",
+      "question": "Hva skjer med undervisning, læringsvilkår og tilgang?",
+      "sources": "Læreplaner, evalueringer, data, elever og ansatte",
+      "followUp": "Følg tiltak fram til undervisningspraksis og evaluering."
+    },
+    {
+      "id": "sosial",
+      "title": "Sosiale forhold og velferd",
+      "topics": "Levekår, fattigdom, støtteordninger",
+      "question": "Hvem omfattes, hvem mangler, og hvordan virker ordningen?",
+      "sources": "Definisjoner, tjenestedata, budsjetter og brukererfaringer",
+      "followUp": "Følg faktiske levekår og tilgang til tjenester."
+    },
+    {
+      "id": "migrasjon",
+      "title": "Migrasjon og integrering",
+      "topics": "Flytting, mottak, deltakelse, tilhørighet",
+      "question": "Hvilke grupper og prosesser beskriver opplysningene?",
+      "sources": "Avgrenset statistikk, vedtak og ulike berørte stemmer",
+      "followUp": "Følg tilgang til arbeid, språk, bolig og fellesskap."
+    },
+    {
+      "id": "likestilling",
+      "title": "Likestilling og diskriminering",
+      "topics": "Kjønn, minoriteter, like muligheter",
+      "question": "Hva er sammenligningsgrunnlaget og den konkrete forskjellen?",
+      "sources": "Sammenlignbare data, dokumentasjon og berørte parter",
+      "followUp": "Følg endret praksis og dokumenterte forskjeller."
+    },
+    {
+      "id": "klima",
+      "title": "Klima og miljø",
+      "topics": "Utslipp, forurensning, klimatiltak",
+      "question": "Hva måles, med hvilken usikkerhet og avgrensning?",
+      "sources": "Måledata, fagrapporter, tillatelser og metode",
+      "followUp": "Følg mål mot faktisk utvikling og eventuelle utilsiktede følger."
+    },
+    {
+      "id": "natur",
+      "title": "Natur og biologisk mangfold",
+      "topics": "Arter, leveområder, vern, naturinngrep",
+      "question": "Hva vet vi om tilstanden og endringen i området?",
+      "sources": "Artsregistreringer, feltdata, kart og faglige vurderinger",
+      "followUp": "Følg undersøkt naturtilstand før og etter tiltak."
+    },
+    {
+      "id": "energi",
+      "title": "Energi og ressursbruk",
+      "topics": "Kraft, nett, olje, gass, mineraler",
+      "question": "Hvordan fordeles ressursene, kostnadene og konsekvensene?",
+      "sources": "Produksjonsdata, avtaler, konsesjoner og berørte miljøer",
+      "followUp": "Følg leveranser, priser, naturinngrep og lokale følger."
+    },
+    {
+      "id": "mat",
+      "title": "Mat, landbruk og fiske",
+      "topics": "Matkjeder, produksjon, matsikkerhet",
+      "question": "Hva skjer fra produksjon til forbruk?",
+      "sources": "Sporbare produktdata, tilsyn, driftsgrunnlag og uavhengige kilder",
+      "followUp": "Følg kvalitet, pris, produksjonsvilkår og korrigerende tiltak."
+    },
+    {
+      "id": "vitenskap",
+      "title": "Vitenskap og forskning",
+      "topics": "Studier, metoder, forskningssystem",
+      "question": "Hva viser studien, og hva kan den ikke si?",
+      "sources": "Originalpublikasjon, metode, finansiering og uavhengig fagvurdering",
+      "followUp": "Følg replikasjon, nye data og eventuelle rettelser."
+    },
+    {
+      "id": "teknologi",
+      "title": "Teknologi, KI og digitalisering",
+      "topics": "Digitale tjenester, automatisering, plattformer",
+      "question": "Hva kan teknologien faktisk gjøre under kjente vilkår?",
+      "sources": "Reproduserbare funksjonsprøver, dokumentasjon og brukerundersøkelser",
+      "followUp": "Følg bruksvirkninger, feil og endringer i vilkår."
+    },
+    {
+      "id": "personvern",
+      "title": "Personvern og digital sikkerhet",
+      "topics": "Databruk, innsyn, tjenestesikkerhet",
+      "question": "Hvilke data behandles, og hvilke følger har det?",
+      "sources": "Dokumenterte dataløp, tjenestevilkår og ansvarlige parter",
+      "followUp": "Følg utbedring og informasjon til berørte uten å publisere sensitive data."
+    },
+    {
+      "id": "medier",
+      "title": "Medier og offentlighet",
+      "topics": "Journalistikk, plattformer, eierskap, debatt",
+      "question": "Hvordan påvirkes hva publikum får vite?",
+      "sources": "Publisert materiale med opphav, eierskap og dokumenterte endringer",
+      "followUp": "Følg rettelser, spredning og endret praksis."
+    },
+    {
+      "id": "kunst",
+      "title": "Kunst, kultur og kulturpolitikk",
+      "topics": "Kunstliv, institusjoner, finansiering",
+      "question": "Hva skapes, hvem får plass, og på hvilke vilkår?",
+      "sources": "Verk, program, budsjett, opphavere og publikum",
+      "followUp": "Følg mottakelse, tilgang og kulturpolitiske følger."
+    },
+    {
+      "id": "musikk",
+      "title": "Musikk og scenekunst",
+      "topics": "Konserter, utgivelser, teater, dans",
+      "question": "Hva er uttrykket, sammenhengen og publikumsopplevelsen?",
+      "sources": "Verk, forestilling, program, samtaler og produksjonsopplysninger",
+      "followUp": "Følg utviklingen hos miljøer, arenaer og utøvere."
+    },
+    {
+      "id": "film",
+      "title": "Film, fjernsyn og spill",
+      "topics": "Verk, bransje, strømmetjenester, spillkultur",
+      "question": "Hva kjennetegner verket og vilkårene det møter publikum under?",
+      "sources": "Verket, kreditering, distribusjonsdata og bransjekilder",
+      "followUp": "Følg tilgjengelighet, mottakelse og produksjonsvilkår."
+    },
+    {
+      "id": "litteratur",
+      "title": "Litteratur og språk",
+      "topics": "Bøker, lesing, språkbruk, forlag",
+      "question": "Hva sier teksten, og hvilken sammenheng inngår den i?",
+      "sources": "Verket, utgaveopplysninger, forlag og relevante lesermiljøer",
+      "followUp": "Følg debatt, tilgang og dokumenterte endringer."
+    },
+    {
+      "id": "idrett",
+      "title": "Idrett og fysisk aktivitet",
+      "topics": "Konkurranse, breddeidrett, organisering",
+      "question": "Hva skjedde sportslig, og hvilke forhold forklarer det?",
+      "sources": "Kamp-/konkurransedata, observasjon og partenes vurderinger",
+      "followUp": "Følg prestasjon, organisering og muligheter for deltakelse."
+    },
+    {
+      "id": "religion",
+      "title": "Religion og livssyn",
+      "topics": "Trospraksis, institusjoner, livssyn",
+      "question": "Hvem beskriver hvilken praksis, og hvor varierer den?",
+      "sources": "Primærtekster, feltobservasjon og ulike stemmer i miljøet",
+      "followUp": "Følg faktisk praksis og endringer uten å generalisere fra enkelttilfeller."
+    },
+    {
+      "id": "historie",
+      "title": "Historie og kulturarv",
+      "topics": "Minnesteder, arkiver, fortolkning, bevaring",
+      "question": "Hva kan kildene dokumentere om fortiden?",
+      "sources": "Daterte arkivkilder, proveniens, forskning og materielle spor",
+      "followUp": "Følg nye kilder og skill historisk hendelse fra dagens fortolkning."
+    },
+    {
+      "id": "hverdagsliv",
+      "title": "Hverdagsliv, fritid og reiseliv",
+      "topics": "Vaner, friluftsliv, turisme, tjenester",
+      "question": "Hvordan brukes tid og steder, og hvilke valg er mulige?",
+      "sources": "Observasjon, vilkår, tidsbruk og tydelig avgrensede erfaringer",
+      "followUp": "Følg sesong, tilgjengelighet og endrede bruksmønstre."
+    }
+  ],
+  "caseTypes": [
+    {
+      "id": "hendelse",
+      "title": "Avgrenset hendelse",
+      "template": "hendelse",
+      "question": "Hva skjedde, når, hvor og med hvilke bekreftede følger?"
+    },
+    {
+      "id": "ulykke",
+      "title": "Ulykke eller akutt krise",
+      "template": "hendelse",
+      "question": "Hva er bekreftet nå, og hva undersøkes fortsatt?"
+    },
+    {
+      "id": "arrangement",
+      "title": "Arrangement eller offentlig begivenhet",
+      "template": "hendelse",
+      "question": "Hva fant sted, og hvilken betydning hadde det?"
+    },
+    {
+      "id": "forslag",
+      "title": "Forslag og høring",
+      "template": "beslutning",
+      "question": "Hva foreslås, av hvem, og hva skjer før en beslutning?"
+    },
+    {
+      "id": "vedtak",
+      "title": "Vedtak og prioritering",
+      "template": "beslutning",
+      "question": "Hva er besluttet, og hvem har ansvar for gjennomføringen?"
+    },
+    {
+      "id": "budsjett",
+      "title": "Budsjett og bevilgning",
+      "template": "beslutning",
+      "question": "Hva endres fra hvilket sammenlignbart grunnlag?"
+    },
+    {
+      "id": "reform",
+      "title": "Reform og regelendring",
+      "template": "beslutning",
+      "question": "Hvilken praksis endres, fra når og for hvem?"
+    },
+    {
+      "id": "utbygging",
+      "title": "Utbygging og prosjekt",
+      "template": "beslutning",
+      "question": "Hva er planlagt, finansiert, gjennomført og levert?"
+    },
+    {
+      "id": "valg",
+      "title": "Valg og maktskifte",
+      "template": "beslutning",
+      "question": "Hva er resultatet, og hva gir det mandat til?"
+    },
+    {
+      "id": "undersokelse",
+      "title": "Undersøkende avsløring",
+      "template": "funn",
+      "question": "Hvilken etterprøvbar påstand undersøkes, og hva kan svekke den?"
+    },
+    {
+      "id": "tilsyn",
+      "title": "Tilsyn, kontroll og gransking",
+      "template": "funn",
+      "question": "Hva har undersøkelsen faktisk konkludert med?"
+    },
+    {
+      "id": "forskning",
+      "title": "Forskningsfunn",
+      "template": "funn",
+      "question": "Hva viser metoden og datagrunnlaget?"
+    },
+    {
+      "id": "datalekk",
+      "title": "Dokument- eller datamateriale",
+      "template": "funn",
+      "question": "Hva er materialets opphav, fullstendighet og publiserbare innhold?"
+    },
+    {
+      "id": "faktasjekk",
+      "title": "Etterprøving av påstand",
+      "template": "funn",
+      "question": "Hvilken konkret påstand testes mot hvilket grunnlag?"
+    },
+    {
+      "id": "rettssak",
+      "title": "Etterforskning og rettsprosess",
+      "template": "konflikt",
+      "question": "Hva er anført, bekreftet eller avgjort i denne fasen?"
+    },
+    {
+      "id": "konflikt",
+      "title": "Konflikt og interessekamp",
+      "template": "konflikt",
+      "question": "Hva er uenigheten, og hvilke fakta er omstridt?"
+    },
+    {
+      "id": "forhandling",
+      "title": "Forhandling og avtale",
+      "template": "konflikt",
+      "question": "Hva er posisjoner, avtaletekst og faktisk resultat?"
+    },
+    {
+      "id": "ansvar",
+      "title": "Ansvar og kritikk",
+      "template": "konflikt",
+      "question": "Hvilken handling kritiseres med hvilket dokumentert grunnlag?"
+    },
+    {
+      "id": "trend",
+      "title": "Trend og utvikling",
+      "template": "utvikling",
+      "question": "Viser sammenlignbare data et mønster over tid?"
+    },
+    {
+      "id": "tilstand",
+      "title": "Tilstand og kartlegging",
+      "template": "utvikling",
+      "question": "Hva er status, hvem inngår, og hva mangler i kartleggingen?"
+    },
+    {
+      "id": "konsekvens",
+      "title": "Konsekvens og evaluering",
+      "template": "utvikling",
+      "question": "Hva endret seg, og kan endringen knyttes til tiltaket?"
+    },
+    {
+      "id": "system",
+      "title": "System og struktur",
+      "template": "utvikling",
+      "question": "Hvilke regler og mekanismer skaper de observerte forholdene?"
+    },
+    {
+      "id": "jubileum",
+      "title": "Merkedag og tilbakeblikk",
+      "template": "utvikling",
+      "question": "Hva kan fortiden forklare om nåtiden?"
+    },
+    {
+      "id": "prognose",
+      "title": "Prognose og framtidsscenario",
+      "template": "utvikling",
+      "question": "Hva er forventning, forutsetning og usikkerhet?"
+    },
+    {
+      "id": "person",
+      "title": "Person og portrett",
+      "template": "menneske",
+      "question": "Hva belyser personens handlinger og erfaringer?"
+    },
+    {
+      "id": "miljo",
+      "title": "Miljø og levd erfaring",
+      "template": "menneske",
+      "question": "Hva observeres, hvem kommer til orde, og hvor langt rekker eksempelet?"
+    },
+    {
+      "id": "verk",
+      "title": "Verk og kulturuttrykk",
+      "template": "menneske",
+      "question": "Hva kan beskrives og vurderes med forankring i verket?"
+    },
+    {
+      "id": "test",
+      "title": "Test og sammenligning",
+      "template": "funn",
+      "question": "Er kriterier, vilkår og sammenligningsgrunnlag like?"
+    },
+    {
+      "id": "tjeneste",
+      "title": "Tilbud og tilgjengelighet",
+      "template": "utvikling",
+      "question": "Hvem får faktisk tilgang, til hvilken pris og på hvilke vilkår?"
+    },
+    {
+      "id": "resultat",
+      "title": "Resultat og prestasjon",
+      "template": "hendelse",
+      "question": "Hva er resultatet, og hvilken avgrenset sammenheng forklarer det?"
+    }
+  ],
+  "genres": [
+    "Notis",
+    "Nyhetsartikkel",
+    "Intervju",
+    "Reportasje",
+    "Feature",
+    "Portrett",
+    "Forklarer",
+    "Analyse",
+    "Faktasjekk",
+    "Anmeldelse og kritikk",
+    "Essay",
+    "Kommentar og leder"
+  ],
+  "methods": [
+    "Dokumentarbeid",
+    "Intervju",
+    "Observasjon",
+    "Datainnsamling og sammenligning",
+    "Kildeverifisering",
+    "Historisk kildearbeid",
+    "Verksanalyse",
+    "Etterprøvbar funksjonsprøve"
+  ],
+  "rhythms": [
+    "Enkeltsak",
+    "Løpende sak",
+    "Planlagt føljetong",
+    "Periodisk oppfølging"
+  ],
+  "templates": [
+    {
+      "id": "hendelse",
+      "title": "Hendelse og etterspill",
+      "nodes": [
+        {
+          "id": "a1",
+          "title": "Første bekreftede hendelse",
+          "parents": [],
+          "role": "forste",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a2",
+          "title": "Hva skjedde?",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a3",
+          "title": "Hvem ble berørt?",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a4",
+          "title": "Undersøkelse og ansvar",
+          "parents": [
+            "a2",
+            "a3"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a5",
+          "title": "Tiltak og senere følger",
+          "parents": [
+            "a4"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        }
+      ]
+    },
+    {
+      "id": "beslutning",
+      "title": "Fra forslag til faktisk virkning",
+      "nodes": [
+        {
+          "id": "a1",
+          "title": "Forslaget og bakgrunnen",
+          "parents": [],
+          "role": "forste",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a2",
+          "title": "Berørtes erfaringer",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a3",
+          "title": "Beslutning og begrunnelse",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a4",
+          "title": "Gjennomføring",
+          "parents": [
+            "a2",
+            "a3"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a5",
+          "title": "Dokumenterte virkninger",
+          "parents": [
+            "a4"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        }
+      ]
+    },
+    {
+      "id": "funn",
+      "title": "Funn, etterprøving og oppfølging",
+      "nodes": [
+        {
+          "id": "a1",
+          "title": "Den dokumenterte opplysningen",
+          "parents": [],
+          "role": "forste",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a2",
+          "title": "Uavhengig etterprøving",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a3",
+          "title": "Svar fra berørte parter",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a4",
+          "title": "Hva står fortsatt ved lag?",
+          "parents": [
+            "a2",
+            "a3"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a5",
+          "title": "Rettelse eller konsekvens",
+          "parents": [
+            "a4"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        }
+      ]
+    },
+    {
+      "id": "konflikt",
+      "title": "Uenighet, dokumentasjon og utfall",
+      "nodes": [
+        {
+          "id": "a1",
+          "title": "Uenigheten avgrenses",
+          "parents": [],
+          "role": "forste",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a2",
+          "title": "Dokumenter og tidslinje",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a3",
+          "title": "Partenes svar",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a4",
+          "title": "Avklaring eller nytt utfall",
+          "parents": [
+            "a2",
+            "a3"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a5",
+          "title": "Følger og gjenstående spørsmål",
+          "parents": [
+            "a4"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        }
+      ]
+    },
+    {
+      "id": "utvikling",
+      "title": "Kartlegging over tid",
+      "nodes": [
+        {
+          "id": "a1",
+          "title": "Utgangspunkt og definisjoner",
+          "parents": [],
+          "role": "forste",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a2",
+          "title": "Sammenlignbare data",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a3",
+          "title": "Erfaringer og avvik",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a4",
+          "title": "Hva viser helheten?",
+          "parents": [
+            "a2",
+            "a3"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a5",
+          "title": "Ny måling og revisjon",
+          "parents": [
+            "a4"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        }
+      ]
+    },
+    {
+      "id": "menneske",
+      "title": "Person, miljø eller verk i sammenheng",
+      "nodes": [
+        {
+          "id": "a1",
+          "title": "Det konkrete møtet eller verket",
+          "parents": [],
+          "role": "forste",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a2",
+          "title": "Bakgrunn og dokumentasjon",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a3",
+          "title": "Andre perspektiver",
+          "parents": [
+            "a1"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        },
+        {
+          "id": "a4",
+          "title": "Ny utvikling i sammenhengen",
+          "parents": [
+            "a2",
+            "a3"
+          ],
+          "role": "oppfolging",
+          "status": "planlagt",
+          "contribution": "Avklar hva denne artikkelen skal tilføre."
+        }
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "title": "1. Velg saksfelt",
+      "text": "Kartlegg institusjoner, makt, berørte grupper, dokumenter og ubesvarte spørsmål i feltet. En sak kan ha flere saksfelt.",
+      "task": "Velg to saksfelt. Beskriv hvordan én konkret problemstilling berører begge."
+    },
+    {
+      "title": "2. Avgrens sakstypen",
+      "text": "Saksfelt er hva verden handler om. Sakstype er hva som skjer eller undersøkes: et forslag, et funn, en konflikt eller en utvikling.",
+      "task": "Formuler en sak som et forslag og en ny sak om samme emne som evaluering. Forklar hva som må dokumenteres forskjellig."
+    },
+    {
+      "title": "3. Velg sjanger og metode",
+      "text": "Samme sak kan undersøkes med flere metoder og formidles i flere sjangre. En reportasje er en form, ikke et saksfelt.",
+      "task": "Velg én nyhetsartikkel og én reportasje fra samme sak. Beskriv hvert selvstendig bidrag."
+    },
+    {
+      "title": "4. Bygg sakstreet",
+      "text": "Hver node er en planlagt eller publisert artikkel med et eget bidrag. En pil betyr bygger på, ikke beviser eller forårsaker. Flere foreldre kan møtes i én oppfølging.",
+      "task": "Bygg minst fire noder med to greiner som møtes. Begrunn alle koblingene."
+    },
+    {
+      "title": "5. Kontroller kildeopphavet",
+      "text": "Flere byråer som gjengir samme kilde gir ikke flere uavhengige bekreftelser. Behold opphav, dokumentasjon, usikkerhet og motstridende funn.",
+      "task": "Marker en felles opphavskilde, en uavhengig kontroll og et ubesvart spørsmål. Legg svar fra en berørt part inn som oppfølging uten å gjøre det til et bevis."
+    },
+    {
+      "title": "6. Planlegg oppfølging",
+      "text": "Velg enkeltsak når den er selvstendig. En føljetong har planlagte deler; en løpende sak følger utviklingen. Sett et konkret spørsmål for neste kontroll og et kriterium for å avslutte.",
+      "task": "Skriv neste handling, ansvarlig rolle, kontrolltidspunkt og et avslutningskriterium."
+    },
+    {
+      "title": "7. Bevar tre ulike historier",
+      "text": "Hendelsestid, publiseringstid og rettelsestid beskriver ulike ting. Rettelser oppdaterer det som var feil; nye opplysninger beskriver en senere utvikling.",
+      "task": "Skriv én rettelsesnote og én oppdateringsnote. Pek ut hvilke etterfølgende artikler som må gjennomgås."
+    },
+    {
+      "title": "8. Lever en redaksjonell mappe",
+      "text": "Samle problemstilling, saksfelt, sakstype, sjangervalg, sakstre, kildelogg og oppfølgingsplan. Vurder arbeidet før eventuell faktisk publisering.",
+      "task": "Lever tre artikkelutkast med ulike bidrag og et sakstre. Bruk kontrollerte kilder eller merk hele arbeidet som fiktivt. Begrunn hvorfor en fjerde mulig artikkel skal skrives eller droppes."
+    }
+  ]
+}
