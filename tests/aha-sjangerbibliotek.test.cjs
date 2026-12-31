@@ -3,10 +3,10 @@ const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
 const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
 const base="akademi/skrivekunst/";
 const html=read(base+"sjangerbibliotek.html");
-const ids=["nyhetsartikkel","reportasje","essay","petit","feuilleton","causerie","portrett","samtale","filosofisk-betraktning","samtidsdiagnose","kulturkritikk","satire","historisk-parallell","vitenskapelig-forklaring","undersokende-artikkel"];
+const ids=["nyhetsartikkel","reportasje","essay","petit","feuilleton","causerie","portrett","samtale","filosofisk-betraktning","samtidsdiagnose","kulturkritikk","satire","historisk-parallell","vitenskapelig-forklaring","undersokende-artikkel","kommentar","polemikk","kunstessay","ideartikkel","naturfortelling","systemkritikk","forklarende-nyhetsartikkel"];
 const cards=[...html.matchAll(/<article class="panel genre" id="([^"]+)">([\s\S]*?)<\/article>/g)];
 assert.deepEqual(cards.map(c=>c[1]),ids);
-assert.equal(new Set(ids).size,15);
+assert.equal(new Set(ids).size,22);
 for(const [_,id,content] of cards){
   assert.ok(html.includes('data-genre="'+id+'"'));
   for(const label of ["Undersjangre og varianter","Sjangerhistorie","Kjennetegn","Virkemidler","Komposisjonsmuligheter","Forbilder og lesekandidater","Fallgruver","Praktisk eksempel (hypotetisk)","Spørsmål til nyhetsjakten"]){
@@ -27,19 +27,19 @@ const links=ids.map(id=>node({dataset:{genre:id}}));
 const elements={sokefelt:node({hidden:true}),sjangersok:node({value:""}),nullstill:node(),treff:node()};
 const win=node(), location={hash:""};
 vm.runInNewContext(read(base+"sjangerbibliotek.js"),{window:win,location,document:{getElementById:k=>elements[k],querySelectorAll:k=>k===".genre"?entries:links}});
-assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
+assert.equal(elements.treff.textContent,"22 av 22 oppføringer");
 assert.equal(elements.sokefelt.hidden,false);
 elements.sjangersok.value="Montaigne";elements.sjangersok.events.input();
 assert.equal(entries.find(e=>e.id==="essay").hidden,false);
 assert.equal(entries.find(e=>e.id==="satire").hidden,true);
 assert.equal(links.find(e=>e.dataset.genre==="satire").hidden,true);
 location.hash="#satire";win.events.hashchange();
-assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
+assert.equal(elements.treff.textContent,"22 av 22 oppføringer");
 assert.equal(entries.find(e=>e.id==="satire").scrolled,true);
 elements.sjangersok.value="xyz123ingenresultat";elements.sjangersok.events.input();
-assert.equal(elements.treff.textContent,"0 av 15 oppføringer");
-elements.nullstill.events.click();assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
-console.log("Sjangerbibliotek: 15 oppføringer, felt, kilder, navigasjon, søk og direkte lenker bestått");
+assert.equal(elements.treff.textContent,"0 av 22 oppføringer");
+elements.nullstill.events.click();assert.equal(elements.treff.textContent,"22 av 22 oppføringer");
+console.log("Sjangerbibliotek: 22 oppføringer, felt, kilder, navigasjon, søk og direkte lenker bestått");
 
 const navEls={"aha-genre-resources":node(),"aha-genre-title":node(),"aha-genre-link":node()};
 const navWindow=node(),navLocation={hash:"#fag/historieskriving"};
@@ -52,3 +52,18 @@ navLocation.hash="#bibliotek";navWindow.events.hashchange();
 assert.equal(navEls["aha-genre-link"].href,"sjangerbibliotek.html");
 navLocation.hash="#fag/retorikk";navWindow.events.hashchange();
 assert.equal(navEls["aha-genre-resources"].hidden,true);
+
+// V2: the historically oriented reading path and all seven additions are reachable.
+const history=html.match(/<section class="panel" id="sjangerhistorie">([\s\S]*?)<\/section>/)[1];
+for(const id of ids.slice(15)){
+  const card=cards.find(c=>c[1]===id)[2];
+  assert.ok(history.includes('href="#'+id+'"'),id+" missing historical link");
+  assert.ok(card.includes("Akademiredskap i praksis"),id);
+  assert.ok((card.match(/href="https:\/\/(?:snl\.no|www\.pulitzer\.org)\//g)||[]).length>=2,id+" source coverage");
+}
+elements.sjangersok.value="Frankfurterskolen";elements.sjangersok.events.input();
+assert.equal(entries.find(e=>e.id==="systemkritikk").hidden,false);
+assert.equal(entries.find(e=>e.id==="kunstessay").hidden,true);
+location.hash="#kunstessay";win.events.hashchange();
+assert.equal(elements.treff.textContent,"22 av 22 oppføringer");
+assert.equal(entries.find(e=>e.id==="kunstessay").scrolled,true);
