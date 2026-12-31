@@ -31,21 +31,33 @@ function drawTree(nodes, parent) {
 }
 async function boot(){
   const response=await fetch(new URL('../knowledge/journalistlinje.json',import.meta.url));if(!response.ok)throw Error('Fagkartet kunne ikke hentes');
-  const data=validateCurriculum(await response.json());let plan=null;
+  const data=validateCurriculum(await response.json());let plan=null, activeSubfield=null;
   const storageKey='aha.journalistlinje.case-plan.v1';
   const message=t=>{$('plan-message').textContent=t;};
   const attempt=fn=>{try{fn();}catch(e){message(e.message||'Handlingen kunne ikke gjennomføres');}};
   $('load-status').textContent=`${data.fields.length} saksfelt · ${data.caseTypes.length} sakstyper · ${data.templates.length} sakstremaler · ${data.lessons.length} undervisningstrinn. ${data.scope}`;
   for(const lesson of data.lessons){const d=el('details',undefined,$('lessons'));el('summary',lesson.title,d);el('p',lesson.text,d);el('p','Oppgave: '+lesson.task,d);}
   function fields(){const rows=filterFields(data,$('field-query').value);$('fields').replaceChildren();$('field-count').textContent=rows.length+' av '+data.fields.length+' saksfelt';
-    for(const f of rows){const a=el('article',undefined,$('fields'));a.className='card';el('h3',f.title,a);el('p',f.topics,a);el('p','Undersøk: '+f.question,a);el('p','Kildegrunnlag: '+f.sources,a);el('p','Oppfølging: '+f.followUp,a);}}
+    for(const f of rows){const a=el('article',undefined,$('fields'));a.className='card';el('h3',f.title,a);el('p',f.topics,a);el('p','Undersøk: '+f.question,a);el('p','Kildegrunnlag: '+f.sources,a);el('p','Oppfølging: '+f.followUp,a);
+      if(f.subfields?.length){const d=el('details',undefined,a);el('summary','Underfelt ('+f.subfields.length+')',d);
+        for(const s of f.subfields){el('h4',s.title,d);el('p',s.question,d);el('p','Kildegrunnlag: '+s.sources,d);el('p','Oppfølging: '+s.followUp,d);
+          el('p','Aktuell sakstype: '+s.caseTypeIds.map(id=>data.caseTypes.find(t=>t.id===id).title).join(' · '),d);
+          const b=el('button','Planlegg sak: '+s.title,d);b.type='button';b.addEventListener('click',()=>{
+            activeSubfield=s.id;for(const o of $('plan-field').options)o.selected=o.value===f.id;
+            $('plan-type').value=s.caseTypeIds[0];$('plan-title').value=s.title;
+            $('plan-form').scrollIntoView({block:'start'});$('plan-title').focus();message('Valgt underfelt: '+s.title+'. Velg forløp og lag treet fra malen.');
+          });
+        }
+      }
+    }}
   $('field-query').addEventListener('input',fields);fields();
   for(const type of data.caseTypes){const a=el('article',undefined,$('types'));a.className='card';el('h3',type.title,a);el('p',type.question,a);el('p','Sakstremal: '+data.templates.find(t=>t.id===type.template).title,a);}
   for(const [title,key] of [['Sjangre','genres'],['Metoder','methods'],['Forløp','rhythms']]){el('h3',title,$('dimensions'));el('p',data[key].join(' · '),$('dimensions'));}
   options($('plan-field'),data.fields,[data.fields[0].id]);options($('plan-type'),data.caseTypes);
   options($('plan-genre'),data.genres.map(g=>({id:g,title:g})));options($('plan-rhythm'),data.rhythms.map(g=>({id:g,title:g})),['Løpende sak']);
+  $('plan-field').addEventListener('change',()=>{activeSubfield=null;});$('plan-type').addEventListener('change',()=>{activeSubfield=null;});
   $('plan-fields').disabled=false;$('restore-plan').disabled=false;$('import-plan').disabled=false;
-  function syncForm(){if(!plan)return;$('plan-title').value=plan.title;for(const o of $('plan-field').options)o.selected=plan.fieldIds.includes(o.value);$('plan-type').value=plan.caseTypeId;$('plan-genre').value=plan.genre;$('plan-rhythm').value=plan.rhythm;}
+  function syncForm(){if(!plan)return;activeSubfield=plan.subfieldIds?.[0]||null;$('plan-title').value=plan.title;for(const o of $('plan-field').options)o.selected=plan.fieldIds.includes(o.value);$('plan-type').value=plan.caseTypeId;$('plan-genre').value=plan.genre;$('plan-rhythm').value=plan.rhythm;}
   function parents(form,node,all){
     const label=el('label','Bygger på (velg ingen, én eller flere)',form),select=el('select',undefined,label);select.multiple=true;select.name='parents';
     options(select,all.filter(n=>n.id!==node.id),node.parents);return select;
@@ -65,6 +77,7 @@ async function boot(){
     const root=$('plan-output');root.replaceChildren();$('plan-actions').hidden=!plan;if(!plan)return;
     el('h3',plan.title,root);el('p',plan.fieldIds.map(id=>data.fields.find(f=>f.id===id).title).join(' / ')+' · '+data.caseTypes.find(t=>t.id===plan.caseTypeId).title+' · '+plan.rhythm,root);
     el('p','Første artikkels sjanger: '+plan.genre,root);
+    if(plan.subfieldIds?.length)el('p','Underfelt: '+plan.subfieldIds.map(id=>data.fields.flatMap(f=>f.subfields||[]).find(s=>s.id===id).title).join(' / '),root);
     drawTree(plan.nodes,root);el('h3','Artikkelplaner',root);
     for(const node of plan.nodes){const box=el('article',undefined,root);box.className='node-editor';box.id='node-'+node.id;
       el('h4',node.title,box);el('p','Planlagt · '+node.id,box).className='meta';el('p',node.contribution,box);
@@ -86,7 +99,7 @@ async function boot(){
     form.addEventListener('submit',e=>{e.preventDefault();attempt(()=>{const next=structuredClone(plan);next.followUp={action:action.value,owner:owner.value,date:date.value,stop:stop.value};plan=validatePlan(next,data);message('Oppfølgingsplanen er oppdatert. Velg lagring eller eksport for å beholde den.');});});
   }
   $('plan-form').addEventListener('submit',e=>{e.preventDefault();attempt(()=>{
-    plan=createPlan(data,{fieldIds:[...$('plan-field').selectedOptions].map(o=>o.value),caseTypeId:$('plan-type').value,genre:$('plan-genre').value,rhythm:$('plan-rhythm').value,title:$('plan-title').value.trim()});
+    plan=createPlan(data,{fieldIds:[...$('plan-field').selectedOptions].map(o=>o.value),caseTypeId:$('plan-type').value,genre:$('plan-genre').value,rhythm:$('plan-rhythm').value,title:$('plan-title').value.trim(),subfieldIds:activeSubfield?[activeSubfield]:[]});
     renderPlan();message('Et nytt planlagt sakstre er opprettet fra malen. Tilpass hver artikkels tittel og bidrag.');
   });});
   $('save-plan').addEventListener('click',()=>attempt(()=>{validatePlan(plan,data);localStorage.setItem(storageKey,JSON.stringify(plan));message('Saksplanen er lagret i denne nettleseren.');}));
