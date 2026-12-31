@@ -1,0 +1,36 @@
+name: Journalistlinje og sakstre
+on:
+  pull_request:
+    paths:
+      - 'journalistlinje.html'
+      - 'skrivekunstakademiet.html'
+      - 'knowledge/journalistlinje.json'
+      - 'js/ahaJournalistlinje*.mjs'
+      - 'css/aha-journalistlinje.css'
+      - 'akademi/journalistlinje/**'
+      - 'tests/aha-journalistlinje.test.mjs'
+      - 'tests/browser/aha-journalistlinje.spec.cjs'
+      - 'playwright.journalistlinje.config.cjs'
+      - '.github/workflows/aha-journalistlinje.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  journalistlinje:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node --test tests/aha-journalistlinje.test.mjs
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npx playwright test --config=playwright.journalistlinje.config.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journalistlinje-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore

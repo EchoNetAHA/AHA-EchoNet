@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="nb"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journalistlinjen · Skrivekunstakademiet · AHA</title>
+<meta name="description" content="Kart over journalistiske saksfelt og sakstyper. Lær å bygge sakstrær og planlegg selvstendige saker, føljetonger og oppfølginger.">
+<link rel="stylesheet" href="css/aha-journalistlinje.css">
+</head><body>
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header><a href="skrivekunstakademiet.html">Skrivekunstakademiet</a><span> · AHA</span></header>
+<main id="innhold">
+<p class="eyebrow">Journalistlinjen</p><h1>Finn saken. Forstå feltet. Følg historien.</h1>
+<p>Kartlegg hva saken handler om, hva slags utvikling du undersøker, og hva hver artikkel tilfører. Bygg et sakstre der flere byråer og perspektiver kan møtes.</p>
+<nav aria-label="Journalistlinjen"><a href="#utdanning">Undervisning</a><a href="#saksfelt">Saksfelt</a><a href="#sakstyper">Sakstyper</a><a href="#sakstre">Sakstreverksted</a></nav>
+<p id="load-status" role="status">Laster fagkartet …</p>
+<noscript><p><a href="akademi/journalistlinje/README.md">Les journalistlinjens studieplan</a>. Det interaktive fagkartet og sakstreverkstedet krever JavaScript.</p></noscript>
+<section id="utdanning"><h2>En journalistlinje som følger hele saken</h2>
+<p>Bygger på <a href="akademi/skrivekunst/aha.html#fag/journalistikk">journalistikkens grunnmodul</a> og <a href="akademi/skrivekunst/aha.html#spesialist">spesialiseringen i nyhetsjournalistikk</a>. Oppgaver og maler er akademiets egne undervisningsmodeller.</p>
+<div id="lessons"></div></section>
+<section id="saksfelt"><h2>Kart over saksfelt</h2><p>Én sak kan høre til flere felt. Inndelingen er utvidbar; kartet skal vokse når vi finner manglende områder.</p>
+<label for="field-query">Finn et saksfelt eller tema</label><input type="search" id="field-query" placeholder="For eksempel bolig, musikk eller skole">
+<p id="field-count" role="status"></p><div id="fields" class="cards"></div></section>
+<section id="sakstyper"><h2>Sakstyper, sjangre og metoder</h2><p>En sakstype beskriver det du undersøker. Sjanger er formen du forteller i. Metode beskriver hvordan du finner ut av det.</p><div id="types" class="cards"></div><div id="dimensions"></div></section>
+<section id="sakstre"><h2>Sakstreverksted</h2><p>Dette er en arbeidsplan. Noder i treet er planlagte artikler, ikke påstander om faktiske hendelser eller publisering. Pilene betyr «bygger på».</p>
+<p>Bruk øvingsstoff eller opplysninger som kan deles. Ikke legg inn fortrolige tips eller beskyttede kildeopplysninger. Planen blir i denne siden inntil du selv velger å lagre eller eksportere.</p>
+<form id="plan-form"><fieldset id="plan-fields" disabled><legend>Velg og avgrens saken</legend>
+<label for="plan-title">Arbeidstittel</label><input id="plan-title" required maxlength="500" value="Min journalistiske sak">
+<label for="plan-field">Saksfelt (du kan velge flere)</label><select id="plan-field" multiple size="6" required></select>
+<label for="plan-type">Sakstype</label><select id="plan-type"></select>
+<label for="plan-genre">Første artikkels sjanger</label><select id="plan-genre"></select>
+<label for="plan-rhythm">Forløp</label><select id="plan-rhythm"></select>
+<button type="submit">Lag nytt tre fra malen</button></fieldset></form>
+<p id="plan-message" role="status"></p>
+<div id="plan-output"></div>
+<div id="plan-actions" hidden><button id="save-plan" type="button">Lagre i denne nettleseren</button><button id="export-plan" type="button">Eksporter saksplan</button></div>
+<div class="import"><button id="restore-plan" type="button" disabled>Hent sist lagrede plan</button><label for="import-plan">Åpne eksportert saksplan</label><input type="file" id="import-plan" accept="application/json,.json" disabled></div>
+</section>
+</main><footer><a href="skrivekunstakademiet.html">Tilbake til Skrivekunstakademiet</a> · <a href="akademi/journalistlinje/README.md">Studieplan og arbeidsmåte</a></footer>
+<script type="module" src="js/ahaJournalistlinjeUI.mjs"></script>
+</body></html>
