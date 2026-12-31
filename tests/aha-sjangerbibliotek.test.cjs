@@ -17,12 +17,9 @@ for(const [_,id,content] of cards){
 for(const a of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+a[1]+'"'),a[1]);
 assert.match(read("skrivekunstakademiet.html"),/href="akademi\/skrivekunst\/sjangerbibliotek\.html"/);
 assert.match(read(base+"aha.html"),/href="sjangerbibliotek\.html"/);
-assert.match(read(base+"akademi.js"),/sjangerbibliotek\.html#sjangerhistorie/);
-for(const course of ["historieskriving","journalistikk"]){
-  const doc=read(base+"fag/"+course+"/fagbibliotek.md");
-  assert.match(doc,/\]\(\.\.\/\.\.\/sjangerbibliotek\.html\)/);
-  for(const m of doc.matchAll(/sjangerbibliotek\.html#([\w-]+)/g))assert.ok(html.includes('id="'+m[1]+'"'));
-}
+assert.match(read(base+"aha.html"),/src="sjangerbibliotek-nav.js"/);
+assert.match(read(base+"aha.html"),/id="aha-genre-resources"/);
+// The import test separately verifies all source-pinned original bytes.
 // Exercise filter and direct-anchor behavior without a device or network.
 function node(o={}){return Object.assign({hidden:false,textContent:"",events:{},addEventListener(k,fn){this.events[k]=fn;},focus(){},scrollIntoView(){this.scrolled=true;}},o);}
 const entries=cards.map(c=>node({id:c[1],textContent:c[2]}));
@@ -43,3 +40,15 @@ elements.sjangersok.value="xyz123ingenresultat";elements.sjangersok.events.input
 assert.equal(elements.treff.textContent,"0 av 15 oppføringer");
 elements.nullstill.events.click();assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
 console.log("Sjangerbibliotek: 15 oppføringer, felt, kilder, navigasjon, søk og direkte lenker bestått");
+
+const navEls={"aha-genre-resources":node(),"aha-genre-title":node(),"aha-genre-link":node()};
+const navWindow=node(),navLocation={hash:"#fag/historieskriving"};
+vm.runInNewContext(read(base+"sjangerbibliotek-nav.js"),{window:navWindow,location:navLocation,document:{getElementById:k=>navEls[k]}});
+assert.equal(navEls["aha-genre-resources"].hidden,false);
+assert.equal(navEls["aha-genre-link"].href,"sjangerbibliotek.html#sjangerhistorie");
+navLocation.hash="#doc/fag/historieskriving/fagbibliotek.md";navWindow.events.hashchange();
+assert.equal(navEls["aha-genre-resources"].hidden,false);
+navLocation.hash="#bibliotek";navWindow.events.hashchange();
+assert.equal(navEls["aha-genre-link"].href,"sjangerbibliotek.html");
+navLocation.hash="#fag/retorikk";navWindow.events.hashchange();
+assert.equal(navEls["aha-genre-resources"].hidden,true);
