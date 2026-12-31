@@ -1,0 +1,54 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const read=p=>fs.readFileSync(path.join(__dirname,"..",p),"utf8");
+const base="akademi/skrivekunst/";
+const html=read(base+"sjangerbibliotek.html");
+const ids=["nyhetsartikkel","reportasje","essay","petit","feuilleton","causerie","portrett","samtale","filosofisk-betraktning","samtidsdiagnose","kulturkritikk","satire","historisk-parallell","vitenskapelig-forklaring","undersokende-artikkel"];
+const cards=[...html.matchAll(/<article class="panel genre" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+assert.deepEqual(cards.map(c=>c[1]),ids);
+assert.equal(new Set(ids).size,15);
+for(const [_,id,content] of cards){
+  assert.ok(html.includes('data-genre="'+id+'"'));
+  for(const label of ["Undersjangre og varianter","Sjangerhistorie","Kjennetegn","Virkemidler","Komposisjonsmuligheter","Forbilder og lesekandidater","Fallgruver","Praktisk eksempel (hypotetisk)","Spørsmål til nyhetsjakten"]){
+    assert.ok(content.includes("<dt><strong>"+label+"</strong></dt><dd>"),id+": "+label);
+  }
+  assert.match(content,/href="https:\/\//);
+}
+for(const a of html.matchAll(/href="#([^"]+)"/g))assert.ok(html.includes('id="'+a[1]+'"'),a[1]);
+assert.match(read("skrivekunstakademiet.html"),/href="akademi\/skrivekunst\/sjangerbibliotek\.html"/);
+assert.match(read(base+"aha.html"),/href="sjangerbibliotek\.html"/);
+assert.match(read(base+"aha.html"),/src="sjangerbibliotek-nav.js"/);
+assert.match(read(base+"aha.html"),/id="aha-genre-resources"/);
+// The import test separately verifies all source-pinned original bytes.
+// Exercise filter and direct-anchor behavior without a device or network.
+function node(o={}){return Object.assign({hidden:false,textContent:"",events:{},addEventListener(k,fn){this.events[k]=fn;},focus(){},scrollIntoView(){this.scrolled=true;}},o);}
+const entries=cards.map(c=>node({id:c[1],textContent:c[2]}));
+const links=ids.map(id=>node({dataset:{genre:id}}));
+const elements={sokefelt:node({hidden:true}),sjangersok:node({value:""}),nullstill:node(),treff:node()};
+const win=node(), location={hash:""};
+vm.runInNewContext(read(base+"sjangerbibliotek.js"),{window:win,location,document:{getElementById:k=>elements[k],querySelectorAll:k=>k===".genre"?entries:links}});
+assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
+assert.equal(elements.sokefelt.hidden,false);
+elements.sjangersok.value="Montaigne";elements.sjangersok.events.input();
+assert.equal(entries.find(e=>e.id==="essay").hidden,false);
+assert.equal(entries.find(e=>e.id==="satire").hidden,true);
+assert.equal(links.find(e=>e.dataset.genre==="satire").hidden,true);
+location.hash="#satire";win.events.hashchange();
+assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
+assert.equal(entries.find(e=>e.id==="satire").scrolled,true);
+elements.sjangersok.value="xyz123ingenresultat";elements.sjangersok.events.input();
+assert.equal(elements.treff.textContent,"0 av 15 oppføringer");
+elements.nullstill.events.click();assert.equal(elements.treff.textContent,"15 av 15 oppføringer");
+console.log("Sjangerbibliotek: 15 oppføringer, felt, kilder, navigasjon, søk og direkte lenker bestått");
+
+const navEls={"aha-genre-resources":node(),"aha-genre-title":node(),"aha-genre-link":node()};
+const navWindow=node(),navLocation={hash:"#fag/historieskriving"};
+vm.runInNewContext(read(base+"sjangerbibliotek-nav.js"),{window:navWindow,location:navLocation,document:{getElementById:k=>navEls[k]}});
+assert.equal(navEls["aha-genre-resources"].hidden,false);
+assert.equal(navEls["aha-genre-link"].href,"sjangerbibliotek.html#sjangerhistorie");
+navLocation.hash="#doc/fag/historieskriving/fagbibliotek.md";navWindow.events.hashchange();
+assert.equal(navEls["aha-genre-resources"].hidden,false);
+navLocation.hash="#bibliotek";navWindow.events.hashchange();
+assert.equal(navEls["aha-genre-link"].href,"sjangerbibliotek.html");
+navLocation.hash="#fag/retorikk";navWindow.events.hashchange();
+assert.equal(navEls["aha-genre-resources"].hidden,true);
