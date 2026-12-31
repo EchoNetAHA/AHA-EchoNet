@@ -25,3 +25,8 @@ Titler og utgaver må bibliografisk kontrolleres ved bruk. Ingen av disse verken
 
 ## Nærlesning
 Registrer utgave, sidetall, metode, eksempel, selvstendig analyse og en praktisk øvelse. Sammenlign norsk presseetikk med internasjonale lærebøker uten å anta at regelverkene er identiske. Analyser også norske nyhetsartikler, reportasjer og PFU-avgjørelser. Skill dokumenterte kilder fra akademiets egne undervisningsmodeller.
+
+## Sjangerbibliotek og redaksjonell idéjakt
+
+- [Sjangerbiblioteket](../../sjangerbibliotek.html) – 15 sjangre og uttrykksformer med undersjangre og historiske innganger.
+- [Sjangerstyrt nyhetsjakt](../../sjangerbibliotek.html#nyhetsjakt) – bruk formenes egne spørsmål før research og valg av artikkeltype; prøv flere former mot råmaterialet. Kategoriser eksisterende artikler etter faktisk fremstillingsmåte, ikke tema.
