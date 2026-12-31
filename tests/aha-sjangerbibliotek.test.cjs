@@ -79,3 +79,14 @@ assert.equal(hybrids.length,7);
 for(const [,primary,secondary] of hybrids){assert.ok(ids.includes(primary));assert.ok(ids.includes(secondary));assert.notEqual(primary,secondary);}
 assert.match(history,/href="#sjangerfamilier"/);
 console.log("V3: six families, 22 unique memberships, seven valid hybrids and history cross-link");
+
+// V4: all 22 genres are cross-linked from 18 distinct devices; all local anchors resolve.
+const devicesPage=read(base+"virkemiddelbibliotek.html");
+const devices=[...devicesPage.matchAll(/<article class="device" id="grep-([^"]+)">([\s\S]*?)<\/article>/g)];
+assert.equal(devices.length,18);assert.equal(new Set(devices.map(d=>d[1])).size,18);
+const deviceGenres=new Set();
+for(const [_,id,body] of devices){for(const label of ["Funksjon","Bruk i nyhetsjakten","Praktisk eksempel (hypotetisk)","Fallgruve og kontroll"])assert.ok(body.includes("<dt><strong>"+label+"</strong></dt><dd>"),id+":"+label);const refs=[...body.matchAll(/href="sjangerbibliotek\.html#([^"]+)"/g)].map(x=>x[1]);assert.equal(refs.length,3);assert.equal(new Set(refs).size,3);refs.forEach(ref=>{assert.ok(ids.includes(ref));deviceGenres.add(ref);});}
+assert.deepEqual([...deviceGenres].sort(),ids.slice().sort());
+for(const a of devicesPage.matchAll(/href="#([^"]+)"/g))assert.ok(devicesPage.includes('id="'+a[1]+'"'),a[1]);
+assert.match(html,/href="virkemiddelbibliotek\.html"/);assert.match(history,/href="virkemiddelbibliotek\.html#historisk-metode"/);assert.match(devicesPage,/id="historisk-metode"/);
+console.log("V4: 18 devices, 54 links, 22 genres, local anchors and historical method verified");
