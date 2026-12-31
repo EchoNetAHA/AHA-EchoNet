@@ -67,3 +67,15 @@ assert.equal(entries.find(e=>e.id==="kunstessay").hidden,true);
 location.hash="#kunstessay";win.events.hashchange();
 assert.equal(elements.treff.textContent,"22 av 22 oppføringer");
 assert.equal(entries.find(e=>e.id==="kunstessay").scrolled,true);
+
+// V3: every entry has exactly one primary family; all hybrids have valid, different forms.
+const familySection=html.match(/<section class="panel" id="sjangerfamilier">([\s\S]*?)<section class="panel" id="blandingsformer">/)[1];
+const families=[...familySection.matchAll(/<section class="genre-family" id="familie-([^"]+)".*?>([\s\S]*?)<\/section>/g)];
+assert.equal(families.length,6);
+const membership=families.flatMap(f=>[...f[2].matchAll(/href="#([^"]+)"/g)].map(m=>m[1]));
+assert.deepEqual(membership.slice().sort(),ids.slice().sort());
+const hybrids=[...html.matchAll(/class="genre-hybrid" data-primary="([^"]+)" data-secondary="([^"]+)"/g)];
+assert.equal(hybrids.length,7);
+for(const [,primary,secondary] of hybrids){assert.ok(ids.includes(primary));assert.ok(ids.includes(secondary));assert.notEqual(primary,secondary);}
+assert.match(history,/href="#sjangerfamilier"/);
+console.log("V3: six families, 22 unique memberships, seven valid hybrids and history cross-link");
