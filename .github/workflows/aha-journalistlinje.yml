@@ -17,7 +17,7 @@ permissions:
   contents: read
 jobs:
   journalistlinje:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -28,3 +28,9 @@ jobs:
       - run: node --test tests/aha-journalistlinje.test.mjs
       - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test --config=playwright.journalistlinje.config.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: journalistlinje-browser-evidence
+          path: test-results/
+          if-no-files-found: ignore
