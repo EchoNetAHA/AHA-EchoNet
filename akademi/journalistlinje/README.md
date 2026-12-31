@@ -48,3 +48,7 @@ Ved redaksjonell overføring må artikkelplaner knyttes til kontrollerte artikke
 Fagdata vedlikeholdes i AHA. Importerte historiske akademifiler og manifestet endres ikke av denne utvidelsen. Journalistlinjen lenkes fra akademiets felles inngang. Nye saksfelt registreres etter gjennomgang av overlapp, manglende temaer og nødvendige underfelt. Dekningskartet må utvides og revideres gjennom faktisk redaksjonelt arbeid.
 
 Kontroll: `node --test tests/aha-journalistlinje.test.mjs`. Nettleserprøven dekker fagfiltrering, sakstre, forgrening, eksport/import, lokal lagring, feil og små skjermer.
+
+## Gjennomarbeidede øvingssaker
+
+[Seks øvingssaker med sakstrær](../../journalistlinje-eksempler.html) supplerer fagkartet med kommunale vedtak, ulykkesoppfølging, tallkontroll, konsertdrift, forskningsomtale og portrettarbeid. Hver sak har et skjematisk tre med tekstalternativ, kildeplan, neste kontroll, avslutningskriterium, rettelsesvurdering og to flervalgsoppgaver med begrunnelse. Materialet er originalskrevet og oppdiktet. Det er formativ støtte til eksisterende utdanning, uten endring av prøver, progresjon eller tidligere bevis.
