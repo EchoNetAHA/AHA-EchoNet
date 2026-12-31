@@ -36,3 +36,14 @@ test("V3 family and hybrid navigation reveals the linked form even after search"
   await page.locator(".genre-hybrid[data-primary='essay'] a[href='#historisk-parallell']").click();
   await expect(page.locator("#historisk-parallell")).toBeVisible();
 });
+
+test("V4 devices link to genres and historical-method exercise on the history route",async({page})=>{
+  await page.goto("/akademi/skrivekunst/sjangerbibliotek.html#sjangerhistorie");
+  await page.locator("#sjangerhistorie a[href='virkemiddelbibliotek.html#historisk-metode']").click();
+  await expect(page).toHaveURL(/virkemiddelbibliotek\.html#historisk-metode$/);
+  await expect(page.locator("#historisk-metode")).toBeVisible();
+  await expect(page.locator(".device")).toHaveCount(18);
+  await page.locator("#grep-scene a[href='sjangerbibliotek.html#reportasje']").click();
+  await expect(page).toHaveURL(/sjangerbibliotek\.html#reportasje$/);
+  await expect(page.locator("#reportasje")).toBeVisible();
+});
