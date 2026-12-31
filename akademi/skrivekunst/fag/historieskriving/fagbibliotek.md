@@ -29,13 +29,3 @@ Listen er kuratert som grunnlag for videre lesning. Den innebærer ikke at alle 
 
 ## Videre arbeid
 Registrer utgave, kapittel, sidetall og konkrete læringspunkter ved gjennomlesning. Skill kildenes egne påstander fra akademiets pedagogiske modeller. Utvid med norsk biografisk, arkitekturhistorisk og vitenskapshistorisk litteratur.
-
-## Sjangerhistorie og fortellerformer
-
-[Sjangerbiblioteket – felles fagkilde](../../sjangerbibliotek.html) inneholder sjangerhistorie, kjennetegn, komposisjon, virkemidler, lesekandidater, fallgruver og praktiske modeller for 15 former. [Sjangerhistorisk lesesti](../../sjangerbibliotek.html#sjangerhistorie) knytter formene til historisk kontekst.
-
-- [Den historiske parallellen](../../sjangerbibliotek.html#historisk-parallell): dokumenter likheter og forskjeller, og unngå anakronismer.
-- [Feuilletonen](../../sjangerbibliotek.html#feuilleton), [causeriet](../../sjangerbibliotek.html#causerie) og [petitartikkelen](../../sjangerbibliotek.html#petit): pressehistoriske former og deres anvendelse.
-- [Essayet](../../sjangerbibliotek.html#essay) og [samtalen](../../sjangerbibliotek.html#samtale): historiske forløpere for reflekterende sakprosa.
-
-Sjangeroppføringene vedlikeholdes ett sted, ikke som dupliserte fagtekster i Historieskriving. Forbilder er lesekandidater; før konkret historisk belegg registreres, kontroller originaltekst, utgave, datering, kontekst og relevante partier.
