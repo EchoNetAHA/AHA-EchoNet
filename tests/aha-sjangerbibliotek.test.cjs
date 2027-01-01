@@ -123,8 +123,14 @@ console.log("V7: historical guide, source limits, archive exercise and cross-lin
 
 // V8: independent historical readings with primary-text source, scope and transfer.
 const readings=[...html.matchAll(/<article class="composition historical-reading" id="([^"]+)">([\s\S]*?)<\/article>/g)];
-assert.deepEqual(readings.map(r=>r[1]),["analyse-montaigne-fortjeneste","analyse-holberg-343"]);
+assert.deepEqual(readings.map(r=>r[1]),["analyse-montaigne-fortjeneste","analyse-holberg-343","analyse-addison-spectator-1","analyse-steele-spectator-2","analyse-vinje-ferdaminni-1"]);
 assert.match(history,/href="#historiske-tekstanalyser"/);
 for(const [,id,body] of readings){for(const label of ["Primærtekst og lesestatus","Tekstnær observasjon","Virkemidler","Komposisjonsanalyse","Alternativ lesning og kildegrense","Overføring til nyhetsjakten"])assert.ok(body.includes("<dt><strong>"+label+"</strong></dt><dd>"),id+":"+label);assert.match(body,/href="https:\/\//);for(const link of body.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(link[1]),link[1]);for(const link of body.matchAll(/href="komposisjonsbibliotek\.html#modell-([^"]+)"/g))assert.ok(models.some(m=>m[1]===link[1]),link[1]);}
 assert.match(readings[0][2],/oldid=1875617/);assert.match(readings[1][2],/bd4chap343/);assert.match(readings[1][2],/etterskrift/);
-console.log("V8: two primary-text analyses, scope, counterreading and newsroom transfer verified");
+console.log("V8/V9: five primary-text analyses, scope, counterreading and newsroom transfer verified");
+
+assert.match(readings[2][2],/spectator1\.html/);assert.match(readings[2][2],/litterære personaen/);
+assert.match(readings[3][2],/40521/);assert.match(readings[3][2],/litterære karakterer, ikke intervjuobjekter/);
+assert.match(readings[4][2],/oldid=279583/);assert.match(readings[4][2],/faktisk rute/);
+for(const [_,id] of readings)assert.ok(html.includes('href="#'+id+'"'),id);
+console.log("V9: publication/persona safeguards, Vinje source and reading index verified");
