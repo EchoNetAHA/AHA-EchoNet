@@ -82,3 +82,13 @@ test("V7 historical guide and composition are reachable from history",async({pag
  await page.locator("#modell-historisk-guide a[href='sjangerbibliotek.html#historisk-guide']").click();
  await expect(page.locator("#historisk-guide")).toBeVisible();
 });
+
+test("V8 historical text readings connect the history route and the genre cards",async({page})=>{
+ await page.goto("/akademi/skrivekunst/sjangerbibliotek.html#sjangerhistorie");
+ await page.locator("#sjangerhistorie a[href='#historiske-tekstanalyser']").click();
+ await expect(page.locator(".historical-reading")).toHaveCount(2);
+ await page.locator("#historiske-tekstanalyser a[href='#analyse-holberg-343']").click();
+ await expect(page.locator("#analyse-holberg-343")).toBeVisible();
+ await page.locator("#analyse-holberg-343 a[href='#forklarende-nyhetsartikkel']").click();
+ await expect(page.locator("#forklarende-nyhetsartikkel")).toBeVisible();
+});
