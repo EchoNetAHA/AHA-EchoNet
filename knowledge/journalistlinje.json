@@ -1,6 +1,6 @@
 {
   "schema": "aha.journalistlinje.v1",
-  "version": 1,
+  "version": 2,
   "scope": "Akademiets egen, utvidbare arbeidsinndeling. Et første bredt kart; ikke en påstand om at alle mulige emner og sakstyper er uttømt.",
   "fields": [
     {
@@ -9,7 +9,29 @@
       "topics": "Valg, partier, regjering, forvaltning",
       "question": "Hvem beslutter, og hvilken myndighet har de?",
       "sources": "Saksframlegg, vedtak, møteprotokoll og berørte parter",
-      "followUp": "Følg beslutningen fram til gjennomføring og målbar virkning."
+      "followUp": "Følg beslutningen fram til gjennomføring og målbar virkning.",
+      "subfields": [
+        {
+          "id": "politikk-valgordning",
+          "title": "Valg og representasjon",
+          "caseTypeIds": [
+            "valg"
+          ],
+          "question": "Hvem får representasjon, og hva viser det kontrollerte resultatet?",
+          "sources": "Saksframlegg, vedtak, møteprotokoll og berørte parter",
+          "followUp": "Avklar først: Hvem får representasjon, og hva viser det kontrollerte resultatet? Følg beslutningen fram til gjennomføring og målbar virkning."
+        },
+        {
+          "id": "politikk-budsjettering",
+          "title": "Budsjettprioriteringer",
+          "caseTypeIds": [
+            "budsjett"
+          ],
+          "question": "Hvilke tjenester får endret finansiering sammenlignet med samme grunnlag?",
+          "sources": "Saksframlegg, vedtak, møteprotokoll og berørte parter",
+          "followUp": "Avklar først: Hvilke tjenester får endret finansiering sammenlignet med samme grunnlag? Følg beslutningen fram til gjennomføring og målbar virkning."
+        }
+      ]
     },
     {
       "id": "lokalsamfunn",
@@ -17,7 +39,29 @@
       "topics": "Bydeler, tettsteder, møteplasser, naboskap",
       "question": "Hvem får bruke tilbudene, og hvem faller utenfor?",
       "sources": "Lokale planer, observasjon, organisasjoner og innbyggere",
-      "followUp": "Undersøk om løfter om tilgjengelighet blir oppfylt."
+      "followUp": "Undersøk om løfter om tilgjengelighet blir oppfylt.",
+      "subfields": [
+        {
+          "id": "lokalsamfunn-moteplasser",
+          "title": "Møteplasser og tilhørighet",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvem har faktisk tilgang til rommene, og når?",
+          "sources": "Lokale planer, observasjon, organisasjoner og innbyggere",
+          "followUp": "Avklar først: Hvem har faktisk tilgang til rommene, og når? Undersøk om løfter om tilgjengelighet blir oppfylt."
+        },
+        {
+          "id": "lokalsamfunn-naboskap",
+          "title": "Naboskap og lokale konflikter",
+          "caseTypeIds": [
+            "konflikt"
+          ],
+          "question": "Hvilke konkrete interesser møtes, og hva er dokumentert?",
+          "sources": "Lokale planer, observasjon, organisasjoner og innbyggere",
+          "followUp": "Avklar først: Hvilke konkrete interesser møtes, og hva er dokumentert? Undersøk om løfter om tilgjengelighet blir oppfylt."
+        }
+      ]
     },
     {
       "id": "rettsvesen",
@@ -25,7 +69,29 @@
       "topics": "Lovbrudd, etterforskning, domstoler, soning",
       "question": "Hva er dokumentert, hva er anført, og hva er sakens status?",
       "sources": "Kontrollerte saksdokumenter, politi, forsvar og berørte parter",
-      "followUp": "Følg statusendringer og utfallet; korriger tidligere avledede visninger."
+      "followUp": "Følg statusendringer og utfallet; korriger tidligere avledede visninger.",
+      "subfields": [
+        {
+          "id": "rettsvesen-etterforskning",
+          "title": "Etterforskning og saksstatus",
+          "caseTypeIds": [
+            "rettssak"
+          ],
+          "question": "Hva er bekreftet, hva er påstått, og har status endret seg?",
+          "sources": "Kontrollerte saksdokumenter, politi, forsvar og berørte parter",
+          "followUp": "Avklar først: Hva er bekreftet, hva er påstått, og har status endret seg? Følg statusendringer og utfallet; korriger tidligere avledede visninger."
+        },
+        {
+          "id": "rettsvesen-domstoler",
+          "title": "Domstoler og avgjørelser",
+          "caseTypeIds": [
+            "rettssak"
+          ],
+          "question": "Hva er avgjort, med hvilken begrunnelse og hvilken videre prosess?",
+          "sources": "Kontrollerte saksdokumenter, politi, forsvar og berørte parter",
+          "followUp": "Avklar først: Hva er avgjort, med hvilken begrunnelse og hvilken videre prosess? Følg statusendringer og utfallet; korriger tidligere avledede visninger."
+        }
+      ]
     },
     {
       "id": "beredskap",
@@ -33,7 +99,29 @@
       "topics": "Hendelser, varsling, redning, forebygging",
       "question": "Hva er bekreftet om hendelsen og håndteringen?",
       "sources": "Nødetater, hendelseslogger og uavhengige observasjoner",
-      "followUp": "Følg undersøkelser, tiltak og gjenoppretting."
+      "followUp": "Følg undersøkelser, tiltak og gjenoppretting.",
+      "subfields": [
+        {
+          "id": "beredskap-ulykkesforlop",
+          "title": "Ulykkesforløp og redningsinnsats",
+          "caseTypeIds": [
+            "ulykke"
+          ],
+          "question": "Hvilke deler av hendelsesforløpet er bekreftet?",
+          "sources": "Nødetater, hendelseslogger og uavhengige observasjoner",
+          "followUp": "Avklar først: Hvilke deler av hendelsesforløpet er bekreftet? Følg undersøkelser, tiltak og gjenoppretting."
+        },
+        {
+          "id": "beredskap-forebygging",
+          "title": "Forebygging og beredskapstiltak",
+          "caseTypeIds": [
+            "konsekvens"
+          ],
+          "question": "Er tiltakene gjennomført, og hva er virkningen faktisk målt mot?",
+          "sources": "Nødetater, hendelseslogger og uavhengige observasjoner",
+          "followUp": "Avklar først: Er tiltakene gjennomført, og hva er virkningen faktisk målt mot? Følg undersøkelser, tiltak og gjenoppretting."
+        }
+      ]
     },
     {
       "id": "utenriks",
@@ -41,7 +129,29 @@
       "topics": "Diplomati, internasjonale organisasjoner, sanksjoner",
       "question": "Hvilke interesser og aktører former utviklingen?",
       "sources": "Originaldokumenter, lokale kilder og flere uavhengige miljøer",
-      "followUp": "Undersøk om avtaler og varslede tiltak får virkning."
+      "followUp": "Undersøk om avtaler og varslede tiltak får virkning.",
+      "subfields": [
+        {
+          "id": "utenriks-diplomati",
+          "title": "Diplomati og avtaler",
+          "caseTypeIds": [
+            "forhandling"
+          ],
+          "question": "Hva er partenes posisjoner, og hva står i avtalen?",
+          "sources": "Originaldokumenter, lokale kilder og flere uavhengige miljøer",
+          "followUp": "Avklar først: Hva er partenes posisjoner, og hva står i avtalen? Undersøk om avtaler og varslede tiltak får virkning."
+        },
+        {
+          "id": "utenriks-internasjonale-organisasjoner",
+          "title": "Internasjonale organisasjoner",
+          "caseTypeIds": [
+            "vedtak"
+          ],
+          "question": "Hvem har besluttet hva, og hvordan kan det gjennomføres?",
+          "sources": "Originaldokumenter, lokale kilder og flere uavhengige miljøer",
+          "followUp": "Avklar først: Hvem har besluttet hva, og hvordan kan det gjennomføres? Undersøk om avtaler og varslede tiltak får virkning."
+        }
+      ]
     },
     {
       "id": "krig",
@@ -49,7 +159,29 @@
       "topics": "Væpnet konflikt, sivile følger, fredsprosesser",
       "question": "Hva kan etterprøves, og hva vet vi ikke?",
       "sources": "Kontrollert dokumentasjon, humanitære rapporter og tydelig kildeopphav",
-      "followUp": "Følg sivile konsekvenser og endringer uten å videreføre ubekreftede påstander."
+      "followUp": "Følg sivile konsekvenser og endringer uten å videreføre ubekreftede påstander.",
+      "subfields": [
+        {
+          "id": "krig-sivile-folger",
+          "title": "Sivile følger og humanitær tilgang",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hva er dokumentert om sivile følger og avgrensningen av tallene?",
+          "sources": "Kontrollert dokumentasjon, humanitære rapporter og tydelig kildeopphav",
+          "followUp": "Avklar først: Hva er dokumentert om sivile følger og avgrensningen av tallene? Følg sivile konsekvenser og endringer uten å videreføre ubekreftede påstander."
+        },
+        {
+          "id": "krig-fredsprosesser",
+          "title": "Forhandlinger og fredsprosesser",
+          "caseTypeIds": [
+            "forhandling"
+          ],
+          "question": "Hva er foreslått, avtalt og faktisk gjennomført?",
+          "sources": "Kontrollert dokumentasjon, humanitære rapporter og tydelig kildeopphav",
+          "followUp": "Avklar først: Hva er foreslått, avtalt og faktisk gjennomført? Følg sivile konsekvenser og endringer uten å videreføre ubekreftede påstander."
+        }
+      ]
     },
     {
       "id": "okonomi",
@@ -57,7 +189,29 @@
       "topics": "Konjunkturer, renter, priser, offentlige finanser",
       "question": "Hvilken periode, enhet og definisjon gjelder tallene?",
       "sources": "Originalstatistikk, budsjetter og metodebeskrivelser",
-      "followUp": "Følg reviderte tall og forskjeller mellom prognose og utfall."
+      "followUp": "Følg reviderte tall og forskjeller mellom prognose og utfall.",
+      "subfields": [
+        {
+          "id": "okonomi-prisutvikling",
+          "title": "Prisutvikling og kjøpekraft",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Hvilke varer, vekter og perioder ligger bak endringen?",
+          "sources": "Originalstatistikk, budsjetter og metodebeskrivelser",
+          "followUp": "Avklar først: Hvilke varer, vekter og perioder ligger bak endringen? Følg reviderte tall og forskjeller mellom prognose og utfall."
+        },
+        {
+          "id": "okonomi-offentlige-finanser",
+          "title": "Offentlige finanser",
+          "caseTypeIds": [
+            "budsjett"
+          ],
+          "question": "Hva er regnskap, budsjett og prognose i framstillingen?",
+          "sources": "Originalstatistikk, budsjetter og metodebeskrivelser",
+          "followUp": "Avklar først: Hva er regnskap, budsjett og prognose i framstillingen? Følg reviderte tall og forskjeller mellom prognose og utfall."
+        }
+      ]
     },
     {
       "id": "naeringsliv",
@@ -65,7 +219,29 @@
       "topics": "Selskaper, drift, konkurranse, eiere",
       "question": "Hvem eier, tjener på og bærer risikoen?",
       "sources": "Regnskap, registre, avtaler og berørte ansatte/kunder",
-      "followUp": "Følg faktisk drift, arbeidsplasser og avtalte leveranser."
+      "followUp": "Følg faktisk drift, arbeidsplasser og avtalte leveranser.",
+      "subfields": [
+        {
+          "id": "naeringsliv-eierskap",
+          "title": "Eierskap og kontroll",
+          "caseTypeIds": [
+            "undersokelse"
+          ],
+          "question": "Hvem eier, kontrollerer og mottar verdier fra virksomheten?",
+          "sources": "Regnskap, registre, avtaler og berørte ansatte/kunder",
+          "followUp": "Avklar først: Hvem eier, kontrollerer og mottar verdier fra virksomheten? Følg faktisk drift, arbeidsplasser og avtalte leveranser."
+        },
+        {
+          "id": "naeringsliv-omstilling",
+          "title": "Omstilling og nedlegging",
+          "caseTypeIds": [
+            "konsekvens"
+          ],
+          "question": "Hvilke beslutninger og faktiske driftsendringer berører ansatte og kunder?",
+          "sources": "Regnskap, registre, avtaler og berørte ansatte/kunder",
+          "followUp": "Avklar først: Hvilke beslutninger og faktiske driftsendringer berører ansatte og kunder? Følg faktisk drift, arbeidsplasser og avtalte leveranser."
+        }
+      ]
     },
     {
       "id": "arbeidsliv",
@@ -73,7 +249,29 @@
       "topics": "Lønn, arbeidstid, fagorganisering, arbeidsmiljø",
       "question": "Hvordan påvirkes arbeidstakernes hverdag?",
       "sources": "Avtaler, arbeidstidsdata, tilsyn og partenes dokumentasjon",
-      "followUp": "Undersøk om avtalte forbedringer gjennomføres."
+      "followUp": "Undersøk om avtalte forbedringer gjennomføres.",
+      "subfields": [
+        {
+          "id": "arbeidsliv-arbeidsvilkar",
+          "title": "Lønn, arbeidstid og arbeidsvilkår",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvordan er de faktiske vilkårene dokumentert?",
+          "sources": "Avtaler, arbeidstidsdata, tilsyn og partenes dokumentasjon",
+          "followUp": "Avklar først: Hvordan er de faktiske vilkårene dokumentert? Undersøk om avtalte forbedringer gjennomføres."
+        },
+        {
+          "id": "arbeidsliv-arbeidskonflikt",
+          "title": "Arbeidskonflikter og avtaler",
+          "caseTypeIds": [
+            "forhandling"
+          ],
+          "question": "Hva er krav, tilbud, avtale og faktisk praksis?",
+          "sources": "Avtaler, arbeidstidsdata, tilsyn og partenes dokumentasjon",
+          "followUp": "Avklar først: Hva er krav, tilbud, avtale og faktisk praksis? Undersøk om avtalte forbedringer gjennomføres."
+        }
+      ]
     },
     {
       "id": "forbruker",
@@ -81,7 +279,29 @@
       "topics": "Priser, avtaler, varer, kundebehandling",
       "question": "Hva koster tilbudet samlet, og hva får kunden?",
       "sources": "Vilkår, kvitteringer, sammenlignbare priser og uavhengig kontroll",
-      "followUp": "Følg klager, produktendringer og faktisk tilbakebetaling."
+      "followUp": "Følg klager, produktendringer og faktisk tilbakebetaling.",
+      "subfields": [
+        {
+          "id": "forbruker-avtalevilkar",
+          "title": "Avtalevilkår og klager",
+          "caseTypeIds": [
+            "ansvar"
+          ],
+          "question": "Hvilke vilkår ble gitt, og hva ble faktisk levert?",
+          "sources": "Vilkår, kvitteringer, sammenlignbare priser og uavhengig kontroll",
+          "followUp": "Avklar først: Hvilke vilkår ble gitt, og hva ble faktisk levert? Følg klager, produktendringer og faktisk tilbakebetaling."
+        },
+        {
+          "id": "forbruker-prissammenligning",
+          "title": "Priser og produktsammenligning",
+          "caseTypeIds": [
+            "test"
+          ],
+          "question": "Er pris, mengde, kvalitet og vilkår sammenlignbare?",
+          "sources": "Vilkår, kvitteringer, sammenlignbare priser og uavhengig kontroll",
+          "followUp": "Avklar først: Er pris, mengde, kvalitet og vilkår sammenlignbare? Følg klager, produktendringer og faktisk tilbakebetaling."
+        }
+      ]
     },
     {
       "id": "bolig",
@@ -89,7 +309,29 @@
       "topics": "Leie, eie, bygging, boforhold",
       "question": "Hvem har tilgang, til hvilken pris og på hvilke vilkår?",
       "sources": "Kontrakter, statistikk, planer og beboernes erfaringer",
-      "followUp": "Følg ferdigstilling, bosituasjon og prisutvikling."
+      "followUp": "Følg ferdigstilling, bosituasjon og prisutvikling.",
+      "subfields": [
+        {
+          "id": "bolig-leiemarked",
+          "title": "Leiemarked og husleie",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Hvordan utvikler leie og vilkår seg for sammenlignbare boliger?",
+          "sources": "Kontrakter, statistikk, planer og beboernes erfaringer",
+          "followUp": "Avklar først: Hvordan utvikler leie og vilkår seg for sammenlignbare boliger? Følg ferdigstilling, bosituasjon og prisutvikling."
+        },
+        {
+          "id": "bolig-boforhold",
+          "title": "Boforhold og boligtilgang",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvem har tilgang til egnede boliger, og hva mangler i kartleggingen?",
+          "sources": "Kontrakter, statistikk, planer og beboernes erfaringer",
+          "followUp": "Avklar først: Hvem har tilgang til egnede boliger, og hva mangler i kartleggingen? Følg ferdigstilling, bosituasjon og prisutvikling."
+        }
+      ]
     },
     {
       "id": "byutvikling",
@@ -97,7 +339,29 @@
       "topics": "Arealbruk, regulering, offentlige rom",
       "question": "Hva endres i bruken av stedet, og for hvem?",
       "sources": "Reguleringsplan, kart, befaring og berørte brukere",
-      "followUp": "Sammenlign planlagt og faktisk bruk etter gjennomføring."
+      "followUp": "Sammenlign planlagt og faktisk bruk etter gjennomføring.",
+      "subfields": [
+        {
+          "id": "byutvikling-regulering",
+          "title": "Regulering og arealbruk",
+          "caseTypeIds": [
+            "forslag"
+          ],
+          "question": "Hva foreslås endret på kartet og i faktisk bruk?",
+          "sources": "Reguleringsplan, kart, befaring og berørte brukere",
+          "followUp": "Avklar først: Hva foreslås endret på kartet og i faktisk bruk? Sammenlign planlagt og faktisk bruk etter gjennomføring."
+        },
+        {
+          "id": "byutvikling-byrom",
+          "title": "Byrom og tilgjengelighet",
+          "caseTypeIds": [
+            "konsekvens"
+          ],
+          "question": "Hvordan brukes stedet etter endringen sammenlignet med før?",
+          "sources": "Reguleringsplan, kart, befaring og berørte brukere",
+          "followUp": "Avklar først: Hvordan brukes stedet etter endringen sammenlignet med før? Sammenlign planlagt og faktisk bruk etter gjennomføring."
+        }
+      ]
     },
     {
       "id": "samferdsel",
@@ -105,7 +369,29 @@
       "topics": "Kollektivtrafikk, veier, jernbane, mobilitet",
       "question": "Hvordan endres reisetid, tilgang og kostnad?",
       "sources": "Rutedata, prosjektvedtak, trafikkmålinger og reisende",
-      "followUp": "Følg regularitet, ferdigstilling og faktiske kostnader."
+      "followUp": "Følg regularitet, ferdigstilling og faktiske kostnader.",
+      "subfields": [
+        {
+          "id": "samferdsel-kollektivtilbud",
+          "title": "Kollektivtilbud og regularitet",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvilke avganger går faktisk, og hvilke reisende får endret tilgang?",
+          "sources": "Rutedata, prosjektvedtak, trafikkmålinger og reisende",
+          "followUp": "Avklar først: Hvilke avganger går faktisk, og hvilke reisende får endret tilgang? Følg regularitet, ferdigstilling og faktiske kostnader."
+        },
+        {
+          "id": "samferdsel-infrastrukturprosjekter",
+          "title": "Infrastrukturprosjekter",
+          "caseTypeIds": [
+            "utbygging"
+          ],
+          "question": "Hva er vedtatt, finansiert, ferdigstilt og tatt i bruk?",
+          "sources": "Rutedata, prosjektvedtak, trafikkmålinger og reisende",
+          "followUp": "Avklar først: Hva er vedtatt, finansiert, ferdigstilt og tatt i bruk? Følg regularitet, ferdigstilling og faktiske kostnader."
+        }
+      ]
     },
     {
       "id": "helse",
@@ -113,7 +399,29 @@
       "topics": "Behandling, forebygging, pasienter, kapasitet",
       "question": "Hva viser grunnlaget, og hvem gjelder funnet for?",
       "sources": "Originalstudier, metode, tjenestedata og relevante fagmiljøer",
-      "followUp": "Følg dokumenterte pasient- og tjenestefølger; skill ny forskning fra etablert praksis."
+      "followUp": "Følg dokumenterte pasient- og tjenestefølger; skill ny forskning fra etablert praksis.",
+      "subfields": [
+        {
+          "id": "helse-ventetider",
+          "title": "Ventetider og kapasitet",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Er definisjoner, pasientgrupper og måleperioder sammenlignbare?",
+          "sources": "Originalstudier, metode, tjenestedata og relevante fagmiljøer",
+          "followUp": "Avklar først: Er definisjoner, pasientgrupper og måleperioder sammenlignbare? Følg dokumenterte pasient- og tjenestefølger; skill ny forskning fra etablert praksis."
+        },
+        {
+          "id": "helse-behandlingstilbud",
+          "title": "Behandlingstilbud og pasientforløp",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hva tilbys faktisk, hvem omfattes, og hvor svikter datagrunnlaget?",
+          "sources": "Originalstudier, metode, tjenestedata og relevante fagmiljøer",
+          "followUp": "Avklar først: Hva tilbys faktisk, hvem omfattes, og hvor svikter datagrunnlaget? Følg dokumenterte pasient- og tjenestefølger; skill ny forskning fra etablert praksis."
+        }
+      ]
     },
     {
       "id": "omsorg",
@@ -121,7 +429,29 @@
       "topics": "Hjemmetjenester, omsorg, deltakelse",
       "question": "Hvilken hjelp og faktisk tilgang får brukeren?",
       "sources": "Tjenestebeskrivelser, tilsyn, observasjon og brukererfaringer",
-      "followUp": "Følg om vedtatte tilbud faktisk leveres."
+      "followUp": "Følg om vedtatte tilbud faktisk leveres.",
+      "subfields": [
+        {
+          "id": "omsorg-hjemmetjenester",
+          "title": "Hjemmetjenester og kontinuitet",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvilken hjelp er tildelt, og hvilken hjelp blir levert?",
+          "sources": "Tjenestebeskrivelser, tilsyn, observasjon og brukererfaringer",
+          "followUp": "Avklar først: Hvilken hjelp er tildelt, og hvilken hjelp blir levert? Følg om vedtatte tilbud faktisk leveres."
+        },
+        {
+          "id": "omsorg-tilgjengelighet",
+          "title": "Universell utforming og tilgang",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvilke konkrete barrierer møter brukerne?",
+          "sources": "Tjenestebeskrivelser, tilsyn, observasjon og brukererfaringer",
+          "followUp": "Avklar først: Hvilke konkrete barrierer møter brukerne? Følg om vedtatte tilbud faktisk leveres."
+        }
+      ]
     },
     {
       "id": "oppvekst",
@@ -129,7 +459,29 @@
       "topics": "Familieliv, fritid, barns levekår",
       "question": "Hvordan berøres barnas hverdag og handlingsrom?",
       "sources": "Alderstilpassede samtaler, relevante data og tjenestedokumenter",
-      "followUp": "Følg konsekvenser med særskilt omtanke for identifisering."
+      "followUp": "Følg konsekvenser med særskilt omtanke for identifisering.",
+      "subfields": [
+        {
+          "id": "oppvekst-fritidstilbud",
+          "title": "Barns fritid og deltakelse",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvem kan delta, og hvilke kostnader og praktiske vilkår begrenser tilgangen?",
+          "sources": "Alderstilpassede samtaler, relevante data og tjenestedokumenter",
+          "followUp": "Avklar først: Hvem kan delta, og hvilke kostnader og praktiske vilkår begrenser tilgangen? Følg konsekvenser med særskilt omtanke for identifisering."
+        },
+        {
+          "id": "oppvekst-familieliv",
+          "title": "Familieliv og hverdagsvilkår",
+          "caseTypeIds": [
+            "miljo"
+          ],
+          "question": "Hvilke erfaringer kan dokumenteres uten å generalisere fra én familie?",
+          "sources": "Alderstilpassede samtaler, relevante data og tjenestedokumenter",
+          "followUp": "Avklar først: Hvilke erfaringer kan dokumenteres uten å generalisere fra én familie? Følg konsekvenser med særskilt omtanke for identifisering."
+        }
+      ]
     },
     {
       "id": "utdanning",
@@ -137,7 +489,29 @@
       "topics": "Barnehage, skole, høyere utdanning",
       "question": "Hva skjer med undervisning, læringsvilkår og tilgang?",
       "sources": "Læreplaner, evalueringer, data, elever og ansatte",
-      "followUp": "Følg tiltak fram til undervisningspraksis og evaluering."
+      "followUp": "Følg tiltak fram til undervisningspraksis og evaluering.",
+      "subfields": [
+        {
+          "id": "utdanning-skolemiljo",
+          "title": "Skolemiljø og læringsvilkår",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvilke elever og forhold inngår i undersøkelsen?",
+          "sources": "Læreplaner, evalueringer, data, elever og ansatte",
+          "followUp": "Avklar først: Hvilke elever og forhold inngår i undersøkelsen? Følg tiltak fram til undervisningspraksis og evaluering."
+        },
+        {
+          "id": "utdanning-utdanningsendringer",
+          "title": "Skolestruktur og undervisningstilbud",
+          "caseTypeIds": [
+            "reform"
+          ],
+          "question": "Hva er foreslått, besluttet og endret i undervisningen?",
+          "sources": "Læreplaner, evalueringer, data, elever og ansatte",
+          "followUp": "Avklar først: Hva er foreslått, besluttet og endret i undervisningen? Følg tiltak fram til undervisningspraksis og evaluering."
+        }
+      ]
     },
     {
       "id": "sosial",
@@ -145,7 +519,29 @@
       "topics": "Levekår, fattigdom, støtteordninger",
       "question": "Hvem omfattes, hvem mangler, og hvordan virker ordningen?",
       "sources": "Definisjoner, tjenestedata, budsjetter og brukererfaringer",
-      "followUp": "Følg faktiske levekår og tilgang til tjenester."
+      "followUp": "Følg faktiske levekår og tilgang til tjenester.",
+      "subfields": [
+        {
+          "id": "sosial-stotteordninger",
+          "title": "Støtteordninger og tjenestetilgang",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvem omfattes av ordningen, og hvem mottar faktisk hjelpen?",
+          "sources": "Definisjoner, tjenestedata, budsjetter og brukererfaringer",
+          "followUp": "Avklar først: Hvem omfattes av ordningen, og hvem mottar faktisk hjelpen? Følg faktiske levekår og tilgang til tjenester."
+        },
+        {
+          "id": "sosial-levekarsforskjeller",
+          "title": "Levekår og økonomiske forskjeller",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Hvilke definisjoner og grupper kan sammenlignes over tid?",
+          "sources": "Definisjoner, tjenestedata, budsjetter og brukererfaringer",
+          "followUp": "Avklar først: Hvilke definisjoner og grupper kan sammenlignes over tid? Følg faktiske levekår og tilgang til tjenester."
+        }
+      ]
     },
     {
       "id": "migrasjon",
@@ -153,7 +549,29 @@
       "topics": "Flytting, mottak, deltakelse, tilhørighet",
       "question": "Hvilke grupper og prosesser beskriver opplysningene?",
       "sources": "Avgrenset statistikk, vedtak og ulike berørte stemmer",
-      "followUp": "Følg tilgang til arbeid, språk, bolig og fellesskap."
+      "followUp": "Følg tilgang til arbeid, språk, bolig og fellesskap.",
+      "subfields": [
+        {
+          "id": "migrasjon-mottak-bosetting",
+          "title": "Mottak og bosetting",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvilke tilbud og faktiske bosettingsvilkår møter de berørte?",
+          "sources": "Avgrenset statistikk, vedtak og ulike berørte stemmer",
+          "followUp": "Avklar først: Hvilke tilbud og faktiske bosettingsvilkår møter de berørte? Følg tilgang til arbeid, språk, bolig og fellesskap."
+        },
+        {
+          "id": "migrasjon-deltakelse",
+          "title": "Arbeid, språk og samfunnsdeltakelse",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvilke former for deltakelse måles, og hvem mangler i tallene?",
+          "sources": "Avgrenset statistikk, vedtak og ulike berørte stemmer",
+          "followUp": "Avklar først: Hvilke former for deltakelse måles, og hvem mangler i tallene? Følg tilgang til arbeid, språk, bolig og fellesskap."
+        }
+      ]
     },
     {
       "id": "likestilling",
@@ -161,7 +579,29 @@
       "topics": "Kjønn, minoriteter, like muligheter",
       "question": "Hva er sammenligningsgrunnlaget og den konkrete forskjellen?",
       "sources": "Sammenlignbare data, dokumentasjon og berørte parter",
-      "followUp": "Følg endret praksis og dokumenterte forskjeller."
+      "followUp": "Følg endret praksis og dokumenterte forskjeller.",
+      "subfields": [
+        {
+          "id": "likestilling-mulighetsforskjeller",
+          "title": "Forskjeller i muligheter",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hva er sammenligningsgrunnlaget for den konkrete forskjellen?",
+          "sources": "Sammenlignbare data, dokumentasjon og berørte parter",
+          "followUp": "Avklar først: Hva er sammenligningsgrunnlaget for den konkrete forskjellen? Følg endret praksis og dokumenterte forskjeller."
+        },
+        {
+          "id": "likestilling-diskrimineringssaker",
+          "title": "Dokumenterte diskrimineringssaker",
+          "caseTypeIds": [
+            "ansvar"
+          ],
+          "question": "Hvilke handlinger er dokumentert, og hva svarer berørte parter?",
+          "sources": "Sammenlignbare data, dokumentasjon og berørte parter",
+          "followUp": "Avklar først: Hvilke handlinger er dokumentert, og hva svarer berørte parter? Følg endret praksis og dokumenterte forskjeller."
+        }
+      ]
     },
     {
       "id": "klima",
@@ -169,7 +609,29 @@
       "topics": "Utslipp, forurensning, klimatiltak",
       "question": "Hva måles, med hvilken usikkerhet og avgrensning?",
       "sources": "Måledata, fagrapporter, tillatelser og metode",
-      "followUp": "Følg mål mot faktisk utvikling og eventuelle utilsiktede følger."
+      "followUp": "Følg mål mot faktisk utvikling og eventuelle utilsiktede følger.",
+      "subfields": [
+        {
+          "id": "klima-utslippsregnskap",
+          "title": "Utslipp og klimamål",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Hvilke utslipp, avgrensninger og revisjoner inngår i serien?",
+          "sources": "Måledata, fagrapporter, tillatelser og metode",
+          "followUp": "Avklar først: Hvilke utslipp, avgrensninger og revisjoner inngår i serien? Følg mål mot faktisk utvikling og eventuelle utilsiktede følger."
+        },
+        {
+          "id": "klima-lokal-forurensning",
+          "title": "Lokal forurensning og tiltak",
+          "caseTypeIds": [
+            "konsekvens"
+          ],
+          "question": "Hva er målt før og etter tiltaket, med hvilken usikkerhet?",
+          "sources": "Måledata, fagrapporter, tillatelser og metode",
+          "followUp": "Avklar først: Hva er målt før og etter tiltaket, med hvilken usikkerhet? Følg mål mot faktisk utvikling og eventuelle utilsiktede følger."
+        }
+      ]
     },
     {
       "id": "natur",
@@ -177,7 +639,29 @@
       "topics": "Arter, leveområder, vern, naturinngrep",
       "question": "Hva vet vi om tilstanden og endringen i området?",
       "sources": "Artsregistreringer, feltdata, kart og faglige vurderinger",
-      "followUp": "Følg undersøkt naturtilstand før og etter tiltak."
+      "followUp": "Følg undersøkt naturtilstand før og etter tiltak.",
+      "subfields": [
+        {
+          "id": "natur-artsforekomst",
+          "title": "Artsforekomster og leveområder",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hva er faktisk registrert, når og med hvilken innsats?",
+          "sources": "Artsregistreringer, feltdata, kart og faglige vurderinger",
+          "followUp": "Avklar først: Hva er faktisk registrert, når og med hvilken innsats? Følg undersøkt naturtilstand før og etter tiltak."
+        },
+        {
+          "id": "natur-naturinngrep",
+          "title": "Naturinngrep og bevaring",
+          "caseTypeIds": [
+            "utbygging"
+          ],
+          "question": "Hva er planlagt eller utført, og hva er dokumentert om området?",
+          "sources": "Artsregistreringer, feltdata, kart og faglige vurderinger",
+          "followUp": "Avklar først: Hva er planlagt eller utført, og hva er dokumentert om området? Følg undersøkt naturtilstand før og etter tiltak."
+        }
+      ]
     },
     {
       "id": "energi",
@@ -185,7 +669,29 @@
       "topics": "Kraft, nett, olje, gass, mineraler",
       "question": "Hvordan fordeles ressursene, kostnadene og konsekvensene?",
       "sources": "Produksjonsdata, avtaler, konsesjoner og berørte miljøer",
-      "followUp": "Følg leveranser, priser, naturinngrep og lokale følger."
+      "followUp": "Følg leveranser, priser, naturinngrep og lokale følger.",
+      "subfields": [
+        {
+          "id": "energi-kraftpriser",
+          "title": "Kraftpriser og fordeling",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Hvilket område, tidsrom og samlet kostnad sammenlignes?",
+          "sources": "Produksjonsdata, avtaler, konsesjoner og berørte miljøer",
+          "followUp": "Avklar først: Hvilket område, tidsrom og samlet kostnad sammenlignes? Følg leveranser, priser, naturinngrep og lokale følger."
+        },
+        {
+          "id": "energi-ressursprosjekter",
+          "title": "Energi- og ressursprosjekter",
+          "caseTypeIds": [
+            "utbygging"
+          ],
+          "question": "Hvem har tillatelse til hva, og hva er faktisk levert?",
+          "sources": "Produksjonsdata, avtaler, konsesjoner og berørte miljøer",
+          "followUp": "Avklar først: Hvem har tillatelse til hva, og hva er faktisk levert? Følg leveranser, priser, naturinngrep og lokale følger."
+        }
+      ]
     },
     {
       "id": "mat",
@@ -193,7 +699,29 @@
       "topics": "Matkjeder, produksjon, matsikkerhet",
       "question": "Hva skjer fra produksjon til forbruk?",
       "sources": "Sporbare produktdata, tilsyn, driftsgrunnlag og uavhengige kilder",
-      "followUp": "Følg kvalitet, pris, produksjonsvilkår og korrigerende tiltak."
+      "followUp": "Følg kvalitet, pris, produksjonsvilkår og korrigerende tiltak.",
+      "subfields": [
+        {
+          "id": "mat-matkjeder",
+          "title": "Matkjeder, eierskap og pris",
+          "caseTypeIds": [
+            "system"
+          ],
+          "question": "Hvordan fordeles kontroll, kostnader og inntekter i kjeden?",
+          "sources": "Sporbare produktdata, tilsyn, driftsgrunnlag og uavhengige kilder",
+          "followUp": "Avklar først: Hvordan fordeles kontroll, kostnader og inntekter i kjeden? Følg kvalitet, pris, produksjonsvilkår og korrigerende tiltak."
+        },
+        {
+          "id": "mat-produksjonsvilkar",
+          "title": "Landbruk, fiske og produksjonsvilkår",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvilke driftsvilkår og produksjonsdata er dokumentert?",
+          "sources": "Sporbare produktdata, tilsyn, driftsgrunnlag og uavhengige kilder",
+          "followUp": "Avklar først: Hvilke driftsvilkår og produksjonsdata er dokumentert? Følg kvalitet, pris, produksjonsvilkår og korrigerende tiltak."
+        }
+      ]
     },
     {
       "id": "vitenskap",
@@ -201,7 +729,29 @@
       "topics": "Studier, metoder, forskningssystem",
       "question": "Hva viser studien, og hva kan den ikke si?",
       "sources": "Originalpublikasjon, metode, finansiering og uavhengig fagvurdering",
-      "followUp": "Følg replikasjon, nye data og eventuelle rettelser."
+      "followUp": "Følg replikasjon, nye data og eventuelle rettelser.",
+      "subfields": [
+        {
+          "id": "vitenskap-forskningsmetode",
+          "title": "Forskningsmetode og funn",
+          "caseTypeIds": [
+            "forskning"
+          ],
+          "question": "Hva kan studiens metode og utvalg faktisk si?",
+          "sources": "Originalpublikasjon, metode, finansiering og uavhengig fagvurdering",
+          "followUp": "Avklar først: Hva kan studiens metode og utvalg faktisk si? Følg replikasjon, nye data og eventuelle rettelser."
+        },
+        {
+          "id": "vitenskap-forskningssystem",
+          "title": "Finansiering og forskningssystem",
+          "caseTypeIds": [
+            "system"
+          ],
+          "question": "Hvordan virker finansiering, insentiver og kontroll i det undersøkte tilfellet?",
+          "sources": "Originalpublikasjon, metode, finansiering og uavhengig fagvurdering",
+          "followUp": "Avklar først: Hvordan virker finansiering, insentiver og kontroll i det undersøkte tilfellet? Følg replikasjon, nye data og eventuelle rettelser."
+        }
+      ]
     },
     {
       "id": "teknologi",
@@ -209,7 +759,29 @@
       "topics": "Digitale tjenester, automatisering, plattformer",
       "question": "Hva kan teknologien faktisk gjøre under kjente vilkår?",
       "sources": "Reproduserbare funksjonsprøver, dokumentasjon og brukerundersøkelser",
-      "followUp": "Følg bruksvirkninger, feil og endringer i vilkår."
+      "followUp": "Følg bruksvirkninger, feil og endringer i vilkår.",
+      "subfields": [
+        {
+          "id": "teknologi-ki-bruk",
+          "title": "KI og automatiserte tjenester",
+          "caseTypeIds": [
+            "test"
+          ],
+          "question": "Hva gjør tjenesten i en etterprøvbar prøve med kjente vilkår?",
+          "sources": "Reproduserbare funksjonsprøver, dokumentasjon og brukerundersøkelser",
+          "followUp": "Avklar først: Hva gjør tjenesten i en etterprøvbar prøve med kjente vilkår? Følg bruksvirkninger, feil og endringer i vilkår."
+        },
+        {
+          "id": "teknologi-plattformvilkar",
+          "title": "Digitale plattformer og vilkår",
+          "caseTypeIds": [
+            "reform"
+          ],
+          "question": "Hva endres i vilkår og faktisk funksjon for brukerne?",
+          "sources": "Reproduserbare funksjonsprøver, dokumentasjon og brukerundersøkelser",
+          "followUp": "Avklar først: Hva endres i vilkår og faktisk funksjon for brukerne? Følg bruksvirkninger, feil og endringer i vilkår."
+        }
+      ]
     },
     {
       "id": "personvern",
@@ -217,7 +789,29 @@
       "topics": "Databruk, innsyn, tjenestesikkerhet",
       "question": "Hvilke data behandles, og hvilke følger har det?",
       "sources": "Dokumenterte dataløp, tjenestevilkår og ansvarlige parter",
-      "followUp": "Følg utbedring og informasjon til berørte uten å publisere sensitive data."
+      "followUp": "Følg utbedring og informasjon til berørte uten å publisere sensitive data.",
+      "subfields": [
+        {
+          "id": "personvern-databehandling",
+          "title": "Databehandling og innsyn",
+          "caseTypeIds": [
+            "undersokelse"
+          ],
+          "question": "Hvilke dokumenterte dataløp og ansvar finnes?",
+          "sources": "Dokumenterte dataløp, tjenestevilkår og ansvarlige parter",
+          "followUp": "Avklar først: Hvilke dokumenterte dataløp og ansvar finnes? Følg utbedring og informasjon til berørte uten å publisere sensitive data."
+        },
+        {
+          "id": "personvern-hendelsesoppfolging",
+          "title": "Sikkerhetshendelser og utbedring",
+          "caseTypeIds": [
+            "hendelse"
+          ],
+          "question": "Hva er bekreftet om hendelsen, berørte og utbedringen?",
+          "sources": "Dokumenterte dataløp, tjenestevilkår og ansvarlige parter",
+          "followUp": "Avklar først: Hva er bekreftet om hendelsen, berørte og utbedringen? Følg utbedring og informasjon til berørte uten å publisere sensitive data."
+        }
+      ]
     },
     {
       "id": "medier",
@@ -225,7 +819,29 @@
       "topics": "Journalistikk, plattformer, eierskap, debatt",
       "question": "Hvordan påvirkes hva publikum får vite?",
       "sources": "Publisert materiale med opphav, eierskap og dokumenterte endringer",
-      "followUp": "Følg rettelser, spredning og endret praksis."
+      "followUp": "Følg rettelser, spredning og endret praksis.",
+      "subfields": [
+        {
+          "id": "medier-kildekjeder",
+          "title": "Kildekjeder og nyhetsspredning",
+          "caseTypeIds": [
+            "faktasjekk"
+          ],
+          "question": "Hvilke publiseringer har samme opphav, og hvilke er selvstendige?",
+          "sources": "Publisert materiale med opphav, eierskap og dokumenterte endringer",
+          "followUp": "Avklar først: Hvilke publiseringer har samme opphav, og hvilke er selvstendige? Følg rettelser, spredning og endret praksis."
+        },
+        {
+          "id": "medier-medieeierskap",
+          "title": "Medieeierskap og redaksjonelle vilkår",
+          "caseTypeIds": [
+            "system"
+          ],
+          "question": "Hvem kontrollerer virksomheten, og hvilke redaksjonelle følger kan dokumenteres?",
+          "sources": "Publisert materiale med opphav, eierskap og dokumenterte endringer",
+          "followUp": "Avklar først: Hvem kontrollerer virksomheten, og hvilke redaksjonelle følger kan dokumenteres? Følg rettelser, spredning og endret praksis."
+        }
+      ]
     },
     {
       "id": "kunst",
@@ -233,7 +849,29 @@
       "topics": "Kunstliv, institusjoner, finansiering",
       "question": "Hva skapes, hvem får plass, og på hvilke vilkår?",
       "sources": "Verk, program, budsjett, opphavere og publikum",
-      "followUp": "Følg mottakelse, tilgang og kulturpolitiske følger."
+      "followUp": "Følg mottakelse, tilgang og kulturpolitiske følger.",
+      "subfields": [
+        {
+          "id": "kunst-kulturfinansiering",
+          "title": "Kulturfinansiering og prioritering",
+          "caseTypeIds": [
+            "budsjett"
+          ],
+          "question": "Hvilke tildelinger og faktiske tilbud endres?",
+          "sources": "Verk, program, budsjett, opphavere og publikum",
+          "followUp": "Avklar først: Hvilke tildelinger og faktiske tilbud endres? Følg mottakelse, tilgang og kulturpolitiske følger."
+        },
+        {
+          "id": "kunst-kunstliv",
+          "title": "Kunstverk, institusjoner og publikum",
+          "caseTypeIds": [
+            "verk"
+          ],
+          "question": "Hva viser verket og den dokumenterte publiseringskonteksten?",
+          "sources": "Verk, program, budsjett, opphavere og publikum",
+          "followUp": "Avklar først: Hva viser verket og den dokumenterte publiseringskonteksten? Følg mottakelse, tilgang og kulturpolitiske følger."
+        }
+      ]
     },
     {
       "id": "musikk",
@@ -241,7 +879,29 @@
       "topics": "Konserter, utgivelser, teater, dans",
       "question": "Hva er uttrykket, sammenhengen og publikumsopplevelsen?",
       "sources": "Verk, forestilling, program, samtaler og produksjonsopplysninger",
-      "followUp": "Følg utviklingen hos miljøer, arenaer og utøvere."
+      "followUp": "Følg utviklingen hos miljøer, arenaer og utøvere.",
+      "subfields": [
+        {
+          "id": "musikk-konsertarenaer",
+          "title": "Konsertarenaer og musikkmiljø",
+          "caseTypeIds": [
+            "konflikt"
+          ],
+          "question": "Hva er dokumentert om drift, tilgang og partenes uenighet?",
+          "sources": "Verk, forestilling, program, samtaler og produksjonsopplysninger",
+          "followUp": "Avklar først: Hva er dokumentert om drift, tilgang og partenes uenighet? Følg utviklingen hos miljøer, arenaer og utøvere."
+        },
+        {
+          "id": "musikk-utgivelser",
+          "title": "Utgivelser og forestillinger",
+          "caseTypeIds": [
+            "verk"
+          ],
+          "question": "Hva kjennetegner uttrykket i det konkrete verket eller framføringen?",
+          "sources": "Verk, forestilling, program, samtaler og produksjonsopplysninger",
+          "followUp": "Avklar først: Hva kjennetegner uttrykket i det konkrete verket eller framføringen? Følg utviklingen hos miljøer, arenaer og utøvere."
+        }
+      ]
     },
     {
       "id": "film",
@@ -249,7 +909,29 @@
       "topics": "Verk, bransje, strømmetjenester, spillkultur",
       "question": "Hva kjennetegner verket og vilkårene det møter publikum under?",
       "sources": "Verket, kreditering, distribusjonsdata og bransjekilder",
-      "followUp": "Følg tilgjengelighet, mottakelse og produksjonsvilkår."
+      "followUp": "Følg tilgjengelighet, mottakelse og produksjonsvilkår.",
+      "subfields": [
+        {
+          "id": "film-verk-analyse",
+          "title": "Film-, serie- og spillanalyse",
+          "caseTypeIds": [
+            "verk"
+          ],
+          "question": "Hvilke observerbare grep i verket støtter vurderingen?",
+          "sources": "Verket, kreditering, distribusjonsdata og bransjekilder",
+          "followUp": "Avklar først: Hvilke observerbare grep i verket støtter vurderingen? Følg tilgjengelighet, mottakelse og produksjonsvilkår."
+        },
+        {
+          "id": "film-distribusjon",
+          "title": "Produksjon og distribusjon",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvilke verk får faktisk produksjon, distribusjon og tilgang til publikum?",
+          "sources": "Verket, kreditering, distribusjonsdata og bransjekilder",
+          "followUp": "Avklar først: Hvilke verk får faktisk produksjon, distribusjon og tilgang til publikum? Følg tilgjengelighet, mottakelse og produksjonsvilkår."
+        }
+      ]
     },
     {
       "id": "litteratur",
@@ -257,7 +939,29 @@
       "topics": "Bøker, lesing, språkbruk, forlag",
       "question": "Hva sier teksten, og hvilken sammenheng inngår den i?",
       "sources": "Verket, utgaveopplysninger, forlag og relevante lesermiljøer",
-      "followUp": "Følg debatt, tilgang og dokumenterte endringer."
+      "followUp": "Følg debatt, tilgang og dokumenterte endringer.",
+      "subfields": [
+        {
+          "id": "litteratur-boker-lesing",
+          "title": "Bøker, lesing og tilgjengelighet",
+          "caseTypeIds": [
+            "tilstand"
+          ],
+          "question": "Hvilket materiale viser hva som publiseres, tilbys og leses?",
+          "sources": "Verket, utgaveopplysninger, forlag og relevante lesermiljøer",
+          "followUp": "Avklar først: Hvilket materiale viser hva som publiseres, tilbys og leses? Følg debatt, tilgang og dokumenterte endringer."
+        },
+        {
+          "id": "litteratur-sprakbruk",
+          "title": "Språkbruk og litterære uttrykk",
+          "caseTypeIds": [
+            "verk"
+          ],
+          "question": "Hvilke tekststeder og sammenhenger begrunner lesningen?",
+          "sources": "Verket, utgaveopplysninger, forlag og relevante lesermiljøer",
+          "followUp": "Avklar først: Hvilke tekststeder og sammenhenger begrunner lesningen? Følg debatt, tilgang og dokumenterte endringer."
+        }
+      ]
     },
     {
       "id": "idrett",
@@ -265,7 +969,29 @@
       "topics": "Konkurranse, breddeidrett, organisering",
       "question": "Hva skjedde sportslig, og hvilke forhold forklarer det?",
       "sources": "Kamp-/konkurransedata, observasjon og partenes vurderinger",
-      "followUp": "Følg prestasjon, organisering og muligheter for deltakelse."
+      "followUp": "Følg prestasjon, organisering og muligheter for deltakelse.",
+      "subfields": [
+        {
+          "id": "idrett-prestasjon",
+          "title": "Kamp, konkurranse og prestasjon",
+          "caseTypeIds": [
+            "resultat"
+          ],
+          "question": "Hva viser observasjon og avgrensede konkurransedata?",
+          "sources": "Kamp-/konkurransedata, observasjon og partenes vurderinger",
+          "followUp": "Avklar først: Hva viser observasjon og avgrensede konkurransedata? Følg prestasjon, organisering og muligheter for deltakelse."
+        },
+        {
+          "id": "idrett-breddeidrett",
+          "title": "Breddeidrett og deltakelse",
+          "caseTypeIds": [
+            "tjeneste"
+          ],
+          "question": "Hvem får delta, med hvilke kostnader og vilkår?",
+          "sources": "Kamp-/konkurransedata, observasjon og partenes vurderinger",
+          "followUp": "Avklar først: Hvem får delta, med hvilke kostnader og vilkår? Følg prestasjon, organisering og muligheter for deltakelse."
+        }
+      ]
     },
     {
       "id": "religion",
@@ -273,7 +999,29 @@
       "topics": "Trospraksis, institusjoner, livssyn",
       "question": "Hvem beskriver hvilken praksis, og hvor varierer den?",
       "sources": "Primærtekster, feltobservasjon og ulike stemmer i miljøet",
-      "followUp": "Følg faktisk praksis og endringer uten å generalisere fra enkelttilfeller."
+      "followUp": "Følg faktisk praksis og endringer uten å generalisere fra enkelttilfeller.",
+      "subfields": [
+        {
+          "id": "religion-praksis",
+          "title": "Trospraksis og variasjon",
+          "caseTypeIds": [
+            "miljo"
+          ],
+          "question": "Hvem beskriver hvilken praksis, og hva varierer innen miljøet?",
+          "sources": "Primærtekster, feltobservasjon og ulike stemmer i miljøet",
+          "followUp": "Avklar først: Hvem beskriver hvilken praksis, og hva varierer innen miljøet? Følg faktisk praksis og endringer uten å generalisere fra enkelttilfeller."
+        },
+        {
+          "id": "religion-livssynsinstitusjoner",
+          "title": "Livssynsinstitusjoner og organisering",
+          "caseTypeIds": [
+            "system"
+          ],
+          "question": "Hvilke dokumenterte roller, ressurser og beslutningsprosesser finnes?",
+          "sources": "Primærtekster, feltobservasjon og ulike stemmer i miljøet",
+          "followUp": "Avklar først: Hvilke dokumenterte roller, ressurser og beslutningsprosesser finnes? Følg faktisk praksis og endringer uten å generalisere fra enkelttilfeller."
+        }
+      ]
     },
     {
       "id": "historie",
@@ -281,7 +1029,29 @@
       "topics": "Minnesteder, arkiver, fortolkning, bevaring",
       "question": "Hva kan kildene dokumentere om fortiden?",
       "sources": "Daterte arkivkilder, proveniens, forskning og materielle spor",
-      "followUp": "Følg nye kilder og skill historisk hendelse fra dagens fortolkning."
+      "followUp": "Følg nye kilder og skill historisk hendelse fra dagens fortolkning.",
+      "subfields": [
+        {
+          "id": "historie-arkivfunn",
+          "title": "Arkivfunn og historiske påstander",
+          "caseTypeIds": [
+            "faktasjekk"
+          ],
+          "question": "Hva kan kildens proveniens, datering og innhold dokumentere?",
+          "sources": "Daterte arkivkilder, proveniens, forskning og materielle spor",
+          "followUp": "Avklar først: Hva kan kildens proveniens, datering og innhold dokumentere? Følg nye kilder og skill historisk hendelse fra dagens fortolkning."
+        },
+        {
+          "id": "historie-kulturminner",
+          "title": "Kulturminner og bevaring",
+          "caseTypeIds": [
+            "vedtak"
+          ],
+          "question": "Hva er besluttet bevart eller endret, og hva er gjennomført?",
+          "sources": "Daterte arkivkilder, proveniens, forskning og materielle spor",
+          "followUp": "Avklar først: Hva er besluttet bevart eller endret, og hva er gjennomført? Følg nye kilder og skill historisk hendelse fra dagens fortolkning."
+        }
+      ]
     },
     {
       "id": "hverdagsliv",
@@ -289,7 +1059,29 @@
       "topics": "Vaner, friluftsliv, turisme, tjenester",
       "question": "Hvordan brukes tid og steder, og hvilke valg er mulige?",
       "sources": "Observasjon, vilkår, tidsbruk og tydelig avgrensede erfaringer",
-      "followUp": "Følg sesong, tilgjengelighet og endrede bruksmønstre."
+      "followUp": "Følg sesong, tilgjengelighet og endrede bruksmønstre.",
+      "subfields": [
+        {
+          "id": "hverdagsliv-tidsbruk",
+          "title": "Tidsbruk og hverdagsrytmer",
+          "caseTypeIds": [
+            "trend"
+          ],
+          "question": "Hvilke aktiviteter, grupper og måleperioder sammenlignes?",
+          "sources": "Observasjon, vilkår, tidsbruk og tydelig avgrensede erfaringer",
+          "followUp": "Avklar først: Hvilke aktiviteter, grupper og måleperioder sammenlignes? Følg sesong, tilgjengelighet og endrede bruksmønstre."
+        },
+        {
+          "id": "hverdagsliv-reise-fritid",
+          "title": "Reiseliv, friluftsliv og fritidstilbud",
+          "caseTypeIds": [
+            "test"
+          ],
+          "question": "Hvilke faktiske kostnader, tilganger og vilkår møter brukeren?",
+          "sources": "Observasjon, vilkår, tidsbruk og tydelig avgrensede erfaringer",
+          "followUp": "Avklar først: Hvilke faktiske kostnader, tilganger og vilkår møter brukeren? Følg sesong, tilgjengelighet og endrede bruksmønstre."
+        }
+      ]
     }
   ],
   "caseTypes": [

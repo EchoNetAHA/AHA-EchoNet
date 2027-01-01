@@ -45,3 +45,22 @@ test('importert tekst kan ikke kjøre HTML eller skript',async({page})=>{
  await page.locator('#import-plan').setInputFiles({name:'tekst.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(raw))});
  await expect(page.locator('#plan-output>h3').first()).toHaveText(raw.title);await expect(page.locator('#plan-output img')).toHaveCount(0);expect(await page.evaluate(()=>window.injected)).toBeUndefined();
 });
+
+test('underfelt kan finnes, velges og beholdes i lagret saksplan',async({page})=>{
+ await page.goto('/journalistlinje.html');await expect(page.locator('#plan-fields')).toBeEnabled();
+ await page.getByLabel('Finn et saksfelt eller tema').fill('leiemarked');
+ const card=page.locator('#fields .card').filter({hasText:'Bolig og eiendom'});
+ await expect(card).toHaveCount(1);await card.locator('summary').click();
+ await card.getByRole('button',{name:'Planlegg sak: Leiemarked og husleie',exact:true}).click();
+ await expect(page.locator('#plan-type')).toHaveValue('trend');
+ await expect(page.locator('#plan-title')).toHaveValue('Leiemarked og husleie');
+ await page.getByRole('button',{name:'Lag nytt tre fra malen'}).click();
+ await expect(page.locator('#plan-output')).toContainText('Underfelt: Leiemarked og husleie');
+ await page.getByRole('button',{name:'Lagre i denne nettleseren'}).click();
+ await page.reload();await expect(page.locator('#plan-fields')).toBeEnabled();
+ await page.getByRole('button',{name:'Hent sist lagrede plan'}).click();
+ await expect(page.locator('#plan-output')).toContainText('Underfelt: Leiemarked og husleie');
+ await page.locator('#plan-type').selectOption('valg');
+ await page.getByRole('button',{name:'Lag nytt tre fra malen'}).click();
+ await expect(page.locator('#plan-output')).not.toContainText('Underfelt:');
+});

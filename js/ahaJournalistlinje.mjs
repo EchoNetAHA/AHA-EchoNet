@@ -10,6 +10,16 @@ export function validateCurriculum(data) {
   for (const t of data.caseTypes) check(data.templates.some(x => x.id === t.template) && isText(t.question), 'Sakstype mangler mal');
   for (const l of data.lessons) check(['title','text','task'].every(k => isText(l[k])), 'Ufullstendig undervisning');
   for (const t of data.templates) validateNodes(t.nodes);
+  const subIds = new Set();
+  for (const field of data.fields) {
+    if (field.subfields === undefined) continue;
+    check(Array.isArray(field.subfields), 'Ugyldige underfelt');
+    for (const s of field.subfields) {
+      check(s && isId(s.id) && !subIds.has(s.id) && ['title','question','sources','followUp'].every(k => isText(s[k])), 'Ugyldig eller duplisert underfelt');
+      subIds.add(s.id);
+      check(Array.isArray(s.caseTypeIds) && s.caseTypeIds.length > 0 && new Set(s.caseTypeIds).size === s.caseTypeIds.length && s.caseTypeIds.every(id => data.caseTypes.some(t => t.id === id)), 'Underfelt har ukjent sakstype');
+    }
+  }
   return data;
 }
 export function graphLayout(nodes) {
@@ -28,10 +38,10 @@ export function validateNodes(nodes) {
   for (const n of nodes) check(n && isId(n.id) && isText(n.title) && isText(n.contribution) && n.status === 'planlagt' && ['forste','oppfolging'].includes(n.role) && Array.isArray(n.parents) && new Set(n.parents).size === n.parents.length && n.parents.every(isId), 'Ugyldig artikkelplan');
   graphLayout(nodes); return nodes;
 }
-export function createPlan(data, {fieldIds, caseTypeId, genre, rhythm, title}) {
+export function createPlan(data, {fieldIds, caseTypeId, genre, rhythm, title, subfieldIds = []}) {
   const type = data.caseTypes.find(t => t.id === caseTypeId); check(type, 'Velg en sakstype');
   const template = data.templates.find(t => t.id === type.template);
-  const plan = {schema:'aha.journalistlinje.case-plan.v1', title, fieldIds:[...fieldIds], caseTypeId, genre, rhythm,
+  const plan = {schema:'aha.journalistlinje.case-plan.v1', title, fieldIds:[...fieldIds], subfieldIds:[...subfieldIds], caseTypeId, genre, rhythm,
     followUp:{action:'',owner:'',date:'',stop:''}, nodes:structuredClone(rhythm === 'Enkeltsak' ? template.nodes.slice(0,1) : template.nodes)};
   return validatePlan(plan, data);
 }
@@ -42,6 +52,9 @@ export function validatePlan(plan, data) {
   check(plan.followUp && ['action','owner','date','stop'].every(k => typeof plan.followUp[k] === 'string' && plan.followUp[k].length <= 4000), 'Ugyldig oppfølgingsplan');
   const date = plan.followUp.date;
   check(!date || /^\d{4}-\d{2}-\d{2}$/.test(date) && Number.isFinite(Date.parse(date)) && new Date(date).toISOString().slice(0,10) === date, 'Ugyldig kontrolldato');
+  if (plan.subfieldIds !== undefined) {
+    check(Array.isArray(plan.subfieldIds) && new Set(plan.subfieldIds).size === plan.subfieldIds.length && plan.subfieldIds.every(id => data.fields.some(f => plan.fieldIds.includes(f.id) && f.subfields?.some(s => s.id === id && s.caseTypeIds.includes(plan.caseTypeId)))), 'Underfelt passer ikke med saksfelt eller sakstype');
+  }
   validateNodes(plan.nodes); return plan;
 }
 export function addNode(plan, node, data) {
@@ -58,5 +71,5 @@ export function removeNode(plan, id, data) {
 }
 export function filterFields(data, query = '') {
   const q = query.trim().toLocaleLowerCase('nb-NO');
-  return data.fields.filter(f => [f.title,f.topics,f.question].join(' ').toLocaleLowerCase('nb-NO').includes(q));
+  return data.fields.filter(f => [f.title,f.topics,f.question,...(f.subfields || []).flatMap(s => [s.title,s.question])].join(' ').toLocaleLowerCase('nb-NO').includes(q));
 }
