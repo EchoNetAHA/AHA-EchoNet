@@ -67,3 +67,46 @@ assert.equal(entries.find(e=>e.id==="kunstessay").hidden,true);
 location.hash="#kunstessay";win.events.hashchange();
 assert.equal(elements.treff.textContent,"22 av 22 oppføringer");
 assert.equal(entries.find(e=>e.id==="kunstessay").scrolled,true);
+
+// V3: every entry has exactly one primary family; all hybrids have valid, different forms.
+const familySection=html.match(/<section class="panel" id="sjangerfamilier">([\s\S]*?)<section class="panel" id="blandingsformer">/)[1];
+const families=[...familySection.matchAll(/<section class="genre-family" id="familie-([^"]+)".*?>([\s\S]*?)<\/section>/g)];
+assert.equal(families.length,6);
+const membership=families.flatMap(f=>[...f[2].matchAll(/href="#([^"]+)"/g)].map(m=>m[1]));
+assert.deepEqual(membership.slice().sort(),ids.slice().sort());
+const hybrids=[...html.matchAll(/class="genre-hybrid" data-primary="([^"]+)" data-secondary="([^"]+)"/g)];
+assert.equal(hybrids.length,7);
+for(const [,primary,secondary] of hybrids){assert.ok(ids.includes(primary));assert.ok(ids.includes(secondary));assert.notEqual(primary,secondary);}
+assert.match(history,/href="#sjangerfamilier"/);
+console.log("V3: six families, 22 unique memberships, seven valid hybrids and history cross-link");
+
+// V4: all 22 genres are cross-linked from 18 distinct devices; all local anchors resolve.
+const devicesPage=read(base+"virkemiddelbibliotek.html");
+const devices=[...devicesPage.matchAll(/<article class="device" id="grep-([^"]+)">([\s\S]*?)<\/article>/g)];
+assert.equal(devices.length,18);assert.equal(new Set(devices.map(d=>d[1])).size,18);
+const deviceGenres=new Set();
+for(const [_,id,body] of devices){for(const label of ["Funksjon","Bruk i nyhetsjakten","Praktisk eksempel (hypotetisk)","Fallgruve og kontroll"])assert.ok(body.includes("<dt><strong>"+label+"</strong></dt><dd>"),id+":"+label);const refs=[...body.matchAll(/href="sjangerbibliotek\.html#([^"]+)"/g)].map(x=>x[1]);assert.equal(refs.length,3);assert.equal(new Set(refs).size,3);refs.forEach(ref=>{assert.ok(ids.includes(ref));deviceGenres.add(ref);});}
+assert.deepEqual([...deviceGenres].sort(),ids.slice().sort());
+for(const a of devicesPage.matchAll(/href="#([^"]+)"/g))assert.ok(devicesPage.includes('id="'+a[1]+'"'),a[1]);
+assert.match(html,/href="virkemiddelbibliotek\.html"/);assert.match(history,/href="virkemiddelbibliotek\.html#historisk-metode"/);assert.match(devicesPage,/id="historisk-metode"/);
+console.log("V4: 18 devices, 54 links, 22 genres, local anchors and historical method verified");
+
+// V5: validate composition models and every linked target.
+const compositionPage=read(base+"komposisjonsbibliotek.html");
+const models=[...compositionPage.matchAll(/<article class="composition" id="modell-([^"]+)">([\s\S]*?)<\/article>/g)];
+assert.equal(models.length,12);assert.equal(new Set(models.map(m=>m[1])).size,12);
+const compositionGenres=new Set();let genreLinks=0,deviceLinks=0;
+for(const [_,id,body] of models){for(const label of ["Når modellen passer","Byggestruktur","Åpning og avslutning","Kildekrav og fallgruver","Praktisk eksempel (hypotetisk)"])assert.ok(body.includes("<dt><strong>"+label+"</strong></dt><dd>"),id+":"+label);assert.ok((body.match(/<li>/g)||[]).length>=3);const refs=[...body.matchAll(/href="sjangerbibliotek\.html#([^"]+)"/g)].map(x=>x[1]);assert.ok(refs.length>=2);refs.forEach(ref=>{assert.ok(ids.includes(ref));compositionGenres.add(ref);genreLinks++;});const drefs=[...body.matchAll(/href="virkemiddelbibliotek\.html#grep-([^"]+)"/g)].map(x=>x[1]);assert.equal(drefs.length,2);for(const ref of drefs){assert.ok(devices.some(d=>d[1]===ref));deviceLinks++;}}
+assert.deepEqual([...compositionGenres].sort(),ids.slice().sort());assert.equal(genreLinks,33);assert.equal(deviceLinks,24);for(const link of compositionPage.matchAll(/href="#([^"]+)"/g))assert.ok(compositionPage.includes('id="'+link[1]+'"'),link[1]);
+assert.match(html,/href="komposisjonsbibliotek\.html"/);assert.match(history,/href="komposisjonsbibliotek\.html#historisk-komposisjon"/);assert.match(devicesPage,/href="komposisjonsbibliotek\.html"/);assert.match(compositionPage,/id="historisk-komposisjon"/);assert.match(compositionPage,/id="desk-komposisjon"/);
+console.log("V5: 12 composition models, 33 genre links, 24 device links, all 22 genres, historical and desk routes verified");
+
+// V6: crosswalk matches journalistlinje's existing groups without changing its register.
+const crosswalk=read(base+"redaksjonelt-formvalg.html");
+const crosswalkRows=[...crosswalk.matchAll(/<article class="composition form-map" data-journalist-genre="([^"]+)">([\s\S]*?)<\/article>/g)];
+const journalistGroups=JSON.parse(read("knowledge/journalistlinje.json")).genres;
+assert.deepEqual(crosswalkRows.map(m=>m[1]),journalistGroups);
+const mappedGenres=new Set();
+for(const [_,group,body] of crosswalkRows){assert.match(body,/Spørsmål før innsamling/);const grefs=[...body.matchAll(/href="sjangerbibliotek\.html#([^"]+)"/g)].map(m=>m[1]);assert.ok(grefs.length);grefs.forEach(g=>{assert.ok(ids.includes(g),group+":"+g);mappedGenres.add(g);});const mrefs=[...body.matchAll(/href="komposisjonsbibliotek\.html#modell-([^"]+)"/g)].map(m=>m[1]);assert.ok(mrefs.length);mrefs.forEach(m=>assert.ok(models.some(x=>x[1]===m),group+":"+m));}
+assert.deepEqual([...mappedGenres].sort(),ids.slice().sort());assert.match(read("journalistlinje.html"),/href="akademi\/skrivekunst\/redaksjonelt-formvalg\.html#koblingskart"/);assert.match(html,/href="redaksjonelt-formvalg\.html"/);assert.match(crosswalk,/href="..\/..\/journalistlinje\.html#sakstre"/);assert.match(crosswalk,/id="arbeidsprove"/);
+console.log("V6: 12 journalistlinje groups, all 22 genres, model links and two-way routes validated");
