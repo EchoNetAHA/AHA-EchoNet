@@ -86,9 +86,17 @@ test("V7 historical guide and composition are reachable from history",async({pag
 test("V8 historical text readings connect the history route and the genre cards",async({page})=>{
  await page.goto("/akademi/skrivekunst/sjangerbibliotek.html#sjangerhistorie");
  await page.locator("#sjangerhistorie a[href='#historiske-tekstanalyser']").click();
- await expect(page.locator(".historical-reading")).toHaveCount(2);
+ await expect(page.locator(".historical-reading")).toHaveCount(5);
  await page.locator("#historiske-tekstanalyser a[href='#analyse-holberg-343']").click();
  await expect(page.locator("#analyse-holberg-343")).toBeVisible();
  await page.locator("#analyse-holberg-343 a[href='#forklarende-nyhetsartikkel']").click();
  await expect(page.locator("#forklarende-nyhetsartikkel")).toBeVisible();
+});
+
+test("V9 Vinje reading links to reportorial composition",async({page})=>{
+ await page.goto("/akademi/skrivekunst/sjangerbibliotek.html#historiske-tekstanalyser");
+ await page.locator("#historiske-tekstanalyser a[href='#analyse-vinje-ferdaminni-1']").click();
+ await expect(page.locator("#analyse-vinje-ferdaminni-1")).toBeVisible();
+ await page.locator("#analyse-vinje-ferdaminni-1 a[href='komposisjonsbibliotek.html#modell-reportasje']").click();
+ await expect(page.locator("#modell-reportasje")).toBeVisible();
 });
