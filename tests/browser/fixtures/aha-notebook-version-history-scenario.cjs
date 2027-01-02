@@ -1,0 +1,22 @@
+const assert=require('node:assert/strict');
+module.exports=async function exerciseVersions(page,base='',capture=null){
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/notes-workbench.html');await page.locator('#documentTitle').waitFor();
+ const body=page.locator('#documentBody'),orig=await body.innerText();assert.match(orig,/syntetisk eksempel/);
+ const snap=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('aha_notebook_synthetic_preview_v1')));
+ await body.fill('Ny tekst om stedet');await page.getByText('Lagret i utviklingsprøven',{exact:true}).waitFor();
+ const before=await snap(),d=before.documents.find(x=>x.id==='example_note');assert.equal(d.revision,2);
+ await page.locator('#versionToggle').click({timeout:3000});await page.locator('#versionPanel').waitFor();
+ assert.equal(await page.locator('#versionSelect option').count(),1);assert.match(await page.locator('#versionPreview').innerText(),/syntetisk eksempel/);
+ assert.equal(await page.locator('#versionPreview').getAttribute('contenteditable'),'false');assert.match(await body.innerText(),/Ny tekst om stedet/);
+ assert.deepEqual(await snap(),before);
+ if(capture)await capture('version-preview');
+ await page.locator('#versionRestore').click();const after=await snap();assert.equal(after.documents[0].revision,3);assert.equal(after.documents[0].text,before.history[0].text);
+ assert.deepEqual(after.documents[0].provenance,d.provenance);assert.equal(after.history.length,before.history.length+1);assert.equal(await page.locator('#versionPanel').isHidden(),true);
+ await page.locator('#undo').click();assert.match(await body.innerText(),/Ny tekst om stedet/);
+ await page.locator('#versionToggle').click();assert.equal(await page.locator('#versionSelect option').count(),3);
+ await body.click();await page.keyboard.insertText(' endring');assert.equal(await page.locator('#versionPanel').isHidden(),true);assert.equal(await page.locator('#versionRestore').isDisabled(),true);assert.equal(await page.locator('#versionPreview').textContent(),'');
+ await page.getByText('Lagret i utviklingsprøven',{exact:true}).waitFor();
+ const saved=await snap();await page.locator('#versionToggle').click();await page.locator('#versionClose').click();assert.deepEqual(await snap(),saved);
+ assert.deepEqual(errors,[]);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+};

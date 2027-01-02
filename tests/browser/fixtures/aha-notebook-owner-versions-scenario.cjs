@@ -1,0 +1,32 @@
+const assert=require('node:assert/strict');
+module.exports=async function exerciseOwnerVersions(page,base='',capture=null){
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/notes-workbench.html',async route=>{
+  const res=await route.fetch(),html=await res.text();
+  const replaced=html.replace(/<script type="module" src="js\/ahaNotebook(?:Synthetic)?Workbench\.mjs"><\/script>/,'<script type="module" src="tests/browser/fixtures/aha-notebook-owner-session-fixture.mjs"></script>');
+  assert.notEqual(replaced,html);await route.fulfill({response:res,body:replaced});
+ });
+ await page.goto(base+'/notes-workbench.html');await page.getByText('Privat eierøkt',{exact:true}).waitFor();
+ await page.locator('#newBook').click();await page.locator('#bookName').fill('Versjonsbok A');await page.locator('#bookForm button[type=submit]').click();
+ await page.waitForFunction(()=>window.fixture.state?.workspace.notebooks.length===1);
+ await page.locator('#newDocument').click();await page.waitForFunction(()=>window.fixture.state?.workspace.documents.length===1);
+ const body=page.locator('#documentBody');await page.locator('#documentTitle').fill('Notat A');await body.fill('Første eiertekst');
+ await page.waitForFunction(()=>window.fixture.state.workspace.documents[0].text.trimEnd()==='Første eiertekst');
+ const first=await page.evaluate(()=>window.fixture.state.workspace.documents[0]);await body.fill('Andre eiertekst');
+ await page.waitForFunction(()=>window.fixture.state.workspace.documents[0].text.trimEnd()==='Andre eiertekst');
+ const before=await page.evaluate(()=>({state:window.fixture.state,writes:window.fixture.writes,legacy:window.fixture.legacy}));
+ await page.locator('#versionToggle').click();await page.locator('#versionSelect').selectOption(String(first.revision));
+ assert.match(await page.locator('#versionPreview').innerText(),/Første eiertekst/);assert.match(await body.innerText(),/Andre eiertekst/);
+ assert.deepEqual(await page.evaluate(()=>window.fixture.state),before.state);assert.equal(await page.evaluate(()=>window.fixture.writes),before.writes);
+ await page.locator('#versionRestore').click();
+ await page.waitForFunction(()=>window.fixture.state.workspace.documents[0].text.trimEnd()==='Første eiertekst');
+ const restored=await page.evaluate(()=>({state:window.fixture.state,writes:window.fixture.writes,legacy:window.fixture.legacy}));
+ assert.equal(restored.writes,before.writes+1);assert.equal(restored.state.workspace.documents[0].revision,before.state.workspace.documents[0].revision+1);
+ assert.deepEqual(restored.state.workspace.documents[0].provenance,before.state.workspace.documents[0].provenance);
+ assert.deepEqual(restored.state.workspace.history.slice(0,-1),before.state.workspace.history);assert.deepEqual(restored.legacy,before.legacy);
+ await page.locator('#versionToggle').click();await page.locator('#versionSelect').selectOption(String(before.state.workspace.documents[0].revision));assert.match(await page.locator('#versionPreview').innerText(),/Andre eiertekst/);
+ if(capture)await capture('owner-version-preview');
+ await page.evaluate(()=>window.fixture.switchToB());assert.equal(await page.locator('#versionPanel').isHidden(),true);assert.equal(await page.locator('#versionPreview').textContent(),'');assert.equal(await page.locator('#versionTitle').textContent(),'');assert.equal(await page.locator('#versionSelect option').count(),0);assert.equal(await page.locator('#versionRestore').isDisabled(),true);
+ await page.getByText('Kontoen ble endret. Åpne notatboken på nytt.',{exact:true}).waitFor();assert.equal(await body.textContent(),'');
+ await page.evaluate(()=>window.fixture.start());await page.getByText('Privat eierøkt',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>window.fixture.state),null);assert.deepEqual(errors,[]);
+};

@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const {PGlite}=await import(process.env.AHA_PGLITE_MODULE||'@electric-sql/pglite');
+const db=new PGlite();
+const a='11111111-1111-4111-8111-111111111111',b='22222222-2222-4222-8222-222222222222',c='33333333-3333-4333-8333-333333333333';
+const w=ownerId=>({schema:'aha-notebook-workspace-v1',version:1,ownerId,notebooks:[],folders:[],documents:[],history:[]});
+const user=async(id,role='authenticated')=>{await db.exec('reset role; set role '+role);await db.query("select set_config('request.jwt.claim.sub',$1,false)",[id]);};
+const rpc=async()=> (await db.query('select public.aha_notebook_pilot_access_v1() as admitted')).rows[0].admitted;
+const insert=(id,revision=1)=>db.query('insert into public.aha_notebook_workspaces_v1(profile_id,revision,workspace) values($1,$2,$3::jsonb) returning revision',[id,revision,JSON.stringify(w(id))]);
+const save=(id,rev)=>db.query('update public.aha_notebook_workspaces_v1 set revision=$2+1,workspace=$3::jsonb where profile_id=$1 and revision=$2 returning revision',[id,rev,JSON.stringify(w(id))]);
+let count=0;const check=async(n,fn)=>{await fn();count++;console.log('PASS',n)};
+try{
+ await db.exec(`create role authenticated; create role anon; create schema auth;
+ create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$;
+ grant usage on schema auth to authenticated,anon;
+ create table public.aha_profiles(id uuid primary key, display_name text, created_at timestamptz default now(), updated_at timestamptz default now());
+ create table public.aha_notes(id text primary key,profile_id uuid references public.aha_profiles(id),title text,text text,tags jsonb not null default '[]',created_at timestamptz default now(),updated_at timestamptz default now(),deleted_at timestamptz,last_source_event_id text);
+ alter table public.aha_notes enable row level security; alter table public.aha_profiles enable row level security;
+ grant select on public.aha_notes,public.aha_profiles to anon,authenticated;
+ create policy legacy_notes_select on public.aha_notes for select to authenticated using(profile_id=auth.uid());
+ create policy legacy_profiles_select on public.aha_profiles for select to authenticated using(id=auth.uid());
+ insert into public.aha_profiles(id) values('${a}'),('${b}'),('${c}'); insert into public.aha_notes(id,profile_id,text) values('old','${a}','Legacy unchanged');`);
+ const fingerprint=async()=>JSON.stringify((await db.query("select tablename,cmd,roles,qual,with_check from pg_policies where tablename in ('aha_profiles','aha_notes') order by tablename,cmd")).rows);
+ const before=await fingerprint();
+ await db.exec(fs.readFileSync(new URL('../aha-notebook-workspace-production-pilot-v1.sql',import.meta.url),'utf8'));
+ await user(a);await check('default empty admission; no workspace write',async()=>{assert.equal(await rpc(),false);await assert.rejects(()=>insert(a));});
+ await db.exec('reset role');await db.query('insert into aha_notebook_internal.pilot_members_v1(profile_id) values($1),($2)',[a,b]);
+ await user(a);await check('admitted owner can insert, CAS and archive; membership list private',async()=>{assert.equal(await rpc(),true);assert.equal(Number((await insert(a)).rows[0].revision),1);assert.equal(Number((await save(a,1)).rows[0].revision),2);assert.equal((await save(a,1)).rows.length,0);assert.equal((await db.query('select * from public.aha_notebook_workspace_revisions_v1')).rows.length,1);await assert.rejects(()=>db.query('select * from aha_notebook_internal.pilot_members_v1'));await assert.rejects(()=>db.query('insert into aha_notebook_internal.pilot_members_v1(profile_id) values($1)',[c]));});
+ await user(b);await check('second admitted owner isolated; cannot see A or forge A',async()=>{assert.equal(await rpc(),true);assert.equal((await db.query('select * from public.aha_notebook_workspaces_v1')).rows.length,0);assert.equal((await db.query('select * from public.aha_notebook_workspace_revisions_v1')).rows.length,0);await assert.rejects(()=>insert(a));assert.equal(Number((await insert(b)).rows[0].revision),1);});
+ await user(c);await check('unadmitted authenticated user cannot read, write or gain membership',async()=>{assert.equal(await rpc(),false);assert.equal((await db.query('select * from public.aha_notebook_workspaces_v1')).rows.length,0);await assert.rejects(()=>insert(c));await assert.rejects(()=>db.query('insert into aha_notebook_internal.pilot_members_v1(profile_id) values($1)',[c]));});
+ await user('', 'anon');await check('anon cannot invoke pilot RPC or read either workspace table',async()=>{await assert.rejects(rpc);await assert.rejects(()=>db.query('select * from public.aha_notebook_workspaces_v1'));await assert.rejects(()=>db.query('select * from public.aha_notebook_workspace_revisions_v1'));});
+ await db.exec('reset role');await db.query('delete from aha_notebook_internal.pilot_members_v1 where profile_id=$1',[a]);await user(a);
+ await check('revocation blocks subsequent read/write without deleting existing private row',async()=>{assert.equal(await rpc(),false);assert.equal((await db.query('select * from public.aha_notebook_workspaces_v1')).rows.length,0);assert.equal((await save(a,2)).rows.length,0);});
+ await db.exec('reset role');await check('legacy data, policies and existing anon grant byte-equivalent',async()=>{assert.equal(await fingerprint(),before);assert.equal((await db.query("select text from public.aha_notes where id='old'")).rows[0].text,'Legacy unchanged');assert.equal((await db.query("select has_table_privilege('anon','public.aha_notes','select') AS v")).rows[0].v,true);assert.equal((await db.query('select count(*) AS n from public.aha_notebook_workspaces_v1')).rows[0].n,2);});
+ console.log('Total',count);
+}finally{await db.close()}
