@@ -1,0 +1,15 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),vm=require("node:vm");
+const read=p=>fs.readFileSync(path.join(__dirname,"..","akademi/skrivekunst",p),"utf8");
+const ctx={module:{exports:{}}};vm.runInNewContext(read("redaksjonelt-arbeidskort.js"),ctx);const {build,catalog}=ctx.module.exports;
+const html=read("redaksjonelt-formvalg.html");const g=read("sjangerbibliotek.html"),m=read("komposisjonsbibliotek.html");
+assert.deepEqual(Object.keys(catalog.genres),[...g.matchAll(/<article class="panel genre" id="([^"]+)">/g)].map(x=>x[1]));
+assert.deepEqual(Object.keys(catalog.models),[...m.matchAll(/<article class="composition" id="([^"]+)">/g)].map(x=>x[1]));
+for(const id of [...Object.keys(catalog.genres),...Object.keys(catalog.models)])assert.equal(html.split('value="'+id+'"').length-1,2,id);
+const plan={tema:"Et verksted",sporsmal:"Hva har endret seg?",kilder:"Vedtak og besøk",motprove:"Moteksempel",sjangerA:"reportasje",modellA:"modell-reportasje",behovA:"Scener",sjangerB:"historisk-guide",modellB:"modell-historisk-guide",behovB:"Daterte kart",valg:"",grunn:""};
+assert.match(build(plan).text,/Ikke valgt – research gjenstår/);
+assert.match(build(plan).text,/historisk-guide/);
+assert.match(build({...plan,valg:"stopp",grunn:"Ikke nok belegg"}).text,/Stans – utilstrekkelig belegg/);
+for(const invalid of [{...plan,tema:"  "},{...plan,sjangerB:plan.sjangerA},{...plan,modellB:"__proto__"},{...plan,valg:"A"},{...plan,valg:"toString"},{...plan,kilder:"x".repeat(1601)}])assert.ok(build(invalid).error);
+assert.match(build({...plan,tema:"<img onerror=alert(1)>"}).text,/<img onerror=alert\(1\)>/);
+assert.match(html,/readonly/);assert.match(html,/id="kort-resultat"/);assert.match(html,/historiske-tekstanalyser/);
+console.log("Arbeidskort: catalog parity, validation, output text and safe DOM target passed");
